@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "enigma-codebreaker",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "index.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "user",
+      "asUser": ["SUBMIT_COMMENT"]
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Post today's Codebreaker intercept",
+        "description": "Creates today's intercept post if it isn't up yet",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Decode Codebreaker comment",
+        "description": "Read a coded comment in the clear",
+        "location": "comment",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/decode-comment"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-intercept": {
+        "endpoint": "/internal/scheduler/daily-intercept",
+        "cron": "0 0 * * *"
+      }
+    }
+  },
+  "scripts": {
+    "build": "vite build --config vite.devvit.config.ts --mode devvit",
+    "dev": "vite build --config vite.devvit.config.ts --mode devvit --watch"
+  },
+  "dev": {
+    "subreddit": "enigma_codebreake_dev"
+  }
+}

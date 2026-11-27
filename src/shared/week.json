@@ -1,0 +1,428 @@
+[
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS CONVOY SAILS FRIDAY",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "TBZAVLZJAZQUUKJBXVIJVILMAKQB",
+  "key": {
+   "rotors": [
+    "I",
+    "III",
+    "V"
+   ],
+   "rings": [
+    10,
+    12,
+    25
+   ],
+   "positions": [
+    3,
+    12,
+    5
+   ],
+   "plugs": [
+    "DF",
+    "LM",
+    "OP",
+    "IU",
+    "HY",
+    "KS",
+    "GT",
+    "NR",
+    "AE",
+    "JV"
+   ]
+  },
+  "given": [
+   "AE",
+   "GT",
+   "IU",
+   "JV",
+   "KS",
+   "LM"
+  ],
+  "missing": [
+   "DF",
+   "NR",
+   "OP",
+   "HY"
+  ],
+  "stages": [
+   "cryptogram"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "WEATHER REPORT FOG HIDES CONVOY",
+  "crib": "WEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "BWHJLGGIJONNOQWWWWORRWGBZVO",
+  "key": {
+   "rotors": [
+    "II",
+    "III",
+    "I"
+   ],
+   "rings": [
+    12,
+    18,
+    10
+   ],
+   "positions": [
+    4,
+    11,
+    23
+   ],
+   "plugs": [
+    "ET",
+    "PV",
+    "IQ",
+    "JW",
+    "CD",
+    "FY",
+    "LR",
+    "HZ",
+    "AS",
+    "NO"
+   ]
+  },
+  "given": [
+   "HZ",
+   "IQ",
+   "JW",
+   "LR",
+   "NO",
+   "PV"
+  ],
+  "missing": [
+   "FY",
+   "ET",
+   "CD",
+   "AS"
+  ],
+  "stages": [
+   "turnover",
+   "cryptogram"
+  ],
+  "turnoverAt": 19
+ },
+ {
+  "operator": {
+   "callSign": "MERLIN",
+   "habit": "Only ever writes to the commander.",
+   "crib": "TO THE COMMANDER"
+  },
+  "plaintext": "TO THE COMMANDER A SPY IS ABOARD",
+  "crib": "TOTHECOMMANDER",
+  "cribPos": 0,
+  "cipher": "UJCQGGGGAMEOMOGEKVADNXUYCO",
+  "key": {
+   "rotors": [
+    "IV",
+    "I",
+    "II"
+   ],
+   "rings": [
+    4,
+    21,
+    0
+   ],
+   "positions": [
+    19,
+    3,
+    5
+   ],
+   "plugs": [
+    "HU",
+    "GY",
+    "JN",
+    "TZ",
+    "BD",
+    "MP",
+    "AX",
+    "CL",
+    "IS",
+    "FR"
+   ]
+  },
+  "given": [
+   "AX",
+   "BD",
+   "CL",
+   "GY",
+   "HU",
+   "JN",
+   "MP"
+  ],
+  "missing": [
+   "TZ",
+   "FR",
+   "IS"
+  ],
+  "stages": [
+   "crib",
+   "cryptogram"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "COOK IS MISSING NOTHING TO REPORT",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 13,
+  "cipher": "NHLWXNJZKZXDFPEQOMZUFBLAZLTE",
+  "key": {
+   "rotors": [
+    "IV",
+    "I",
+    "III"
+   ],
+   "rings": [
+    8,
+    23,
+    2
+   ],
+   "positions": [
+    11,
+    5,
+    7
+   ],
+   "plugs": [
+    "GS",
+    "FT",
+    "KX",
+    "BQ",
+    "IP",
+    "AC",
+    "JM",
+    "HN",
+    "DY",
+    "ER"
+   ]
+  },
+  "given": [
+   "AC",
+   "BQ",
+   "DY",
+   "ER",
+   "FT",
+   "GS",
+   "HN",
+   "IP",
+   "JM",
+   "KX"
+  ],
+  "missing": [],
+  "stages": [
+   "menu",
+   "turnover"
+  ],
+  "turnoverAt": 14,
+  "menuLoop": [
+   0,
+   11,
+   5
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "CURLEW",
+   "habit": "Files a position report every watch.",
+   "crib": "POSITION REPORT"
+  },
+  "plaintext": "POSITION REPORT LIFEBOAT FOUND",
+  "crib": "POSITIONREPORT",
+  "cribPos": 0,
+  "cipher": "LAUOSPLESOIBOPSAHTSPOOSBJAH",
+  "key": {
+   "rotors": [
+    "I",
+    "III",
+    "IV"
+   ],
+   "rings": [
+    17,
+    18,
+    13
+   ],
+   "positions": [
+    19,
+    8,
+    20
+   ],
+   "plugs": [
+    "HQ",
+    "TU",
+    "LY",
+    "FG",
+    "DR",
+    "NX",
+    "OS",
+    "IZ",
+    "AJ",
+    "EW"
+   ]
+  },
+  "given": [
+   "AJ",
+   "EW",
+   "HQ",
+   "IZ",
+   "LY",
+   "OS",
+   "TU"
+  ],
+  "missing": [
+   "DR",
+   "FG",
+   "NX"
+  ],
+  "stages": [
+   "crib",
+   "menu",
+   "cryptogram"
+  ],
+  "menuLoop": [
+   0,
+   6,
+   3,
+   5
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "MERLIN",
+   "habit": "Only ever writes to the commander.",
+   "crib": "TO THE COMMANDER"
+  },
+  "plaintext": "TO THE COMMANDER COOK WAS THE SPY",
+  "crib": "TOTHECOMMANDER",
+  "cribPos": 0,
+  "cipher": "MCGTGMTTOUZOHTXZCYOQEGITRMM",
+  "key": {
+   "rotors": [
+    "I",
+    "III",
+    "V"
+   ],
+   "rings": [
+    19,
+    15,
+    3
+   ],
+   "positions": [
+    24,
+    16,
+    7
+   ],
+   "plugs": [
+    "DW",
+    "MP",
+    "EX",
+    "AK",
+    "FS",
+    "HZ",
+    "CO",
+    "NQ",
+    "TU",
+    "RV"
+   ]
+  },
+  "given": [
+   "CO",
+   "EX",
+   "HZ",
+   "MP",
+   "NQ",
+   "RV",
+   "TU"
+  ],
+  "missing": [
+   "AK",
+   "DW",
+   "FS"
+  ],
+  "stages": [
+   "crib",
+   "menu",
+   "turnover",
+   "cryptogram"
+  ],
+  "turnoverAt": 18,
+  "menuLoop": [
+   0,
+   5,
+   1,
+   6
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS CONVOY TURNS BACK",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "QGBXQFOSPBAZVMPIFJIPMBXZGM",
+  "key": {
+   "rotors": [
+    "IV",
+    "III",
+    "V"
+   ],
+   "rings": [
+    10,
+    21,
+    3
+   ],
+   "positions": [
+    8,
+    2,
+    8
+   ],
+   "plugs": [
+    "CD",
+    "GS",
+    "AZ",
+    "UY",
+    "EN",
+    "QV",
+    "MT",
+    "HL",
+    "OW",
+    "KR"
+   ]
+  },
+  "given": [
+   "AZ",
+   "GS",
+   "MT",
+   "OW",
+   "QV"
+  ],
+  "missing": [
+   "EN",
+   "HL",
+   "UY",
+   "CD",
+   "KR"
+  ],
+  "stages": [
+   "cryptogram"
+  ]
+ }
+]

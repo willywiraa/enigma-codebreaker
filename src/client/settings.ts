@@ -1,0 +1,27 @@
+// Player settings kept on this device: Expert mode, and whether the first-run
+// coaching has been shown.
+const EXPERT = 'cb.expert';
+const COACHED = 'cb.coached';
+
+const read = (k: string) => {
+  try {
+    return localStorage.getItem(k) === '1';
+  } catch {
+    return false;
+  }
+};
+const write = (k: string, on: boolean) => {
+  try {
+    localStorage.setItem(k, on ? '1' : '0');
+  } catch {
+    /* private mode: the setting lasts this visit only */
+  }
+};
+
+/** Expert: the old rules. Live clashes off in the week, three mistakes lose the day, free-hand cabling. */
+export const isExpert = () => read(EXPERT);
+export const setExpert = (on: boolean) => write(EXPERT, on);
+
+/** The ghost finger shows on a player's first intercept only. */
+export const isCoached = () => read(COACHED);
+export const setCoached = () => write(COACHED, true);

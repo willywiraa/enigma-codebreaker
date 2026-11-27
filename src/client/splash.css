@@ -1,0 +1,126 @@
+:root {
+  --ink: #1f1a15;
+  --brass: #c9a063;
+  --brass-hi: #ecd29a;
+  --brass-lo: #7d5a28;
+  --night: #0c1110;
+  --cream: #efe6d0;
+  --cream-dim: rgba(239, 230, 208, 0.62);
+  --caps: 'Oswald', 'Arial Narrow', sans-serif;
+  --type: 'Special Elite', 'Courier New', monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(201, 160, 99, 0.16), transparent 55%),
+    linear-gradient(180deg, #121a18, var(--night));
+  color: var(--cream);
+  overflow: hidden;
+}
+.splash {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+}
+.s-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.s-brand {
+  font: 600 14px var(--caps);
+  letter-spacing: 0.32em;
+  color: var(--brass);
+}
+.s-credit {
+  margin-top: 2px;
+  font: 600 9px var(--caps);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+.s-issue {
+  font: 15px var(--type);
+}
+.s-wait {
+  font: 15px var(--type);
+  color: var(--cream-dim);
+  margin-top: 8px;
+}
+.s-from {
+  font: 17px var(--type);
+  margin-top: 4px;
+}
+.s-from b {
+  font: 600 14px var(--caps);
+  letter-spacing: 0.2em;
+  color: var(--brass);
+}
+.s-plan,
+.s-hut {
+  font: 600 11px var(--caps);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.s-plan {
+  color: var(--brass-hi);
+}
+.s-hut {
+  color: var(--cream-dim);
+}
+.s-locked {
+  font: 14px var(--type);
+  letter-spacing: 0.08em;
+  color: rgba(239, 230, 208, 0.42);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s-locked b {
+  font: 600 11px var(--caps);
+  letter-spacing: 0.06em;
+  color: var(--brass);
+  margin-right: 4px;
+}
+.s-bottom {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.s-play {
+  min-height: 46px;
+  padding: 0 22px;
+  font: 600 14px var(--caps);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--brass-hi), var(--brass));
+  border: 1px solid var(--brass-lo);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.s-streak {
+  display: grid;
+  text-align: right;
+}
+.s-streak span {
+  font: 600 9px var(--caps);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+.s-streak b {
+  font: 22px var(--type);
+  font-weight: normal;
+}

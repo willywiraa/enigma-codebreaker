@@ -1,0 +1,3242 @@
+[
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS HOLD POSITION",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "OOCMPVAGGLQQSSSSHRCOJWZ",
+  "key": {
+   "rotors": [
+    "II",
+    "I",
+    "IV"
+   ],
+   "rings": [
+    15,
+    16,
+    23
+   ],
+   "positions": [
+    1,
+    5,
+    5
+   ],
+   "plugs": [
+    "BS",
+    "MH",
+    "ZA",
+    "UV",
+    "ID",
+    "JG",
+    "XO",
+    "YT",
+    "RL",
+    "WE"
+   ]
+  },
+  "given": [
+   "BS",
+   "MH",
+   "ZA",
+   "UV",
+   "JG",
+   "XO",
+   "RL",
+   "WE"
+  ],
+  "missing": [
+   "ID",
+   "YT"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "SECTOR NINE NOTHING TO REPORT",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 10,
+  "cipher": "NFTNFWEUGTRNIONPNFNGTGNAQ",
+  "key": {
+   "rotors": [
+    "II",
+    "IV",
+    "III"
+   ],
+   "rings": [
+    5,
+    9,
+    2
+   ],
+   "positions": [
+    11,
+    1,
+    16
+   ],
+   "plugs": [
+    "SL",
+    "VG",
+    "XZ",
+    "YH",
+    "AD",
+    "WE",
+    "FM",
+    "TB",
+    "IP",
+    "KU"
+   ]
+  },
+  "given": [
+   "VG",
+   "XZ",
+   "AD",
+   "WE",
+   "FM",
+   "TB",
+   "IP",
+   "KU"
+  ],
+  "missing": [
+   "YH",
+   "SL"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "WEATHER REPORT CALM SEAS AT NOON",
+  "crib": "WEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "QSWWFCCQIZVERAOYYERRPWKPEIT",
+  "key": {
+   "rotors": [
+    "IV",
+    "III",
+    "II"
+   ],
+   "rings": [
+    11,
+    23,
+    14
+   ],
+   "positions": [
+    9,
+    15,
+    4
+   ],
+   "plugs": [
+    "NJ",
+    "HL",
+    "OG",
+    "ZK",
+    "XU",
+    "ME",
+    "TY",
+    "BC",
+    "IV",
+    "PD"
+   ]
+  },
+  "given": [
+   "OG",
+   "ZK",
+   "XU",
+   "ME",
+   "TY",
+   "BC",
+   "IV",
+   "PD"
+  ],
+  "missing": [
+   "HL",
+   "NJ"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS RADIO SILENCE",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "GKAWVLAFDGWTSJTUTPIJLIC",
+  "key": {
+   "rotors": [
+    "I",
+    "IV",
+    "V"
+   ],
+   "rings": [
+    12,
+    2,
+    15
+   ],
+   "positions": [
+    18,
+    22,
+    3
+   ],
+   "plugs": [
+    "OR",
+    "PU",
+    "HE",
+    "NF",
+    "DJ",
+    "MK",
+    "GX",
+    "QC",
+    "IW",
+    "ZB"
+   ]
+  },
+  "given": [
+   "PU",
+   "NF",
+   "DJ",
+   "MK",
+   "GX",
+   "QC",
+   "IW",
+   "ZB"
+  ],
+  "missing": [
+   "OR",
+   "HE"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "NOTHING TO REPORT FOG LIFTING",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 0,
+  "cipher": "HRCMNZRFTHNHWTNRRVWBMKJMD",
+  "key": {
+   "rotors": [
+    "I",
+    "IV",
+    "III"
+   ],
+   "rings": [
+    8,
+    11,
+    20
+   ],
+   "positions": [
+    2,
+    10,
+    2
+   ],
+   "plugs": [
+    "YA",
+    "WU",
+    "BQ",
+    "HR",
+    "MK",
+    "DT",
+    "PE",
+    "IL",
+    "GX",
+    "FV"
+   ]
+  },
+  "given": [
+   "YA",
+   "WU",
+   "BQ",
+   "HR",
+   "MK",
+   "DT",
+   "FV"
+  ],
+  "missing": [
+   "PE",
+   "GX",
+   "IL"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "CONVOY LATE WEATHER REPORT STORM",
+  "crib": "WEATHERREPORT",
+  "cribPos": 10,
+  "cipher": "OXWUHKENXORXESZRHOTNNKPTNRPJ",
+  "key": {
+   "rotors": [
+    "V",
+    "I",
+    "III"
+   ],
+   "rings": [
+    15,
+    1,
+    15
+   ],
+   "positions": [
+    1,
+    9,
+    2
+   ],
+   "plugs": [
+    "ZW",
+    "CA",
+    "LD",
+    "PO",
+    "BG",
+    "YX",
+    "TR",
+    "US",
+    "EF",
+    "KJ"
+   ]
+  },
+  "given": [
+   "ZW",
+   "PO",
+   "BG",
+   "YX",
+   "TR",
+   "US",
+   "EF",
+   "KJ"
+  ],
+  "missing": [
+   "CA",
+   "LD"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "DOVER WEATHER REPORT FOG AT DAWN",
+  "crib": "WEATHERREPORT",
+  "cribPos": 5,
+  "cipher": "CVUTXCKZXLRSOTRMNITQROOUSGH",
+  "key": {
+   "rotors": [
+    "III",
+    "I",
+    "II"
+   ],
+   "rings": [
+    4,
+    10,
+    13
+   ],
+   "positions": [
+    20,
+    7,
+    7
+   ],
+   "plugs": [
+    "WI",
+    "FJ",
+    "VC",
+    "YL",
+    "QN",
+    "MT",
+    "OX",
+    "EA",
+    "UR",
+    "BS"
+   ]
+  },
+  "given": [
+   "WI",
+   "VC",
+   "YL",
+   "QN",
+   "MT",
+   "OX",
+   "UR",
+   "BS"
+  ],
+  "missing": [
+   "EA",
+   "FJ"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "HARBOUR QUIET NOTHING TO REPORT",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 12,
+  "cipher": "NLDJVWYNIGNGBTCTXENFLGGTFGN",
+  "key": {
+   "rotors": [
+    "I",
+    "III",
+    "V"
+   ],
+   "rings": [
+    20,
+    11,
+    1
+   ],
+   "positions": [
+    21,
+    16,
+    15
+   ],
+   "plugs": [
+    "TV",
+    "RQ",
+    "AM",
+    "CW",
+    "GK",
+    "DL",
+    "HF",
+    "SU",
+    "PX",
+    "IJ"
+   ]
+  },
+  "given": [
+   "TV",
+   "CW",
+   "GK",
+   "DL",
+   "HF",
+   "SU",
+   "PX",
+   "IJ"
+  ],
+  "missing": [
+   "RQ",
+   "AM"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS CONVOY SIGHTED",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "CADKRSFBNTFFTTSGTTHKFBQB",
+  "key": {
+   "rotors": [
+    "II",
+    "I",
+    "IV"
+   ],
+   "rings": [
+    17,
+    1,
+    4
+   ],
+   "positions": [
+    6,
+    11,
+    18
+   ],
+   "plugs": [
+    "VX",
+    "JC",
+    "UG",
+    "YR",
+    "EO",
+    "SN",
+    "LB",
+    "DQ",
+    "PH",
+    "TF"
+   ]
+  },
+  "given": [
+   "JC",
+   "UG",
+   "YR",
+   "SN",
+   "LB",
+   "DQ",
+   "PH",
+   "TF"
+  ],
+  "missing": [
+   "EO",
+   "VX"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "BISCAY WEATHER REPORT LOW CLOUD",
+  "crib": "WEATHERREPORT",
+  "cribPos": 6,
+  "cipher": "GXVHMCNXVHERGTRHDTRUTLXPRTZ",
+  "key": {
+   "rotors": [
+    "I",
+    "IV",
+    "V"
+   ],
+   "rings": [
+    6,
+    20,
+    12
+   ],
+   "positions": [
+    1,
+    10,
+    8
+   ],
+   "plugs": [
+    "RD",
+    "IA",
+    "NZ",
+    "BS",
+    "KH",
+    "MX",
+    "CG",
+    "WE",
+    "JO",
+    "LP"
+   ]
+  },
+  "given": [
+   "RD",
+   "NZ",
+   "KH",
+   "MX",
+   "CG",
+   "WE",
+   "LP"
+  ],
+  "missing": [
+   "IA",
+   "BS",
+   "JO"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "NOTHING TO REPORT PATROL ENDS",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 0,
+  "cipher": "KNBDOEZIGTJTTZENPRCSTODRY",
+  "key": {
+   "rotors": [
+    "V",
+    "III",
+    "II"
+   ],
+   "rings": [
+    12,
+    15,
+    5
+   ],
+   "positions": [
+    25,
+    4,
+    13
+   ],
+   "plugs": [
+    "OG",
+    "RN",
+    "MD",
+    "XA",
+    "IF",
+    "VY",
+    "CJ",
+    "PW",
+    "LT",
+    "HU"
+   ]
+  },
+  "given": [
+   "OG",
+   "RN",
+   "MD",
+   "IF",
+   "VY",
+   "CJ",
+   "PW",
+   "LT"
+  ],
+  "missing": [
+   "HU",
+   "XA"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "AT DUSK ALL STATIONS STAND BY",
+  "crib": "ALLSTATIONS",
+  "cribPos": 6,
+  "cipher": "GGAYAAQTXLXLSLQUJTQLRGDK",
+  "key": {
+   "rotors": [
+    "I",
+    "V",
+    "II"
+   ],
+   "rings": [
+    19,
+    24,
+    2
+   ],
+   "positions": [
+    15,
+    21,
+    16
+   ],
+   "plugs": [
+    "HF",
+    "QO",
+    "TA",
+    "BM",
+    "ND",
+    "WX",
+    "IZ",
+    "VL",
+    "KY",
+    "UG"
+   ]
+  },
+  "given": [
+   "HF",
+   "QO",
+   "TA",
+   "ND",
+   "WX",
+   "VL",
+   "KY",
+   "UG"
+  ],
+  "missing": [
+   "IZ",
+   "BM"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "WEATHER REPORT GALE FROM THE WEST",
+  "crib": "WEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "EYFRRDAEJKYTBTRORDKEEEEKRCWC",
+  "key": {
+   "rotors": [
+    "III",
+    "I",
+    "V"
+   ],
+   "rings": [
+    10,
+    20,
+    9
+   ],
+   "positions": [
+    16,
+    18,
+    21
+   ],
+   "plugs": [
+    "NE",
+    "PU",
+    "HM",
+    "AK",
+    "GX",
+    "LJ",
+    "VD",
+    "SB",
+    "OY",
+    "FW"
+   ]
+  },
+  "given": [
+   "NE",
+   "AK",
+   "LJ",
+   "VD",
+   "SB",
+   "OY",
+   "FW"
+  ],
+  "missing": [
+   "PU",
+   "HM",
+   "GX"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS KEEP CLEAR",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "YBZVLQPLVAGSLJCJNXGP",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "I"
+   ],
+   "rings": [
+    10,
+    2,
+    3
+   ],
+   "positions": [
+    7,
+    6,
+    16
+   ],
+   "plugs": [
+    "LP",
+    "BM",
+    "YF",
+    "NU",
+    "RW",
+    "GA",
+    "ZX",
+    "KJ",
+    "DE",
+    "TO"
+   ]
+  },
+  "given": [
+   "LP",
+   "BM",
+   "YF",
+   "NU",
+   "GA",
+   "ZX",
+   "KJ",
+   "DE"
+  ],
+  "missing": [
+   "TO",
+   "RW"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "PLOVER",
+   "habit": "Always signs off the same way.",
+   "crib": "END OF MESSAGE"
+  },
+  "plaintext": "TANKER DUE END OF MESSAGE",
+  "crib": "ENDOFMESSAGE",
+  "cribPos": 9,
+  "cipher": "RTLNGXINSDGOSSENDNIOJ",
+  "key": {
+   "rotors": [
+    "V",
+    "II",
+    "IV"
+   ],
+   "rings": [
+    25,
+    8,
+    17
+   ],
+   "positions": [
+    16,
+    23,
+    2
+   ],
+   "plugs": [
+    "DZ",
+    "UA",
+    "PE",
+    "ON",
+    "TI",
+    "XB",
+    "SW",
+    "LY",
+    "KF",
+    "MG"
+   ]
+  },
+  "given": [
+   "DZ",
+   "PE",
+   "ON",
+   "TI",
+   "XB",
+   "SW",
+   "LY",
+   "MG"
+  ],
+  "missing": [
+   "UA",
+   "KF"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "NIGHT WATCH NOTHING TO REPORT",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 10,
+  "cipher": "YBXNIOIKTTTGDDDFOOJMMHSBK",
+  "key": {
+   "rotors": [
+    "IV",
+    "III",
+    "I"
+   ],
+   "rings": [
+    0,
+    10,
+    13
+   ],
+   "positions": [
+    16,
+    22,
+    9
+   ],
+   "plugs": [
+    "CY",
+    "HQ",
+    "VR",
+    "LN",
+    "PW",
+    "OD",
+    "MX",
+    "FS",
+    "UZ",
+    "TJ"
+   ]
+  },
+  "given": [
+   "CY",
+   "HQ",
+   "LN",
+   "OD",
+   "MX",
+   "FS",
+   "UZ",
+   "TJ"
+  ],
+  "missing": [
+   "VR",
+   "PW"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "WEATHER REPORT SNOW BY NIGHT",
+  "crib": "WEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "MGLAACCEZRENGXPRQRPTPUCS",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "III"
+   ],
+   "rings": [
+    22,
+    1,
+    9
+   ],
+   "positions": [
+    11,
+    18,
+    19
+   ],
+   "plugs": [
+    "MK",
+    "OD",
+    "UG",
+    "BJ",
+    "ZW",
+    "QY",
+    "RI",
+    "HA",
+    "FC",
+    "VN"
+   ]
+  },
+  "given": [
+   "MK",
+   "UG",
+   "ZW",
+   "QY",
+   "RI",
+   "HA",
+   "FC",
+   "VN"
+  ],
+  "missing": [
+   "OD",
+   "BJ"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "CURLEW",
+   "habit": "Files a position report every watch.",
+   "crib": "POSITION REPORT"
+  },
+  "plaintext": "POSITION REPORT OFF THE CAPE",
+  "crib": "POSITIONREPORT",
+  "cribPos": 0,
+  "cipher": "KVZPIDPPIZKNPWHHNJPJVEUT",
+  "key": {
+   "rotors": [
+    "IV",
+    "V",
+    "II"
+   ],
+   "rings": [
+    0,
+    0,
+    16
+   ],
+   "positions": [
+    1,
+    5,
+    4
+   ],
+   "plugs": [
+    "MO",
+    "BP",
+    "SZ",
+    "ID",
+    "HQ",
+    "AX",
+    "WY",
+    "NV",
+    "ER",
+    "KG"
+   ]
+  },
+  "given": [
+   "BP",
+   "SZ",
+   "ID",
+   "HQ",
+   "WY",
+   "NV",
+   "ER",
+   "KG"
+  ],
+  "missing": [
+   "MO",
+   "AX"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS STAND DOWN",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "NGYLPDLNLTLYHGYEQKGS",
+  "key": {
+   "rotors": [
+    "III",
+    "V",
+    "IV"
+   ],
+   "rings": [
+    6,
+    16,
+    7
+   ],
+   "positions": [
+    8,
+    20,
+    16
+   ],
+   "plugs": [
+    "WT",
+    "SZ",
+    "PE",
+    "DQ",
+    "CI",
+    "AJ",
+    "LH",
+    "MU",
+    "NF",
+    "XV"
+   ]
+  },
+  "given": [
+   "WT",
+   "SZ",
+   "PE",
+   "DQ",
+   "LH",
+   "MU",
+   "NF",
+   "XV"
+  ],
+  "missing": [
+   "CI",
+   "AJ"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "PLOVER",
+   "habit": "Always signs off the same way.",
+   "crib": "END OF MESSAGE"
+  },
+  "plaintext": "BRIDGE IS DOWN END OF MESSAGE",
+  "crib": "ENDOFMESSAGE",
+  "cribPos": 12,
+  "cipher": "PDGFKXDYSKSFFSLENEDJGTTV",
+  "key": {
+   "rotors": [
+    "II",
+    "IV",
+    "III"
+   ],
+   "rings": [
+    12,
+    0,
+    25
+   ],
+   "positions": [
+    17,
+    17,
+    8
+   ],
+   "plugs": [
+    "JL",
+    "VC",
+    "NI",
+    "OW",
+    "AM",
+    "HS",
+    "PX",
+    "DG",
+    "YB",
+    "UK"
+   ]
+  },
+  "given": [
+   "JL",
+   "VC",
+   "NI",
+   "HS",
+   "PX",
+   "DG",
+   "YB",
+   "UK"
+  ],
+  "missing": [
+   "OW",
+   "AM"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "MERLIN",
+   "habit": "Only ever writes to the commander.",
+   "crib": "TO THE COMMANDER"
+  },
+  "plaintext": "TO THE COMMANDER FUEL LOW",
+  "crib": "TOTHECOMMANDER",
+  "cribPos": 0,
+  "cipher": "ETVGFJLTEIMXTGLFYDTLT",
+  "key": {
+   "rotors": [
+    "I",
+    "III",
+    "II"
+   ],
+   "rings": [
+    17,
+    11,
+    20
+   ],
+   "positions": [
+    25,
+    5,
+    3
+   ],
+   "plugs": [
+    "QR",
+    "AH",
+    "SC",
+    "XT",
+    "WM",
+    "EY",
+    "LG",
+    "FO",
+    "JU",
+    "PK"
+   ]
+  },
+  "given": [
+   "SC",
+   "XT",
+   "WM",
+   "EY",
+   "LG",
+   "FO",
+   "JU",
+   "PK"
+  ],
+  "missing": [
+   "QR",
+   "AH"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "NOTHING TO REPORT ALL QUIET",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 0,
+  "cipher": "VBLXROOUFASEMFOOGRKNKGL",
+  "key": {
+   "rotors": [
+    "V",
+    "II",
+    "IV"
+   ],
+   "rings": [
+    7,
+    17,
+    10
+   ],
+   "positions": [
+    13,
+    14,
+    9
+   ],
+   "plugs": [
+    "KH",
+    "FD",
+    "BS",
+    "ZX",
+    "PW",
+    "OG",
+    "TI",
+    "CQ",
+    "JR",
+    "NL"
+   ]
+  },
+  "given": [
+   "KH",
+   "FD",
+   "BS",
+   "ZX",
+   "OG",
+   "JR",
+   "NL"
+  ],
+  "missing": [
+   "PW",
+   "TI",
+   "CQ"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "NORTH SEA WEATHER REPORT RAIN",
+  "crib": "WEATHERREPORT",
+  "cribPos": 8,
+  "cipher": "YRHJUHLEVRKREOJETEIYEUHLO",
+  "key": {
+   "rotors": [
+    "V",
+    "IV",
+    "I"
+   ],
+   "rings": [
+    8,
+    5,
+    9
+   ],
+   "positions": [
+    24,
+    6,
+    12
+   ],
+   "plugs": [
+    "GI",
+    "TC",
+    "NU",
+    "SY",
+    "LX",
+    "PB",
+    "QW",
+    "DA",
+    "RV",
+    "HO"
+   ]
+  },
+  "given": [
+   "GI",
+   "TC",
+   "NU",
+   "SY",
+   "LX",
+   "DA",
+   "RV",
+   "HO"
+  ],
+  "missing": [
+   "PB",
+   "QW"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "CURLEW",
+   "habit": "Files a position report every watch.",
+   "crib": "POSITION REPORT"
+  },
+  "plaintext": "POSITION REPORT NEAR ROCKALL",
+  "crib": "POSITIONREPORT",
+  "cribPos": 0,
+  "cipher": "MBFJWTXKIIRPIIMRWZQBAEEPU",
+  "key": {
+   "rotors": [
+    "I",
+    "III",
+    "II"
+   ],
+   "rings": [
+    21,
+    6,
+    20
+   ],
+   "positions": [
+    2,
+    2,
+    9
+   ],
+   "plugs": [
+    "KN",
+    "CL",
+    "UR",
+    "HJ",
+    "GP",
+    "ZD",
+    "YS",
+    "QF",
+    "AB",
+    "MV"
+   ]
+  },
+  "given": [
+   "KN",
+   "UR",
+   "HJ",
+   "GP",
+   "ZD",
+   "QF",
+   "AB",
+   "MV"
+  ],
+  "missing": [
+   "YS",
+   "CL"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS CHANGE CODES",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "EPSAXUWATOALALWCSISXWX",
+  "key": {
+   "rotors": [
+    "I",
+    "V",
+    "III"
+   ],
+   "rings": [
+    3,
+    22,
+    20
+   ],
+   "positions": [
+    1,
+    5,
+    3
+   ],
+   "plugs": [
+    "SF",
+    "YK",
+    "TU",
+    "DZ",
+    "EI",
+    "BQ",
+    "MN",
+    "OP",
+    "AR",
+    "XW"
+   ]
+  },
+  "given": [
+   "SF",
+   "YK",
+   "TU",
+   "EI",
+   "BQ",
+   "OP",
+   "AR",
+   "XW"
+  ],
+  "missing": [
+   "MN",
+   "DZ"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "MERLIN",
+   "habit": "Only ever writes to the commander.",
+   "crib": "TO THE COMMANDER"
+  },
+  "plaintext": "TO THE COMMANDER SEND MAPS",
+  "crib": "TOTHECOMMANDER",
+  "cribPos": 0,
+  "cipher": "OKYOVOMEOMFHYYMNBOOUFC",
+  "key": {
+   "rotors": [
+    "I",
+    "III",
+    "V"
+   ],
+   "rings": [
+    8,
+    11,
+    22
+   ],
+   "positions": [
+    11,
+    25,
+    4
+   ],
+   "plugs": [
+    "QK",
+    "ZA",
+    "SR",
+    "VB",
+    "EN",
+    "MU",
+    "IP",
+    "FD",
+    "HO",
+    "CJ"
+   ]
+  },
+  "given": [
+   "QK",
+   "VB",
+   "EN",
+   "MU",
+   "IP",
+   "FD",
+   "HO",
+   "CJ"
+  ],
+  "missing": [
+   "ZA",
+   "SR"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "PLOVER",
+   "habit": "Always signs off the same way.",
+   "crib": "END OF MESSAGE"
+  },
+  "plaintext": "SUPPLIES LANDED END OF MESSAGE",
+  "crib": "ENDOFMESSAGE",
+  "cribPos": 14,
+  "cipher": "BBNTBDJVEYEEDFSVFXIDXIGWEW",
+  "key": {
+   "rotors": [
+    "V",
+    "I",
+    "II"
+   ],
+   "rings": [
+    9,
+    4,
+    10
+   ],
+   "positions": [
+    5,
+    17,
+    16
+   ],
+   "plugs": [
+    "SN",
+    "CW",
+    "HM",
+    "IY",
+    "AG",
+    "UZ",
+    "KL",
+    "PT",
+    "BV",
+    "FQ"
+   ]
+  },
+  "given": [
+   "SN",
+   "CW",
+   "IY",
+   "AG",
+   "UZ",
+   "PT",
+   "BV",
+   "FQ"
+  ],
+  "missing": [
+   "HM",
+   "KL"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "WEATHER REPORT HEAVY SWELL",
+  "crib": "WEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "QGOJAQDAWEHNEOHSXDTODFS",
+  "key": {
+   "rotors": [
+    "II",
+    "III",
+    "V"
+   ],
+   "rings": [
+    25,
+    12,
+    24
+   ],
+   "positions": [
+    3,
+    6,
+    12
+   ],
+   "plugs": [
+    "WD",
+    "VK",
+    "BL",
+    "JC",
+    "OX",
+    "RA",
+    "FU",
+    "IH",
+    "PM",
+    "QT"
+   ]
+  },
+  "given": [
+   "WD",
+   "JC",
+   "OX",
+   "RA",
+   "FU",
+   "IH",
+   "QT"
+  ],
+  "missing": [
+   "PM",
+   "VK",
+   "BL"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "EAST GATE NOTHING TO REPORT",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 8,
+  "cipher": "YRVYWONVOTKFOBRSATYOFJP",
+  "key": {
+   "rotors": [
+    "I",
+    "IV",
+    "II"
+   ],
+   "rings": [
+    24,
+    11,
+    5
+   ],
+   "positions": [
+    10,
+    19,
+    3
+   ],
+   "plugs": [
+    "HY",
+    "PZ",
+    "FB",
+    "GC",
+    "DA",
+    "MX",
+    "NQ",
+    "LO",
+    "EI",
+    "RK"
+   ]
+  },
+  "given": [
+   "HY",
+   "PZ",
+   "FB",
+   "DA",
+   "MX",
+   "NQ",
+   "LO",
+   "RK"
+  ],
+  "missing": [
+   "GC",
+   "EI"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "CURLEW",
+   "habit": "Files a position report every watch.",
+   "crib": "POSITION REPORT"
+  },
+  "plaintext": "ESCORT POSITION REPORT SOUTH",
+  "crib": "POSITIONREPORT",
+  "cribPos": 6,
+  "cipher": "TGXTZLJKIPPPXOVPLTXPATNNI",
+  "key": {
+   "rotors": [
+    "IV",
+    "V",
+    "III"
+   ],
+   "rings": [
+    12,
+    2,
+    24
+   ],
+   "positions": [
+    20,
+    0,
+    12
+   ],
+   "plugs": [
+    "WR",
+    "AH",
+    "QO",
+    "XL",
+    "KP",
+    "GY",
+    "FM",
+    "SV",
+    "NJ",
+    "EB"
+   ]
+  },
+  "given": [
+   "AH",
+   "QO",
+   "XL",
+   "KP",
+   "GY",
+   "FM",
+   "SV",
+   "NJ"
+  ],
+  "missing": [
+   "WR",
+   "EB"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS REPORT AT ONCE",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "GDFAASOAQSBSISFTZBHIIEP",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "III"
+   ],
+   "rings": [
+    1,
+    10,
+    10
+   ],
+   "positions": [
+    18,
+    4,
+    16
+   ],
+   "plugs": [
+    "SE",
+    "GT",
+    "JQ",
+    "DA",
+    "IZ",
+    "RK",
+    "OU",
+    "BP",
+    "CY",
+    "LV"
+   ]
+  },
+  "given": [
+   "SE",
+   "GT",
+   "JQ",
+   "DA",
+   "IZ",
+   "OU",
+   "BP",
+   "CY"
+  ],
+  "missing": [
+   "LV",
+   "RK"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "MERLIN",
+   "habit": "Only ever writes to the commander.",
+   "crib": "TO THE COMMANDER"
+  },
+  "plaintext": "TO THE COMMANDER ENEMY IN SIGHT",
+  "crib": "TOTHECOMMANDER",
+  "cribPos": 0,
+  "cipher": "YTVRTUHTOUTOMQVHCGEMSURCFK",
+  "key": {
+   "rotors": [
+    "I",
+    "V",
+    "III"
+   ],
+   "rings": [
+    24,
+    11,
+    2
+   ],
+   "positions": [
+    10,
+    1,
+    14
+   ],
+   "plugs": [
+    "NJ",
+    "QH",
+    "GM",
+    "RU",
+    "XV",
+    "KD",
+    "ST",
+    "LW",
+    "IO",
+    "AP"
+   ]
+  },
+  "given": [
+   "QH",
+   "GM",
+   "RU",
+   "XV",
+   "KD",
+   "ST",
+   "LW",
+   "IO"
+  ],
+  "missing": [
+   "NJ",
+   "AP"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "PLOVER",
+   "habit": "Always signs off the same way.",
+   "crib": "END OF MESSAGE"
+  },
+  "plaintext": "ORDERS FOLLOW END OF MESSAGE",
+  "crib": "ENDOFMESSAGE",
+  "cribPos": 12,
+  "cipher": "MEFDAKMTDMSESDTSDSURFDZF",
+  "key": {
+   "rotors": [
+    "III",
+    "IV",
+    "II"
+   ],
+   "rings": [
+    8,
+    9,
+    6
+   ],
+   "positions": [
+    13,
+    2,
+    1
+   ],
+   "plugs": [
+    "JA",
+    "EX",
+    "GW",
+    "DB",
+    "UF",
+    "VI",
+    "MP",
+    "NQ",
+    "HL",
+    "OS"
+   ]
+  },
+  "given": [
+   "JA",
+   "EX",
+   "DB",
+   "UF",
+   "VI",
+   "MP",
+   "OS"
+  ],
+  "missing": [
+   "GW",
+   "HL",
+   "NQ"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "CHANNEL WEATHER REPORT MIST",
+  "crib": "WEATHERREPORT",
+  "cribPos": 7,
+  "cipher": "YEGVHLXQCYEERZXRKMKFGOGZ",
+  "key": {
+   "rotors": [
+    "III",
+    "V",
+    "IV"
+   ],
+   "rings": [
+    12,
+    11,
+    12
+   ],
+   "positions": [
+    6,
+    20,
+    16
+   ],
+   "plugs": [
+    "OU",
+    "PN",
+    "WM",
+    "LS",
+    "JB",
+    "CD",
+    "FX",
+    "KA",
+    "IT",
+    "RG"
+   ]
+  },
+  "given": [
+   "OU",
+   "WM",
+   "LS",
+   "JB",
+   "CD",
+   "FX",
+   "KA",
+   "RG"
+  ],
+  "missing": [
+   "PN",
+   "IT"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "NOTHING TO REPORT SEA EMPTY",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 0,
+  "cipher": "EEZXCFIIWNYNBERVHQZNRHT",
+  "key": {
+   "rotors": [
+    "II",
+    "I",
+    "IV"
+   ],
+   "rings": [
+    10,
+    9,
+    6
+   ],
+   "positions": [
+    24,
+    19,
+    12
+   ],
+   "plugs": [
+    "GK",
+    "LA",
+    "JE",
+    "YD",
+    "BO",
+    "MN",
+    "ZS",
+    "WQ",
+    "UV",
+    "FI"
+   ]
+  },
+  "given": [
+   "JE",
+   "YD",
+   "BO",
+   "MN",
+   "ZS",
+   "WQ",
+   "UV",
+   "FI"
+  ],
+  "missing": [
+   "GK",
+   "LA"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "CURLEW",
+   "habit": "Files a position report every watch.",
+   "crib": "POSITION REPORT"
+  },
+  "plaintext": "POSITION REPORT AT ANCHOR",
+  "crib": "POSITIONREPORT",
+  "cribPos": 0,
+  "cipher": "IAIMQSSOOTFITZCSFJZRLL",
+  "key": {
+   "rotors": [
+    "III",
+    "II",
+    "V"
+   ],
+   "rings": [
+    5,
+    16,
+    24
+   ],
+   "positions": [
+    3,
+    18,
+    19
+   ],
+   "plugs": [
+    "DE",
+    "JG",
+    "UP",
+    "ZR",
+    "NV",
+    "BW",
+    "QK",
+    "AO",
+    "YM",
+    "CH"
+   ]
+  },
+  "given": [
+   "JG",
+   "ZR",
+   "BW",
+   "QK",
+   "AO",
+   "YM",
+   "CH"
+  ],
+  "missing": [
+   "DE",
+   "NV",
+   "UP"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS EXPECT RAID",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "KQDLPGFLBTFIKTTIMXGKE",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "I"
+   ],
+   "rings": [
+    16,
+    3,
+    10
+   ],
+   "positions": [
+    25,
+    16,
+    24
+   ],
+   "plugs": [
+    "NE",
+    "WX",
+    "KQ",
+    "AV",
+    "CG",
+    "IF",
+    "RS",
+    "JB",
+    "YP",
+    "TU"
+   ]
+  },
+  "given": [
+   "NE",
+   "WX",
+   "KQ",
+   "CG",
+   "IF",
+   "JB",
+   "YP",
+   "TU"
+  ],
+  "missing": [
+   "AV",
+   "RS"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "PLOVER",
+   "habit": "Always signs off the same way.",
+   "crib": "END OF MESSAGE"
+  },
+  "plaintext": "MINES CLEARED END OF MESSAGE",
+  "crib": "ENDOFMESSAGE",
+  "cribPos": 12,
+  "cipher": "ZLVKWFFPDMSEFKBEJGSLHYFM",
+  "key": {
+   "rotors": [
+    "III",
+    "IV",
+    "II"
+   ],
+   "rings": [
+    17,
+    25,
+    11
+   ],
+   "positions": [
+    8,
+    22,
+    4
+   ],
+   "plugs": [
+    "RP",
+    "CU",
+    "XN",
+    "OM",
+    "BQ",
+    "IA",
+    "FH",
+    "ES",
+    "DG",
+    "ZW"
+   ]
+  },
+  "given": [
+   "RP",
+   "OM",
+   "BQ",
+   "IA",
+   "FH",
+   "ES",
+   "DG",
+   "ZW"
+  ],
+  "missing": [
+   "XN",
+   "CU"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "WEATHER REPORT ICE ON THE DECKS",
+  "crib": "WEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "VHWPEYEOVBRJFXRARRWZIPNSBV",
+  "key": {
+   "rotors": [
+    "II",
+    "V",
+    "III"
+   ],
+   "rings": [
+    18,
+    18,
+    20
+   ],
+   "positions": [
+    19,
+    2,
+    5
+   ],
+   "plugs": [
+    "QU",
+    "VI",
+    "LP",
+    "FB",
+    "HM",
+    "DG",
+    "NE",
+    "JC",
+    "YR",
+    "KT"
+   ]
+  },
+  "given": [
+   "QU",
+   "VI",
+   "LP",
+   "FB",
+   "HM",
+   "NE",
+   "JC",
+   "YR"
+  ],
+  "missing": [
+   "KT",
+   "DG"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "MERLIN",
+   "habit": "Only ever writes to the commander.",
+   "crib": "TO THE COMMANDER"
+  },
+  "plaintext": "URGENT TO THE COMMANDER HOLD",
+  "crib": "TOTHECOMMANDER",
+  "cribPos": 6,
+  "cipher": "EVKWOPOBZMBBMGOYAMDAIPCG",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "III"
+   ],
+   "rings": [
+    4,
+    8,
+    15
+   ],
+   "positions": [
+    16,
+    19,
+    2
+   ],
+   "plugs": [
+    "KG",
+    "FU",
+    "OD",
+    "JZ",
+    "VH",
+    "PQ",
+    "SI",
+    "XN",
+    "AB",
+    "CE"
+   ]
+  },
+  "given": [
+   "KG",
+   "OD",
+   "JZ",
+   "VH",
+   "PQ",
+   "SI",
+   "AB",
+   "CE"
+  ],
+  "missing": [
+   "XN",
+   "FU"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "NOTHING TO REPORT LINES INTACT",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 0,
+  "cipher": "MTRSQONRRTXTTNPNTKXRMOPWHW",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "V"
+   ],
+   "rings": [
+    5,
+    11,
+    1
+   ],
+   "positions": [
+    18,
+    12,
+    1
+   ],
+   "plugs": [
+    "DN",
+    "IG",
+    "XA",
+    "HU",
+    "LY",
+    "KM",
+    "RP",
+    "WV",
+    "TJ",
+    "QZ"
+   ]
+  },
+  "given": [
+   "DN",
+   "XA",
+   "HU",
+   "KM",
+   "RP",
+   "WV",
+   "TJ",
+   "QZ"
+  ],
+  "missing": [
+   "IG",
+   "LY"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "CURLEW",
+   "habit": "Files a position report every watch.",
+   "crib": "POSITION REPORT"
+  },
+  "plaintext": "POSITION REPORT MOVING WEST",
+  "crib": "POSITIONREPORT",
+  "cribPos": 0,
+  "cipher": "TQPYPTXOBPRMEIRFOAOIGLMP",
+  "key": {
+   "rotors": [
+    "V",
+    "III",
+    "II"
+   ],
+   "rings": [
+    11,
+    1,
+    7
+   ],
+   "positions": [
+    18,
+    10,
+    10
+   ],
+   "plugs": [
+    "SZ",
+    "WJ",
+    "UD",
+    "YH",
+    "CT",
+    "BN",
+    "KF",
+    "IP",
+    "AQ",
+    "GR"
+   ]
+  },
+  "given": [
+   "UD",
+   "YH",
+   "CT",
+   "BN",
+   "KF",
+   "IP",
+   "AQ",
+   "GR"
+  ],
+  "missing": [
+   "SZ",
+   "WJ"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS LIGHTS OUT",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "WYDJLTVVSYLMEISYDSKW",
+  "key": {
+   "rotors": [
+    "I",
+    "IV",
+    "III"
+   ],
+   "rings": [
+    4,
+    7,
+    23
+   ],
+   "positions": [
+    19,
+    15,
+    21
+   ],
+   "plugs": [
+    "IW",
+    "SC",
+    "GK",
+    "LR",
+    "VN",
+    "HJ",
+    "OF",
+    "AM",
+    "UP",
+    "BE"
+   ]
+  },
+  "given": [
+   "IW",
+   "SC",
+   "GK",
+   "LR",
+   "VN",
+   "HJ",
+   "AM",
+   "BE"
+  ],
+  "missing": [
+   "OF",
+   "UP"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "PLOVER",
+   "habit": "Always signs off the same way.",
+   "crib": "END OF MESSAGE"
+  },
+  "plaintext": "RELIEF AT NOON END OF MESSAGE",
+  "crib": "ENDOFMESSAGE",
+  "cribPos": 12,
+  "cipher": "PHONHDBKOSNEMPSEBAWANUPM",
+  "key": {
+   "rotors": [
+    "II",
+    "V",
+    "I"
+   ],
+   "rings": [
+    6,
+    8,
+    6
+   ],
+   "positions": [
+    11,
+    20,
+    5
+   ],
+   "plugs": [
+    "FT",
+    "BX",
+    "VR",
+    "GI",
+    "DN",
+    "PW",
+    "CH",
+    "UM",
+    "KY",
+    "EA"
+   ]
+  },
+  "given": [
+   "BX",
+   "DN",
+   "PW",
+   "CH",
+   "UM",
+   "KY",
+   "EA"
+  ],
+  "missing": [
+   "FT",
+   "GI",
+   "VR"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "WEATHER REPORT CLEAR SKIES",
+  "crib": "WEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "VIZKTXNIRCRQRNPRPPJTHRG",
+  "key": {
+   "rotors": [
+    "III",
+    "I",
+    "II"
+   ],
+   "rings": [
+    1,
+    2,
+    15
+   ],
+   "positions": [
+    10,
+    24,
+    16
+   ],
+   "plugs": [
+    "BR",
+    "OU",
+    "YN",
+    "ZW",
+    "QK",
+    "DA",
+    "LF",
+    "VJ",
+    "XG",
+    "SP"
+   ]
+  },
+  "given": [
+   "BR",
+   "YN",
+   "ZW",
+   "QK",
+   "VJ",
+   "XG",
+   "SP"
+  ],
+  "missing": [
+   "OU",
+   "LF",
+   "DA"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "RIDGE POST NOTHING TO REPORT",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 9,
+  "cipher": "SAQQTCNUNJEBURQRRIQTVMQD",
+  "key": {
+   "rotors": [
+    "III",
+    "II",
+    "I"
+   ],
+   "rings": [
+    12,
+    5,
+    0
+   ],
+   "positions": [
+    21,
+    8,
+    10
+   ],
+   "plugs": [
+    "EJ",
+    "GZ",
+    "QK",
+    "XL",
+    "UP",
+    "RC",
+    "OY",
+    "AF",
+    "BS",
+    "MW"
+   ]
+  },
+  "given": [
+   "EJ",
+   "QK",
+   "XL",
+   "UP",
+   "RC",
+   "AF",
+   "BS",
+   "MW"
+  ],
+  "missing": [
+   "GZ",
+   "OY"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "MERLIN",
+   "habit": "Only ever writes to the commander.",
+   "crib": "TO THE COMMANDER"
+  },
+  "plaintext": "TO THE COMMANDER NEED SPARES",
+  "crib": "TOTHECOMMANDER",
+  "cribPos": 0,
+  "cipher": "WTMLNTUVYHOHNWVNJMDYTVSI",
+  "key": {
+   "rotors": [
+    "III",
+    "V",
+    "II"
+   ],
+   "rings": [
+    21,
+    3,
+    0
+   ],
+   "positions": [
+    18,
+    25,
+    22
+   ],
+   "plugs": [
+    "DB",
+    "PZ",
+    "CE",
+    "RA",
+    "XS",
+    "QT",
+    "HU",
+    "LI",
+    "JY",
+    "KF"
+   ]
+  },
+  "given": [
+   "DB",
+   "XS",
+   "QT",
+   "HU",
+   "LI",
+   "JY",
+   "KF"
+  ],
+  "missing": [
+   "CE",
+   "RA",
+   "PZ"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "CURLEW",
+   "habit": "Files a position report every watch.",
+   "crib": "POSITION REPORT"
+  },
+  "plaintext": "POSITION REPORT OFF FAROES",
+  "crib": "POSITIONREPORT",
+  "cribPos": 0,
+  "cipher": "LTGDUSDOAXAEAOULRRWYWHX",
+  "key": {
+   "rotors": [
+    "IV",
+    "V",
+    "III"
+   ],
+   "rings": [
+    12,
+    6,
+    8
+   ],
+   "positions": [
+    24,
+    9,
+    5
+   ],
+   "plugs": [
+    "DE",
+    "KU",
+    "XI",
+    "OJ",
+    "PZ",
+    "QN",
+    "WY",
+    "TV",
+    "AS",
+    "RF"
+   ]
+  },
+  "given": [
+   "DE",
+   "KU",
+   "XI",
+   "OJ",
+   "WY",
+   "TV",
+   "AS",
+   "RF"
+  ],
+  "missing": [
+   "PZ",
+   "QN"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "TONIGHT ALL STATIONS LISTEN",
+  "crib": "ALLSTATIONS",
+  "cribPos": 7,
+  "cipher": "YTGYNMLTOFLASSJSZZAHFATS",
+  "key": {
+   "rotors": [
+    "II",
+    "I",
+    "IV"
+   ],
+   "rings": [
+    22,
+    23,
+    24
+   ],
+   "positions": [
+    24,
+    21,
+    25
+   ],
+   "plugs": [
+    "KC",
+    "JL",
+    "RI",
+    "XW",
+    "DH",
+    "YZ",
+    "BV",
+    "AP",
+    "UE",
+    "QM"
+   ]
+  },
+  "given": [
+   "KC",
+   "JL",
+   "XW",
+   "DH",
+   "YZ",
+   "BV",
+   "AP",
+   "QM"
+  ],
+  "missing": [
+   "RI",
+   "UE"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "PLOVER",
+   "habit": "Always signs off the same way.",
+   "crib": "END OF MESSAGE"
+  },
+  "plaintext": "CODE BOOK SAFE END OF MESSAGE",
+  "crib": "ENDOFMESSAGE",
+  "cribPos": 12,
+  "cipher": "TTMOOEDQEEYAAEBMMEXNNPON",
+  "key": {
+   "rotors": [
+    "III",
+    "IV",
+    "I"
+   ],
+   "rings": [
+    4,
+    12,
+    17
+   ],
+   "positions": [
+    24,
+    11,
+    22
+   ],
+   "plugs": [
+    "PH",
+    "RX",
+    "DL",
+    "NA",
+    "UW",
+    "BJ",
+    "KF",
+    "GM",
+    "TY",
+    "CI"
+   ]
+  },
+  "given": [
+   "PH",
+   "RX",
+   "DL",
+   "NA",
+   "UW",
+   "BJ",
+   "GM",
+   "TY"
+  ],
+  "missing": [
+   "KF",
+   "CI"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "WEATHER REPORT WIND FALLING",
+  "crib": "WEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "GKTAZFBTIQNKNRRKRRDDRDRI",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "III"
+   ],
+   "rings": [
+    16,
+    22,
+    4
+   ],
+   "positions": [
+    15,
+    1,
+    18
+   ],
+   "plugs": [
+    "FE",
+    "AV",
+    "PN",
+    "IC",
+    "ZB",
+    "RT",
+    "XJ",
+    "WU",
+    "YG",
+    "LS"
+   ]
+  },
+  "given": [
+   "FE",
+   "AV",
+   "PN",
+   "IC",
+   "ZB",
+   "RT",
+   "XJ",
+   "YG"
+  ],
+  "missing": [
+   "WU",
+   "LS"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "NOTHING TO REPORT RETURNING",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 0,
+  "cipher": "OSRYOUTFFIUIZOOIWWRLOSLO",
+  "key": {
+   "rotors": [
+    "IV",
+    "III",
+    "V"
+   ],
+   "rings": [
+    24,
+    9,
+    0
+   ],
+   "positions": [
+    13,
+    8,
+    12
+   ],
+   "plugs": [
+    "YI",
+    "WK",
+    "LZ",
+    "NG",
+    "UQ",
+    "BA",
+    "VR",
+    "PD",
+    "SJ",
+    "HC"
+   ]
+  },
+  "given": [
+   "YI",
+   "WK",
+   "LZ",
+   "UQ",
+   "BA",
+   "VR",
+   "SJ",
+   "HC"
+  ],
+  "missing": [
+   "NG",
+   "PD"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "CURLEW",
+   "habit": "Files a position report every watch.",
+   "crib": "POSITION REPORT"
+  },
+  "plaintext": "SUNSET POSITION REPORT EAST",
+  "crib": "POSITIONREPORT",
+  "cribPos": 6,
+  "cipher": "TTOQISYIUJUOIWDAMCAOMZZP",
+  "key": {
+   "rotors": [
+    "I",
+    "III",
+    "IV"
+   ],
+   "rings": [
+    1,
+    4,
+    16
+   ],
+   "positions": [
+    23,
+    17,
+    22
+   ],
+   "plugs": [
+    "PK",
+    "ZB",
+    "UD",
+    "XY",
+    "GN",
+    "TQ",
+    "LR",
+    "WM",
+    "EV",
+    "JA"
+   ]
+  },
+  "given": [
+   "PK",
+   "ZB",
+   "UD",
+   "XY",
+   "TQ",
+   "WM",
+   "EV",
+   "JA"
+  ],
+  "missing": [
+   "GN",
+   "LR"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "MERLIN",
+   "habit": "Only ever writes to the commander.",
+   "crib": "TO THE COMMANDER"
+  },
+  "plaintext": "TO THE COMMANDER RADAR FAILED",
+  "crib": "TOTHECOMMANDER",
+  "cribPos": 0,
+  "cipher": "CTPKODWYEHGSMDHMGMDLKMKTF",
+  "key": {
+   "rotors": [
+    "V",
+    "II",
+    "IV"
+   ],
+   "rings": [
+    5,
+    19,
+    18
+   ],
+   "positions": [
+    6,
+    15,
+    3
+   ],
+   "plugs": [
+    "FV",
+    "NZ",
+    "SW",
+    "TA",
+    "CH",
+    "PB",
+    "IX",
+    "ER",
+    "DY",
+    "GQ"
+   ]
+  },
+  "given": [
+   "FV",
+   "SW",
+   "TA",
+   "CH",
+   "PB",
+   "ER",
+   "DY",
+   "GQ"
+  ],
+  "missing": [
+   "NZ",
+   "IX"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always addresses all stations.",
+   "crib": "ALL STATIONS"
+  },
+  "plaintext": "ALL STATIONS MAINTAIN WATCH",
+  "crib": "ALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "TXGLWLCASELHYVOHTKSPNOPW",
+  "key": {
+   "rotors": [
+    "III",
+    "V",
+    "IV"
+   ],
+   "rings": [
+    16,
+    3,
+    16
+   ],
+   "positions": [
+    21,
+    9,
+    23
+   ],
+   "plugs": [
+    "TK",
+    "IQ",
+    "VR",
+    "XC",
+    "EG",
+    "SB",
+    "HU",
+    "JA",
+    "FM",
+    "OP"
+   ]
+  },
+  "given": [
+   "TK",
+   "VR",
+   "XC",
+   "EG",
+   "SB",
+   "HU",
+   "JA",
+   "OP"
+  ],
+  "missing": [
+   "IQ",
+   "FM"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "WEATHER REPORT SQUALLS AT DUSK",
+  "crib": "WEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "TRGDADKAAEKMNCGTRKRZRBNIKD",
+  "key": {
+   "rotors": [
+    "V",
+    "II",
+    "IV"
+   ],
+   "rings": [
+    2,
+    23,
+    18
+   ],
+   "positions": [
+    24,
+    14,
+    24
+   ],
+   "plugs": [
+    "LX",
+    "OV",
+    "DT",
+    "GK",
+    "CP",
+    "AB",
+    "ME",
+    "SN",
+    "JQ",
+    "WF"
+   ]
+  },
+  "given": [
+   "DT",
+   "GK",
+   "CP",
+   "AB",
+   "ME",
+   "SN",
+   "WF"
+  ],
+  "missing": [
+   "OV",
+   "LX",
+   "JQ"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "PLOVER",
+   "habit": "Always signs off the same way.",
+   "crib": "END OF MESSAGE"
+  },
+  "plaintext": "BOATS IN HARBOUR END OF MESSAGE",
+  "crib": "ENDOFMESSAGE",
+  "cribPos": 14,
+  "cipher": "KHKWJNEEHSESNOOGSIUISAJWPA",
+  "key": {
+   "rotors": [
+    "III",
+    "IV",
+    "I"
+   ],
+   "rings": [
+    13,
+    4,
+    6
+   ],
+   "positions": [
+    8,
+    18,
+    9
+   ],
+   "plugs": [
+    "PJ",
+    "KQ",
+    "TM",
+    "HG",
+    "EW",
+    "ZO",
+    "SC",
+    "LD",
+    "RU",
+    "FI"
+   ]
+  },
+  "given": [
+   "PJ",
+   "KQ",
+   "HG",
+   "EW",
+   "ZO",
+   "SC",
+   "RU",
+   "FI"
+  ],
+  "missing": [
+   "TM",
+   "LD"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "AIRFIELD NOTHING TO REPORT",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 8,
+  "cipher": "XPSHQOBOTTSODMLLLOTIDES",
+  "key": {
+   "rotors": [
+    "I",
+    "II",
+    "III"
+   ],
+   "rings": [
+    11,
+    21,
+    16
+   ],
+   "positions": [
+    6,
+    9,
+    7
+   ],
+   "plugs": [
+    "EA",
+    "OT",
+    "CS",
+    "ML",
+    "YB",
+    "QV",
+    "UN",
+    "RJ",
+    "ZF",
+    "HG"
+   ]
+  },
+  "given": [
+   "EA",
+   "OT",
+   "CS",
+   "ML",
+   "YB",
+   "QV",
+   "HG"
+  ],
+  "missing": [
+   "UN",
+   "RJ",
+   "ZF"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "WEATHER REPORT FROST INLAND",
+  "crib": "WEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "RHVCERQDRECEEEKRGDAXMYCC",
+  "key": {
+   "rotors": [
+    "I",
+    "III",
+    "IV"
+   ],
+   "rings": [
+    4,
+    20,
+    23
+   ],
+   "positions": [
+    17,
+    3,
+    17
+   ],
+   "plugs": [
+    "JV",
+    "XW",
+    "CO",
+    "KL",
+    "PY",
+    "ZT",
+    "UB",
+    "DI",
+    "SN",
+    "ME"
+   ]
+  },
+  "given": [
+   "JV",
+   "XW",
+   "CO",
+   "KL",
+   "PY",
+   "UB",
+   "DI",
+   "ME"
+  ],
+  "missing": [
+   "ZT",
+   "SN"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "CANAL LOCK NOTHING TO REPORT",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 9,
+  "cipher": "NPHODCTKQQREROSXZPPLNRVX",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "V"
+   ],
+   "rings": [
+    14,
+    6,
+    1
+   ],
+   "positions": [
+    4,
+    18,
+    20
+   ],
+   "plugs": [
+    "ZD",
+    "SK",
+    "FY",
+    "CH",
+    "VM",
+    "RL",
+    "NE",
+    "GW",
+    "UA",
+    "IQ"
+   ]
+  },
+  "given": [
+   "ZD",
+   "SK",
+   "FY",
+   "CH",
+   "VM",
+   "RL",
+   "NE",
+   "IQ"
+  ],
+  "missing": [
+   "GW",
+   "UA"
+  ]
+ }
+]
