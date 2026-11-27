@@ -1045,165 +1045,6 @@ body {
   color: rgba(31, 26, 21, 0.55);
 }
 
-/* ----------------------------------------------------------- interrogation */
-.iv {
-  position: absolute;
-  left: 50%;
-  bottom: calc(10px + var(--safe-b));
-  transform: translateX(-50%);
-  width: min(600px, calc(100% - 16px));
-  max-height: min(64%, 560px);
-  display: flex;
-  flex-direction: column;
-  color: var(--ink);
-  background: linear-gradient(180deg, #f1e8d1, var(--paper) 30%, var(--paper-2));
-  border-radius: 3px;
-  padding: 12px 14px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-}
-.iv-arrest {
-  font: 14px/1.35 var(--type);
-  color: rgba(31, 26, 21, 0.75);
-}
-.iv-evidence {
-  margin: 8px 0 6px;
-  padding: 7px 10px;
-  font: 14px/1.35 var(--type);
-  background: rgba(255, 255, 255, 0.4);
-  border-left: 3px solid var(--red);
-}
-.iv-evidence b {
-  display: block;
-  font: 600 10px var(--caps);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--red);
-}
-.iv-log {
-  flex: 1 1 auto;
-  min-height: 60px;
-  overflow-y: auto;
-  padding: 4px 2px;
-  border-top: 1px dashed rgba(31, 26, 21, 0.3);
-}
-.iv-line {
-  display: flex;
-  gap: 8px;
-  font: 15px/1.4 var(--type);
-  padding: 3px 4px;
-  border-radius: 2px;
-}
-.iv-line b {
-  flex: none;
-  font: 600 12px/1.9 var(--caps);
-  letter-spacing: 0.1em;
-  color: rgba(31, 26, 21, 0.5);
-}
-.iv-line.q span {
-  color: #3b3127;
-  font-style: italic;
-}
-.iv-line.confession span {
-  color: var(--red);
-}
-.iv.arming .iv-line.pickable {
-  cursor: pointer;
-  background: rgba(201, 160, 99, 0.25);
-  box-shadow: inset 0 0 0 1px rgba(150, 110, 50, 0.6);
-}
-.iv.arming .iv-line.pickable:hover {
-  background: rgba(201, 160, 99, 0.45);
-}
-.iv-line.caught span {
-  text-decoration: line-through;
-  text-decoration-color: var(--red);
-  text-decoration-thickness: 2px;
-}
-.iv-line.missed {
-  opacity: 0.55;
-}
-.iv-choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(31, 26, 21, 0.2);
-}
-.iv-choices.dim {
-  opacity: 0.4;
-  pointer-events: none;
-}
-.iv-btn {
-  appearance: none;
-  cursor: pointer;
-  font: 14px var(--type);
-  color: var(--ink);
-  text-align: left;
-  padding: 8px 11px;
-  min-height: 40px;
-  border: 0;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.45);
-  box-shadow: inset 0 0 0 1px rgba(31, 26, 21, 0.35);
-}
-.iv-btn:hover {
-  background: rgba(255, 255, 255, 0.7);
-}
-.iv-btn.accent {
-  box-shadow: inset 0 0 0 1.5px var(--red);
-  color: var(--red);
-}
-.iv-prompt {
-  flex-basis: 100%;
-  font: 600 11px var(--caps);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--red);
-}
-.iv-go {
-  margin-left: auto;
-}
-
-/* clues pinned under the hint */
-.clues {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.clues:empty {
-  display: none;
-}
-.clue {
-  font: 13px var(--type);
-  color: var(--ink);
-  background: var(--paper);
-  padding: 3px 8px 2px;
-  border-radius: 2px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-  border-top: 3px solid var(--brass);
-}
-.clue.strong {
-  border-top-color: var(--red);
-}
-.clue.pinned {
-  animation: pin 0.4s cubic-bezier(0.3, 1.6, 0.6, 1);
-}
-@keyframes pin {
-  0% {
-    transform: translateY(-8px) rotate(-4deg);
-    opacity: 0;
-  }
-  100% {
-    transform: none;
-    opacity: 1;
-  }
-}
-
-/* crib zone from the interrogation */
-.rule .tape-row .cell.zone {
-  box-shadow: inset 0 -3px 0 rgba(168, 38, 28, 0.55);
-}
-
 /* ------------------------------------------------------ relaxed play & help */
 .home-tools {
   display: flex;
@@ -1250,24 +1091,102 @@ body {
   margin-left: 4px;
 }
 
-/* the crib's candidate spots: tap one to try it */
-.rule .tape-row .cell.zone {
+/* the crib hunt: a pip for every spot the crib could start on, and Lock */
+.crib-foot {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.spots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+.pip {
+  appearance: none;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1.5px solid rgba(31, 26, 21, 0.35);
+  border-radius: 3px;
+  background: transparent;
   cursor: pointer;
-  background: rgba(201, 160, 99, 0.16);
 }
-.rule .tape-row .cell.ruled {
-  color: rgba(31, 26, 21, 0.3);
-  box-shadow: none;
-  background: none;
-  text-decoration: line-through;
+.pip.here {
+  border-color: var(--ink);
+  background: rgba(201, 160, 99, 0.6);
+  box-shadow: 0 0 0 2px rgba(201, 160, 99, 0.35);
 }
-.rule .tape-row .cell.pulse {
-  animation: spot 0.7s ease 3;
+.pip.ruled {
+  border-color: rgba(168, 38, 28, 0.5);
 }
-@keyframes spot {
-  50% {
-    background: rgba(236, 190, 90, 0.75);
+.pip.ruled::before,
+.pip.ruled::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--red);
+  transform: rotate(45deg);
+}
+.pip.ruled::after {
+  transform: rotate(-45deg);
+}
+.pip.ruled.here {
+  background: rgba(168, 38, 28, 0.14);
+}
+.pip.fits {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.pip.pop {
+  animation: pip-pop 0.35s ease;
+}
+@keyframes pip-pop {
+  40% {
+    transform: scale(1.45);
   }
+}
+.lock-btn {
+  flex: none;
+  padding: 9px 16px 8px;
+  font-size: 12px;
+}
+.lock-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  filter: grayscale(0.6);
+}
+.rule .cell.under,
+.rule .crib-row .cell {
+  cursor: pointer;
+}
+.cell.nope {
+  animation: nope 0.3s ease;
+}
+@keyframes nope {
+  30% {
+    transform: translateY(-3px);
+  }
+  60% {
+    transform: translateY(2px);
+  }
+}
+.day-steps {
+  margin-left: 8px;
+  pointer-events: auto;
+}
+.day-step {
+  display: inline-block;
+  padding: 0 6px;
+  color: var(--brass-hi);
+  text-decoration: none;
+  font-size: 14px;
 }
 
 /* fix-the-letter picker on the decrypt */

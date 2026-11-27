@@ -4,13 +4,22 @@ import { sfx } from '../audio';
 import { ease, tween, wait } from '../scene/tween';
 import { h } from './dom';
 
+/**
+ * The crib hunt, done the way Bletchley did it by hand: slide the crib along
+ * the intercept and look for a letter sitting on its twin (Enigma never
+ * encrypts a letter as itself). Nothing turns red by itself. The player taps
+ * a twin to rule that spot out, and presses Lock on the spot they think is
+ * clean. A row of pips tracks every spot the crib could start on.
+ */
 export class CribRule {
   readonly el: HTMLDivElement;
+  readonly lockBtn: HTMLButtonElement;
   private rule: HTMLDivElement;
   private tapeRow: HTMLDivElement;
   private cribRow: HTMLDivElement;
   private tapeCells: HTMLDivElement[] = [];
   private cribCells: HTMLDivElement[] = [];
+  private pips: HTMLButtonElement[] = [];
   private cell = 24;
   private pos: number; // float, tape index under crib cell 0
   private rest: number; // the cell the tape sits on, or is snapping to
@@ -18,38 +27,42 @@ export class CribRule {
   private shown = -1;
   private locked = false;
   private max: number;
-  private reveal: boolean; // show clashes right now
+  private ruled = new Set<number>(); // spots proven wrong: their twins show red
   private dragged = false; // the last press moved the tape, so it isn't a tap
-  /** Tapping a tape letter puts the crib's first letter on it. */
-  tapToPlace = false;
-  onDrop: ((pos: number, clashes: number[]) => void) | null = null;
+  /** Lock pressed on spot `pos`; `clashes` are the crib columns sitting on their twins. */
+  onLock: ((pos: number, clashes: number[]) => void) | null = null;
+  /** A tap on column `col` at spot `pos`: `twin` if its two letters match (that rules the spot out). */
+  onColumnTap: ((pos: number, col: number, twin: boolean) => void) | null = null;
 
-  /**
-   * `live` shows clashes while dragging. Without it the player has to spot
-   * them; they only light up after a drop is judged.
-   */
   constructor(
     private cipher: string,
     private crib: string,
     startPos: number,
     label: string,
-    private live = true,
   ) {
     this.max = cipher.length - crib.length;
     this.pos = startPos;
     this.rest = startPos;
-    this.reveal = live;
     this.tapeRow = h('div', { class: 'row tape-row' });
     this.cribRow = h('div', { class: 'row crib-row' });
     for (const c of cipher) this.tapeCells.push(this.tapeRow.appendChild(h('div', { class: 'cell' }, c)));
     for (const c of crib) this.cribCells.push(this.cribRow.appendChild(h('div', { class: 'cell' }, c)));
     this.rule = h('div', { class: 'rule' }, this.tapeRow, this.cribRow);
+    const spots = h('div', { class: 'spots', 'aria-label': 'every spot the crib could start on' });
+    for (let i = 0; i <= this.max; i++) {
+      const pip = h('button', { class: 'pip', 'aria-label': `spot ${i + 1}` });
+      pip.addEventListener('click', () => !this.locked && this.moveTo(i, true));
+      this.pips.push(pip);
+      spots.append(pip);
+    }
+    this.lockBtn = h('button', { class: 'btn lock-btn' }, 'Lock here');
+    this.lockBtn.addEventListener('click', () => this.pressLock());
     this.el = h(
       'div',
       { class: 'tape-panel fade hidden' },
-      h('div', { class: 'tape-head' }, h('span', {}, label), h('span', {}, `${cipher.length} letters`)),
+      h('div', { class: 'tape-head' }, h('span', {}, label), h('span', {}, `${this.max + 1} spots · 1 fits`)),
       this.rule,
-      h('div', { class: 'tape-foot' }, h('span', {}, '◀  drag the tape  ▶')),
+      h('div', { class: 'tape-foot crib-foot' }, spots, this.lockBtn),
     );
     this.bindDrag();
     new ResizeObserver(() => this.layout()).observe(this.el);
@@ -100,27 +113,34 @@ export class CribRule {
     if (p === this.shown && !force) return;
     if (this.shown !== -1 && p !== this.shown) sfx.slide();
     this.shown = p;
-    const clashes = new Set(this.reveal ? this.clashesAt(p) : []);
+    // only a spot already proven wrong shows its twins
+    const clashes = new Set(this.ruled.has(p) ? this.clashesAt(p) : []);
     this.tapeCells.forEach((c, i) => {
       const k = i - p;
       c.classList.toggle('under', k >= 0 && k < this.crib.length && !clashes.has(k));
       c.classList.toggle('clash', clashes.has(k));
     });
     this.cribCells.forEach((c, k) => c.classList.toggle('clash', clashes.has(k)));
+    this.pips.forEach((pip, i) => {
+      pip.classList.toggle('here', i === p);
+      pip.classList.toggle('ruled', this.ruled.has(i));
+    });
+    this.lockBtn.disabled = this.locked || this.ruled.has(p);
   }
 
   private bindDrag() {
-    let start: { x: number; pos: number; cell: number } | null = null;
+    let start: { x: number; pos: number; col: number } | null = null;
     this.el.addEventListener('pointerdown', (e) => {
-      if (this.locked) return;
+      const target = e.target as HTMLElement;
+      if (this.locked || target.closest('button')) return;
       this.snapId++; // a new grab stops any snap still running
-      if (this.reveal !== this.live) {
-        this.reveal = this.live;
-        this.render(true);
-      }
-      // a tape letter pressed without dragging is a tap on it
-      const cell = this.tapeCells.indexOf((e.target as HTMLElement).closest('.cell') as HTMLDivElement);
-      start = { x: e.clientX, pos: this.pos, cell };
+      // a letter pressed without dragging is a tap on its column
+      const cell = target.closest('.cell') as HTMLDivElement | null;
+      const p = this.nearest();
+      const t = cell ? this.tapeCells.indexOf(cell) : -1;
+      const k = cell ? this.cribCells.indexOf(cell) : -1;
+      const col = k >= 0 ? k : t >= p && t < p + this.crib.length ? t - p : -1;
+      start = { x: e.clientX, pos: this.pos, col };
       this.dragged = false;
       try {
         this.el.setPointerCapture(e.pointerId);
@@ -131,6 +151,7 @@ export class CribRule {
     this.el.addEventListener('pointermove', (e) => {
       if (!start) return;
       if (Math.abs(e.clientX - start.x) > 6) this.dragged = true;
+      if (!this.dragged) return;
       let p = start.pos - (e.clientX - start.x) / this.cell;
       // rubber-band past the ends
       if (p < 0) p = p * 0.3;
@@ -141,26 +162,40 @@ export class CribRule {
     });
     const end = () => {
       if (!start) return;
-      const tapped = !this.dragged && this.tapToPlace ? start.cell : -1;
+      const col = this.dragged ? -1 : start.col;
       start = null;
-      if (tapped >= 0) return this.jumpTo(Math.min(tapped, this.max));
-      const from = this.rest;
-      // Judge exactly the spot that was highlighted when the finger lifted:
-      // no flick momentum, so a release on a clean spot can't slide onto a clash.
-      const target = this.nearest();
-      this.rest = target;
-      if (target !== from && !this.reveal) {
-        // the drop is judged: now show where it clashes
-        this.reveal = true;
-        this.render(true);
-      }
-      this.snap(target);
-      // Coming back to where the tape already sat (a jitter, or rubber-banding
-      // past an end) is not a new guess, so it is neither scored nor checked.
-      if (target !== from) this.onDrop?.(target, this.clashesAt(target));
+      // moving the tape is free: nothing is judged until Lock is pressed
+      this.rest = this.nearest();
+      this.snap(this.rest);
+      if (col >= 0) this.tapColumn(col);
     };
     this.el.addEventListener('pointerup', end);
     this.el.addEventListener('pointercancel', end);
+  }
+
+  /** A tap on a crib column: a letter on its twin rules the spot out. */
+  private tapColumn(col: number) {
+    const p = this.rest;
+    const twin = this.cipher[p + col] === this.crib[col];
+    if (twin && !this.ruled.has(p)) this.ruleOutSpots([p]);
+    if (!twin) this.wobble(col);
+    this.onColumnTap?.(p, col, twin);
+  }
+
+  private wobble(col: number) {
+    for (const c of [this.cribCells[col], this.tapeCells[this.rest + col]]) {
+      c.classList.remove('nope');
+      void c.offsetWidth;
+      c.classList.add('nope');
+    }
+  }
+
+  private pressLock() {
+    if (this.locked) return;
+    const p = this.nearest();
+    const clashes = this.clashesAt(p);
+    if (clashes.length) this.ruleOutSpots([p]);
+    this.onLock?.(p, clashes);
   }
 
   private snap(target: number) {
@@ -187,30 +222,32 @@ export class CribRule {
   lock() {
     this.locked = true;
     this.rule.classList.add('locked');
-  }
-
-  /** Shows clashes while dragging (or only after a drop). */
-  setLive(on: boolean) {
-    this.live = on;
-    this.reveal = on;
+    this.pips[this.nearest()]?.classList.add('fits');
     this.render(true);
   }
 
-  /** Parks the tape with the crib over `i`, without judging it. */
-  moveTo(i: number) {
-    this.pos = this.rest = Math.max(0, Math.min(this.max, i));
+  /** Slides the crib onto `i` without judging it (`slide` animates it there). */
+  moveTo(i: number, slide = false) {
+    const to = Math.max(0, Math.min(this.max, i));
+    this.rest = to;
+    if (slide) return this.snap(to);
+    this.pos = to;
     this.place();
     this.render(true);
   }
 
-  /** Slides the crib onto `i` and judges it, like a drop. */
+  /** Slides the crib onto `i` and presses Lock there. */
   jumpTo(i: number) {
     if (this.locked) return;
-    this.rest = i;
-    this.reveal = true;
+    this.pos = this.rest = Math.max(0, Math.min(this.max, i));
+    this.place();
     this.render(true);
-    this.snap(i);
-    this.onDrop?.(i, this.clashesAt(i));
+    this.pressLock();
+  }
+
+  /** The spot the crib sits on now. */
+  get spot() {
+    return this.nearest();
   }
 
   /** The tape letter at `i` (the coach points at it). */
@@ -218,24 +255,21 @@ export class CribRule {
     return this.tapeCells[i];
   }
 
-  /** Help: crosses out start letters the crib can't sit on. */
-  ruleOut(cells: number[]) {
-    for (const i of cells) this.tapeCells[i]?.classList.add('ruled');
+  /** Spots not ruled out yet. */
+  openSpots() {
+    return this.pips.map((_, i) => i).filter((i) => !this.ruled.has(i));
   }
 
-  /** Help: makes the marked letters pulse. */
-  pulseZone() {
-    this.tapeCells.forEach((c) => {
-      if (!c.classList.contains('zone')) return;
-      c.classList.remove('pulse');
-      void c.offsetWidth;
-      c.classList.add('pulse');
-    });
-  }
-
-  /** Marks the tape letters where the crib may start (from the interrogation). */
-  setZone(from: number, to: number) {
-    this.tapeCells.forEach((c, i) => c.classList.toggle('zone', i >= from && i <= to));
+  /** Crosses spots off: their twins show red whenever the crib sits there. */
+  ruleOutSpots(spots: number[]) {
+    for (const s of spots) {
+      this.ruled.add(s);
+      const pip = this.pips[s];
+      pip?.classList.remove('pop');
+      void pip?.offsetWidth;
+      pip?.classList.add('pop');
+    }
+    this.render(true);
   }
 
   show(on: boolean) {

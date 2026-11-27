@@ -22,14 +22,14 @@
 // Run: npm run puzzles
 
 import { fork } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { Enigma, lettersOnly, type EnigmaKey, type RotorName } from '../src/shared/enigma';
 import type { Operator, Puzzle } from '../src/shared/puzzle';
 import { mulberry32, shuffle } from '../src/shared/rng';
 
-import { CURLEW, HERON, KESTREL, MERLIN, OSPREY, PLOVER } from './operators';
+import { CURLEW, FALCON, GANNET, HERON, KESTREL, LAPWING, MERLIN, OSPREY, PLOVER, RAVEN, SWIFT, WREN } from './operators';
 
 // [operator, plaintext, cables to leave missing]. Order = day order.
 const MESSAGES: [Operator, string, number][] = [
@@ -95,6 +95,30 @@ const MESSAGES: [Operator, string, number][] = [
   [HERON, 'AIRFIELD NOTHING TO REPORT', 3],
   [KESTREL, 'WEATHER REPORT FROST INLAND', 2],
   [HERON, 'CANAL LOCK NOTHING TO REPORT', 2],
+  // #61 onward: six new operators, and the crib sits mid-message, so the
+  // player can't just try the first and last spot.
+  [WREN, 'AT DAWN NO ENEMY CONTACT ALL WELL', 2],
+  [RAVEN, 'SHIP READY AWAITING ORDERS SIR', 2],
+  [FALCON, 'BASE SITUATION NORMAL NO LOSSES', 2],
+  [GANNET, 'YOUR MESSAGE RECEIVED WILL OBEY', 2],
+  [SWIFT, 'NIGHT ROUTINE PATROL ALL CLEAR', 2],
+  [LAPWING, 'FOUR SHIPS SIGHTED HEADING NORTH', 2],
+  [KESTREL, 'DOVER WEATHER REPORT THICK FOG', 2],
+  [WREN, 'EAST BAY NO ENEMY CONTACT TODAY', 2],
+  [RAVEN, 'AT PORT AWAITING ORDERS FUEL LOW', 2],
+  [FALCON, 'PORT SITUATION NORMAL AT MIDNIGHT', 2],
+  [GANNET, 'LAST MESSAGE RECEIVED SEND MORE', 3],
+  [SWIFT, 'HARBOUR ROUTINE PATROL NO SHIPS', 2],
+  [LAPWING, 'TWO SHIPS SIGHTED OFF THE POINT', 2],
+  [HERON, 'SECTOR TEN NOTHING TO REPORT TODAY', 2],
+  [WREN, 'NORTH NO ENEMY CONTACT SEA CALM', 3],
+  [RAVEN, 'ALL HANDS AWAITING ORDERS NOW', 2],
+  [FALCON, 'FRONT SITUATION NORMAL TODAY', 2],
+  [GANNET, 'SECOND MESSAGE RECEIVED IN FULL', 2],
+  [SWIFT, 'COAST ROUTINE PATROL ENDS AT SIX', 2],
+  [LAPWING, 'ENEMY SHIPS SIGHTED AT FIRST LIGHT', 2],
+  [CURLEW, 'SUB TWO POSITION REPORT GRID NINE', 2],
+  [MERLIN, 'URGENT TO THE COMMANDER SEND FUEL', 2],
 ];
 
 const ROTOR_NAMES: RotorName[] = ['I', 'II', 'III', 'IV', 'V'];
@@ -184,13 +208,21 @@ if (one > 0) {
   const [op, text, missing] = MESSAGES[i];
   process.send!(generate(op, text, missing, seedFor(i)), () => process.exit(0));
 } else {
-  const lanes = Math.max(1, Math.min(MESSAGES.length, availableParallelism() - 2));
+  // --new keeps puzzles.json as it is and only generates the messages after it
+  const out = new URL('../src/shared/puzzles.json', import.meta.url);
+  const kept: Puzzle[] = process.argv.includes('--new') ? JSON.parse(readFileSync(out, 'utf8')) : [];
+  const todo = MESSAGES.map((_, i) => i).slice(kept.length);
+  if (!todo.length) {
+    console.log(`puzzles.json already has all ${MESSAGES.length} intercepts`);
+    process.exit(0);
+  }
+  const lanes = Math.max(1, Math.min(todo.length, availableParallelism() - 2));
   const script = fileURLToPath(import.meta.url);
-  const puzzles: Puzzle[] = new Array(MESSAGES.length);
+  const puzzles: Puzzle[] = [...kept, ...new Array<Puzzle>(todo.length)];
   const failed: number[] = [];
   const t0 = Date.now();
   let next = 0;
-  console.log(`generating ${MESSAGES.length} intercepts, ${lanes} at a time`);
+  console.log(`generating ${todo.length} intercepts (#${todo[0] + 1}–#${MESSAGES.length}), ${lanes} at a time`);
 
   const run = (i: number) =>
     new Promise<void>((resolve) => {
@@ -212,7 +244,7 @@ if (one > 0) {
       });
     });
   const lane = async () => {
-    while (next < MESSAGES.length) await run(next++);
+    while (next < todo.length) await run(todo[next++]);
   };
   await Promise.all(Array.from({ length: lanes }, lane));
 
@@ -220,6 +252,6 @@ if (one > 0) {
     console.error(`no fair key for ${failed.map((i) => `#${i + 1}`).join(', ')}; puzzles.json left unchanged`);
     process.exit(1);
   }
-  writeFileSync(new URL('../src/shared/puzzles.json', import.meta.url), JSON.stringify(puzzles, null, 1) + '\n');
-  console.log(`wrote ${puzzles.length} puzzles in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+  writeFileSync(out, JSON.stringify(puzzles, null, 1) + '\n');
+  console.log(`wrote ${puzzles.length} puzzles (${todo.length} new) in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 }

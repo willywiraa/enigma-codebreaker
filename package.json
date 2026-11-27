@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json",
     "puzzles": "tsx scripts/generate-puzzles.ts",
+    "puzzles:new": "tsx scripts/generate-puzzles.ts --new",
     "week": "tsx scripts/generate-week.ts",
     "test:enigma": "tsx scripts/test-enigma.ts",
     "test:server": "tsx --test src/server/api.test.ts",

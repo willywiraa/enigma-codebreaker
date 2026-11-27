@@ -65,8 +65,11 @@ async function boot() {
   ]);
 
   let today: Today;
+  const params = new URLSearchParams(location.search);
+  // play-testing a chosen intercept (?day=N, ?mode=…) skips `npm run dev:api`, which only serves today's
+  const pinned = !ON_REDDIT && (params.has('day') || params.has('mode'));
   try {
-    today = (await fromServer()) ?? (await fromBundle(new URLSearchParams(location.search)));
+    today = (pinned ? null : await fromServer()) ?? (await fromBundle(params));
   } catch (err) {
     document.querySelector('#boot span')!.textContent = `The intercept didn't come through. ${(err as Error).message} Try reopening the post.`;
     return;

@@ -21,12 +21,10 @@ import { fmtClock, fmtCountdown, h, icons } from './ui/dom';
 import { MenuBoard } from './ui/menu';
 import { RotorPicker } from './ui/rotorpick';
 import { CribRule, DecryptTape } from './ui/tape';
-import { buildInterrogation, clueLabel, type Clue, type Interrogation } from '../shared/interrogation';
-import { InterrogationSheet } from './ui/interrogation';
 import { coach, dismissCoach } from './ui/coach';
 import { isCoached, isExpert, setCoached, setExpert } from './settings';
 
-type State = 'home' | 'intro' | 'interrogate' | 'crib' | 'menu' | 'run' | 'turnover' | 'patch' | 'finale' | 'result';
+type State = 'home' | 'intro' | 'crib' | 'menu' | 'run' | 'turnover' | 'patch' | 'finale' | 'result';
 const CABLES = 10;
 const MISTAKES = 3;
 const LABEL = STAGE_LABEL;
@@ -41,6 +39,8 @@ export interface Social {
 }
 /** The right window letter just after each rotor kicks the middle one over ("Royal Flags Wave Kings Above"). */
 const KICK = (r: RotorName) => chr(idx(ROTORS[r].notch) + 1);
+/** "an R", "a B": the article for a letter's spoken name. */
+const an = (L: string) => ('AEFHILMNORSX'.includes(L) ? 'an' : 'a');
 
 export class Game {
   private state: State = 'home';
@@ -69,10 +69,6 @@ export class Game {
   private chatterEl: HTMLElement | null = null;
   private reviewing = false; // opened the result from home, without replaying
   private slip: { no: string; date: string; op: string };
-  // interrogation
-  private iv: Interrogation;
-  private sheet: InterrogationSheet;
-  private clues: Clue[] = [];
   // relaxed play (the default) and help
   private expert = isExpert();
   private coaching = !isCoached();
@@ -83,7 +79,6 @@ export class Game {
   private helpBtn!: HTMLButtonElement;
 
   // dom
-  private cluesEl!: HTMLElement;
   private homeTop!: HTMLElement;
   private homeBottom!: HTMLElement;
   private playBtn!: HTMLButtonElement;
@@ -116,21 +111,16 @@ export class Game {
       : ['crib', 'run', 'cryptogram'];
     this.slip = { no: `No. ${day + 1}`, date: dateLabel.toUpperCase(), op: p.operator.callSign };
     const startPos = p.cribPos < (p.cipher.length - p.crib.length) / 2 ? p.cipher.length - p.crib.length : 0;
-    // week mode hides clashes while dragging: spotting them is the puzzle
-    this.crib = new CribRule(p.cipher, p.crib, startPos, `Intercept No. ${day + 1} · from ${p.operator.callSign}`, !this.week);
+    // nothing lights up by itself: spotting a letter on its twin is the puzzle
+    this.crib = new CribRule(p.cipher, p.crib, startPos, `Intercept No. ${day + 1} · from ${p.operator.callSign}`);
     this.tape = new DecryptTape(p.plaintext, p.cribPos, p.crib.length, 'Decrypt');
-    this.iv = buildInterrogation(p, day, this.stages);
-    this.sheet = new InterrogationSheet(this.iv);
-    this.sheet.onClue = (c) => this.pinClue(c);
     this.buildHome();
     this.buildHud();
-    this.ui.append(this.crib.el, this.tape.el, this.sheet.el);
-    this.crib.onDrop = (pos, clashes) => this.onCribDrop(pos, clashes);
+    this.ui.append(this.crib.el, this.tape.el);
+    this.crib.onLock = (pos, clashes) => this.onCribLock(pos, clashes);
+    this.crib.onColumnTap = (pos, col, twin) => this.onCribColumn(pos, col, twin);
     this.tape.onLetterTap = (L) => this.state === 'patch' && this.expert && this.onSocket(L);
     this.tape.onCellTap = (i) => this.state === 'patch' && !this.expert && this.onTypoTap(i);
-    this.sheet.onArm = () => {
-      if (this.coaching) coach(this.sheet.evidenceEl, 'Read the evidence. One answer can’t be true: tap it.');
-    };
 
     stage.onTap = (ray) => this.onTap(ray);
     stage.onHover = (ray) => {
@@ -175,7 +165,7 @@ export class Game {
         'div',
         {},
         h('div', { class: 'brand' }, 'CODEBREAKER'),
-        h('div', { class: 'issue' }, `Intercept No. ${this.day + 1} · ${this.dateLabel}${this.week ? ' · week prototype' : ''}`),
+        h('div', { class: 'issue' }, `Intercept No. ${this.day + 1} · ${this.dateLabel}${this.week ? ' · week prototype' : ''}`, this.dayPicker()),
         h('div', { class: 'credit' }, 'Made by Willy & Felix'),
       ),
       h('div', { class: 'home-tools' }, modeBtn, sound),
@@ -206,6 +196,17 @@ export class Game {
     );
     this.playBtn.addEventListener('click', () => this.start());
     this.ui.append(this.homeTop, this.homeBottom, this.playBtn);
+  }
+
+  /** Local play-testing only: step to the previous or next intercept (?day=N). */
+  private dayPicker() {
+    if (!import.meta.env.DEV || this.social) return null;
+    const link = (label: string, day: number) => {
+      const q = new URLSearchParams(location.search);
+      q.set('day', String(day + 1));
+      return h('a', { class: 'day-step', href: `?${q}`, title: `Intercept No. ${day + 1}` }, label);
+    };
+    return h('span', { class: 'day-steps' }, this.day > 0 ? link('‹', this.day - 1) : null, link('›', this.day + 1));
   }
 
   /** The day's community on the home docket: who broke it, and the coded thread (locked until you finish). */
@@ -261,7 +262,7 @@ export class Game {
 
   // ==================================================================== hud
   private buildHud() {
-    const names = ['Room 3', ...(this.week ? this.seq.map((s) => LABEL[s]) : ['Crib', 'Machine', 'Cables'])];
+    const names = this.week ? this.seq.map((s) => LABEL[s]) : ['Crib', 'Machine', 'Cables'];
     const steps = h('div', { class: 'steps' });
     names.forEach((n, i) => {
       if (i) steps.append(h('i'));
@@ -274,8 +275,7 @@ export class Game {
     this.helpBtn.addEventListener('click', () => this.help());
     steps.append(this.helpBtn, this.timerEl);
     this.hintEl = h('div', { class: 'hint' });
-    this.cluesEl = h('div', { class: 'clues' });
-    this.hintBar = h('div', { class: 'hint-bar fade hidden' }, steps, this.hintEl, this.cluesEl);
+    this.hintBar = h('div', { class: 'hint-bar fade hidden' }, steps, this.hintEl);
     this.skipEl = h('div', { class: 'skip-hint fade hidden' }, 'tap to hurry the machine');
     this.readout = h('div', { class: 'readout fade hidden' });
     this.ui.append(this.hintBar, this.skipEl, this.readout);
@@ -286,50 +286,12 @@ export class Game {
     this.hintEl.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
   }
 
-  /** Marks puzzle step i on (0 = first puzzle step); -1 is the interrogation room. */
-  private step(i: number) {
-    const on = i + 1;
+  /** Marks puzzle step i on (0 = the first step). */
+  private step(on: number) {
     this.stepEls.forEach((el, k) => {
       el.classList.toggle('on', k === on);
       el.classList.toggle('done', k < on);
     });
-  }
-
-  // ========================================================== interrogation
-  private clue<K extends Clue['kind']>(kind: K) {
-    return this.clues.find((c) => c.kind === kind) as Extract<Clue, { kind: K }> | undefined;
-  }
-
-  private pinClue(c: Clue) {
-    this.clues.push(c);
-    const strong = c.kind === 'cable' || c.kind === 'rotor';
-    this.cluesEl.append(h('div', { class: `clue pinned${strong ? ' strong' : ''}` }, clueLabel(c)));
-    track('clue_earned', { kind: c.kind });
-    if (c.kind === 'zone') this.crib.setZone(c.from, c.to);
-  }
-
-  /** Room 3: question the detainee; clues pin under the hint for the rest of the day. */
-  private async interrogate() {
-    this.state = 'interrogate';
-    this.step(-1);
-    this.cinematic(false);
-    this.hint('An intruder was caught near the set. Listen: every answer is a clue for the machine.');
-    const shown = this.sheet.open();
-    await this.stage.fly(SHOTS.crib, 0.9, this.safeFor(this.sheet.el));
-    await shown;
-    await new Promise<void>((resolve) => (this.sheet.onDone = resolve));
-    track('interrogation_done', { clues: this.clues.length, caught: this.sheet.caught });
-    await this.stage.fly(SHOTS.crib, 0.8, this.safeFor(this.crib.el));
-  }
-
-  /** One line for the stage hints: what the detainee gave away that helps here. */
-  private fromDetainee(kind: Clue['kind']) {
-    const c = this.clue(kind);
-    if (!c) return '';
-    if (c.kind === 'zone') return ` The detainee said it starts on a <em>marked letter</em> (${c.from + 1}–${c.to + 1}).`;
-    if (c.kind === 'word') return ` The detainee let slip <em>${c.word}</em>: find it in the decrypt.`;
-    if (c.kind === 'cable') return ` The detainee's cable <em>${c.pair[0]}–${c.pair[1]}</em> is already in.`;
-    return ` The detainee swore rotor <em>${c.rotor}</em> sits on the right.`;
   }
 
   private stepTo(s: StageKind | 'run') {
@@ -353,11 +315,8 @@ export class Game {
     this.state = 'intro';
     unlockAudio();
     track('intercept_open', { day: this.day, replay: this.replay, expert: this.expert });
-    this.sheet.tries = this.expert ? 1 : 2;
     this.timerEl.style.display = this.expert ? '' : 'none';
-    this.crib.tapToPlace = !this.expert;
     this.tape.setDefaultNote(this.expert ? 'tap a letter to pick its socket' : 'tap a wrong letter to fix it');
-    if (!this.expert) this.crib.setLive(true);
     this.showHome(false);
     this.stage.setOrbit(false);
     this.hintBar.classList.remove('hidden');
@@ -378,11 +337,6 @@ export class Game {
     const flight = this.stage.fly(SHOTS.crib, 1.8, this.safeFor(this.crib.el));
     await wait(0.7);
     await Promise.all([this.machine.landRotors([0, 0, 0], 1.0).then(() => sfx.step()), wave, flight]);
-    await this.interrogate();
-    this.cinematic(true);
-    // relaxed: the tape starts on the marked letters, one spot off the answer
-    const zone = this.clue('zone');
-    if (!this.expert && zone) this.crib.moveTo(zone.from === this.p.cribPos ? zone.to : zone.from);
 
     if (this.week) return void this.playWeek();
 
@@ -390,26 +344,45 @@ export class Game {
     await this.crib.typeIn();
     this.cinematic(false);
     this.state = 'crib';
-    this.hint(
-      this.expert
-        ? `${this.p.operator.callSign} always sends <em>${this.p.operator.crib}</em>. Enigma never turns a letter into itself — slide the tape until no letter sits on its twin.${this.fromDetainee('zone')}`
-        : this.relaxedCribHint(),
-    );
+    this.hint(this.cribHint());
     this.coachCrib();
   }
 
-  private relaxedCribHint() {
-    return `${this.p.operator.callSign} always sends <em>${this.p.operator.crib}</em>. Enigma never turns a letter into itself, so the crib can't sit where a letter lands on its twin (it turns red). Tap a <em>marked letter</em> to try the crib there.`;
+  private cribHint() {
+    const { callSign, crib } = this.p.operator;
+    const cost = this.week && this.expert ? ` A wrong lock costs one of ${MISTAKES} mistakes.` : '';
+    return `${callSign} always sends <em>${crib}</em>. Enigma never turns a letter into itself, so the crib can't sit where a letter lands on its twin. Find the one spot with no twins and press <em>Lock</em>.${cost}`;
   }
 
+  /** First run: point at a real twin under the crib, so the rule clicks at once. */
   private coachCrib() {
     if (!this.coaching) return;
-    const zone = this.clue('zone');
-    coach(this.crib.cellAt(zone ? zone.from : this.p.cribPos), 'Tap a marked letter to try the crib there. Red means it can’t sit there.');
+    const at = this.crib.spot;
+    const twin = this.crib.clashesAt(at)[0];
+    if (twin === undefined) return void coach(this.crib.lockBtn, 'No letter sits on its twin here? Then lock it.');
+    const L = this.p.crib[twin];
+    coach(this.crib.cellAt(at + twin), `This ${L} sits on ${an(L)} ${L}. Tap it to rule this spot out.`);
   }
 
-  private onCribDrop(pos: number, clashes: number[]) {
+  /** A tap on a crib column: a twin rules its spot out for free; anything else is just a look. */
+  private onCribColumn(pos: number, col: number, twin: boolean) {
     if (this.state !== 'crib') return;
+    const top = this.p.cipher[pos + col];
+    const bottom = this.p.crib[col];
+    if (!twin) return this.hint(`${top} over ${bottom}: not twins. Look for a letter sitting on the same letter.`);
+    sfx.clash();
+    track('crib_ruled_out', { pos });
+    const open = this.crib.openSpots();
+    if (open.length === 1) {
+      this.crib.moveTo(open[0], true);
+      return this.hint(`<span class="bad">${bottom} over ${bottom}.</span> Every other spot is out: only one is left. Press <em>Lock</em>.`);
+    }
+    this.hint(`<span class="bad">${bottom} over ${bottom}.</span> That spot is out. ${open.length} spots left: slide on.`);
+  }
+
+  private onCribLock(pos: number, clashes: number[]) {
+    if (this.state !== 'crib') return;
+    dismissCoach();
     if (clashes.length) {
       this.misdrops++;
       sfx.clash();
@@ -419,7 +392,7 @@ export class Game {
       const L = this.p.crib[clashes[0]];
       const parts = [
         `<span class="bad">${L} over ${L}.</span> A letter can't encrypt to itself, so the crib can't sit here.`,
-        clashes.length > 1 ? `${clashes.length} clashes.` : '',
+        clashes.length > 1 ? `${clashes.length} twins.` : '',
         this.stakes(),
       ];
       this.hint(parts.filter(Boolean).join(' '));
@@ -450,26 +423,31 @@ export class Game {
             ? `Crib locked at letter ${this.p.cribPos + 1}. The machine tests every rotor setting against it…`
             : `${this.p.operator.callSign} always sends <em>${this.p.operator.crib}</em>. The machine tests every rotor setting against it…`,
       );
-    } else this.hint(`No clashes — crib locked at letter ${this.p.cribPos + 1}. The machine tests every rotor setting against it…`);
+    } else
+      this.hint(
+        `Crib locked at letter ${this.p.cribPos + 1}. The Bombe tries every rotor setting against it. A wrong setting contradicts itself and lights every wire…`,
+      );
     await wait(0.7);
     this.crib.show(false);
     await Promise.all([this.stage.fly(SHOTS.rotors, 1.3, this.safeFor(null)), this.machine.openCover(true, 1.1)]);
 
-    // ----- the run: rotors whirl, lamps chatter, a counter races
+    // ----- the run: rotors whirl and a counter races. Like the Bombe's test
+    // wires, a wrong setting lights lamps all over the board (a contradiction);
+    // the stop lights just one.
     const stopWhir = whir();
     this.machine.startSpin();
     this.readout.classList.remove('hidden');
     let flicker = true;
-    let lit: string | null = null;
+    let lit: string[] = [];
     const chatter = (async () => {
       while (flicker) {
-        this.machine.lamp(lit, false);
-        lit = chr(Math.floor(Math.random() * 26));
-        this.machine.lamp(lit, true);
+        for (const L of lit) this.machine.lamp(L, false);
+        lit = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter(() => Math.random() < 0.45);
+        for (const L of lit) this.machine.lamp(L, true);
         if (Math.random() < 0.25) this.machine.pressKey(chr(Math.floor(Math.random() * 26)), 0.05);
-        await wait(0.055);
+        await wait(0.07);
       }
-      this.machine.lamp(lit, false);
+      for (const L of lit) this.machine.lamp(L, false);
     })();
     const total = 60 * 17576;
     const t0 = { v: 0 };
@@ -480,7 +458,7 @@ export class Game {
         await wait(0.05);
         t += 0.05;
         t0.v = Math.floor(total * Math.pow(Math.min(1, t / dur), 1.6));
-        this.readout.innerHTML = `<div class="big">${t0.v.toLocaleString('en-GB')}</div><div class="small">settings tested</div>`;
+        this.readout.innerHTML = `<div class="big">${t0.v.toLocaleString('en-GB')}</div><div class="small">settings tested · every one contradicts</div>`;
       }
     })();
     await counter;
@@ -489,16 +467,20 @@ export class Game {
     stopWhir();
     await this.machine.landRotors(key.positions, 1.5);
     sfx.thunk();
+    // the stop: one wire stays lit on its own, and it names a plugboard pair
+    const [wire, partner] = given[0] ?? 'AA';
+    this.machine.lamp(partner, true);
     const letters = key.positions.map((p) => chr(p)).join(' ');
     // on a turnover day the right-hand rotor is the puzzle, so keep it hidden
     const names = turnover ? `${key.rotors[0]} · ${key.rotors[1]} · ?` : key.rotors.join(' · ');
-    this.readout.innerHTML = `<div class="big">${letters}</div><div class="small">rotors ${names}</div>`;
+    this.readout.innerHTML = `<div class="big">${letters}</div><div class="small">stop · rotors ${names}</div>`;
     this.hint(
       turnover
-        ? `<em>Stop.</em> Rotors at <em>${letters}</em> fit the crib, but the right-hand rotor's turnover notch is still unknown. The run also gives up most of the plugboard.`
-        : `<em>Stop.</em> Rotors ${names} at <em>${letters}</em> fit the crib. The run also gives up most of the plugboard.`,
+        ? `<em>Stop.</em> At <em>${letters}</em> the crib holds together, but the right-hand rotor's turnover notch is still unknown. One lamp stays lit on its own: <em>${wire}</em> is cabled to <em>${partner}</em>. The run gives up most of the plugboard this way.`
+        : `<em>Stop.</em> At <em>${letters}</em> the crib holds together. One lamp stays lit on its own: <em>${wire}</em> is cabled to <em>${partner}</em>. The run gives up most of the plugboard this way.`,
     );
-    await wait(1.5);
+    await wait(1.8);
+    this.machine.lamp(partner, false);
     this.readout.classList.add('hidden');
 
     // ----- recovered cables snake into the plugboard
@@ -513,19 +495,7 @@ export class Game {
       await wait(0.24);
     }
     await Promise.all(plugging);
-    // the cable the detainee confessed goes in too, locked like the machine's own
-    const told = this.clue('cable');
-    if (told && !this.player.has(told.pair)) {
-      this.player.add(told.pair);
-      await this.machine.addCable(told.pair, 'given');
-      sfx.plugIn();
-      if (this.week) this.trail += '🟩';
-    }
-    this.hint(
-      told
-        ? `<em>${given.length} of ${CABLES}</em> cables recovered, plus <em>${told.pair[0]}–${told.pair[1]}</em> from the detainee. Let the machine read the intercept with them.`
-        : `<em>${given.length} of ${CABLES}</em> cables recovered. Let the machine read the intercept with them.`,
-    );
+    this.hint(`<em>${given.length} of ${CABLES}</em> cables recovered. Let the machine read the intercept with them.`);
     await wait(0.6);
 
     // ----- the machine types the intercept, lamps spell the partial decrypt
@@ -545,14 +515,14 @@ export class Game {
     const missing = CABLES - given.length - this.player.size;
     this.hint(
       this.expert
-        ? `${missing} cable${missing === 1 ? ' is' : 's are'} still in the box, so some letters come out swapped. The crib must read <em>${this.p.operator.crib}</em> — tap two sockets to cable them.${this.fromDetainee('word')}`
+        ? `${missing} cable${missing === 1 ? ' is' : 's are'} still in the box, so some letters come out swapped. The crib must read <em>${this.p.operator.crib}</em> — tap two sockets to cable them.`
         : this.relaxedPatchHint(missing),
     );
     this.coachPatch();
   }
 
   private relaxedPatchHint(k: number) {
-    return `${k} pair${k === 1 ? '' : 's'} of letters ${k === 1 ? 'is' : 'are'} still swapped. The crib must read <em>${this.p.operator.crib}</em>, so start there: <em>tap a wrong letter</em> and pick what it should read.${this.fromDetainee('word')}`;
+    return `${k} pair${k === 1 ? '' : 's'} of letters ${k === 1 ? 'is' : 'are'} still swapped. The crib must read <em>${this.p.operator.crib}</em>, so start there: <em>tap a wrong letter</em> and pick what it should read.`;
   }
 
   private coachPatch() {
@@ -655,11 +625,7 @@ export class Game {
         this.cinematic(false);
         this.state = 'crib';
         this.stepTo('crib');
-        this.hint(
-          this.expert
-            ? `${this.p.operator.callSign} always sends <em>${this.p.operator.crib}</em>, somewhere in here. Enigma never turns a letter into itself, so slide the tape to the one spot where no letter sits on its twin. Check before you let go: a wrong spot costs one of ${MISTAKES} mistakes.${this.fromDetainee('zone')}`
-            : this.relaxedCribHint(),
-        );
+        this.hint(this.cribHint());
         this.coachCrib();
       })();
     });
@@ -712,7 +678,7 @@ export class Game {
     this.picker.show(true);
     this.weekStatus();
     this.hint(
-      `From letter ${at + 1} it's noise: the middle rotor kicked over there, and the machine missed it. The small letters show the right rotor's window. Which rotor kicks over at that letter?${this.fromDetainee('rotor')}`,
+      `From letter ${at + 1} it's noise: the middle rotor kicked over there, and the machine missed it. The small letters show the right rotor's window. Which rotor kicks over at that letter?`,
     );
     await this.stage.fly(SHOTS.typing, 0.8, this.safeFor(this.tape.el));
     if (this.coaching) coach(this.tape.cellAt(at), 'The noise starts here. Match its small letter to a rotor in the rule.');
@@ -759,7 +725,7 @@ export class Game {
     const k = this.p.missing.length - this.player.size;
     this.hint(
       this.expert
-        ? `${k} cable${k === 1 ? ' is' : 's are'} missing, so ${k} pair${k === 1 ? '' : 's'} of letters ${k === 1 ? 'is' : 'are'} swapped, both ways round. Start with <em>${this.p.operator.crib}</em>, then read the rest. Tap two sockets to cable a pair.${this.fromDetainee('word')}`
+        ? `${k} cable${k === 1 ? ' is' : 's are'} missing, so ${k} pair${k === 1 ? '' : 's'} of letters ${k === 1 ? 'is' : 'are'} swapped, both ways round. Start with <em>${this.p.operator.crib}</em>, then read the rest. Tap two sockets to cable a pair.`
         : this.relaxedPatchHint(k),
     );
     await this.stage.fly(SHOTS.plugboard, 1.1, this.safeFor(this.tape.el));
@@ -990,24 +956,21 @@ export class Game {
     track('help_used', { stage: this.state, level: lvl + 1 });
   }
 
+  /** Help crosses wrong spots off the row of pips: half of them, then all but one, then it locks. */
   private helpCrib(lvl: number) {
-    const { cribPos, cipher, crib } = this.p;
-    const max = cipher.length - crib.length;
-    let zone = this.clue('zone');
-    if (!zone) {
-      const from = Math.max(0, Math.min(max - 3, cribPos - 1));
-      zone = { kind: 'zone', from, to: Math.min(max, from + 3) };
-      this.clues.push(zone);
-      this.crib.setZone(zone.from, zone.to);
-    }
+    const { cribPos } = this.p;
+    // furthest from the answer first, so the spots left to check sit close together
+    const wrong = this.crib
+      .openSpots()
+      .filter((s) => s !== cribPos)
+      .sort((a, b) => Math.abs(b - cribPos) - Math.abs(a - cribPos));
     if (lvl === 0) {
-      this.crib.pulseZone();
-      this.hint(`The crib starts on one of the <em>marked letters</em> (${zone.from + 1}–${zone.to + 1}). Tap each one: the spot with no red letters is it.`);
+      const out = wrong.slice(0, Math.ceil(wrong.length / 2));
+      this.crib.ruleOutSpots(out);
+      this.hint(`Help crossed out ${out.length} spot${out.length === 1 ? '' : 's'} on the row below the tape. Slide through the rest and look for a letter on its twin.`);
     } else if (lvl === 1) {
-      const others: number[] = [];
-      for (let i = zone.from; i <= zone.to; i++) if (i !== cribPos) others.push(i);
-      this.crib.ruleOut(others.slice(1));
-      this.hint('Two marked letters left. Only one of them has no clashes.');
+      this.crib.ruleOutSpots(wrong.slice(0, -1));
+      this.hint('Two spots left. One of them has a letter sitting on its twin: the other is the crib.');
     } else this.crib.jumpTo(cribPos);
     return true;
   }

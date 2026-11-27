@@ -12,6 +12,7 @@ npm run dev                 # http://localhost:5173  (classic game)
 ```
 
 - `?mode=week` plays the week prototype (multi-puzzle days); `&day=N` jumps to day N.
+- `?day=N` (or `?mode=…`) always plays the bundled intercept, even with `npm run dev:api` running. The ‹ › arrows next to the intercept number step through them.
 - To play the way it works on Reddit (saved progress, the day's count, the coded comment thread), run the local stand-in server too:
 
 ```
@@ -26,7 +27,7 @@ npm run test:server         # API routes against an in-memory Redis and comment 
 npm run test:enigma         # the Enigma machine against known messages
 ```
 
-Content: `npm run week` regenerates `src/shared/week.json`; `npm run puzzles` regenerates the classic set.
+Content: `npm run week` regenerates `src/shared/week.json`; `npm run puzzles` regenerates the classic set. To add intercepts, append to `MESSAGES` in `scripts/generate-puzzles.ts` and run `npm run puzzles:new`: it generates only the new ones and leaves the rest unchanged.
 
 ## On Reddit
 

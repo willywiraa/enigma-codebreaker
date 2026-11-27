@@ -3238,5 +3238,1193 @@
    "GW",
    "UA"
   ]
+ },
+ {
+  "operator": {
+   "callSign": "WREN",
+   "habit": "Never sees anything on patrol.",
+   "crib": "NO ENEMY CONTACT"
+  },
+  "plaintext": "AT DAWN NO ENEMY CONTACT ALL WELL",
+  "crib": "NOENEMYCONTACT",
+  "cribPos": 6,
+  "cipher": "GECBEIQEPRUBZETDAMDATHJPXJT",
+  "key": {
+   "rotors": [
+    "II",
+    "I",
+    "V"
+   ],
+   "rings": [
+    5,
+    19,
+    22
+   ],
+   "positions": [
+    13,
+    9,
+    11
+   ],
+   "plugs": [
+    "YJ",
+    "GC",
+    "SO",
+    "QK",
+    "MI",
+    "ER",
+    "WN",
+    "PV",
+    "UZ",
+    "FH"
+   ]
+  },
+  "given": [
+   "YJ",
+   "GC",
+   "QK",
+   "MI",
+   "ER",
+   "PV",
+   "UZ",
+   "FH"
+  ],
+  "missing": [
+   "WN",
+   "SO"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "RAVEN",
+   "habit": "Is always waiting to be told.",
+   "crib": "AWAITING ORDERS"
+  },
+  "plaintext": "SHIP READY AWAITING ORDERS SIR",
+  "crib": "AWAITINGORDERS",
+  "cribPos": 9,
+  "cipher": "AXGZWIBAGIKDMIWRXDGVHAYBRY",
+  "key": {
+   "rotors": [
+    "III",
+    "IV",
+    "II"
+   ],
+   "rings": [
+    13,
+    4,
+    10
+   ],
+   "positions": [
+    6,
+    21,
+    8
+   ],
+   "plugs": [
+    "TH",
+    "IJ",
+    "NZ",
+    "SO",
+    "UB",
+    "CD",
+    "VM",
+    "PQ",
+    "EL",
+    "FK"
+   ]
+  },
+  "given": [
+   "TH",
+   "IJ",
+   "NZ",
+   "UB",
+   "CD",
+   "VM",
+   "PQ",
+   "FK"
+  ],
+  "missing": [
+   "EL",
+   "SO"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "FALCON",
+   "habit": "Says all is well, whatever happens.",
+   "crib": "SITUATION NORMAL"
+  },
+  "plaintext": "BASE SITUATION NORMAL NO LOSSES",
+  "crib": "SITUATIONNORMAL",
+  "cribPos": 4,
+  "cipher": "ISJJLHITUIUHIXILVSJOMMMNVFO",
+  "key": {
+   "rotors": [
+    "V",
+    "III",
+    "I"
+   ],
+   "rings": [
+    4,
+    9,
+    24
+   ],
+   "positions": [
+    0,
+    5,
+    5
+   ],
+   "plugs": [
+    "TK",
+    "CA",
+    "NL",
+    "VW",
+    "HU",
+    "IJ",
+    "QB",
+    "FS",
+    "PX",
+    "EG"
+   ]
+  },
+  "given": [
+   "TK",
+   "NL",
+   "VW",
+   "HU",
+   "IJ",
+   "QB",
+   "FS",
+   "PX"
+  ],
+  "missing": [
+   "EG",
+   "CA"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "GANNET",
+   "habit": "Confirms every signal he gets.",
+   "crib": "MESSAGE RECEIVED"
+  },
+  "plaintext": "YOUR MESSAGE RECEIVED WILL OBEY",
+  "crib": "MESSAGERECEIVED",
+  "cribPos": 4,
+  "cipher": "XYPDDHYFKRBEUEHZTVCIDXSJEZZ",
+  "key": {
+   "rotors": [
+    "III",
+    "I",
+    "IV"
+   ],
+   "rings": [
+    0,
+    7,
+    22
+   ],
+   "positions": [
+    14,
+    18,
+    23
+   ],
+   "plugs": [
+    "GM",
+    "OW",
+    "KL",
+    "AU",
+    "FP",
+    "TB",
+    "XE",
+    "VD",
+    "NI",
+    "HS"
+   ]
+  },
+  "given": [
+   "KL",
+   "AU",
+   "FP",
+   "TB",
+   "XE",
+   "VD",
+   "NI",
+   "HS"
+  ],
+  "missing": [
+   "GM",
+   "OW"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "SWIFT",
+   "habit": "Logs the same patrol every watch.",
+   "crib": "ROUTINE PATROL"
+  },
+  "plaintext": "NIGHT ROUTINE PATROL ALL CLEAR",
+  "crib": "ROUTINEPATROL",
+  "cribPos": 5,
+  "cipher": "BPREUWUOUFRRTEKPMFEOPBWWKO",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "I"
+   ],
+   "rings": [
+    4,
+    18,
+    13
+   ],
+   "positions": [
+    16,
+    15,
+    14
+   ],
+   "plugs": [
+    "RM",
+    "OF",
+    "VW",
+    "BH",
+    "IT",
+    "EY",
+    "GL",
+    "AX",
+    "UJ",
+    "DS"
+   ]
+  },
+  "given": [
+   "RM",
+   "OF",
+   "VW",
+   "BH",
+   "IT",
+   "EY",
+   "UJ",
+   "DS"
+  ],
+  "missing": [
+   "GL",
+   "AX"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "LAPWING",
+   "habit": "Counts every ship he sees.",
+   "crib": "SHIPS SIGHTED"
+  },
+  "plaintext": "FOUR SHIPS SIGHTED HEADING NORTH",
+  "crib": "SHIPSSIGHTED",
+  "cribPos": 4,
+  "cipher": "CHZJWLLSJHSFUSAJQYQGSEQSEFQW",
+  "key": {
+   "rotors": [
+    "II",
+    "I",
+    "III"
+   ],
+   "rings": [
+    17,
+    4,
+    15
+   ],
+   "positions": [
+    1,
+    21,
+    23
+   ],
+   "plugs": [
+    "AQ",
+    "HS",
+    "KD",
+    "OL",
+    "MY",
+    "ZB",
+    "VU",
+    "IR",
+    "JC",
+    "TW"
+   ]
+  },
+  "given": [
+   "AQ",
+   "HS",
+   "OL",
+   "MY",
+   "ZB",
+   "VU",
+   "JC",
+   "TW"
+  ],
+  "missing": [
+   "IR",
+   "KD"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the weather report.",
+   "crib": "WEATHER REPORT"
+  },
+  "plaintext": "DOVER WEATHER REPORT THICK FOG",
+  "crib": "WEATHERREPORT",
+  "cribPos": 5,
+  "cipher": "QSQYLMTEEEWUBTTVYEAIGEGNRW",
+  "key": {
+   "rotors": [
+    "III",
+    "I",
+    "II"
+   ],
+   "rings": [
+    3,
+    4,
+    14
+   ],
+   "positions": [
+    12,
+    2,
+    9
+   ],
+   "plugs": [
+    "EY",
+    "QR",
+    "TN",
+    "JG",
+    "IU",
+    "VW",
+    "KF",
+    "PH",
+    "AB",
+    "DM"
+   ]
+  },
+  "given": [
+   "EY",
+   "QR",
+   "TN",
+   "JG",
+   "IU",
+   "VW",
+   "AB",
+   "DM"
+  ],
+  "missing": [
+   "PH",
+   "KF"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "WREN",
+   "habit": "Never sees anything on patrol.",
+   "crib": "NO ENEMY CONTACT"
+  },
+  "plaintext": "EAST BAY NO ENEMY CONTACT TODAY",
+  "crib": "NOENEMYCONTACT",
+  "cribPos": 7,
+  "cipher": "SMNNLUDRNMUTRTELCQCWFWDYNK",
+  "key": {
+   "rotors": [
+    "IV",
+    "V",
+    "I"
+   ],
+   "rings": [
+    5,
+    19,
+    3
+   ],
+   "positions": [
+    21,
+    1,
+    9
+   ],
+   "plugs": [
+    "OX",
+    "DN",
+    "LG",
+    "EK",
+    "MY",
+    "ZF",
+    "AJ",
+    "HI",
+    "WP",
+    "QB"
+   ]
+  },
+  "given": [
+   "DN",
+   "LG",
+   "EK",
+   "MY",
+   "ZF",
+   "HI",
+   "WP",
+   "QB"
+  ],
+  "missing": [
+   "AJ",
+   "OX"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "RAVEN",
+   "habit": "Is always waiting to be told.",
+   "crib": "AWAITING ORDERS"
+  },
+  "plaintext": "AT PORT AWAITING ORDERS FUEL LOW",
+  "crib": "AWAITINGORDERS",
+  "cribPos": 6,
+  "cipher": "CMDAHIWFZQGUAXICRDIEIXXDCPC",
+  "key": {
+   "rotors": [
+    "I",
+    "IV",
+    "V"
+   ],
+   "rings": [
+    12,
+    0,
+    6
+   ],
+   "positions": [
+    17,
+    14,
+    8
+   ],
+   "plugs": [
+    "JO",
+    "CR",
+    "YZ",
+    "QK",
+    "HD",
+    "AM",
+    "XT",
+    "WN",
+    "ES",
+    "LV"
+   ]
+  },
+  "given": [
+   "CR",
+   "YZ",
+   "QK",
+   "HD",
+   "AM",
+   "XT",
+   "WN",
+   "ES"
+  ],
+  "missing": [
+   "LV",
+   "JO"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "FALCON",
+   "habit": "Says all is well, whatever happens.",
+   "crib": "SITUATION NORMAL"
+  },
+  "plaintext": "PORT SITUATION NORMAL AT MIDNIGHT",
+  "crib": "SITUATIONNORMAL",
+  "cribPos": 4,
+  "cipher": "BCOBNNNTTNXLJIPTJNIPDOTYPXIXP",
+  "key": {
+   "rotors": [
+    "IV",
+    "III",
+    "II"
+   ],
+   "rings": [
+    19,
+    20,
+    20
+   ],
+   "positions": [
+    8,
+    9,
+    3
+   ],
+   "plugs": [
+    "DF",
+    "YJ",
+    "XL",
+    "NG",
+    "MV",
+    "QP",
+    "BZ",
+    "CT",
+    "KI",
+    "AE"
+   ]
+  },
+  "given": [
+   "DF",
+   "YJ",
+   "XL",
+   "NG",
+   "QP",
+   "BZ",
+   "CT",
+   "KI"
+  ],
+  "missing": [
+   "AE",
+   "MV"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "GANNET",
+   "habit": "Confirms every signal he gets.",
+   "crib": "MESSAGE RECEIVED"
+  },
+  "plaintext": "LAST MESSAGE RECEIVED SEND MORE",
+  "crib": "MESSAGERECEIVED",
+  "cribPos": 4,
+  "cipher": "GTWSSQVQGHHSZEGEEQGVLJIHQZH",
+  "key": {
+   "rotors": [
+    "V",
+    "IV",
+    "II"
+   ],
+   "rings": [
+    16,
+    19,
+    9
+   ],
+   "positions": [
+    15,
+    7,
+    20
+   ],
+   "plugs": [
+    "TJ",
+    "UM",
+    "CN",
+    "WP",
+    "EK",
+    "XO",
+    "ZS",
+    "HF",
+    "GL",
+    "DA"
+   ]
+  },
+  "given": [
+   "TJ",
+   "WP",
+   "EK",
+   "XO",
+   "ZS",
+   "HF",
+   "GL"
+  ],
+  "missing": [
+   "CN",
+   "DA",
+   "UM"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "SWIFT",
+   "habit": "Logs the same patrol every watch.",
+   "crib": "ROUTINE PATROL"
+  },
+  "plaintext": "HARBOUR ROUTINE PATROL NO SHIPS",
+  "crib": "ROUTINEPATROL",
+  "cribPos": 7,
+  "cipher": "XZEDQBNQVTPTQTTEBPYPHAZYMZL",
+  "key": {
+   "rotors": [
+    "III",
+    "I",
+    "V"
+   ],
+   "rings": [
+    23,
+    13,
+    21
+   ],
+   "positions": [
+    18,
+    6,
+    16
+   ],
+   "plugs": [
+    "OK",
+    "ZM",
+    "RY",
+    "AS",
+    "XD",
+    "PE",
+    "UF",
+    "VI",
+    "NJ",
+    "WL"
+   ]
+  },
+  "given": [
+   "ZM",
+   "RY",
+   "AS",
+   "XD",
+   "PE",
+   "VI",
+   "NJ",
+   "WL"
+  ],
+  "missing": [
+   "UF",
+   "OK"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "LAPWING",
+   "habit": "Counts every ship he sees.",
+   "crib": "SHIPS SIGHTED"
+  },
+  "plaintext": "TWO SHIPS SIGHTED OFF THE POINT",
+  "crib": "SHIPSSIGHTED",
+  "cribPos": 3,
+  "cipher": "QUFNSJSVASXEPIEDHGSZJCEDKC",
+  "key": {
+   "rotors": [
+    "V",
+    "II",
+    "III"
+   ],
+   "rings": [
+    25,
+    3,
+    22
+   ],
+   "positions": [
+    10,
+    7,
+    7
+   ],
+   "plugs": [
+    "EN",
+    "LY",
+    "SB",
+    "MO",
+    "FJ",
+    "TW",
+    "GI",
+    "ZR",
+    "DU",
+    "PQ"
+   ]
+  },
+  "given": [
+   "EN",
+   "LY",
+   "SB",
+   "FJ",
+   "GI",
+   "ZR",
+   "DU",
+   "PQ"
+  ],
+  "missing": [
+   "TW",
+   "MO"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always has nothing to report.",
+   "crib": "NOTHING TO REPORT"
+  },
+  "plaintext": "SECTOR TEN NOTHING TO REPORT TODAY",
+  "crib": "NOTHINGTOREPORT",
+  "cribPos": 9,
+  "cipher": "CGNZNDVJLVMPNOOIZTBXONEUONOJV",
+  "key": {
+   "rotors": [
+    "I",
+    "IV",
+    "V"
+   ],
+   "rings": [
+    19,
+    14,
+    5
+   ],
+   "positions": [
+    15,
+    24,
+    9
+   ],
+   "plugs": [
+    "IL",
+    "HR",
+    "GV",
+    "NF",
+    "PA",
+    "MK",
+    "XJ",
+    "TW",
+    "DB",
+    "YS"
+   ]
+  },
+  "given": [
+   "IL",
+   "GV",
+   "NF",
+   "PA",
+   "MK",
+   "XJ",
+   "TW",
+   "DB"
+  ],
+  "missing": [
+   "YS",
+   "HR"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "WREN",
+   "habit": "Never sees anything on patrol.",
+   "crib": "NO ENEMY CONTACT"
+  },
+  "plaintext": "NORTH NO ENEMY CONTACT SEA CALM",
+  "crib": "NOENEMYCONTACT",
+  "cribPos": 5,
+  "cipher": "EETWOJEFOIPTNXECTNNWNXXDBH",
+  "key": {
+   "rotors": [
+    "IV",
+    "III",
+    "I"
+   ],
+   "rings": [
+    25,
+    14,
+    25
+   ],
+   "positions": [
+    4,
+    3,
+    17
+   ],
+   "plugs": [
+    "ZT",
+    "XB",
+    "SA",
+    "IV",
+    "YD",
+    "GE",
+    "UW",
+    "LR",
+    "KM",
+    "HO"
+   ]
+  },
+  "given": [
+   "ZT",
+   "XB",
+   "IV",
+   "YD",
+   "GE",
+   "UW",
+   "HO"
+  ],
+  "missing": [
+   "LR",
+   "KM",
+   "SA"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "RAVEN",
+   "habit": "Is always waiting to be told.",
+   "crib": "AWAITING ORDERS"
+  },
+  "plaintext": "ALL HANDS AWAITING ORDERS NOW",
+  "crib": "AWAITINGORDERS",
+  "cribPos": 8,
+  "cipher": "CTAPLASGIURAZKYIREPYKGJPP",
+  "key": {
+   "rotors": [
+    "II",
+    "IV",
+    "III"
+   ],
+   "rings": [
+    2,
+    25,
+    0
+   ],
+   "positions": [
+    14,
+    11,
+    11
+   ],
+   "plugs": [
+    "JH",
+    "AK",
+    "QT",
+    "NV",
+    "FY",
+    "RW",
+    "LM",
+    "UO",
+    "DX",
+    "BS"
+   ]
+  },
+  "given": [
+   "JH",
+   "AK",
+   "QT",
+   "FY",
+   "RW",
+   "LM",
+   "UO",
+   "BS"
+  ],
+  "missing": [
+   "DX",
+   "NV"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "FALCON",
+   "habit": "Says all is well, whatever happens.",
+   "crib": "SITUATION NORMAL"
+  },
+  "plaintext": "FRONT SITUATION NORMAL TODAY",
+  "crib": "SITUATIONNORMAL",
+  "cribPos": 5,
+  "cipher": "JUSKHTVIQPIHGRFGNJSCHRKLQ",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "I"
+   ],
+   "rings": [
+    21,
+    25,
+    21
+   ],
+   "positions": [
+    19,
+    6,
+    21
+   ],
+   "plugs": [
+    "NT",
+    "MX",
+    "BZ",
+    "LP",
+    "IF",
+    "WA",
+    "HE",
+    "YO",
+    "JQ",
+    "RD"
+   ]
+  },
+  "given": [
+   "NT",
+   "MX",
+   "BZ",
+   "LP",
+   "IF",
+   "HE",
+   "JQ",
+   "RD"
+  ],
+  "missing": [
+   "YO",
+   "WA"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "GANNET",
+   "habit": "Confirms every signal he gets.",
+   "crib": "MESSAGE RECEIVED"
+  },
+  "plaintext": "SECOND MESSAGE RECEIVED IN FULL",
+  "crib": "MESSAGERECEIVED",
+  "cribPos": 6,
+  "cipher": "EMOQENVGRVMQZENXREHHVQKHYGY",
+  "key": {
+   "rotors": [
+    "III",
+    "V",
+    "II"
+   ],
+   "rings": [
+    4,
+    5,
+    2
+   ],
+   "positions": [
+    13,
+    1,
+    17
+   ],
+   "plugs": [
+    "NQ",
+    "OH",
+    "MT",
+    "BK",
+    "JD",
+    "FS",
+    "AP",
+    "EV",
+    "LU",
+    "ZR"
+   ]
+  },
+  "given": [
+   "NQ",
+   "OH",
+   "MT",
+   "BK",
+   "AP",
+   "EV",
+   "LU",
+   "ZR"
+  ],
+  "missing": [
+   "JD",
+   "FS"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "SWIFT",
+   "habit": "Logs the same patrol every watch.",
+   "crib": "ROUTINE PATROL"
+  },
+  "plaintext": "COAST ROUTINE PATROL ENDS AT SIX",
+  "crib": "ROUTINEPATROL",
+  "cribPos": 5,
+  "cipher": "VIXZIDIERTFDTEBOXPREAFYLFJI",
+  "key": {
+   "rotors": [
+    "IV",
+    "II",
+    "V"
+   ],
+   "rings": [
+    14,
+    6,
+    7
+   ],
+   "positions": [
+    16,
+    22,
+    7
+   ],
+   "plugs": [
+    "AI",
+    "VT",
+    "WM",
+    "JG",
+    "UE",
+    "FO",
+    "NC",
+    "PD",
+    "SK",
+    "HB"
+   ]
+  },
+  "given": [
+   "AI",
+   "VT",
+   "WM",
+   "JG",
+   "UE",
+   "FO",
+   "PD",
+   "HB"
+  ],
+  "missing": [
+   "NC",
+   "SK"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "LAPWING",
+   "habit": "Counts every ship he sees.",
+   "crib": "SHIPS SIGHTED"
+  },
+  "plaintext": "ENEMY SHIPS SIGHTED AT FIRST LIGHT",
+  "crib": "SHIPSSIGHTED",
+  "cribPos": 5,
+  "cipher": "ZUKISHCJIIFPJZSLSRRISAXIMLMSY",
+  "key": {
+   "rotors": [
+    "IV",
+    "III",
+    "II"
+   ],
+   "rings": [
+    0,
+    2,
+    2
+   ],
+   "positions": [
+    14,
+    8,
+    22
+   ],
+   "plugs": [
+    "ZR",
+    "GV",
+    "OT",
+    "BM",
+    "HY",
+    "PE",
+    "LW",
+    "KN",
+    "DC",
+    "QF"
+   ]
+  },
+  "given": [
+   "ZR",
+   "BM",
+   "HY",
+   "PE",
+   "LW",
+   "KN",
+   "DC",
+   "QF"
+  ],
+  "missing": [
+   "OT",
+   "GV"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "CURLEW",
+   "habit": "Files a position report every watch.",
+   "crib": "POSITION REPORT"
+  },
+  "plaintext": "SUB TWO POSITION REPORT GRID NINE",
+  "crib": "POSITIONREPORT",
+  "cribPos": 6,
+  "cipher": "RJOWNZXVYOWOFOPYIJIAOSNEYCIO",
+  "key": {
+   "rotors": [
+    "III",
+    "IV",
+    "II"
+   ],
+   "rings": [
+    14,
+    24,
+    8
+   ],
+   "positions": [
+    1,
+    21,
+    7
+   ],
+   "plugs": [
+    "EM",
+    "SP",
+    "FK",
+    "HW",
+    "YJ",
+    "BU",
+    "OX",
+    "CR",
+    "VI",
+    "LT"
+   ]
+  },
+  "given": [
+   "EM",
+   "SP",
+   "FK",
+   "HW",
+   "YJ",
+   "OX",
+   "CR",
+   "VI"
+  ],
+  "missing": [
+   "LT",
+   "BU"
+  ]
+ },
+ {
+  "operator": {
+   "callSign": "MERLIN",
+   "habit": "Only ever writes to the commander.",
+   "crib": "TO THE COMMANDER"
+  },
+  "plaintext": "URGENT TO THE COMMANDER SEND FUEL",
+  "crib": "TOTHECOMMANDER",
+  "cribPos": 6,
+  "cipher": "CODFHNOCCJTTLOTCEFMXMBTXTKKJ",
+  "key": {
+   "rotors": [
+    "IV",
+    "V",
+    "II"
+   ],
+   "rings": [
+    20,
+    6,
+    17
+   ],
+   "positions": [
+    10,
+    2,
+    21
+   ],
+   "plugs": [
+    "KE",
+    "OI",
+    "QM",
+    "ZU",
+    "RG",
+    "HF",
+    "CT",
+    "AP",
+    "SD",
+    "LW"
+   ]
+  },
+  "given": [
+   "KE",
+   "OI",
+   "QM",
+   "HF",
+   "CT",
+   "AP",
+   "SD",
+   "LW"
+  ],
+  "missing": [
+   "RG",
+   "ZU"
+  ]
  }
 ]

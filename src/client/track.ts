@@ -5,6 +5,7 @@ export type JourneyEvent =
   | 'machine_inspect'
   | 'intercept_open'
   | 'crib_misdrop'
+  | 'crib_ruled_out'
   | 'crib_locked'
   | 'menu_closed'
   | 'turnover_pick'
@@ -14,8 +15,6 @@ export type JourneyEvent =
   | 'intercept_broken'
   | 'intercept_lost'
   | 'coded_comment_open'
-  | 'clue_earned'
-  | 'interrogation_done'
   | 'help_used';
 
 export function track(event: JourneyEvent, data: Record<string, unknown> = {}) {
