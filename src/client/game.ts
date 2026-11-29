@@ -22,6 +22,7 @@ import { MenuBoard } from './ui/menu';
 import { RotorPicker } from './ui/rotorpick';
 import { CribRule, DecryptTape } from './ui/tape';
 import { coach, dismissCoach } from './ui/coach';
+import { Operator, type Wheels } from './ui/operator';
 import { isCoached, isExpert, setCoached, setExpert } from './settings';
 
 type State = 'home' | 'intro' | 'crib' | 'menu' | 'run' | 'turnover' | 'patch' | 'finale' | 'result';
@@ -39,6 +40,8 @@ export interface Social {
 }
 /** The right window letter just after each rotor kicks the middle one over ("Royal Flags Wave Kings Above"). */
 const KICK = (r: RotorName) => chr(idx(ROTORS[r].notch) + 1);
+/** The wheels in the machine on the home screen: not the day's, so trying the keys gives nothing away. */
+const PRACTICE: Wheels = { rotors: ['I', 'II', 'III'], rings: [0, 0, 0] };
 /** "an R", "a B": the article for a letter's spoken name. */
 const an = (L: string) => ('AEFHILMNORSX'.includes(L) ? 'an' : 'a');
 
@@ -93,6 +96,8 @@ export class Game {
   private tape: DecryptTape;
   private resultEl: HTMLElement | null = null;
   private pill: HTMLElement | null = null;
+  private operator: Operator;
+  private resultShot = 0;
 
   constructor(
     private stage: Stage,
@@ -114,6 +119,8 @@ export class Game {
     // nothing lights up by itself: spotting a letter on its twin is the puzzle
     this.crib = new CribRule(p.cipher, p.crib, startPos, `Intercept No. ${day + 1} · from ${p.operator.callSign}`);
     this.tape = new DecryptTape(p.plaintext, p.cribPos, p.crib.length, 'Decrypt');
+    this.operator = new Operator(machine, stage);
+    this.operator.onFirstUse = () => track('machine_operate', { from: this.state });
     this.buildHome();
     this.buildHud();
     this.ui.append(this.crib.el, this.tape.el);
@@ -124,9 +131,13 @@ export class Game {
 
     stage.onTap = (ray) => this.onTap(ray);
     stage.onHover = (ray) => {
+      const part = this.operator.hover(ray);
       const over = !!ray && this.state === 'home' && ray.intersectObject(machine.group, true).length > 0;
-      stage.renderer.domElement.style.cursor = over ? 'pointer' : '';
+      stage.renderer.domElement.style.cursor = part ? ('rotor' in part ? 'ns-resize' : 'pointer') : over ? 'pointer' : '';
     };
+    // while the machine is being inspected, its keys and thumbwheels work
+    stage.onGrab = (ray) => this.operator.grab(ray);
+    stage.onWheel = (ray, e) => this.operator.wheel(ray, e);
     stage.onFrame((dt) => this.frame(dt));
     // tap anywhere to hurry a cinematic along
     window.addEventListener('pointerdown', () => {
@@ -176,7 +187,7 @@ export class Game {
     this.homeBottom = h(
       'div',
       { class: 'home-bottom fade' },
-      h('div', { class: 'inspect-hint' }, 'Drag to inspect · tap the machine to begin'),
+      this.operator.el,
       h(
         'div',
         { class: 'docket' },
@@ -237,17 +248,19 @@ export class Game {
   private openResultFromHome() {
     const done = resultFor(this.day);
     if (!done || this.state !== 'home') return;
+    this.operate(false);
     this.reviewing = true;
     this.solved = done.lost ? 0 : this.stages.length;
     this.showHome(false);
     this.state = 'result';
     this.showResult(done, done);
-    void this.stage.fly(SHOTS.result, 1.2, { top: 20, bottom: this.resultEl!.offsetHeight + 24 }).then(() => this.stage.setOrbit(true, true));
+    this.frameResult(this.resultEl!.offsetHeight + 24, true, 1.2);
   }
 
   private enterHome(fly = true) {
     this.state = 'home';
     this.showHome(true);
+    this.operate(true);
     const safe = { top: 70, bottom: this.homeBottom.offsetHeight + 24 };
     if (fly) void this.stage.fly(SHOTS.home, 1.4, safe).then(() => this.stage.setOrbit(true));
     else {
@@ -258,6 +271,25 @@ export class Game {
 
   private showHome(on: boolean) {
     for (const el of [this.homeTop, this.homeBottom, this.playBtn]) el.classList.toggle('hidden', !on);
+  }
+
+  /**
+   * Inspecting the machine: its keys and thumbwheels work like the real thing.
+   * At home it holds practice wheels; once the intercept is over, the day's key.
+   */
+  private operate(on: boolean) {
+    if (!on) return this.operator.disable();
+    const home = this.state === 'home';
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const windows = this.p.key.positions.map((p) => chr(p)).join(' ');
+    this.operator.enable(
+      home ? PRACTICE : this.p.key,
+      home
+        ? `Drag to inspect · ${touch ? 'tap the keys to try them' : 'type to try the keys'}`
+        : `Today's key is in · set the windows to <b>${windows}</b> · ${touch ? 'tap the keys' : 'type'} to encipher`,
+    );
+    this.operator.el.classList.toggle('floating', !home);
+    if (!home) this.ui.append(this.operator.el);
   }
 
   // ==================================================================== hud
@@ -312,6 +344,7 @@ export class Game {
   // ============================================================== the run
   private async start() {
     if (this.state !== 'home') return;
+    this.operate(false);
     this.state = 'intro';
     unlockAudio();
     track('intercept_open', { day: this.day, replay: this.replay, expert: this.expert });
@@ -1120,7 +1153,7 @@ export class Game {
     this.hintBar.classList.add('hidden');
     this.state = 'result';
     this.showResult(this.replay ? resultFor(this.day) ?? r : r, r);
-    void this.stage.fly(SHOTS.result, 1.6, { top: 20, bottom: this.resultEl!.offsetHeight + 24 }).then(() => this.stage.setOrbit(true, true));
+    this.frameResult(this.resultEl!.offsetHeight + 24, true, 1.6);
   }
 
   private showResult(best: DayResult, now: DayResult) {
@@ -1287,13 +1320,31 @@ export class Game {
     if (!this.pill) {
       this.pill = h('button', { class: 'btn pill' }, 'Show result');
       this.pill.addEventListener('click', () => {
+        this.operate(false);
         this.resultEl?.classList.remove('away');
         this.pill?.classList.add('hidden');
+        this.frameResult(this.resultEl!.offsetHeight + 24, true);
       });
       this.ui.append(this.pill);
     }
     this.pill.classList.remove('hidden');
+    // the card's gone: bring the machine down into its space, keyboard within reach
+    this.frameResult(180, false);
+    // the plugboard holds the day's key while it's inspected: every cable in (a result
+    // read from home never ran the machine), and no stray cable from a free-hand guess
+    const key = this.p.key.plugs.map((c) => [...c].sort().join(''));
+    for (const c of this.machine.cablePairs()) if (!key.includes(c)) void this.machine.removeCable(c);
+    for (const c of key) void this.machine.addCable(c, 'given');
+    this.operate(true);
     track('machine_inspect', { from: 'result' });
+  }
+
+  /** Re-frames the result shot over `bottom` px of UI; the latest call wins if they overlap. */
+  private frameResult(bottom: number, autoRotate: boolean, dur = 0.8) {
+    const shot = ++this.resultShot;
+    void this.stage.fly(SHOTS.result, dur, { top: 20, bottom }).then(() => {
+      if (shot === this.resultShot) this.stage.setOrbit(true, autoRotate);
+    });
   }
 
   // ================================================================= frame

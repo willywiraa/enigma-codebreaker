@@ -18,6 +18,13 @@ export interface Shot {
   fit: [number, number];
 }
 
+/** A press on something the player works by hand (a key, a thumbwheel): it owns the gesture until release. */
+export interface Grip {
+  /** Pointer travel since the press, in CSS pixels. */
+  move?(dx: number, dy: number): void;
+  release(): void;
+}
+
 export const SHOTS = {
   home: { target: [0, 1.6, -0.3], theta: -0.62, phi: 1.1, fit: [2.75, 2.25] },
   crib: { target: [0, 1.22, -0.2], theta: 0, phi: 0.78, fit: [1.75, 1.3] },
@@ -40,12 +47,18 @@ export class Stage {
   private safe = { top: 0, bottom: 0 };
   private shot: Shot = SHOTS.home;
   private following = false; // camera driven by a tween, not the user
+  private flight = 0;
   private idleTimer = 0;
   private userOrbiting = false;
   readonly raycaster = new THREE.Raycaster();
   private listeners: ((dt: number) => void)[] = [];
   onTap: ((ray: THREE.Raycaster, ev: PointerEvent) => void) | null = null;
   onHover: ((ray: THREE.Raycaster | null) => void) | null = null;
+  /** A pointer went down: return a grip to hold that part, so the camera stays put instead of orbiting. */
+  onGrab: ((ray: THREE.Raycaster, ev: PointerEvent) => Grip | null) | null = null;
+  /** A wheel turn: return true to keep it (it then doesn't zoom). */
+  onWheel: ((ray: THREE.Raycaster, ev: WheelEvent) => boolean) | null = null;
+  private grip: { grip: Grip; id: number; x: number; y: number; orbit: boolean } | null = null;
 
   constructor(private host: HTMLElement) {
     const mobile = matchMedia('(pointer: coarse)').matches;
@@ -182,8 +195,50 @@ export class Stage {
   private bindPointer() {
     const el = this.renderer.domElement;
     let down: { x: number; y: number; t: number } | null = null;
-    el.addEventListener('pointerdown', (e) => (down = { x: e.clientX, y: e.clientY, t: performance.now() }));
+    // capture phase: a grab has to beat OrbitControls to the press
+    el.addEventListener(
+      'pointerdown',
+      (e) => {
+        down = null;
+        if (this.onGrab && e.button === 0) {
+          this.setRay(e.clientX, e.clientY);
+          const grip = this.onGrab(this.raycaster, e);
+          if (grip) {
+            e.stopImmediatePropagation();
+            this.endGrip();
+            this.grip = { grip, id: e.pointerId, x: e.clientX, y: e.clientY, orbit: this.controls.enabled };
+            this.controls.enabled = false;
+            try {
+              el.setPointerCapture(e.pointerId);
+            } catch {
+              /* the pointer is already gone */
+            }
+            return;
+          }
+        }
+        down = { x: e.clientX, y: e.clientY, t: performance.now() };
+      },
+      { capture: true },
+    );
+    el.addEventListener('pointermove', (e) => {
+      if (this.grip?.id === e.pointerId) this.grip.grip.move?.(e.clientX - this.grip.x, e.clientY - this.grip.y);
+    });
+    el.addEventListener('pointercancel', (e) => {
+      if (this.grip?.id === e.pointerId) this.endGrip();
+    });
+    el.addEventListener(
+      'wheel',
+      (e) => {
+        if (!this.onWheel) return;
+        this.setRay(e.clientX, e.clientY);
+        if (!this.onWheel(this.raycaster, e)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      },
+      { capture: true, passive: false },
+    );
     el.addEventListener('pointerup', (e) => {
+      if (this.grip?.id === e.pointerId) return this.endGrip();
       if (!down) return;
       const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
       const quick = performance.now() - down.t < 500;
@@ -205,6 +260,20 @@ export class Stage {
       pending = null;
       this.onHover(this.raycaster);
     });
+  }
+
+  private endGrip() {
+    const g = this.grip;
+    if (!g) return;
+    this.grip = null;
+    if (!this.following) this.controls.enabled = g.orbit;
+    g.grip.release();
+  }
+
+  /** The player is working the machine: hold the camera still (auto-rotate waits for them to stop). */
+  holdStill() {
+    this.idleTimer = 0;
+    this.controls.autoRotate = false;
   }
 
   private setRay(cx: number, cy: number) {
@@ -251,9 +320,11 @@ export class Stage {
 
   /** Glides the camera to a shot; optionally glides the safe area with it. */
   async fly(shot: Shot, dur = 1.6, safe?: { top: number; bottom: number }) {
+    const flight = ++this.flight; // a newer flight takes the camera over from this one
     this.shot = shot;
     this.following = true;
     this.controls.enabled = false;
+    if (this.grip) this.grip.orbit = false;
     this.controls.autoRotate = false;
     const fromSafe = { ...this.safe };
     const toSafe = safe ?? { ...this.safe };
@@ -268,6 +339,7 @@ export class Stage {
     await tween(
       dur,
       (k) => {
+        if (flight !== this.flight) return;
         this.safe = { top: lerp(fromSafe.top, toSafe.top, k), bottom: lerp(fromSafe.bottom, toSafe.bottom, k) };
         this.applyView();
         tgt.lerpVectors(fromT, to.target, k);
@@ -279,12 +351,14 @@ export class Stage {
       },
       ease.inOut,
     );
-    this.following = false;
+    if (flight === this.flight) this.following = false;
   }
 
   /** Free 360° inspection around the current shot. */
   setOrbit(on: boolean, autoRotate = on) {
-    this.controls.enabled = on;
+    // a key held through this keeps the camera still until it's let go
+    if (this.grip) this.grip.orbit = on;
+    else this.controls.enabled = on;
     this.controls.autoRotate = autoRotate;
     this.idleTimer = 0;
   }

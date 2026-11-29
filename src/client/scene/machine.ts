@@ -32,9 +32,12 @@ const rotorAngle = (p: number) => -Math.PI / 2 - p * STEP;
 
 interface Key {
   group: THREE.Group;
+  face: THREE.MeshPhysicalMaterial;
+  rim: THREE.MeshStandardMaterial;
   press: number; // 0..1 travel
   target: number;
   hold: number; // seconds left before the key springs back
+  hover: number; // 0..1: a finger resting on the cap
 }
 interface Lamp {
   mat: THREE.MeshStandardMaterial;
@@ -46,9 +49,12 @@ interface Lamp {
 }
 interface Rotor {
   spin: THREE.Group;
+  thumb: THREE.MeshPhysicalMaterial;
   angle: number;
   target: number;
   speed: number; // rad/s while free-spinning
+  hover: number;
+  nudge: number; // brief brighten when a thumbwheel clicks round
 }
 interface Socket {
   letter: string;
@@ -61,6 +67,8 @@ interface Cable {
   tube: THREE.Mesh;
   kind: 'given' | 'player';
 }
+/** A part the player can work by hand: a key on the keyboard, or a rotor's thumbwheel (0 = left). */
+export type Part = { key: string } | { rotor: number };
 
 export class EnigmaMachine {
   readonly group = new THREE.Group();
@@ -76,6 +84,7 @@ export class EnigmaMachine {
   private slipMat!: THREE.MeshStandardMaterial;
   private spinning = false;
   private selected: string | null = null;
+  private hovered: Part | null = null;
   private time = 0;
 
   readonly slipAnchor = new THREE.Object3D();
@@ -308,6 +317,14 @@ export class EnigmaMachine {
       bez.position.set(x - 0.06, 0.04, axisFromHinge);
       cover.add(bez);
     });
+    // finger targets over the thumbwheels where they poke through their slots
+    ROTOR_X.forEach((x, i) => {
+      const grip = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.16, 0.66), this.mats.hit);
+      grip.position.set(x + 0.13, 0.06, axisFromHinge);
+      grip.userData.rotor = i;
+      grip.userData.noShadow = true;
+      cover.add(grip);
+    });
     // knurled latch knob at the front
     const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 20), this.mats.steel);
     knob.position.set(1.05, 0.05, cd - 0.12);
@@ -320,7 +337,17 @@ export class EnigmaMachine {
     const stemGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.22, 10);
     const bodyGeo = new THREE.CylinderGeometry(0.125, 0.13, 0.05, 32);
     const rimGeo = new THREE.TorusGeometry(0.127, 0.016, 10, 36);
-    const capMat = new THREE.MeshPhysicalMaterial({ map: capAtlas, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+    const capMat = new THREE.MeshPhysicalMaterial({
+      map: capAtlas,
+      roughness: 0.5,
+      clearcoat: 0.3,
+      clearcoatRoughness: 0.4,
+      emissive: new THREE.Color(0xffd08a),
+      emissiveMap: capAtlas,
+      emissiveIntensity: 0,
+    });
+    // a generous invisible finger target, so the gaps between caps still count
+    const hitGeo = new THREE.CylinderGeometry(0.158, 0.158, 0.28, 16);
     const rowsZ = [0.56, 0.86, 1.16];
     const spacing = 0.32;
     QWERTZ_ROWS.forEach((row, r) => {
@@ -331,16 +358,22 @@ export class EnigmaMachine {
         stem.position.y = 0.11;
         const body = new THREE.Mesh(bodyGeo, this.mats.bakelite);
         body.position.y = 0.225;
-        const face = new THREE.Mesh(atlasDisc(0.115, idx(ch)), capMat);
+        const faceMat = capMat.clone(); // its own, so one cap can warm under the cursor
+        const face = new THREE.Mesh(atlasDisc(0.115, idx(ch)), faceMat);
         face.rotation.x = -Math.PI / 2;
         face.position.y = 0.2505;
-        const rim = new THREE.Mesh(rimGeo, this.mats.chrome);
+        const rimMat = this.mats.chrome.clone();
+        rimMat.emissive.set(0xffb85c);
+        const rim = new THREE.Mesh(rimGeo, rimMat);
         rim.rotation.x = Math.PI / 2;
         rim.position.y = 0.245;
-        g.add(stem, body, face, rim);
-        g.userData.letter = ch;
+        const hit = new THREE.Mesh(hitGeo, this.mats.hit);
+        hit.position.y = 0.14;
+        hit.userData.noShadow = true;
+        g.add(stem, body, face, rim, hit);
+        g.userData.key = ch;
         this.group.add(g);
-        this.keys.set(ch, { group: g, press: 0, target: 0, hold: 0 });
+        this.keys.set(ch, { group: g, face: faceMat, rim: rimMat, press: 0, target: 0, hold: 0, hover: 0 });
       });
     });
   }
@@ -422,18 +455,21 @@ export class EnigmaMachine {
 
     const assembly = new THREE.Group();
     assembly.position.copy(ROTOR_AXIS);
-    ROTOR_X.forEach((x) => {
+    ROTOR_X.forEach((x, i) => {
       const spin = new THREE.Group();
       spin.position.x = x;
       const ring = new THREE.Mesh(ringGeo, [ringSide, this.mats.bakelite, this.mats.bakelite]);
       ring.position.x = -0.06;
-      const thumb = new THREE.Mesh(thumbGeo, this.mats.bakelite);
+      const thumbMat = this.mats.bakelite.clone();
+      thumbMat.emissive.set(0xffb45e);
+      const thumb = new THREE.Mesh(thumbGeo, thumbMat);
       thumb.position.x = 0.13;
+      thumb.userData.rotor = i;
       const core = new THREE.Mesh(coreGeo, this.mats.steel);
       const hub = new THREE.Mesh(hubGeo, this.mats.chrome);
       spin.add(ring, thumb, core, hub, new THREE.Mesh(pinGeo, this.mats.brass));
       assembly.add(spin);
-      this.rotors.push({ spin, angle: 0, target: 0, speed: 0 });
+      this.rotors.push({ spin, thumb: thumbMat, angle: 0, target: 0, speed: 0, hover: 0, nudge: 0 });
     });
     // reflector (UKW) and entry wheel (ETW)
     const ukw = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.16, 40).rotateZ(-Math.PI / 2), this.mats.steel);
@@ -510,6 +546,21 @@ export class EnigmaMachine {
     });
   }
 
+  /** Turns one rotor by hand (its thumbwheel), `by` notches; + advances the window letter. */
+  turnRotor(i: number, by: number) {
+    const r = this.rotors[i];
+    if (!r) return;
+    this.spinning = false;
+    r.target -= by * STEP;
+    r.nudge = 1;
+  }
+
+  /** The letters (0–25) showing in the rotor windows, once any motion settles. */
+  rotorPositions(): [number, number, number] {
+    const [l, m, r] = this.rotors.map((r) => ((Math.round((-Math.PI / 2 - r.target) / STEP) % 26) + 26) % 26);
+    return [l, m, r];
+  }
+
   startSpin() {
     this.spinning = true;
     this.rotors.forEach((r, i) => (r.speed = [-2.4, -7, -19][i]));
@@ -540,6 +591,40 @@ export class EnigmaMachine {
     if (!k) return;
     k.target = 1;
     k.hold = hold;
+  }
+
+  /** Holds a key down for as long as a finger stays on it. */
+  holdKey(letter: string) {
+    const k = this.keys.get(letter);
+    if (!k) return;
+    k.target = 1;
+    k.hold = 0;
+  }
+
+  /** Lets a held key spring back, now or `after` seconds from now. */
+  releaseKey(letter: string, after = 0) {
+    const k = this.keys.get(letter);
+    if (!k) return;
+    k.target = after > 0 ? 1 : 0;
+    k.hold = after;
+  }
+
+  /** The key or thumbwheel under a ray, unless something solid is in front of it. */
+  partFromRay(ray: THREE.Raycaster): Part | null {
+    for (const hit of ray.intersectObject(this.group, true)) {
+      if ((hit.object as THREE.Sprite).isSprite) continue; // lamp halos are only light
+      for (let o: THREE.Object3D | null = hit.object; o && o !== this.group; o = o.parent) {
+        if (o.userData.key) return { key: o.userData.key as string };
+        if (o.userData.rotor !== undefined) return { rotor: o.userData.rotor as number };
+      }
+      return null;
+    }
+    return null;
+  }
+
+  /** Marks the part under the cursor: its key sinks a touch and warms, its thumbwheel glows. */
+  hover(part: Part | null) {
+    this.hovered = part;
   }
 
   lamp(letter: string | null, on: boolean) {
@@ -577,6 +662,11 @@ export class EnigmaMachine {
 
   private cableKey(pair: string) {
     return [...pair].sort().join('');
+  }
+
+  /** Every cable in the plugboard right now, as letter pairs. */
+  cablePairs() {
+    return [...this.cables.keys()];
   }
 
   hasCable(letter: string) {
@@ -675,8 +765,10 @@ export class EnigmaMachine {
   // ------------------------------------------------------------------- frame
   update(dt: number) {
     this.time += dt;
+    const hovKey = this.hovered && 'key' in this.hovered ? this.hovered.key : null;
+    const hovRotor = this.hovered && 'rotor' in this.hovered ? this.hovered.rotor : -1;
     // rotors
-    for (const r of this.rotors) {
+    this.rotors.forEach((r, i) => {
       if (this.spinning) {
         r.angle += r.speed * dt;
         r.target = r.angle;
@@ -684,12 +776,18 @@ export class EnigmaMachine {
         r.angle += (r.target - r.angle) * Math.min(1, dt * 22);
       }
       r.spin.rotation.x = r.angle;
-    }
-    // keys
-    this.keys.forEach((k) => {
+      r.hover += ((i === hovRotor ? 1 : 0) - r.hover) * Math.min(1, dt * 14);
+      r.nudge *= Math.exp(-dt * 7);
+      r.thumb.emissiveIntensity = r.hover * 0.55 + r.nudge * 0.6;
+    });
+    // keys: a hovered cap sinks a touch (a finger resting on it), warms, and its chrome ring catches the light
+    this.keys.forEach((k, L) => {
       if (k.hold > 0 && (k.hold -= dt) <= 0) k.target = 0;
       k.press += (k.target - k.press) * Math.min(1, dt * (k.target ? 40 : 18));
-      k.group.position.y = TOP - k.press * 0.075;
+      k.hover += ((L === hovKey ? 1 : 0) - k.hover) * Math.min(1, dt * 16);
+      k.group.position.y = TOP - k.press * 0.075 - k.hover * (1 - k.press) * 0.02;
+      k.face.emissiveIntensity = k.hover * 0.5 + k.press * 0.15;
+      k.rim.emissiveIntensity = k.hover * 1.4;
     });
     // lamps
     this.lamps.forEach((l) => {

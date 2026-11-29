@@ -3,6 +3,7 @@
 
 export type JourneyEvent =
   | 'machine_inspect'
+  | 'machine_operate'
   | 'intercept_open'
   | 'crib_misdrop'
   | 'crib_ruled_out'

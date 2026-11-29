@@ -216,12 +216,120 @@ body {
   font: 17px var(--type);
   color: var(--cream);
 }
-.inspect-hint {
+/* working the machine while it's inspected: what went in, what lit up */
+#ui > .op,
+.op {
+  pointer-events: none;
+}
+.op {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.op.floating {
+  position: absolute;
+  left: 50%;
+  bottom: calc(66px + var(--safe-b));
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 24px));
+}
+.op-caption {
   font: 500 11px var(--caps);
   letter-spacing: 0.26em;
+  line-height: 1.6;
   color: var(--cream-dim);
   text-transform: uppercase;
+  text-align: center;
   text-shadow: 0 1px 6px #000;
+}
+.op-caption b {
+  font-weight: 600;
+  color: var(--brass-hi);
+  white-space: nowrap;
+}
+.op-strip {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 5px 12px 5px 6px;
+  background: rgba(10, 14, 13, 0.84);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(201, 160, 99, 0.24), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.op.typed .op-caption {
+  display: none;
+}
+.op.typed .op-strip {
+  display: flex;
+}
+.op-win {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 3px;
+  background: #0b0b0b;
+  box-shadow: inset 0 0 0 1px rgba(222, 222, 222, 0.35);
+}
+.op-win span {
+  width: 19px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #a69d86, #e9e0c9 32%, #e9e0c9 68%, #a69d86);
+  color: #1b1612;
+  font: 600 14px var(--caps);
+}
+.op-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font: 500 8px var(--caps);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+.op-pairs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.op-pairs.over {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px);
+  mask-image: linear-gradient(90deg, transparent, #000 28px);
+}
+.op-p {
+  flex: none;
+  width: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+.op-p.g {
+  margin-left: 9px;
+}
+.op-p b {
+  font: 12px var(--type);
+  color: var(--cream-dim);
+}
+.op-p i {
+  font: 18px var(--type);
+  font-style: normal;
+  color: var(--brass-hi);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.op-p.live i {
+  color: #fff4da;
+  text-shadow: 0 0 10px #ffb84d, 0 0 3px #ffc062;
+  transition: none;
 }
 
 /* the play button that rides on the machine */
