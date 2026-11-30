@@ -1,0 +1,128 @@
+# Tech stack
+
+Commands for running, testing and deploying are in the [README](../README.md). This page explains what the pieces are and how they fit together.
+
+## At a glance
+
+| Layer | What we use |
+|---|---|
+| Language | TypeScript (strict), ES modules |
+| Platform | Reddit **Devvit Web** (`@devvit/web`, `@devvit/start`, `devvit` CLI, ^0.15.6) |
+| Client | Vite 8 · **three.js** ^0.187 · plain DOM for the UI (no framework) |
+| Server | **Hono** ^4 on `@hono/node-server`, inside Devvit's server runtime |
+| Storage | Devvit **Redis** (on Reddit) · in-memory fakes (local, tests) · `localStorage` (local play) |
+| Fonts | `@fontsource/oswald`, `@fontsource/special-elite`, bundled |
+| Sound | Web Audio, synthesised at runtime; no audio files |
+| Scripts | `tsx` for generators and the local server · `node:test` for server tests |
+
+## How it fits together
+
+```
+Reddit post ──► splash.html  (inline feed card)
+                   │ Play
+                   ▼
+                index.html   (full 3D game, webview)
+                   │ fetch /api/*
+                   ▼
+        Devvit server: Hono app (src/server/index.ts)
+           ├─ /api/*       game API (api.ts) ──► Redis
+           └─ /internal/*  scheduler, install trigger, mod menus (internal.ts)
+```
+
+- On Reddit, `main.ts` gets today's mode, day, puzzle and progress from `/api/init`. The bundled intercepts are compiled out of the Reddit build.
+- Locally, the game reads the bundled `puzzles.json` / `week.json` and saves to `localStorage`. With `npm run dev:api` running, Vite proxies `/api` to a stand-in server, so the game plays the way it does on Reddit.
+
+## Code layout
+
+### `src/shared`: used by both client and server
+
+| File | What it is |
+|---|---|
+| `enigma.ts` | Enigma I: rotors I–V, reflector B, ring settings, double-step, plugboard. `noRightTurnover` models a machine that misses the middle rotor's kick (turnover puzzle). Also the crib rule (`cleanCribPositions`). |
+| `puzzle.ts` | `Puzzle` and `Operator` types, stage kinds, epochs, day index (`day % puzzles.length`). |
+| `progress.ts` | Streak, ranks, applying a day's result (first result counts), and the spoiler-free result summary. |
+| `coded.ts` | Coded comments: enciphered on the day's key, word breaks kept, max 120 letters. |
+| `api.ts` | Request and response types between the webview and the server. |
+| `rng.ts` | Seeded RNG (`mulberry32`) for the generators. |
+
+### `src/client`: the webview
+
+| Path | What it is |
+|---|---|
+| `main.ts` | Boot: waits for the fonts, loads today's intercept from the server or the bundle, starts the game. Handles `?mode=` and `?day=`. |
+| `game.ts` | The game flow and state machine: home → intro → stages → finale → result. Also hints, help, stars, mistakes and the result screen. |
+| `scene/machine.ts` | The procedural Enigma I model: case, keys, lamps, rotors, plugboard, cables. |
+| `scene/stage.ts` | Renderer, camera shots and flights, orbit, pointer picking. |
+| `scene/textures.ts` | All textures drawn at runtime. Devvit blocks remote fetches, so nothing is loaded from outside. |
+| `scene/tween.ts` | A small promise-based tween runner, so cinematics read top-down. |
+| `ui/tape.ts` | The paper tape: the crib slide rule and the live decrypt. |
+| `ui/menu.ts` | The Bombe menu (letter-loop) puzzle. |
+| `ui/rotorpick.ts` | The turnover answer sheet (notch rule plus buttons I–V). |
+| `ui/operator.ts` | Hands-on use of the machine: keys, thumbwheels, lamps, the slip. |
+| `ui/coach.ts` | First-run coaching (a ghost fingertip with a caption). |
+| `storage.ts` / `settings.ts` | Saved progress (local or a server copy) and device settings (Expert, coaching seen). |
+| `net.ts` | Calls to `/api`. |
+| `audio.ts` | Synthesised sound effects. |
+| `track.ts` | Analytics event names. **Stub:** events are only logged in dev and not sent anywhere yet. |
+| `splash.*` | The inline feed card. |
+
+### `src/server`: the Devvit server
+
+| File | What it is |
+|---|---|
+| `index.ts` | Entry: mounts `/api` and `/internal` on one Hono app. |
+| `api.ts` | Game routes, written against a small `ApiEnv` interface (KV, user, post, comments, clock), so the same code runs on Reddit, in `dev-api.ts` and in tests. `DEFAULT_MODE = 'week'`. |
+| `devvit-env.ts` | The real `ApiEnv`: Devvit context, Redis, Reddit API. Comments post as the player and fall back to the app ("u/name sent:"). |
+| `daily.ts` | One post per day, with a Redis lock so the scheduler, the install trigger and a moderator can't double-post. |
+| `internal.ts` | The daily scheduler, install trigger and moderator menu items. |
+
+### API routes
+
+| Route | Does |
+|---|---|
+| `GET /api/init` | Mode, day, puzzle, player name, progress, day stats, coded thread |
+| `POST /api/result` | Saves the day's result (first one counts) and updates the day's stats |
+| `POST /api/coded` | Posts a coded comment (players who broke the day only, 5 a day) |
+| `POST /api/share` | Posts the spoiler-free result summary (once per day) |
+| `POST /internal/scheduler/daily-intercept` | Cron `0 0 * * *`: posts today's intercept |
+| `POST /internal/triggers/on-app-install` | Posts today's intercept on install |
+| `POST /internal/menu/post-create` | Moderator: post today's intercept |
+| `POST /internal/menu/decode-comment` | Moderator: read a coded comment in the clear |
+
+### Redis keys
+
+| Key | Holds |
+|---|---|
+| `progress:{mode}:{userId}` | A player's `Progress` (JSON) |
+| `stats:{mode}:{day}:breaks` / `:lost` | Day counters |
+| `post:{mode}:{day}` (+ `:lock`) | That day's post id |
+| `coded:{mode}:{day}:{userId}` | Coded comments sent today |
+| `shared:{mode}:{day}:{userId}` | Whether the result was posted |
+
+## Builds
+
+| | Config | Output |
+|---|---|---|
+| Local browser | `vite.config.ts` (relative base, `/api` proxied to port 5174) | dev server on 5173 / `dist/client` |
+| Reddit app | `vite.devvit.config.ts` (`@devvit/start/vite` plugin) | `dist/client` (webview) + `dist/server/index.cjs` |
+
+`devvit.json` declares the two webview entry points (`splash.html` inline in the feed, `index.html` for the game), the server bundle, permissions (Redis; Reddit API with scope `user` to comment as the player), the moderator menu items, the install trigger and the daily cron. The dev subreddit is `enigma_codebreake_dev`.
+
+## Tooling notes
+
+- `scripts/devvit.mjs` runs the Devvit CLI with its login token on `D:\Claude\Devvit\.devvit` instead of the C: profile. Set `DEVVIT_ROOT_DIR` to keep it elsewhere.
+- `scripts/dev-api.ts` is the local stand-in server: real API routes on in-memory storage, a fake player `u/local_tester`, and a fake thread with two coded comments. `DEV_DAY=3` plays day 3. It reads the puzzles once at start, so restart it after regenerating.
+- On Windows, Vite's watcher can miss a file that was replaced whole (the generators do this). Restart the dev server if the page runs stale code.
+
+## Tests and checks
+
+| Command | Checks |
+|---|---|
+| `npm run typecheck` | Client and server types (two tsconfigs) |
+| `npm run test:enigma` | The machine against textbook vectors |
+| `npm run test:server` | API routes against in-memory Redis and a fake thread |
+
+## Known gaps
+
+- **Analytics aren't wired:** `track()` is a stub (`TODO(devvit): POST /api/journey`).
+- **Results are trust-based:** `/api/init` sends the whole puzzle, including the plaintext and key, so a determined player can read the answer and post any time. That's fine for streaks, but it matters before adding a leaderboard.

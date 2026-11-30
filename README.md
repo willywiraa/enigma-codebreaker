@@ -4,6 +4,12 @@ Made by Willy and Felix.
 
 A daily Enigma codebreaking game, built to run on Reddit (Devvit Web).
 
+## Docs
+
+- [Gameplay](docs/gameplay.md): how a day plays, modes, scoring, and the planned endings
+- [Tech stack](docs/tech-stacks.md): architecture, code layout, API, storage, builds
+- [Puzzle content](docs/content.md): how intercepts are generated, fairness rules, adding more
+
 ## Play locally
 
 ```
