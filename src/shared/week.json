@@ -2,70 +2,71 @@
  {
   "operator": {
    "callSign": "OSPREY",
-   "habit": "Always addresses all stations.",
-   "crib": "ALL STATIONS"
+   "habit": "Always opens with attention all stations.",
+   "crib": "ATTENTION ALL STATIONS"
   },
-  "plaintext": "ALL STATIONS CONVOY SAILS FRIDAY WITH SIX TANKERS",
-  "crib": "ALLSTATIONS",
+  "plaintext": "ATTENTION ALL STATIONS CONVOY SAILS FRIDAY",
+  "crib": "ATTENTIONALLSTATIONS",
   "cribPos": 0,
-  "cipher": "PKKAHROSSPTPNONHHUKADBTUPHJXCCDXKTGEGKTPHP",
+  "cipher": "SVXNENUEZGJTTGKXLATZNPTJGAJZTXZVNTUMA",
   "key": {
    "rotors": [
-    "V",
+    "III",
     "I",
-    "II"
+    "IV"
    ],
    "rings": [
-    25,
-    24,
-    16
+    2,
+    22,
+    22
    ],
    "positions": [
-    23,
-    13,
-    25
+    2,
+    4,
+    3
    ],
    "plugs": [
-    "FW",
-    "DO",
-    "BS",
     "KT",
-    "HJ",
-    "IV",
-    "UX",
-    "CQ",
-    "MY",
-    "LZ"
+    "CF",
+    "NU",
+    "DV",
+    "AZ",
+    "OW",
+    "PS",
+    "LR",
+    "EY",
+    "BI"
    ]
   },
   "given": [
-   "BS",
-   "CQ",
-   "DO",
-   "HJ",
+   "AZ",
+   "DV",
+   "EY",
    "KT",
-   "UX"
+   "LR",
+   "NU",
+   "PS"
   ],
   "missing": [
-   "IV",
-   "LZ",
-   "MY",
-   "FW"
+   "CF",
+   "BI",
+   "OW"
   ],
   "stages": [
+   "crib",
    "cryptogram"
   ]
  },
  {
   "operator": {
    "callSign": "KESTREL",
-   "habit": "Never misses the weather report.",
-   "crib": "WEATHER REPORT"
+   "habit": "Never misses the Biscay weather report.",
+   "crib": "BISCAY WEATHER REPORT"
   },
-  "plaintext": "WEATHER REPORT THICK FOG WILL HIDE THE CONVOY",
-  "crib": "WEATHERREPORT",
+  "plaintext": "BISCAY WEATHER REPORT FOG WILL HIDE THE CONVOY",
+  "crib": "BISCAYWEATHERREPORT",
   "cribPos": 0,
-  "cipher": "QINXSNZAJUKEMSAKQGOUSURRIKTMNSENUUEXFN",
+  "cipher": "MHRQIFAHUZZWCHHEUAFRMAHNUHWRRANRYNZUFUF",
   "key": {
    "rotors": [
     "V",
@@ -73,47 +74,48 @@
     "I"
    ],
    "rings": [
-    10,
-    8,
-    16
+    21,
+    6,
+    14
    ],
    "positions": [
-    15,
-    11,
-    21
+    0,
+    4,
+    3
    ],
    "plugs": [
-    "GR",
-    "OX",
-    "VY",
-    "EJ",
-    "DP",
-    "UW",
-    "IZ",
-    "CL",
-    "BH",
-    "MT"
+    "AZ",
+    "PS",
+    "HY",
+    "CM",
+    "GL",
+    "TV",
+    "KR",
+    "EU",
+    "DO",
+    "IX"
    ]
   },
   "given": [
-   "EJ",
-   "GR",
-   "IZ",
-   "MT",
-   "OX",
-   "UW"
+   "AZ",
+   "CM",
+   "EU",
+   "HY",
+   "IX",
+   "KR",
+   "TV"
   ],
   "missing": [
-   "BH",
-   "DP",
-   "VY",
-   "CL"
+   "PS",
+   "DO",
+   "GL"
   ],
   "stages": [
+   "crib",
    "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 21
+  "turnoverAt": 13
  },
  {
   "operator": {
@@ -176,64 +178,64 @@
  {
   "operator": {
    "callSign": "HERON",
-   "habit": "Always has nothing to report.",
-   "crib": "NOTHING TO REPORT"
+   "habit": "Always ends with nothing else to report.",
+   "crib": "NOTHING ELSE TO REPORT"
   },
-  "plaintext": "COOK IS MISSING FROM THE GALLEY NOTHING TO REPORT",
-  "crib": "NOTHINGTOREPORT",
-  "cribPos": 26,
-  "cipher": "MAEPEIAHADHJQHHTTWCSCCSKNIAZHERIFOTHQYNAO",
+  "plaintext": "THE COOK HAS VANISHED NOTHING ELSE TO REPORT",
+  "crib": "NOTHINGELSETOREPORT",
+  "cribPos": 18,
+  "cipher": "MVXYHHYNICHGSXETNHSKPYOLONHLPADSYVITC",
   "key": {
    "rotors": [
+    "V",
     "IV",
-    "I",
     "III"
    ],
    "rings": [
-    21,
-    7,
-    24
+    19,
+    18,
+    25
    ],
    "positions": [
-    19,
-    13,
-    24
+    4,
+    20,
+    6
    ],
    "plugs": [
-    "BH",
-    "CQ",
-    "KM",
-    "LT",
-    "EV",
-    "NY",
-    "JX",
-    "DF",
-    "AG",
-    "IZ"
+    "FK",
+    "GZ",
+    "NR",
+    "EJ",
+    "CL",
+    "DS",
+    "HP",
+    "BM",
+    "OT",
+    "AU"
    ]
   },
   "given": [
-   "AG",
-   "BH",
-   "CQ",
-   "DF",
-   "EV",
-   "IZ",
-   "JX",
-   "KM",
-   "LT",
-   "NY"
+   "AU",
+   "BM",
+   "CL",
+   "DS",
+   "EJ",
+   "FK",
+   "GZ",
+   "HP",
+   "NR",
+   "OT"
   ],
   "missing": [],
   "stages": [
+   "crib",
    "menu",
    "turnover"
   ],
-  "turnoverAt": 23,
+  "turnoverAt": 15,
   "menuLoop": [
    0,
-   13,
-   4,
+   9,
    5
   ]
  },
@@ -375,57 +377,58 @@
  {
   "operator": {
    "callSign": "OSPREY",
-   "habit": "Always addresses all stations.",
-   "crib": "ALL STATIONS"
+   "habit": "Always opens with attention all stations.",
+   "crib": "ATTENTION ALL STATIONS"
   },
-  "plaintext": "ALL STATIONS CONVOY TURNS BACK TO PORT AT ONCE",
-  "crib": "ALLSTATIONS",
+  "plaintext": "ATTENTION ALL STATIONS THE CONVOY TURNS BACK",
+  "crib": "ATTENTIONALLSTATIONS",
   "cribPos": 0,
-  "cipher": "DVGGXQQBYDIBDADIIJVGIXDMBXJGIYNMTZCVAF",
+  "cipher": "MJISEEVVTIZIYLXFETBJIRUTTXHTXMTUFXJZFM",
   "key": {
    "rotors": [
     "IV",
-    "V",
+    "II",
     "I"
    ],
    "rings": [
-    3,
-    22,
-    12
-   ],
-   "positions": [
-    11,
-    12,
+    2,
+    8,
     5
    ],
+   "positions": [
+    20,
+    18,
+    17
+   ],
    "plugs": [
-    "NZ",
-    "JX",
-    "OU",
-    "LW",
-    "BT",
-    "HS",
-    "PR",
-    "EK",
+    "CK",
+    "DL",
+    "JV",
+    "HI",
     "AG",
-    "FI"
+    "NP",
+    "FU",
+    "OQ",
+    "BT",
+    "ES"
    ]
   },
   "given": [
-   "AG",
    "BT",
-   "FI",
-   "JX",
-   "NZ"
+   "DL",
+   "ES",
+   "FU",
+   "HI",
+   "JV",
+   "NP"
   ],
   "missing": [
-   "OU",
-   "LW",
-   "HS",
-   "PR",
-   "EK"
+   "OQ",
+   "AG",
+   "CK"
   ],
   "stages": [
+   "crib",
    "cryptogram"
   ]
  }

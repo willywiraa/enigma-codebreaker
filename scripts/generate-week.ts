@@ -27,7 +27,6 @@ import { fileURLToPath } from 'node:url';
 import { ALPHABET, Enigma, cleanCribPositions, idx, lettersOnly, spaceLike, type EnigmaKey, type RotorName } from '../src/shared/enigma';
 import type { Operator, Puzzle, StageKind } from '../src/shared/puzzle';
 import { mulberry32, shuffle } from '../src/shared/rng';
-import { HERON, KESTREL, OSPREY } from './operators';
 
 interface Day {
   op: Operator;
@@ -39,22 +38,27 @@ interface Day {
   right?: RotorName;
 }
 
-// Messages run 37–42 letters, so the crib has about 20 spots to try. A short
-// crib in a long message fits in more than one spot under almost any key, so
-// the crib days use longer cribs (18–19 letters, about half the message) than
-// the same operators send in the classic set.
+// Every day starts with the crib hunt. Messages run 37–39 letters, so the crib
+// has about 20 spots to try. A short crib in a long message fits in more than
+// one spot under almost any key, so every crib here is about half the message
+// (19–20 letters): longer than the same operators send in the classic set.
+// The crib hunt also needs 3 missing cables or fewer: more keeps too many
+// letters out of the ciphertext for the crib to clash anywhere but one spot.
+const OSPREY: Operator = { callSign: 'OSPREY', habit: 'Always opens with attention all stations.', crib: 'ATTENTION ALL STATIONS' };
+const KESTREL: Operator = { callSign: 'KESTREL', habit: 'Never misses the Biscay weather report.', crib: 'BISCAY WEATHER REPORT' };
 const MERLIN: Operator = { callSign: 'MERLIN', habit: 'Only ever writes to the fleet commander.', crib: 'TO THE FLEET COMMANDER' };
+const HERON: Operator = { callSign: 'HERON', habit: 'Always ends with nothing else to report.', crib: 'NOTHING ELSE TO REPORT' };
 const CURLEW: Operator = { callSign: 'CURLEW', habit: 'Files the same noon position report every day.', crib: 'NOON POSITION REPORT' };
 
-// One story, one new idea a day, then the combinations; day 6 is the big one.
+// One story; the crib hunt every day, one more idea a day, then the combinations; day 6 is the big one.
 const WEEK: Day[] = [
-  { op: OSPREY, text: 'ALL STATIONS CONVOY SAILS FRIDAY WITH SIX TANKERS', stages: ['cryptogram'], swaps: 4 },
-  { op: KESTREL, text: 'WEATHER REPORT THICK FOG WILL HIDE THE CONVOY', stages: ['turnover', 'cryptogram'], swaps: 4, right: 'I' },
+  { op: OSPREY, text: 'ATTENTION ALL STATIONS CONVOY SAILS FRIDAY', stages: ['crib', 'cryptogram'], swaps: 3 },
+  { op: KESTREL, text: 'BISCAY WEATHER REPORT FOG WILL HIDE THE CONVOY', stages: ['crib', 'turnover', 'cryptogram'], swaps: 3, right: 'I' },
   { op: MERLIN, text: 'TO THE FLEET COMMANDER A SPY IS ABOARD THE SHIP', stages: ['crib', 'cryptogram'], swaps: 3 },
-  { op: HERON, text: 'COOK IS MISSING FROM THE GALLEY NOTHING TO REPORT', stages: ['menu', 'turnover'], swaps: 0, right: 'III' },
+  { op: HERON, text: 'THE COOK HAS VANISHED NOTHING ELSE TO REPORT', stages: ['crib', 'menu', 'turnover'], swaps: 0, right: 'III' },
   { op: CURLEW, text: 'NOON POSITION REPORT EMPTY LIFEBOAT SIGHTED', stages: ['crib', 'menu', 'cryptogram'], swaps: 3 },
   { op: MERLIN, text: 'TO THE FLEET COMMANDER THE COOK WAS THEIR SPY', stages: ['crib', 'menu', 'turnover', 'cryptogram'], swaps: 3, right: 'V' },
-  { op: OSPREY, text: 'ALL STATIONS CONVOY TURNS BACK TO PORT AT ONCE', stages: ['cryptogram'], swaps: 5 },
+  { op: OSPREY, text: 'ATTENTION ALL STATIONS THE CONVOY TURNS BACK', stages: ['crib', 'cryptogram'], swaps: 3 },
 ];
 
 const CABLES = 10;
