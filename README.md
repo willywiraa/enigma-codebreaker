@@ -6,9 +6,10 @@ A daily Enigma codebreaking game, built to run on Reddit (Devvit Web).
 
 ## Docs
 
-- [Gameplay](docs/gameplay.md): how a day plays, modes, scoring, and the planned endings
+- [Gameplay](docs/gameplay.md): how a day plays, modes, scoring, and the planned three endings
 - [Tech stack](docs/tech-stacks.md): architecture, code layout, API, storage, builds
 - [Puzzle content](docs/content.md): how intercepts are generated, fairness rules, adding more
+- [Weekly pipeline](docs/weekly-pipeline.md): planned weekly generation of puzzles and ending videos (not built)
 
 ## Play locally
 

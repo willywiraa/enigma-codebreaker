@@ -89,13 +89,15 @@ Known issue: under the current stricter rules, the full regeneration fails on #1
 
 ## Planned: hidden endings
 
-This is for the two-part intercept in [gameplay.md](gameplay.md#planned-two-part-intercept-and-endings-not-built). Not built.
+This is for the two-part intercept in [gameplay.md](gameplay.md#planned-two-part-intercept-and-three-endings-not-built). Not built.
 
 ### What each day needs
 
-- A **true word**: five letters that finish the story (DOVER, MALTA, CRETE, BREST, CAIRO…).
-- **Two unhinged words**, also five letters (GEESE, SOCKS, LLAMA, SPOON…).
-- **Four one-line endings:** true, two unhinged, garbled.
+- A **true word** (England ending): the real target, five letters (DOVER, MALTA, CRETE, BREST, CAIRO…).
+- A **decoy word** (German ending): a believable wrong target, five letters (LEEDS, DERBY, ESSEX, TRURO, WELLS…).
+- An **unhinged word**, also five letters (GEESE, SOCKS, LLAMA, SPOON…).
+- **Ending lines:** England, unhinged, and German for each route (decoy, gibberish, part 1 lost).
+- **Three video prompts**, one per ending (see [weekly-pipeline.md](weekly-pipeline.md)).
 - Part 1's plaintext ends on a set-up such as TARGET FOLLOWS.
 
 ### How the generator would work
@@ -103,11 +105,17 @@ This is for the two-part intercept in [gameplay.md](gameplay.md#planned-two-part
 Part 2 has its own rotor start. The generator searches today's cables and part 2's settings so that one five-letter cipher reads:
 
 - the true word on the exact procedure;
-- unhinged word A with the rotors left on the clear group;
-- unhinged word B after typing the indicator without setting the key;
+- the decoy with the rotors left on the clear group;
+- the unhinged word after typing the indicator without setting the key;
 - gibberish on everything else.
 
+The clear-group slip is the most tempting one, so it carries the decoy: the most common mistake hands Germany the day.
+
 This is the Bombe's problem run in reverse: it finds a plugboard that makes a chosen text come out of a fixed cipher at a chosen setting. Each slip leads to a known rotor setting, so the search can aim at it. Setting the rotors straight to the encrypted group can't get its own word, because where it lands depends on the cables being solved.
+
+The generator should also check the near misses: any rotor one notch off must print gibberish, never a real word by accident.
+
+If a day's decoy doesn't fit, the German ending falls back to gibberish only. A single hidden word fits almost every start.
 
 ### Feasibility test (2026-11-30)
 
@@ -125,7 +133,7 @@ These are from throwaway scripts, which aren't in the repo. Same cipher, true ke
 | 2 traps × 5 letters | 2 (DOVER / GEESE / SOCKS found) |
 | 2 traps × 6–9 letters | 0 |
 
-**The budget is about 10 hidden letters per message**, shared by all bad endings, because they share the same cables. That means one trap of up to about 10 letters, or two traps of 5. Searching more rotor orders and ring settings should help, but that's untested.
+**The budget is about 10 hidden letters per message**, shared by all the traps, because they share the same cables. Three endings use exactly that: two hidden words of 5 letters, the decoy and the unhinged word. It fits, but rarely: 2 starts for one rotor order. Searching all 60 rotor orders and the ring settings should give plenty more, but that's untested.
 
 ### Effects on the rest of the day
 

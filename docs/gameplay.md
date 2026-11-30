@@ -110,11 +110,15 @@ The first time through, a ghost fingertip coaches each new action with one line 
 
 ---
 
-## Planned: two-part intercept and endings (not built)
+## Planned: two-part intercept and three endings (not built)
 
-**Goal:** what the player decrypts decides how the day ends. The true ending is hard to reach. The bad endings are unhinged.
+**Goal:** what the player decrypts decides how the day ends. Every day has three endings:
 
-The machine can only hide a different **word** in the same cipher, not a whole sentence (see [content.md](content.md#planned-hidden-endings)). So the ending comes from a short **part 2** of the message.
+- **England** wins. This is the true ending, and the hard one to reach.
+- **Germany** wins.
+- **Unhinged:** something absurd happens, and nobody wins.
+
+The machine can only hide a different **word** in the same cipher, not a whole sentence (see [content.md](content.md#planned-hidden-endings)). So the ending comes from a short **part 2** of the message, and a video shows what happened.
 
 ### Flow
 
@@ -127,39 +131,51 @@ The machine can only hide a different **word** in the same cipher, not a whole s
    2. Type **X Q R**. The lamps light **P D P**, and the slip logs them.
    3. Turn the rotors to **P D P**.
    4. Press **Print part 2**. One try. The machine types the cipher and the tape prints the word.
-4. The ending card shows the word and one line about what happened.
+4. The ending plays: the printed word, a short video, then one line about what happened.
 
-### Endings (example: Dover)
+### The three endings (example: Dover)
 
-The example letters are illustrative.
+The words are examples. Each day has its own.
 
 | What the player did | Tape prints | Ending |
 |---|---|---|
-| Exact procedure | **DOVER** | ✅ *Dover's guns were waiting. The raid turned back over the Channel.* |
-| Set the rotors to GKW and printed (used the clear group) | **GEESE** | 🤪 *The RAF spent Friday night chasing geese over Kent. Dover burned.* |
-| Typed XQR, then printed without setting PDP | **SOCKS** | 🤪 *Every sock drawer in Britain was evacuated. Dover burned.* |
-| Anything else: wrong cables, a rotor one notch off, extra key presses | gibberish | 📰 *HQ couldn't read MLGZP, so they printed it on the front page. Dover burned.* |
+| Exact procedure | **DOVER**, the real target | ✅ **England:** *The guns at Dover were waiting. The raid turned back over the Channel.* |
+| Set the rotors to GKW and printed (used the clear group as the key) | **LEEDS**, a decoy | 🔥 **German:** *Every fighter in England circled Leeds. Dover burned.* |
+| Typed XQR, then printed without setting PDP | **GEESE** | 🤪 **Unhinged:** *Both air forces spent Friday chasing the same flock of geese over Kent. The geese won.* |
+| Anything else: wrong cables, a rotor one notch off, extra key presses | gibberish | 🔥 **German:** *HQ couldn't read it. Nobody warned Dover.* |
+| Lost part 1 (out of mistakes) | nothing; part 2 never arrives | 🔥 **German:** *The intercept went unread. Dover burned.* |
 
-Each bad ending is an absurd action plus the real damage. Losing part 1 (out of mistakes) keeps the existing LOST result, and part 2 never arrives.
+- **England** has exactly one path.
+- **German** is the default. The decoy, gibberish and a lost part 1 all lead there. They share one video; only the line changes.
+- **Unhinged** is the "so close" slip: the player did the hard part and fumbled the last step.
 
-### What keeps the true ending hard
+### What keeps the England ending hard
 
+- **The decoy looks right.** LEEDS is a real town, so reading the word can't tell the player it's wrong. Only the procedure proves it. A confident wrong reading is worse than none.
+- **German is the default.** Every slip but one hands Germany the day.
 - **One print, no preview.** The tape stays blank until you print, so the player can't turn the rotors until a sensible word appears.
-- **The traps sit on the most natural slips.** A careless run still prints a real word, just an absurd one.
 - **The procedure is taught once.** The coach walks through it on the first part 2, then never again.
 - **Expert hides the labels.** Relaxed shows "start GKW · key XQR"; Expert shows only "GKW XQR".
 - **Only the exact path works.** Any rotor one notch off prints gibberish.
+
+### How the ending plays
+
+1. **The tape prints the word**, in the game. The machine is the reveal.
+2. **A video of 6–8 seconds** shows what happened: guns waiting at Dover, fighters circling Leeds, planes swerving through geese.
+3. **A card with the ending line**, in the game's own typeface.
+
+The videos contain no text. The game draws every word, so nothing comes out garbled. A new set of videos is made each week; see [weekly-pipeline.md](weekly-pipeline.md).
 
 ### Scoring
 
 - **Stars and mistakes** measure how cleanly part 1 was broken.
 - **The ending** measures whether the job was finished.
-- They're separate: three stars and the GEESE ending is possible, and part of the joke.
+- They're separate: three stars and the geese ending is possible, and part of the joke.
 
 ### Result screen additions
 
-- How today's players split across endings, shown only after printing, e.g. "Dover 12% · Geese 41% · Socks 30% · Garbled 17%". This needs one counter per ending next to the existing `stats:{mode}:{day}` counters.
-- The shared result names the ending type (✅ / 🤪 / 📰), never the word.
+- How today's players split across the endings, shown only after the player's own ending, e.g. "England 14% · German 52% · Unhinged 34%". This needs one counter per ending next to the existing `stats:{mode}:{day}` counters.
+- The shared result names the ending (✅ England, 🔥 German, 🤪 Unhinged), never the word. Flag emoji show as plain letters on Windows, so they're left out.
 
 ### Ideas not decided
 

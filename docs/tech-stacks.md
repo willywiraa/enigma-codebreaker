@@ -126,3 +126,7 @@ Reddit post ──► splash.html  (inline feed card)
 
 - **Analytics aren't wired:** `track()` is a stub (`TODO(devvit): POST /api/journey`).
 - **Results are trust-based:** `/api/init` sends the whole puzzle, including the plaintext and key, so a determined player can read the answer and post any time. That's fine for streaks, but it matters before adding a leaderboard.
+
+## Planned
+
+The [weekly pipeline](weekly-pipeline.md) would add fal.ai for images, run by a scheduled job outside Reddit. The videos would be made by hand in Google Flow. Nothing in the app uses either yet.
