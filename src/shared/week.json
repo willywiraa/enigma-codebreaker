@@ -5,52 +5,52 @@
    "habit": "Always addresses all stations.",
    "crib": "ALL STATIONS"
   },
-  "plaintext": "ALL STATIONS CONVOY SAILS FRIDAY",
+  "plaintext": "ALL STATIONS CONVOY SAILS FRIDAY WITH SIX TANKERS",
   "crib": "ALLSTATIONS",
   "cribPos": 0,
-  "cipher": "TBZAVLZJAZQUUKJBXVIJVILMAKQB",
+  "cipher": "PKKAHROSSPTPNONHHUKADBTUPHJXCCDXKTGEGKTPHP",
   "key": {
    "rotors": [
+    "V",
     "I",
-    "III",
-    "V"
+    "II"
    ],
    "rings": [
-    10,
-    12,
-    25
+    25,
+    24,
+    16
    ],
    "positions": [
-    3,
-    12,
-    5
+    23,
+    13,
+    25
    ],
    "plugs": [
-    "DF",
-    "LM",
-    "OP",
-    "IU",
-    "HY",
-    "KS",
-    "GT",
-    "NR",
-    "AE",
-    "JV"
+    "FW",
+    "DO",
+    "BS",
+    "KT",
+    "HJ",
+    "IV",
+    "UX",
+    "CQ",
+    "MY",
+    "LZ"
    ]
   },
   "given": [
-   "AE",
-   "GT",
-   "IU",
-   "JV",
-   "KS",
-   "LM"
+   "BS",
+   "CQ",
+   "DO",
+   "HJ",
+   "KT",
+   "UX"
   ],
   "missing": [
-   "DF",
-   "NR",
-   "OP",
-   "HY"
+   "IV",
+   "LZ",
+   "MY",
+   "FW"
   ],
   "stages": [
    "cryptogram"
@@ -62,111 +62,111 @@
    "habit": "Never misses the weather report.",
    "crib": "WEATHER REPORT"
   },
-  "plaintext": "WEATHER REPORT FOG HIDES CONVOY",
+  "plaintext": "WEATHER REPORT THICK FOG WILL HIDE THE CONVOY",
   "crib": "WEATHERREPORT",
   "cribPos": 0,
-  "cipher": "BWHJLGGIJONNOQWWWWORRWGBZVO",
+  "cipher": "QINXSNZAJUKEMSAKQGOUSURRIKTMNSENUUEXFN",
   "key": {
    "rotors": [
-    "II",
+    "V",
     "III",
     "I"
    ],
    "rings": [
-    12,
-    18,
-    10
+    10,
+    8,
+    16
    ],
    "positions": [
-    4,
+    15,
     11,
-    23
+    21
    ],
    "plugs": [
-    "ET",
-    "PV",
-    "IQ",
-    "JW",
-    "CD",
-    "FY",
-    "LR",
-    "HZ",
-    "AS",
-    "NO"
+    "GR",
+    "OX",
+    "VY",
+    "EJ",
+    "DP",
+    "UW",
+    "IZ",
+    "CL",
+    "BH",
+    "MT"
    ]
   },
   "given": [
-   "HZ",
-   "IQ",
-   "JW",
-   "LR",
-   "NO",
-   "PV"
+   "EJ",
+   "GR",
+   "IZ",
+   "MT",
+   "OX",
+   "UW"
   ],
   "missing": [
-   "FY",
-   "ET",
-   "CD",
-   "AS"
+   "BH",
+   "DP",
+   "VY",
+   "CL"
   ],
   "stages": [
    "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 19
+  "turnoverAt": 21
  },
  {
   "operator": {
    "callSign": "MERLIN",
-   "habit": "Only ever writes to the commander.",
-   "crib": "TO THE COMMANDER"
+   "habit": "Only ever writes to the fleet commander.",
+   "crib": "TO THE FLEET COMMANDER"
   },
-  "plaintext": "TO THE COMMANDER A SPY IS ABOARD",
-  "crib": "TOTHECOMMANDER",
+  "plaintext": "TO THE FLEET COMMANDER A SPY IS ABOARD THE SHIP",
+  "crib": "TOTHEFLEETCOMMANDER",
   "cribPos": 0,
-  "cipher": "UJCQGGGGAMEOMOGEKVADNXUYCO",
+  "cipher": "SCDWGLQTYATMYBLVFAGERELKRZEVDWULSFBALS",
   "key": {
    "rotors": [
+    "V",
     "IV",
-    "I",
-    "II"
+    "I"
    ],
    "rings": [
-    4,
-    21,
-    0
+    20,
+    16,
+    8
    ],
    "positions": [
-    19,
-    3,
-    5
+    14,
+    5,
+    7
    ],
    "plugs": [
-    "HU",
-    "GY",
-    "JN",
-    "TZ",
-    "BD",
-    "MP",
-    "AX",
-    "CL",
-    "IS",
-    "FR"
+    "KS",
+    "EL",
+    "OP",
+    "IX",
+    "MR",
+    "CJ",
+    "HN",
+    "GT",
+    "BW",
+    "AZ"
    ]
   },
   "given": [
-   "AX",
-   "BD",
-   "CL",
-   "GY",
-   "HU",
-   "JN",
-   "MP"
+   "AZ",
+   "BW",
+   "CJ",
+   "EL",
+   "GT",
+   "KS",
+   "MR"
   ],
   "missing": [
-   "TZ",
-   "FR",
-   "IS"
+   "OP",
+   "HN",
+   "IX"
   ],
   "stages": [
    "crib",
@@ -179,10 +179,10 @@
    "habit": "Always has nothing to report.",
    "crib": "NOTHING TO REPORT"
   },
-  "plaintext": "COOK IS MISSING NOTHING TO REPORT",
+  "plaintext": "COOK IS MISSING FROM THE GALLEY NOTHING TO REPORT",
   "crib": "NOTHINGTOREPORT",
-  "cribPos": 13,
-  "cipher": "NHLWXNJZKZXDFPEQOMZUFBLAZLTE",
+  "cribPos": 26,
+  "cipher": "MAEPEIAHADHJQHHTTWCSCCSKNIAZHERIFOTHQYNAO",
   "key": {
    "rotors": [
     "IV",
@@ -190,104 +190,105 @@
     "III"
    ],
    "rings": [
-    8,
-    23,
-    2
+    21,
+    7,
+    24
    ],
    "positions": [
-    11,
-    5,
-    7
+    19,
+    13,
+    24
    ],
    "plugs": [
-    "GS",
-    "FT",
-    "KX",
-    "BQ",
-    "IP",
-    "AC",
-    "JM",
-    "HN",
-    "DY",
-    "ER"
+    "BH",
+    "CQ",
+    "KM",
+    "LT",
+    "EV",
+    "NY",
+    "JX",
+    "DF",
+    "AG",
+    "IZ"
    ]
   },
   "given": [
-   "AC",
-   "BQ",
-   "DY",
-   "ER",
-   "FT",
-   "GS",
-   "HN",
-   "IP",
-   "JM",
-   "KX"
+   "AG",
+   "BH",
+   "CQ",
+   "DF",
+   "EV",
+   "IZ",
+   "JX",
+   "KM",
+   "LT",
+   "NY"
   ],
   "missing": [],
   "stages": [
    "menu",
    "turnover"
   ],
-  "turnoverAt": 14,
+  "turnoverAt": 23,
   "menuLoop": [
    0,
-   11,
+   13,
+   4,
    5
   ]
  },
  {
   "operator": {
    "callSign": "CURLEW",
-   "habit": "Files a position report every watch.",
-   "crib": "POSITION REPORT"
+   "habit": "Files the same noon position report every day.",
+   "crib": "NOON POSITION REPORT"
   },
-  "plaintext": "POSITION REPORT LIFEBOAT FOUND",
-  "crib": "POSITIONREPORT",
+  "plaintext": "NOON POSITION REPORT EMPTY LIFEBOAT SIGHTED",
+  "crib": "NOONPOSITIONREPORT",
   "cribPos": 0,
-  "cipher": "LAUOSPLESOIBOPSAHTSPOOSBJAH",
+  "cipher": "HWXGINGNFNHTNNWRDVZTXDOIYTHWAHDRAOZKWR",
   "key": {
    "rotors": [
+    "V",
     "I",
-    "III",
     "IV"
    ],
    "rings": [
-    17,
-    18,
-    13
+    7,
+    5,
+    4
    ],
    "positions": [
-    19,
-    8,
-    20
+    0,
+    13,
+    7
    ],
    "plugs": [
-    "HQ",
-    "TU",
-    "LY",
-    "FG",
-    "DR",
-    "NX",
-    "OS",
-    "IZ",
-    "AJ",
-    "EW"
+    "RZ",
+    "JO",
+    "FI",
+    "EP",
+    "AG",
+    "SU",
+    "NT",
+    "BL",
+    "DX",
+    "KY"
    ]
   },
   "given": [
-   "AJ",
-   "EW",
-   "HQ",
-   "IZ",
-   "LY",
-   "OS",
-   "TU"
+   "AG",
+   "DX",
+   "FI",
+   "JO",
+   "KY",
+   "NT",
+   "RZ"
   ],
   "missing": [
-   "DR",
-   "FG",
-   "NX"
+   "SU",
+   "BL",
+   "EP"
   ],
   "stages": [
    "crib",
@@ -296,63 +297,65 @@
   ],
   "menuLoop": [
    0,
-   6,
-   3,
-   5
+   10,
+   1,
+   14,
+   4,
+   7
   ]
  },
  {
   "operator": {
    "callSign": "MERLIN",
-   "habit": "Only ever writes to the commander.",
-   "crib": "TO THE COMMANDER"
+   "habit": "Only ever writes to the fleet commander.",
+   "crib": "TO THE FLEET COMMANDER"
   },
-  "plaintext": "TO THE COMMANDER COOK WAS THE SPY",
-  "crib": "TOTHECOMMANDER",
+  "plaintext": "TO THE FLEET COMMANDER THE COOK WAS THEIR SPY",
+  "crib": "TOTHEFLEETCOMMANDER",
   "cribPos": 0,
-  "cipher": "MCGTGMTTOUZOHTXZCYOQEGITRMM",
+  "cipher": "MRQZBQBOOEOQLFUOZFEFEOENQUUCZQOROJMIP",
   "key": {
    "rotors": [
     "I",
-    "III",
+    "IV",
     "V"
    ],
    "rings": [
-    19,
+    7,
     15,
-    3
+    16
    ],
    "positions": [
-    24,
-    16,
-    7
+    4,
+    19,
+    10
    ],
    "plugs": [
-    "DW",
-    "MP",
-    "EX",
-    "AK",
-    "FS",
-    "HZ",
+    "ST",
+    "LN",
+    "GI",
     "CO",
-    "NQ",
-    "TU",
-    "RV"
+    "DP",
+    "EY",
+    "FZ",
+    "AH",
+    "MR",
+    "KW"
    ]
   },
   "given": [
    "CO",
-   "EX",
-   "HZ",
-   "MP",
-   "NQ",
-   "RV",
-   "TU"
+   "DP",
+   "EY",
+   "FZ",
+   "GI",
+   "LN",
+   "MR"
   ],
   "missing": [
-   "AK",
-   "DW",
-   "FS"
+   "ST",
+   "AH",
+   "KW"
   ],
   "stages": [
    "crib",
@@ -360,12 +363,13 @@
    "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 18,
+  "turnoverAt": 15,
   "menuLoop": [
    0,
-   5,
-   1,
-   6
+   12,
+   6,
+   4,
+   9
   ]
  },
  {
@@ -374,52 +378,52 @@
    "habit": "Always addresses all stations.",
    "crib": "ALL STATIONS"
   },
-  "plaintext": "ALL STATIONS CONVOY TURNS BACK",
+  "plaintext": "ALL STATIONS CONVOY TURNS BACK TO PORT AT ONCE",
   "crib": "ALLSTATIONS",
   "cribPos": 0,
-  "cipher": "QGBXQFOSPBAZVMPIFJIPMBXZGM",
+  "cipher": "DVGGXQQBYDIBDADIIJVGIXDMBXJGIYNMTZCVAF",
   "key": {
    "rotors": [
     "IV",
-    "III",
-    "V"
+    "V",
+    "I"
    ],
    "rings": [
-    10,
-    21,
-    3
+    3,
+    22,
+    12
    ],
    "positions": [
-    8,
-    2,
-    8
+    11,
+    12,
+    5
    ],
    "plugs": [
-    "CD",
-    "GS",
-    "AZ",
-    "UY",
-    "EN",
-    "QV",
-    "MT",
-    "HL",
-    "OW",
-    "KR"
+    "NZ",
+    "JX",
+    "OU",
+    "LW",
+    "BT",
+    "HS",
+    "PR",
+    "EK",
+    "AG",
+    "FI"
    ]
   },
   "given": [
-   "AZ",
-   "GS",
-   "MT",
-   "OW",
-   "QV"
+   "AG",
+   "BT",
+   "FI",
+   "JX",
+   "NZ"
   ],
   "missing": [
-   "EN",
-   "HL",
-   "UY",
-   "CD",
-   "KR"
+   "OU",
+   "LW",
+   "HS",
+   "PR",
+   "EK"
   ],
   "stages": [
    "cryptogram"

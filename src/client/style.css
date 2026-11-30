@@ -538,6 +538,13 @@ body {
   mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
+@media (max-width: 480px) {
+  /* a long crib fills a phone's width: fade only the very edges */
+  .rule {
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+}
 .rule:active {
   cursor: grabbing;
 }
@@ -1221,6 +1228,16 @@ body {
   border-radius: 3px;
   background: transparent;
   cursor: pointer;
+}
+@media (max-width: 480px) {
+  /* ~20 spots on a phone: two even rows instead of a straggler */
+  .spots {
+    gap: 3px;
+  }
+  .pip {
+    width: 13px;
+    height: 13px;
+  }
 }
 .pip.here {
   border-color: var(--ink);

@@ -82,7 +82,9 @@ export class CribRule {
 
   private layout() {
     const w = this.rule.clientWidth || 320;
-    this.cell = Math.max(18, Math.min(34, Math.floor(w / (this.crib.length + 4))));
+    // the whole crib always fits, with a little tape showing either side (less on a phone)
+    const margin = w < 480 ? 2 : 4;
+    this.cell = Math.max(14, Math.min(34, Math.floor(w / (this.crib.length + margin))));
     const fs = Math.round(this.cell * 0.8);
     for (const c of [...this.tapeCells, ...this.cribCells]) {
       c.style.width = `${this.cell}px`;
