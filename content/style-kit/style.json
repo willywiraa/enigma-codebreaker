@@ -1,0 +1,55 @@
+{
+  "note": "Made once, never changed. Every still starts from this. See content/style-kit/README.md.",
+  "image": {
+    "model": "fal-ai/flux-lora",
+    "settings": {
+      "image_size": {
+        "width": 720,
+        "height": 1280
+      },
+      "num_inference_steps": 28,
+      "guidance_scale": 3.5,
+      "num_images": 1,
+      "output_format": "png",
+      "enable_safety_checker": true
+    },
+    "lora": {
+      "path": "",
+      "scale": 1
+    },
+    "prefix": "1940s British wartime poster, flat limited palette of ink black, paper cream, brass gold, signal red and sea grey-green, bold simple shapes, visible paper grain, no text, no letters, no flags with symbols, faces small or in silhouette:",
+    "negative": "photorealistic, 3d render, glossy, text, letters, words, numbers, logos, swastika, close-up faces, extra limbs",
+    "negativeField": ""
+  },
+  "video": {
+    "tool": "Google Flow, by hand",
+    "model": "Veo 3.1 Lite",
+    "seconds": 8,
+    "cameraMoves": [
+      "slow push-in",
+      "slow pan left",
+      "static camera",
+      "slow pan right"
+    ]
+  },
+  "palette": [
+    "#1f1a15",
+    "#ece2c9",
+    "#c9a063",
+    "#7d5a28",
+    "#a8261c",
+    "#0c1110",
+    "#4f6b62"
+  ],
+  "frame": {
+    "width": 720,
+    "height": 1280
+  },
+  "finish": {
+    "lut": "content/style-kit/finish.cube",
+    "grain": 10,
+    "vignette": 0.35,
+    "audio": false,
+    "crf": 26
+  }
+}

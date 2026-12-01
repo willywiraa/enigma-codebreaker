@@ -41,6 +41,9 @@ export class Operator {
   private wheelAt = 0;
   /** First time the player works the machine in this inspection. */
   onFirstUse: (() => void) | null = null;
+  /** After every key press and thumbwheel notch: the windows now, and the keys typed since the windows were last turned. */
+  onWork: ((windows: [number, number, number], typed: string) => void) | null = null;
+  private sinceTurn = '';
 
   constructor(
     private machine: EnigmaMachine,
@@ -76,11 +79,19 @@ export class Operator {
     return this.wheels !== null;
   }
 
+  /** The letters showing in the rotor windows. */
+  get setting(): [number, number, number] {
+    return [...this.positions];
+  }
+
   /** Lets the player work the machine with these wheels in it. */
-  enable(wheels: Wheels, caption: string) {
+  enable(wheels: Wheels, caption: string, opts: { windows?: boolean } = {}) {
     this.release(this.held);
     this.wheels = wheels;
     this.positions = this.machine.rotorPositions();
+    this.sinceTurn = '';
+    // part 2: the rotor windows stay in view before the first key
+    this.el.classList.toggle('always', !!opts.windows);
     this.caption.innerHTML = caption;
     this.log = [];
     this.typed = 0;
@@ -181,6 +192,8 @@ export class Operator {
     this.held = held;
     this.record(s);
     if (this.typed++ === 0) this.onFirstUse?.();
+    this.sinceTurn += L;
+    this.onWork?.(this.setting, this.sinceTurn);
     return held;
   }
 
@@ -201,6 +214,8 @@ export class Operator {
     sfx.step();
     this.stage.holdStill();
     this.showWindows(i);
+    this.sinceTurn = '';
+    this.onWork?.(this.setting, this.sinceTurn);
   }
 
   // ---------------------------------------------------------------- slip

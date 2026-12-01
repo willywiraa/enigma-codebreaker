@@ -9,3 +9,9 @@ dist/
 Thumbs.db
 .claude/settings.local.json
 .devvit/
+
+# weekly pipeline working files (raw downloads; the finished clips live in public/clips/)
+content/weeks/*/stills/
+content/weeks/*/clips/
+content/library/raw/*
+!content/library/raw/.gitkeep

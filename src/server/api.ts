@@ -13,6 +13,7 @@ import type {
   ResultResponse,
 } from '../shared/api';
 import { encipher, formatCodedComment, parseCodedComment, toWords } from '../shared/coded';
+import { ENDINGS, ENDING_OF, type Ending, type Route } from '../shared/endings';
 import { applyResult, emptyProgress, resultSummary, type DayResult, type Progress } from '../shared/progress';
 import { dayIndex, epochFor, puzzleForDay, type Mode, type Puzzle } from '../shared/puzzle';
 import puzzlesJson from '../shared/puzzles.json';
@@ -22,6 +23,7 @@ import weekJson from '../shared/week.json';
 export const DEFAULT_MODE: Mode = 'week';
 /** Coded comments a player may post per intercept. */
 const CODED_PER_DAY = 5;
+const ROUTES = Object.keys(ENDING_OF) as Route[];
 
 /** The slice of Redis the API uses. */
 export interface KV {
@@ -67,7 +69,7 @@ export function whichDay(env: ApiEnv) {
 }
 
 const progressKey = (mode: Mode, userId: string) => `progress:${mode}:${userId}`;
-const statKey = (mode: Mode, day: number, what: 'breaks' | 'lost') => `stats:${mode}:${day}:${what}`;
+const statKey = (mode: Mode, day: number, what: 'breaks' | 'lost' | `ending:${Ending}`) => `stats:${mode}:${day}:${what}`;
 
 export async function loadProgress(kv: KV, mode: Mode, userId: string): Promise<Progress> {
   const raw = await kv.get(progressKey(mode, userId));
@@ -81,7 +83,13 @@ export async function loadProgress(kv: KV, mode: Mode, userId: string): Promise<
 
 export async function dayStats(kv: KV, mode: Mode, day: number): Promise<DayStats> {
   const [breaks, lost] = await Promise.all([kv.get(statKey(mode, day, 'breaks')), kv.get(statKey(mode, day, 'lost'))]);
-  return { breaks: Number(breaks ?? 0), lost: Number(lost ?? 0) };
+  const stats: DayStats = { breaks: Number(breaks ?? 0), lost: Number(lost ?? 0) };
+  // days with a part 2 also count each ending (the game shows the split only after the player's own)
+  if (puzzleFor(mode, day).part2) {
+    const counts = await Promise.all(ENDINGS.map((e) => kv.get(statKey(mode, day, `ending:${e}`))));
+    stats.endings = Object.fromEntries(ENDINGS.map((e, i) => [e, Number(counts[i] ?? 0)])) as Record<Ending, number>;
+  }
+  return stats;
 }
 
 /** Saves a result once per player per day, and counts it in the day's stats. */
@@ -91,6 +99,7 @@ export async function saveResult(kv: KV, mode: Mode, userId: string, r: DayResul
   if (counted) {
     await kv.set(progressKey(mode, userId), JSON.stringify(progress));
     await kv.incrBy(statKey(mode, r.day, r.lost ? 'lost' : 'breaks'), 1);
+    if (r.ending) await kv.incrBy(statKey(mode, r.day, `ending:${r.ending}`), 1);
   }
   return progress;
 }
@@ -109,7 +118,7 @@ export function chatterFrom(comments: RawComment[], day: number): ChatterItem[] 
 }
 
 /** Accepts only a well-formed result for the day being played. */
-function readResult(body: unknown, day: number): DayResult | null {
+function readResult(body: unknown, day: number, puzzle: Puzzle): DayResult | null {
   const r = (body as ResultRequest | null)?.result;
   if (!r || typeof r !== 'object' || r.day !== day) return null;
   if (typeof r.seconds !== 'number' || typeof r.misdrops !== 'number' || typeof r.wasted !== 'number') return null;
@@ -126,6 +135,10 @@ function readResult(body: unknown, day: number): DayResult | null {
     ...(r.stars !== undefined ? { stars: Math.max(0, Math.min(3, Math.round(Number(r.stars) || 0))) } : {}),
     ...(r.helps !== undefined ? { helps: Math.max(0, Math.round(Number(r.helps) || 0)) } : {}),
     ...(r.expert !== undefined ? { expert: !!r.expert } : {}),
+    // an ending only counts with a route that leads to it, on a day that has a part 2
+    ...(puzzle.part2 && ROUTES.includes(r.route as Route) && ENDING_OF[r.route as Route] === r.ending && (r.route === 'lost') === !!r.lost
+      ? { ending: r.ending, route: r.route }
+      : {}),
   };
 }
 
@@ -158,7 +171,7 @@ export function makeApi(env: ApiEnv) {
     const { mode, day } = whichDay(env);
     const user = await env.user();
     if (!user) return c.json(fail('Log in to Reddit to save your progress.'), 401);
-    const r = readResult(await c.req.json().catch(() => null), day);
+    const r = readResult(await c.req.json().catch(() => null), day, puzzleFor(mode, day));
     if (!r) return c.json(fail('That result is not for this intercept.'), 400);
     const progress = await saveResult(env.kv, mode, user.id, r);
     return c.json<ResultResponse>({ type: 'result', progress, stats: await dayStats(env.kv, mode, day) });

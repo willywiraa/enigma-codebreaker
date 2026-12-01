@@ -6,10 +6,10 @@ A daily Enigma codebreaking game, built to run on Reddit (Devvit Web).
 
 ## Docs
 
-- [Gameplay](docs/gameplay.md): how a day plays, modes, scoring, and the planned three endings
+- [Gameplay](docs/gameplay.md): how a day plays, modes, scoring, part 2 and the three endings
 - [Tech stack](docs/tech-stacks.md): architecture, code layout, API, storage, builds
 - [Puzzle content](docs/content.md): how intercepts are generated, fairness rules, adding more
-- [Weekly pipeline](docs/weekly-pipeline.md): planned weekly generation of puzzles and ending videos (not built)
+- [Weekly pipeline](docs/weekly-pipeline.md): how a dev makes each new week: writing, puzzles, stills, clips, publishing
 
 ## Play locally
 
@@ -32,9 +32,23 @@ npm run dev:api             # in a second terminal: fake player u/local_tester, 
 npm run typecheck           # client + server
 npm run test:server         # API routes against an in-memory Redis and comment thread
 npm run test:enigma         # the Enigma machine against known messages
+npm run test:endings        # every day's part 2: each route prints its word, near misses print gibberish
 ```
 
-Content: `npm run week` regenerates `src/shared/week.json`; `npm run puzzles` regenerates the classic set. To add intercepts, append to `MESSAGES` in `scripts/generate-puzzles.ts` and run `npm run puzzles:new`: it generates only the new ones and leaves the rest unchanged.
+Content: `npm run week` rebuilds `src/shared/week.json` from `content/weeks/` (`npm run week:new` builds only days it doesn't have); `npm run puzzles` regenerates the classic set. To add intercepts, append to `MESSAGES` in `scripts/generate-puzzles.ts` and run `npm run puzzles:new`: it generates only the new ones and leaves the rest unchanged.
+
+## Each new week
+
+A dev runs this every 7 days on their own PC. None of it runs inside the Reddit app. Keys go in a local `.env` (gitignored): `ANTHROPIC_API_KEY` for the writing, `FAL_KEY` for the stills.
+
+```
+npm run week:prep                  # write the next week, check it, build its puzzles, make the stills and the shot sheet
+                                   # then make the 7 clips in Google Flow from the shot sheet
+npm run week:publish -- --week N   # finish the clips, pick the library clips, update week.json
+npm run upload                     # a new version takes the week live
+```
+
+Details, and the style kit to build once first: [docs/weekly-pipeline.md](docs/weekly-pipeline.md).
 
 ## On Reddit
 
@@ -57,5 +71,7 @@ Notes:
 - `src/client`: the webview. `splash.html` is the card in the feed; `index.html` is the full 3D game.
 - `src/server`: the Devvit server. `api.ts` holds the game API (`/api/*`), `internal.ts` the scheduler, install trigger and menu items, `devvit-env.ts` the Redis and Reddit wiring.
 - `src/shared`: Enigma, puzzles, progress rules and the coded-comment format, used by both sides.
-- `scripts`: puzzle generators, tests, and `dev-api.ts` (the local stand-in server).
+- `scripts`: puzzle generators, the weekly pipeline (`week-*.ts`), tests, and `dev-api.ts` (the local stand-in server).
+- `content`: the weekly content files, the story guide, the style kit and the clip library.
+- `public/clips`: the finished ending clips. They ship inside the app.
 - `devvit.json` configures the Reddit app; `vite.devvit.config.ts` builds it (`npm run build:devvit`).

@@ -35,8 +35,8 @@ Tapping the machine starts the day's intercept.
 | | Week mode | Classic |
 |---|---|---|
 | Where | **Reddit default** (`DEFAULT_MODE` in `src/server/api.ts`) | Local default; `?mode=week` switches |
-| A day is | 2–4 chained puzzles | crib → Bombe run → cables |
-| Content | 7-day story (`week.json`), repeats weekly | 82 intercepts (`puzzles.json`) |
+| A day is | 2–4 chained puzzles, then part 2 and one of three endings | crib → Bombe run → cables |
+| Content | A new 7-day story each week (`week.json`, from `content/weeks/`) | 82 intercepts (`puzzles.json`) |
 
 ### A week-mode day
 
@@ -98,40 +98,43 @@ The first time through, a ghost fingertip coaches each new action with one line 
 
 ## The week story
 
-| Day | Operator | Message | Stages |
-|---|---|---|---|
-| 1 | OSPREY | Attention all stations: convoy sails Friday | crib, cables |
-| 2 | KESTREL | Biscay weather report: fog will hide the convoy | crib, turnover, cables |
-| 3 | MERLIN | To the fleet commander: a spy is aboard the ship | crib, cables |
-| 4 | HERON | The cook has vanished, nothing else to report | crib, menu, turnover |
-| 5 | CURLEW | Noon position report: empty lifeboat sighted | crib, menu, cables |
-| 6 | MERLIN | To the fleet commander: the cook was their spy | crib, menu, turnover, cables |
-| 7 | OSPREY | Attention all stations: the convoy turns back | crib, cables |
+Week 1 (`content/weeks/week-01.json`); from week 2 on, each week is written fresh by the [weekly pipeline](weekly-pipeline.md).
+
+| Day | Operator | Message | Stages | Part 2: England · German · Unhinged |
+|---|---|---|---|---|
+| 1 | OSPREY | Attention all stations: convoy sails Friday | crib, cables | MALIN · CLYDE · GEESE |
+| 2 | KESTREL | Biscay weather report: fog will hide the convoy | crib, turnover, cables | LUNDY · WIGHT · WHALE |
+| 3 | MERLIN | To the fleet commander: a spy is aboard the ship | crib, cables | ARGUS · EAGLE · LLAMA |
+| 4 | HERON | The cook has vanished, nothing else to report | crib, menu, turnover | FOWEY · POOLE · PIANO |
+| 5 | CURLEW | Noon position report: empty lifeboat sighted | crib, menu, cables | START · BERRY · SOCKS |
+| 6 | MERLIN | To the fleet commander: the cook was their spy | crib, menu, turnover, cables | FAROE · ARRAN · TUBAS |
+| 7 | OSPREY | Attention all stations: the convoy turns back | crib, cables | LEITH · BLYTH · GOATS |
 
 ---
 
-## Planned: two-part intercept and three endings (not built)
+## Part 2 and the three endings
 
-**Goal:** what the player decrypts decides how the day ends. Every day has three endings:
+What the player decrypts decides how the day ends (week mode; classic days have no part 2). Every day has three endings:
 
 - **England** wins. This is the true ending, and the hard one to reach.
 - **Germany** wins.
 - **Unhinged:** something absurd happens, and nobody wins.
 
-The machine can only hide a different **word** in the same cipher, not a whole sentence (see [content.md](content.md#planned-hidden-endings)). So the ending comes from a short **part 2** of the message, and a video shows what happened.
+The machine can only hide a different **word** in the same cipher, not a whole sentence (see [content.md](content.md#hidden-endings)). So the ending comes from a short **part 2** of the message, and a video shows what happened.
 
 ### Flow
 
-1. **Part 1** is today's puzzle, unchanged. Its decrypt ends on a cliffhanger:
-   > ATTENTION ALL STATIONS · CONVOY SAILS FRIDAY · TARGET FOLLOWS
-2. **Part 2** arrives as a second tape strip, following the real German procedure from 1940: a start setting sent in the clear, the real rotor key encrypted, then five cipher letters.
+1. **Part 1** is today's puzzle, unchanged. Once the machine has read it out, part 2 follows.
+2. **Part 2** arrives on a second slip, following the real German procedure from 1940: a start setting sent in the clear, the real rotor key encrypted, then five cipher letters.
    > PART 2 · **GKW XQR** · XMAAQ
-3. The player works the machine by hand, with the controls from the home screen:
+3. The player works the machine by hand, with the controls from the home screen (the rotor windows stay in view on the slip above it):
    1. Turn the rotors to **G K W**.
    2. Type **X Q R**. The lamps light **P D P**, and the slip logs them.
    3. Turn the rotors to **P D P**.
-   4. Press **Print part 2**. One try. The machine types the cipher and the tape prints the word.
+   4. Press **Print part 2**. One try. The machine types the cipher and the tape prints the word, from wherever the rotors are, with the cables that are in.
 4. The ending plays: the printed word, a short video, then one line about what happened.
+
+Code: `src/client/ui/part2.ts` (the slip), `Game.part2()` in `game.ts`, `src/client/ui/ending.ts` (clip and card), and the rules in `src/shared/endings.ts`.
 
 ### The three endings (example: Dover)
 
@@ -154,9 +157,12 @@ The words are examples. Each day has its own.
 - **The decoy looks right.** LEEDS is a real town, so reading the word can't tell the player it's wrong. Only the procedure proves it. A confident wrong reading is worse than none.
 - **German is the default.** Every slip but one hands Germany the day.
 - **One print, no preview.** The tape stays blank until you print, so the player can't turn the rotors until a sensible word appears.
-- **The procedure is taught once.** The coach walks through it on the first part 2, then never again.
-- **Expert hides the labels.** Relaxed shows "start GKW · key XQR"; Expert shows only "GKW XQR".
-- **Only the exact path works.** Any rotor one notch off prints gibberish.
+- **The procedure is taught once.** The coach walks through it on the first part 2, one step at a time as the player does each, then never again.
+- **Expert hides the labels.** Relaxed labels the groups (Start, Key, Message) and lists the four steps; Expert shows only "GKW XQR XMAAQ".
+- **Only the exact path works.** Any rotor one notch off prints gibberish (the generator checks every near miss).
+- **No help in part 2.** The Help button is part 1 only, and part 2 doesn't add to the time.
+
+Typing the cipher letters on the keys yourself works the way it did in 1940, so a player can read words off the lamps before printing. That doesn't give the answer away: both the true word and the decoy are real places, and only the procedure tells them apart.
 
 ### How the ending plays
 
@@ -166,16 +172,20 @@ The words are examples. Each day has its own.
 
 The videos contain no text. The game draws every word, so nothing comes out garbled. The England and German videos come from a library made once, so the art stays the same from day to day. Only the unhinged video is new each day. See [weekly-pipeline.md](weekly-pipeline.md#clip-library).
 
+Until an ending has a clip, the card plays on its own. A clip plays with sound if the game's sound is on (and the browser allows it), else muted; a tap skips it.
+
 ### Scoring
 
 - **Stars and mistakes** measure how cleanly part 1 was broken.
 - **The ending** measures whether the job was finished.
 - They're separate: three stars and the geese ending is possible, and part of the joke.
 
-### Result screen additions
+### On the result screen
 
-- How today's players split across the endings, shown only after the player's own ending, e.g. "England 14% · German 52% · Unhinged 34%". This needs one counter per ending next to the existing `stats:{mode}:{day}` counters.
+- The ending and its line, under the stamp.
+- On Reddit, how today's players split across the endings, shown only after the player's own ending, e.g. "England 14% · German 52% · Unhinged 34%" (counters `stats:{mode}:{day}:ending:{england|german|unhinged}`; the server counts an ending only with a route that leads to it).
 - The shared result names the ending (✅ England, 🔥 German, 🤪 Unhinged), never the word. Flag emoji show as plain letters on Windows, so they're left out.
+- Replays play part 2 again for fun; only the first ending counts.
 
 ### Ideas not decided
 

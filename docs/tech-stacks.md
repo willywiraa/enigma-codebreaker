@@ -39,7 +39,8 @@ Reddit post ──► splash.html  (inline feed card)
 | File | What it is |
 |---|---|
 | `enigma.ts` | Enigma I: rotors I–V, reflector B, ring settings, double-step, plugboard. `noRightTurnover` models a machine that misses the middle rotor's kick (turnover puzzle). Also the crib rule (`cleanCribPositions`). |
-| `puzzle.ts` | `Puzzle` and `Operator` types, stage kinds, epochs, day index (`day % puzzles.length`). |
+| `puzzle.ts` | `Puzzle`, `Part2` and `Operator` types, stage kinds, epochs, day lookup (`puzzles[day]`, looping past the end). |
+| `endings.ts` | Part 2's rules: which route a printed word took, its ending and line, the message key from the indicator, the ending split. |
 | `progress.ts` | Streak, ranks, applying a day's result (first result counts), and the spoiler-free result summary. |
 | `coded.ts` | Coded comments: enciphered on the day's key, word breaks kept, max 120 letters. |
 | `api.ts` | Request and response types between the webview and the server. |
@@ -60,7 +61,9 @@ Reddit post ──► splash.html  (inline feed card)
 | `ui/rotorpick.ts` | The turnover answer sheet (notch rule plus buttons I–V). |
 | `ui/operator.ts` | Hands-on use of the machine: keys, thumbwheels, lamps, the slip. |
 | `ui/coach.ts` | First-run coaching (a ghost fingertip with a caption). |
-| `storage.ts` / `settings.ts` | Saved progress (local or a server copy) and device settings (Expert, coaching seen). |
+| `ui/part2.ts` | Part 2's slip: the indicator groups, the five letters, the printed word and the Print button. |
+| `ui/ending.ts` | The ending: the clip (from `clips/`, if made) and then the card. |
+| `storage.ts` / `settings.ts` | Saved progress (local or a server copy) and device settings (Expert, coaching seen, part 2 coaching seen). |
 | `net.ts` | Calls to `/api`. |
 | `audio.ts` | Synthesised sound effects. |
 | `track.ts` | Analytics event names. **Stub:** events are only logged in dev and not sent anywhere yet. |
@@ -81,7 +84,7 @@ Reddit post ──► splash.html  (inline feed card)
 | Route | Does |
 |---|---|
 | `GET /api/init` | Mode, day, puzzle, player name, progress, day stats, coded thread |
-| `POST /api/result` | Saves the day's result (first one counts) and updates the day's stats |
+| `POST /api/result` | Saves the day's result (first one counts) and updates the day's stats, including its ending |
 | `POST /api/coded` | Posts a coded comment (players who broke the day only, 5 a day) |
 | `POST /api/share` | Posts the spoiler-free result summary (once per day) |
 | `POST /internal/scheduler/daily-intercept` | Cron `0 0 * * *`: posts today's intercept |
@@ -95,6 +98,7 @@ Reddit post ──► splash.html  (inline feed card)
 |---|---|
 | `progress:{mode}:{userId}` | A player's `Progress` (JSON) |
 | `stats:{mode}:{day}:breaks` / `:lost` | Day counters |
+| `stats:{mode}:{day}:ending:{england|german|unhinged}` | How many players reached each ending (days with a part 2) |
 | `post:{mode}:{day}` (+ `:lock`) | That day's post id |
 | `coded:{mode}:{day}:{userId}` | Coded comments sent today |
 | `shared:{mode}:{day}:{userId}` | Whether the result was posted |
@@ -105,6 +109,8 @@ Reddit post ──► splash.html  (inline feed card)
 |---|---|---|
 | Local browser | `vite.config.ts` (relative base, `/api` proxied to port 5174) | dev server on 5173 / `dist/client` |
 | Reddit app | `vite.devvit.config.ts` (`@devvit/start/vite` plugin) | `dist/client` (webview) + `dist/server/index.cjs` |
+
+Everything in `public/` (the ending clips in `public/clips/`) is copied into `dist/client` by both builds and ships inside the webview.
 
 `devvit.json` declares the two webview entry points (`splash.html` inline in the feed, `index.html` for the game), the server bundle, permissions (Redis; Reddit API with scope `user` to comment as the player), the moderator menu items, the install trigger and the daily cron. The dev subreddit is `enigma_codebreake_dev`.
 
@@ -120,13 +126,15 @@ Reddit post ──► splash.html  (inline feed card)
 |---|---|
 | `npm run typecheck` | Client and server types (two tsconfigs) |
 | `npm run test:enigma` | The machine against textbook vectors |
-| `npm run test:server` | API routes against in-memory Redis and a fake thread |
+| `npm run test:endings` | Every week day's part 2 against the real machine: each route prints its word, near misses print gibberish |
+| `npm run test:server` | API routes against in-memory Redis and a fake thread, including the ending counters |
+| `npm run week:check` | The weekly content files: lengths, cribs, stages, words, lines |
 
 ## Known gaps
 
 - **Analytics aren't wired:** `track()` is a stub (`TODO(devvit): POST /api/journey`).
-- **Results are trust-based:** `/api/init` sends the whole puzzle, including the plaintext and key, so a determined player can read the answer and post any time. That's fine for streaks, but it matters before adding a leaderboard.
+- **Results are trust-based:** `/api/init` sends the whole puzzle, including the plaintext and key, (and part 2's three words), so a determined player can read the answer and post any time. That's fine for streaks, but it matters before adding a leaderboard.
 
-## Planned
+## Weekly pipeline
 
-The [weekly pipeline](weekly-pipeline.md) would add fal.ai for images, run by a scheduled job outside Reddit. The videos would be made by hand in Google Flow. Nothing in the app uses either yet.
+The [weekly pipeline](weekly-pipeline.md) runs on a dev's PC every 7 days, never inside the Reddit app: `week-write.ts` (Claude API, `@anthropic-ai/sdk`), `week-check.ts`, `generate-week.ts` with `endings.ts`, `week-stills.ts` (fal.ai), `week-sheet.ts`, `week-publish.ts` (ffmpeg), and `week-prep.ts` for steps 1–5. Shared helpers: `week-content.ts` (the week files) and `library.ts` (the clip library, the style kit and the finish). The keys live in the dev's local `.env`; the app only ships the finished `week.json` and clips.

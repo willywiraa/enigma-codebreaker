@@ -8,54 +8,71 @@
   "plaintext": "ATTENTION ALL STATIONS CONVOY SAILS FRIDAY",
   "crib": "ATTENTIONALLSTATIONS",
   "cribPos": 0,
-  "cipher": "SVXNENUEZGJTTGKXLATZNPTJGAJZTXZVNTUMA",
+  "cipher": "TMJUDFNLTTJNVMTNTSCHJNQPDTQGZTFPVECFM",
   "key": {
    "rotors": [
-    "III",
-    "I",
-    "IV"
+    "IV",
+    "V",
+    "I"
    ],
    "rings": [
-    2,
-    22,
-    22
+    11,
+    14,
+    23
    ],
    "positions": [
-    2,
-    4,
-    3
+    12,
+    12,
+    11
    ],
    "plugs": [
-    "KT",
-    "CF",
-    "NU",
-    "DV",
-    "AZ",
-    "OW",
-    "PS",
-    "LR",
-    "EY",
-    "BI"
+    "BY",
+    "FN",
+    "AW",
+    "CU",
+    "LQ",
+    "RT",
+    "OX",
+    "IV",
+    "GK",
+    "JM"
    ]
   },
   "given": [
-   "AZ",
-   "DV",
-   "EY",
-   "KT",
-   "LR",
-   "NU",
-   "PS"
+   "CU",
+   "FN",
+   "GK",
+   "IV",
+   "JM",
+   "LQ",
+   "RT"
   ],
   "missing": [
-   "CF",
-   "BI",
-   "OW"
+   "OX",
+   "AW",
+   "BY"
   ],
   "stages": [
    "crib",
    "cryptogram"
-  ]
+  ],
+  "part2": {
+   "clear": "OGD",
+   "indicator": "HAA",
+   "cipher": "NSNAS",
+   "words": {
+    "england": "MALIN",
+    "german": "CLYDE",
+    "unhinged": "GEESE"
+   },
+   "lines": {
+    "england": "Destroyers were waiting off Malin Head. The wolf pack never got close.",
+    "decoy": "Every escort guarded the Clyde. The wolf pack struck off Malin Head.",
+    "unhinged": "Both navies spent Friday chasing one enormous flock of geese across the Irish Sea. The geese won.",
+    "gibberish": "HQ couldn't read it. Nobody warned the convoy.",
+    "lost": "The intercept went unread. The wolf pack struck off Malin Head."
+   }
+  }
  },
  {
   "operator": {
@@ -66,56 +83,73 @@
   "plaintext": "BISCAY WEATHER REPORT FOG WILL HIDE THE CONVOY",
   "crib": "BISCAYWEATHERREPORT",
   "cribPos": 0,
-  "cipher": "MHRQIFAHUZZWCHHEUAFRMAHNUHWRRANRYNZUFUF",
+  "cipher": "NZXIQMJPCGSSMIMTRWHTICSQRSCRMCRPWHCJXPX",
   "key": {
    "rotors": [
+    "IV",
     "V",
-    "III",
     "I"
    ],
    "rings": [
-    21,
-    6,
-    14
+    11,
+    20,
+    13
    ],
    "positions": [
-    0,
-    4,
+    14,
+    8,
     3
    ],
    "plugs": [
-    "AZ",
-    "PS",
-    "HY",
-    "CM",
-    "GL",
-    "TV",
-    "KR",
-    "EU",
-    "DO",
-    "IX"
+    "UY",
+    "JW",
+    "KX",
+    "IQ",
+    "EV",
+    "BM",
+    "PT",
+    "RZ",
+    "FL",
+    "CD"
    ]
   },
   "given": [
-   "AZ",
-   "CM",
-   "EU",
-   "HY",
-   "IX",
-   "KR",
-   "TV"
+   "CD",
+   "IQ",
+   "JW",
+   "PT",
+   "BM",
+   "KX",
+   "RZ"
   ],
   "missing": [
-   "PS",
-   "DO",
-   "GL"
+   "UY",
+   "EV",
+   "FL"
   ],
   "stages": [
    "crib",
    "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 13
+  "turnoverAt": 13,
+  "part2": {
+   "clear": "WYA",
+   "indicator": "DXC",
+   "cipher": "DXKRF",
+   "words": {
+    "england": "LUNDY",
+    "german": "WIGHT",
+    "unhinged": "WHALE"
+   },
+   "lines": {
+    "england": "Fighters were circling Lundy when the fog lifted. The bombers turned for home.",
+    "decoy": "The fighters waited over the Wight. The fog lifted off Lundy, and the bombers found the convoy.",
+    "unhinged": "A whale surfaced in the fog. Both sides attacked it all afternoon. It swam off, unbothered.",
+    "gibberish": "HQ couldn't read it. The fog lifted on a convoy with no cover.",
+    "lost": "The intercept went unread. The bombers found the convoy off Lundy."
+   }
+  }
  },
  {
   "operator": {
@@ -126,54 +160,71 @@
   "plaintext": "TO THE FLEET COMMANDER A SPY IS ABOARD THE SHIP",
   "crib": "TOTHEFLEETCOMMANDER",
   "cribPos": 0,
-  "cipher": "SCDWGLQTYATMYBLVFAGERELKRZEVDWULSFBALS",
+  "cipher": "ATQWGOZVAJDTDTZZERUDENEXEDDWUQVHJABGQA",
   "key": {
    "rotors": [
+    "I",
     "V",
-    "IV",
-    "I"
+    "IV"
    ],
    "rings": [
-    20,
-    16,
-    8
+    25,
+    6,
+    12
    ],
    "positions": [
-    14,
-    5,
-    7
+    2,
+    12,
+    21
    ],
    "plugs": [
-    "KS",
-    "EL",
-    "OP",
-    "IX",
-    "MR",
-    "CJ",
-    "HN",
-    "GT",
-    "BW",
-    "AZ"
+    "CM",
+    "GN",
+    "FL",
+    "DO",
+    "RY",
+    "EH",
+    "AT",
+    "IS",
+    "BV",
+    "UX"
    ]
   },
   "given": [
-   "AZ",
-   "BW",
-   "CJ",
-   "EL",
-   "GT",
-   "KS",
-   "MR"
+   "AT",
+   "EH",
+   "GN",
+   "RY",
+   "UX",
+   "BV",
+   "DO"
   ],
   "missing": [
-   "OP",
-   "HN",
-   "IX"
+   "CM",
+   "FL",
+   "IS"
   ],
   "stages": [
    "crib",
    "cryptogram"
-  ]
+  ],
+  "part2": {
+   "clear": "BNP",
+   "indicator": "NPU",
+   "cipher": "HYYHN",
+   "words": {
+    "england": "ARGUS",
+    "german": "EAGLE",
+    "unhinged": "LLAMA"
+   },
+   "lines": {
+    "england": "Marines boarded HMS Argus at dawn. The spy's radio went silent.",
+    "decoy": "The Navy searched HMS Eagle from bow to stern. The spy on the Argus kept sending.",
+    "unhinged": "The search found no spy, only a llama in the hold. Nobody has explained the llama.",
+    "gibberish": "HQ couldn't read it. The spy kept sending.",
+    "lost": "The intercept went unread. The spy on the Argus kept sending."
+   }
+  }
  },
  {
   "operator": {
@@ -184,47 +235,47 @@
   "plaintext": "THE COOK HAS VANISHED NOTHING ELSE TO REPORT",
   "crib": "NOTHINGELSETOREPORT",
   "cribPos": 18,
-  "cipher": "MVXYHHYNICHGSXETNHSKPYOLONHLPADSYVITC",
+  "cipher": "RNGWKNIXPMOLDFESITEFEIGPXKHRMFQOGZPZI",
   "key": {
    "rotors": [
-    "V",
     "IV",
+    "V",
     "III"
    ],
    "rings": [
-    19,
-    18,
-    25
+    0,
+    9,
+    6
    ],
    "positions": [
-    4,
-    20,
+    9,
+    22,
     6
    ],
    "plugs": [
-    "FK",
-    "GZ",
-    "NR",
-    "EJ",
-    "CL",
-    "DS",
-    "HP",
-    "BM",
-    "OT",
-    "AU"
+    "AR",
+    "HX",
+    "KW",
+    "EG",
+    "PZ",
+    "NV",
+    "BD",
+    "CY",
+    "MO",
+    "FQ"
    ]
   },
   "given": [
-   "AU",
-   "BM",
-   "CL",
-   "DS",
-   "EJ",
-   "FK",
-   "GZ",
-   "HP",
-   "NR",
-   "OT"
+   "AR",
+   "CY",
+   "EG",
+   "FQ",
+   "KW",
+   "MO",
+   "NV",
+   "PZ",
+   "BD",
+   "HX"
   ],
   "missing": [],
   "stages": [
@@ -235,9 +286,29 @@
   "turnoverAt": 15,
   "menuLoop": [
    0,
-   9,
+   2,
+   11,
+   1,
+   16,
    5
-  ]
+  ],
+  "part2": {
+   "clear": "GRX",
+   "indicator": "JSK",
+   "cipher": "JLXVT",
+   "words": {
+    "england": "FOWEY",
+    "german": "POOLE",
+    "unhinged": "PIANO"
+   },
+   "lines": {
+    "england": "A destroyer reached Fowey first. The U-boat dived and left the cook adrift.",
+    "decoy": "Police watched Poole all night. A U-boat picked up its passenger off Fowey.",
+    "unhinged": "The search party found the cook's lifeboat carrying a grand piano. Nobody could say how.",
+    "gibberish": "HQ couldn't read it. The cook slipped away.",
+    "lost": "The intercept went unread. The cook slipped away off Fowey."
+   }
+  }
  },
  {
   "operator": {
@@ -248,49 +319,49 @@
   "plaintext": "NOON POSITION REPORT EMPTY LIFEBOAT SIGHTED",
   "crib": "NOONPOSITIONREPORT",
   "cribPos": 0,
-  "cipher": "HWXGINGNFNHTNNWRDVZTXDOIYTHWAHDRAOZKWR",
+  "cipher": "UBCBJXOYOYZAOONUXKOWJSNHOVHIYJYIFNCVXR",
   "key": {
    "rotors": [
-    "V",
     "I",
-    "IV"
+    "IV",
+    "III"
    ],
    "rings": [
-    7,
-    5,
-    4
+    23,
+    23,
+    8
    ],
    "positions": [
-    0,
-    13,
-    7
+    1,
+    22,
+    9
    ],
    "plugs": [
-    "RZ",
-    "JO",
-    "FI",
-    "EP",
-    "AG",
+    "LT",
+    "DG",
+    "RY",
+    "CN",
+    "JK",
+    "BW",
+    "PQ",
+    "EO",
     "SU",
-    "NT",
-    "BL",
-    "DX",
-    "KY"
+    "AH"
    ]
   },
   "given": [
-   "AG",
-   "DX",
-   "FI",
-   "JO",
-   "KY",
-   "NT",
-   "RZ"
+   "AH",
+   "BW",
+   "CN",
+   "EO",
+   "JK",
+   "RY",
+   "SU"
   ],
   "missing": [
-   "SU",
-   "BL",
-   "EP"
+   "DG",
+   "PQ",
+   "LT"
   ],
   "stages": [
    "crib",
@@ -299,12 +370,27 @@
   ],
   "menuLoop": [
    0,
-   10,
+   15,
    1,
-   14,
-   4,
-   7
-  ]
+   3
+  ],
+  "part2": {
+   "clear": "BPX",
+   "indicator": "MKA",
+   "cipher": "LLOCI",
+   "words": {
+    "england": "START",
+    "german": "BERRY",
+    "unhinged": "SOCKS"
+   },
+   "lines": {
+    "england": "The Navy reached Start Point first and found the cook's codebook in the lifeboat.",
+    "decoy": "The Navy searched Berry Head. A U-boat collected the codebook off Start Point.",
+    "unhinged": "The lifeboat was full of hand-knitted socks. Both navies spent the day counting them.",
+    "gibberish": "HQ couldn't read it. Nobody went to look.",
+    "lost": "The intercept went unread. A U-boat collected the codebook off Start Point."
+   }
+  }
  },
  {
   "operator": {
@@ -315,7 +401,7 @@
   "plaintext": "TO THE FLEET COMMANDER THE COOK WAS THEIR SPY",
   "crib": "TOTHEFLEETCOMMANDER",
   "cribPos": 0,
-  "cipher": "MRQZBQBOOEOQLFUOZFEFEOENQUUCZQOROJMIP",
+  "cipher": "FRYFTLFLYQZLTEKRTTURUFEFMYZRUYARXGGJB",
   "key": {
    "rotors": [
     "I",
@@ -323,41 +409,41 @@
     "V"
    ],
    "rings": [
-    7,
-    15,
-    16
+    6,
+    4,
+    6
    ],
    "positions": [
-    4,
     19,
-    10
+    1,
+    2
    ],
    "plugs": [
-    "ST",
-    "LN",
-    "GI",
-    "CO",
-    "DP",
-    "EY",
-    "FZ",
-    "AH",
-    "MR",
-    "KW"
+    "HW",
+    "DO",
+    "LP",
+    "EZ",
+    "GQ",
+    "FM",
+    "KN",
+    "IS",
+    "TY",
+    "CR"
    ]
   },
   "given": [
-   "CO",
-   "DP",
-   "EY",
-   "FZ",
-   "GI",
-   "LN",
-   "MR"
+   "CR",
+   "EZ",
+   "FM",
+   "KN",
+   "TY",
+   "GQ",
+   "LP"
   ],
   "missing": [
-   "ST",
-   "AH",
-   "KW"
+   "HW",
+   "DO",
+   "IS"
   ],
   "stages": [
    "crib",
@@ -365,14 +451,30 @@
    "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 15,
+  "turnoverAt": 23,
   "menuLoop": [
    0,
-   12,
-   6,
-   4,
-   9
-  ]
+   5,
+   7,
+   4
+  ],
+  "part2": {
+   "clear": "ODD",
+   "indicator": "VJD",
+   "cipher": "SNILU",
+   "words": {
+    "england": "FAROE",
+    "german": "ARRAN",
+    "unhinged": "TUBAS"
+   },
+   "lines": {
+    "england": "Cruisers were waiting at the Faroes. The wolf pack scattered.",
+    "decoy": "The Navy guarded Arran. The wolf pack regrouped at the Faroes.",
+    "unhinged": "Both fleets reached the meeting point and found a raft of sailors playing tubas. Nobody fired.",
+    "gibberish": "HQ couldn't read it. The wolf pack regrouped unseen.",
+    "lost": "The intercept went unread. The wolf pack regrouped at the Faroes."
+   }
+  }
  },
  {
   "operator": {
@@ -383,53 +485,70 @@
   "plaintext": "ATTENTION ALL STATIONS THE CONVOY TURNS BACK",
   "crib": "ATTENTIONALLSTATIONS",
   "cribPos": 0,
-  "cipher": "MJISEEVVTIZIYLXFETBJIRUTTXHTXMTUFXJZFM",
+  "cipher": "GYEJXNMMTNTNGLFETFMTFJDUATHSWXYNFFRSTF",
   "key": {
    "rotors": [
-    "IV",
     "II",
-    "I"
+    "I",
+    "V"
    ],
    "rings": [
-    2,
-    8,
-    5
+    20,
+    7,
+    8
    ],
    "positions": [
-    20,
-    18,
-    17
+    11,
+    5,
+    8
    ],
    "plugs": [
-    "CK",
-    "DL",
-    "JV",
-    "HI",
-    "AG",
-    "NP",
-    "FU",
-    "OQ",
-    "BT",
-    "ES"
+    "CI",
+    "HU",
+    "EN",
+    "DQ",
+    "RT",
+    "OZ",
+    "BK",
+    "GL",
+    "PV",
+    "MY"
    ]
   },
   "given": [
-   "BT",
-   "DL",
-   "ES",
-   "FU",
-   "HI",
-   "JV",
-   "NP"
+   "EN",
+   "GL",
+   "HU",
+   "MY",
+   "RT",
+   "DQ",
+   "PV"
   ],
   "missing": [
-   "OQ",
-   "AG",
-   "CK"
+   "OZ",
+   "BK",
+   "CI"
   ],
   "stages": [
    "crib",
    "cryptogram"
-  ]
+  ],
+  "part2": {
+   "clear": "IWN",
+   "indicator": "FBG",
+   "cipher": "RXONB",
+   "words": {
+    "england": "LEITH",
+    "german": "BLYTH",
+    "unhinged": "GOATS"
+   },
+   "lines": {
+    "england": "Minesweepers cleared Leith by dawn. The convoy came home safe.",
+    "decoy": "The minesweepers worked off Blyth all night. Leith's harbour mouth was mined.",
+    "unhinged": "A U-boat surfaced off Leith to lay mines and found a herd of goats swimming out to meet it. It left.",
+    "gibberish": "HQ couldn't read it. Leith's harbour mouth was mined.",
+    "lost": "The intercept went unread. Leith's harbour mouth was mined."
+   }
+  }
  }
 ]

@@ -1,4 +1,5 @@
 // The messages between the game (webview) and the Devvit server.
+import type { Ending } from './endings';
 import type { Mode, Puzzle } from './puzzle';
 import type { DayResult, Progress } from './progress';
 
@@ -7,6 +8,8 @@ export interface DayStats {
   breaks: number;
   /** Players who lost it. */
   lost: number;
+  /** Days with a part 2: how many players reached each ending. */
+  endings?: Record<Ending, number>;
 }
 
 /** A coded comment from the post's thread. */

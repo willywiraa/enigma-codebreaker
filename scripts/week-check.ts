@@ -1,0 +1,99 @@
+// Step 2 of the weekly pipeline: checks a written week before the puzzles are
+// built. Letters only, lengths, crib rules, stage order, three five-letter
+// words with no repeats within 8 weeks, the lines and shot prompts.
+//
+// Run: npm run week:check              every week
+//      npm run week:check -- --week 2  one week
+import { lettersOnly } from '../src/shared/enigma';
+import type { StageKind } from '../src/shared/puzzle';
+import { SETTINGS, firstDayOf, isMain, loadWeeks, type WeekDay, type WeekFile } from './week-content';
+
+const ORDER: StageKind[] = ['crib', 'menu', 'turnover', 'cryptogram'];
+const ROTORS = ['I', 'II', 'III', 'IV', 'V'];
+/** Days within which a word may not come back (8 weeks). */
+const REPEAT_WINDOW = 56;
+const LINE_MAX = 140;
+
+const isWord = (s: unknown) => typeof s === 'string' && /^[A-Z]{5}$/.test(s);
+const isText = (s: unknown, max: number) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
+
+/** Problems with one day, each as a short sentence. */
+export function checkDay(d: WeekDay, label: string): string[] {
+  const out: string[] = [];
+  const bad = (msg: string) => out.push(`${label}: ${msg}`);
+  const op = d.operator;
+  if (!op || !/^[A-Z]{3,10}$/.test(op.callSign ?? '')) bad('the operator needs a call sign of 3–10 capital letters');
+  if (!isText(op?.habit, 60)) bad('the operator habit must be one short line (60 characters at most)');
+  if (typeof d.message !== 'string' || !/^[A-Z]+( [A-Z]+)*$/.test(d.message)) bad('the message must be capital letters and single spaces only');
+  const plain = lettersOnly(d.message ?? '');
+  const crib = lettersOnly(op?.crib ?? '');
+  if (plain.length < 37 || plain.length > 39) bad(`the message has ${plain.length} letters; it needs 37–39`);
+  if (crib.length < 18 || crib.length > 20) bad(`the crib "${op?.crib}" has ${crib.length} letters; it needs 18–20`);
+  if (crib && !plain.includes(crib)) bad(`the crib "${op?.crib}" is not in the message`);
+  if (crib && plain.indexOf(crib) !== plain.lastIndexOf(crib)) bad('the crib appears twice in the message');
+  const stages = d.stages ?? [];
+  if (stages[0] !== 'crib') bad('every day starts with the crib stage');
+  if (stages.some((s) => !ORDER.includes(s))) bad(`unknown stage in ${JSON.stringify(stages)}`);
+  if (new Set(stages).size !== stages.length) bad('a stage appears twice');
+  if (stages.some((s, i) => i > 0 && ORDER.indexOf(s) <= ORDER.indexOf(stages[i - 1]))) bad(`stages must follow Bletchley's order: ${ORDER.join(', ')}`);
+  if (stages.length < 2) bad('a day needs at least one stage after the crib');
+  const cables = stages.includes('cryptogram');
+  if (!Number.isInteger(d.swaps) || d.swaps < 0 || d.swaps > 3) bad('swaps (missing cables) must be 0–3');
+  else if (cables && d.swaps < 2) bad('a day with the cryptogram stage needs 2–3 missing cables');
+  else if (!cables && d.swaps !== 0) bad('swaps must be 0 without the cryptogram stage');
+  if (d.right !== undefined && (!ROTORS.includes(d.right) || !stages.includes('turnover'))) bad('"right" is only for turnover days, and must be a rotor I–V');
+
+  const p = d.part2;
+  if (!p) {
+    bad('part 2 is missing');
+    return out;
+  }
+  for (const k of ['england', 'german', 'unhinged'] as const) if (!isWord(p[k])) bad(`the ${k} word must be five capital letters`);
+  if (new Set([p.england, p.german, p.unhinged]).size !== 3) bad('the three words must differ');
+  for (const k of ['england', 'german'] as const) if (!SETTINGS.includes(p.settings?.[k])) bad(`settings.${k} must be one of ${SETTINGS.join(', ')}`);
+  for (const k of ['england', 'decoy', 'unhinged', 'gibberish', 'lost'] as const)
+    if (!isText(p.lines?.[k], LINE_MAX)) bad(`the ${k} line must be one or two short sentences (${LINE_MAX} characters at most)`);
+  if (!isText(p.shot, 200)) bad('the shot prompt must be one sentence (200 characters at most)');
+  if (!isText(p.motion, 140)) bad('the motion prompt must be one short sentence (140 characters at most)');
+  if (/\b(style|poster|palette|cinematic|photo|render|lighting)\b/i.test(p.shot ?? '')) bad('the shot prompt describes only the subject; the look comes from the style kit');
+  // the clip can't show text: the target's and decoy's names live on the card, not in the clip
+  for (const w of [p.england, p.german]) if (w && new RegExp(`\\b${w}\\b`, 'i').test(`${p.shot} ${p.motion}`)) bad(`the shot or motion prompt names "${w}"; clips hold no words`);
+  return out;
+}
+
+/** Problems with one week, checked against every other week (for repeated words). */
+export function checkWeek(w: WeekFile, all: WeekFile[]): string[] {
+  const out: string[] = [];
+  if (!isText(w.plot, 1200)) out.push(`week ${w.week}: the plot summary is missing or too long`);
+  if (!Array.isArray(w.days) || w.days.length !== 7) {
+    out.push(`week ${w.week}: a week has exactly 7 days`);
+    return out;
+  }
+  w.days.forEach((d, i) => out.push(...checkDay(d, `week ${w.week} day ${i + 1}`)));
+  // no word comes back within 8 weeks (across all three words of every day)
+  const seen: { word: string; day: number }[] = all.flatMap((o) =>
+    o.week === w.week ? [] : o.days.flatMap((d, i) => (d.part2 ? [d.part2.england, d.part2.german, d.part2.unhinged].map((word) => ({ word, day: firstDayOf(o.week) + i })) : [])),
+  );
+  w.days.forEach((d, i) => {
+    if (!d.part2) return;
+    const day = firstDayOf(w.week) + i;
+    for (const word of [d.part2.england, d.part2.german, d.part2.unhinged]) {
+      const clash = seen.find((s) => s.word === word && Math.abs(s.day - day) < REPEAT_WINDOW);
+      if (clash) out.push(`week ${w.week} day ${i + 1}: "${word}" was used ${Math.abs(clash.day - day)} days earlier or later; words can't repeat within 8 weeks`);
+      seen.push({ word, day });
+    }
+  });
+  return out;
+}
+
+if (isMain(import.meta.url)) {
+  const weeks = loadWeeks();
+  const arg = process.argv.indexOf('--week');
+  const only = arg > 0 ? Number(process.argv[arg + 1]) : null;
+  const problems = weeks.filter((w) => only === null || w.week === only).flatMap((w) => checkWeek(w, weeks));
+  if (problems.length) {
+    console.error(problems.map((p) => `✗ ${p}`).join('\n'));
+    process.exit(1);
+  }
+  console.log(`✓ ${only === null ? `${weeks.length} week(s)` : `week ${only}`} check out`);
+}

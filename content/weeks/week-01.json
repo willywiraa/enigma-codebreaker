@@ -1,0 +1,231 @@
+{
+  "week": 1,
+  "plot": "A British convoy is about to sail and the U-boats know it. Over the week: the convoy's sailing day leaks, fog is forecast to hide it, a spy is reported aboard, the ship's cook vanishes, his lifeboat turns up empty, the Germans discover the cook was a British agent all along, and the convoy turns back for home. Loose ends for next week: the wolf pack is still out there, and German command is hunting for whoever reads its signals.",
+  "days": [
+    {
+      "operator": {
+        "callSign": "OSPREY",
+        "habit": "Always opens with attention all stations.",
+        "crib": "ATTENTION ALL STATIONS"
+      },
+      "message": "ATTENTION ALL STATIONS CONVOY SAILS FRIDAY",
+      "stages": [
+        "crib",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "part2": {
+        "england": "MALIN",
+        "german": "CLYDE",
+        "unhinged": "GEESE",
+        "settings": {
+          "england": "sea",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "Destroyers were waiting off Malin Head. The wolf pack never got close.",
+          "decoy": "Every escort guarded the Clyde. The wolf pack struck off Malin Head.",
+          "unhinged": "Both navies spent Friday chasing one enormous flock of geese across the Irish Sea. The geese won.",
+          "gibberish": "HQ couldn't read it. Nobody warned the convoy.",
+          "lost": "The intercept went unread. The wolf pack struck off Malin Head."
+        },
+        "shot": "A destroyer and a surfaced U-boat both turning hard to follow one enormous flock of geese low over a grey sea",
+        "motion": "the flock wheels left and both ships heel over to follow it"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "KESTREL",
+        "habit": "Never misses the Biscay weather report.",
+        "crib": "BISCAY WEATHER REPORT"
+      },
+      "message": "BISCAY WEATHER REPORT FOG WILL HIDE THE CONVOY",
+      "stages": [
+        "crib",
+        "turnover",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "right": "I",
+      "part2": {
+        "england": "LUNDY",
+        "german": "WIGHT",
+        "unhinged": "WHALE",
+        "settings": {
+          "england": "sea",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "Fighters were circling Lundy when the fog lifted. The bombers turned for home.",
+          "decoy": "The fighters waited over the Wight. The fog lifted off Lundy, and the bombers found the convoy.",
+          "unhinged": "A whale surfaced in the fog. Both sides attacked it all afternoon. It swam off, unbothered.",
+          "gibberish": "HQ couldn't read it. The fog lifted on a convoy with no cover.",
+          "lost": "The intercept went unread. The bombers found the convoy off Lundy."
+        },
+        "shot": "A huge whale surfacing through thick fog while bombers and fighters circle it from every side",
+        "motion": "the whale rolls and spouts as the planes bank around it"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "MERLIN",
+        "habit": "Only ever writes to the fleet commander.",
+        "crib": "TO THE FLEET COMMANDER"
+      },
+      "message": "TO THE FLEET COMMANDER A SPY IS ABOARD THE SHIP",
+      "stages": [
+        "crib",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "part2": {
+        "england": "ARGUS",
+        "german": "EAGLE",
+        "unhinged": "LLAMA",
+        "settings": {
+          "england": "sea",
+          "german": "sea"
+        },
+        "lines": {
+          "england": "Marines boarded HMS Argus at dawn. The spy's radio went silent.",
+          "decoy": "The Navy searched HMS Eagle from bow to stern. The spy on the Argus kept sending.",
+          "unhinged": "The search found no spy, only a llama in the hold. Nobody has explained the llama.",
+          "gibberish": "HQ couldn't read it. The spy kept sending.",
+          "lost": "The intercept went unread. The spy on the Argus kept sending."
+        },
+        "shot": "Sailors with torches opening a ship's hold to find a calm llama standing among the crates",
+        "motion": "torchlight sweeps across the hold and the llama turns its head"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "HERON",
+        "habit": "Always ends with nothing else to report.",
+        "crib": "NOTHING ELSE TO REPORT"
+      },
+      "message": "THE COOK HAS VANISHED NOTHING ELSE TO REPORT",
+      "stages": [
+        "crib",
+        "menu",
+        "turnover"
+      ],
+      "swaps": 0,
+      "right": "III",
+      "part2": {
+        "england": "FOWEY",
+        "german": "POOLE",
+        "unhinged": "PIANO",
+        "settings": {
+          "england": "coast",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "A destroyer reached Fowey first. The U-boat dived and left the cook adrift.",
+          "decoy": "Police watched Poole all night. A U-boat picked up its passenger off Fowey.",
+          "unhinged": "The search party found the cook's lifeboat carrying a grand piano. Nobody could say how.",
+          "gibberish": "HQ couldn't read it. The cook slipped away.",
+          "lost": "The intercept went unread. The cook slipped away off Fowey."
+        },
+        "shot": "A small wooden lifeboat drifting on a calm sea with a grand piano in it, seabirds perched on the lid",
+        "motion": "the lifeboat bobs on the swell and the birds lift off the piano lid"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "CURLEW",
+        "habit": "Files the same noon position report every day.",
+        "crib": "NOON POSITION REPORT"
+      },
+      "message": "NOON POSITION REPORT EMPTY LIFEBOAT SIGHTED",
+      "stages": [
+        "crib",
+        "menu",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "part2": {
+        "england": "START",
+        "german": "BERRY",
+        "unhinged": "SOCKS",
+        "settings": {
+          "england": "coast",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "The Navy reached Start Point first and found the cook's codebook in the lifeboat.",
+          "decoy": "The Navy searched Berry Head. A U-boat collected the codebook off Start Point.",
+          "unhinged": "The lifeboat was full of hand-knitted socks. Both navies spent the day counting them.",
+          "gibberish": "HQ couldn't read it. Nobody went to look.",
+          "lost": "The intercept went unread. A U-boat collected the codebook off Start Point."
+        },
+        "shot": "A lifeboat overflowing with thousands of knitted socks, sailors in two rowing boats staring at it",
+        "motion": "a wave tips the lifeboat and socks spill over the side"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "MERLIN",
+        "habit": "Only ever writes to the fleet commander.",
+        "crib": "TO THE FLEET COMMANDER"
+      },
+      "message": "TO THE FLEET COMMANDER THE COOK WAS THEIR SPY",
+      "stages": [
+        "crib",
+        "menu",
+        "turnover",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "right": "V",
+      "part2": {
+        "england": "FAROE",
+        "german": "ARRAN",
+        "unhinged": "TUBAS",
+        "settings": {
+          "england": "sea",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "Cruisers were waiting at the Faroes. The wolf pack scattered.",
+          "decoy": "The Navy guarded Arran. The wolf pack regrouped at the Faroes.",
+          "unhinged": "Both fleets reached the meeting point and found a raft of sailors playing tubas. Nobody fired.",
+          "gibberish": "HQ couldn't read it. The wolf pack regrouped unseen.",
+          "lost": "The intercept went unread. The wolf pack regrouped at the Faroes."
+        },
+        "shot": "A small raft of sailors playing tubas on a calm sea between a destroyer and a surfaced U-boat",
+        "motion": "the tuba players sway as both crews lean over their rails to watch"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "OSPREY",
+        "habit": "Always opens with attention all stations.",
+        "crib": "ATTENTION ALL STATIONS"
+      },
+      "message": "ATTENTION ALL STATIONS THE CONVOY TURNS BACK",
+      "stages": [
+        "crib",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "part2": {
+        "england": "LEITH",
+        "german": "BLYTH",
+        "unhinged": "GOATS",
+        "settings": {
+          "england": "coast",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "Minesweepers cleared Leith by dawn. The convoy came home safe.",
+          "decoy": "The minesweepers worked off Blyth all night. Leith's harbour mouth was mined.",
+          "unhinged": "A U-boat surfaced off Leith to lay mines and found a herd of goats swimming out to meet it. It left.",
+          "gibberish": "HQ couldn't read it. Leith's harbour mouth was mined.",
+          "lost": "The intercept went unread. Leith's harbour mouth was mined."
+        },
+        "shot": "A herd of goats swimming out to sea towards a surfaced U-boat at dusk, the crew watching from the tower",
+        "motion": "the goats paddle closer and the U-boat crew back away from the rail"
+      }
+    }
+  ]
+}

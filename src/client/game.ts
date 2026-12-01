@@ -9,8 +9,9 @@ import * as THREE from 'three';
 import type { ChatterItem, DayStats, PostedResponse } from '../shared/api';
 import { decipher, encipher, MAX_CODED } from '../shared/coded';
 import { Enigma, QWERTZ_ROWS, ROTORS, chr, idx, lettersOnly, type EnigmaKey, type KeyStroke, type RotorName } from '../shared/enigma';
+import { ENDING_NAME, ENDING_OF, endingSplit, lineFor, messageKey, routeFor, spaced, windowLetters, type Route } from '../shared/endings';
 import { resultSummary, STAGE_LABEL } from '../shared/progress';
-import { msToNextKey, type Mode, type Puzzle, type StageKind } from '../shared/puzzle';
+import { msToNextKey, type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
 import { isMuted, setMuted, sfx, unlockAudio, whir } from './audio';
 import { EnigmaMachine } from './scene/machine';
 import { SHOTS, Stage } from './scene/stage';
@@ -23,9 +24,11 @@ import { RotorPicker } from './ui/rotorpick';
 import { CribRule, DecryptTape } from './ui/tape';
 import { coach, dismissCoach } from './ui/coach';
 import { Operator, type Wheels } from './ui/operator';
-import { isCoached, isExpert, setCoached, setExpert } from './settings';
+import { Part2Slip } from './ui/part2';
+import { playEnding } from './ui/ending';
+import { isCoached, isExpert, isPart2Coached, setCoached, setExpert, setPart2Coached } from './settings';
 
-type State = 'home' | 'intro' | 'crib' | 'menu' | 'run' | 'turnover' | 'patch' | 'finale' | 'result';
+type State = 'home' | 'intro' | 'crib' | 'menu' | 'run' | 'turnover' | 'patch' | 'finale' | 'part2' | 'result';
 const CABLES = 10;
 const MISTAKES = 3;
 const LABEL = STAGE_LABEL;
@@ -295,6 +298,7 @@ export class Game {
   // ==================================================================== hud
   private buildHud() {
     const names = this.week ? this.seq.map((s) => LABEL[s]) : ['Crib', 'Machine', 'Cables'];
+    if (this.p.part2) names.push('Part\u00a02');
     const steps = h('div', { class: 'steps' });
     names.forEach((n, i) => {
       if (i) steps.append(h('i'));
@@ -1135,6 +1139,12 @@ export class Game {
     });
 
     if (this.coaching) setCoached();
+    // days with a part 2: it decides how the day ends (a lost day never gets one)
+    let route: Route | null = null;
+    if (this.p.part2) {
+      await wait(0.8);
+      route = await this.part2(this.p.part2, lost);
+    }
     const r: DayResult = {
       day: this.day,
       seconds: Math.round(this.elapsed),
@@ -1146,14 +1156,121 @@ export class Game {
       expert: this.expert,
       plaintext: this.p.plaintext,
       ...(this.week ? { lost, wrong: this.wrong, trail: this.trail } : {}),
+      ...(route ? { ending: ENDING_OF[route], route } : {}),
     };
     if (!this.replay) recordResult(r);
-    await wait(0.8);
+    if (!route) await wait(0.8);
     this.tape.show(false);
     this.hintBar.classList.add('hidden');
     this.state = 'result';
     this.showResult(this.replay ? resultFor(this.day) ?? r : r, r);
     this.frameResult(this.resultEl!.offsetHeight + 24, true, 1.6);
+  }
+
+  // ================================================================ part 2
+  /**
+   * Part 2: five letters sent with the 1940 indicator procedure, worked on the
+   * machine by hand. What it prints decides the ending; a lost day never gets
+   * one. Returns the route the day took.
+   */
+  private async part2(p2: Part2, lost: boolean): Promise<Route> {
+    this.state = 'part2';
+    if (lost) {
+      await playEnding({ route: 'lost', printed: null, line: lineFor('lost', p2), clip: p2.clips?.german, muted: isMuted() });
+      return 'lost';
+    }
+    this.step(this.seq.length);
+    this.tape.show(false);
+    this.hint(this.expert ? 'Part 2 follows on its own key. <em>One print.</em>' : 'Part 2 follows, sent on its own key. Work the machine by hand, then print. <em>One print.</em>');
+    const slip = new Part2Slip(p2, this.p.operator.callSign, this.expert);
+    this.ui.append(slip.el);
+    slip.show(true);
+    // the machine, hands-on, with the day's key in: thumbwheels and keys work
+    this.operator.enable(this.p.key, `Part 2 · <b>${this.expert ? `${p2.clear} ${p2.indicator}` : `start ${spaced(p2.clear)} · key ${spaced(p2.indicator)}`}</b>`, { windows: true });
+    this.operator.el.classList.add('floating');
+    this.operator.el.style.bottom = `calc(${slip.el.offsetHeight + 22}px + var(--safe-b))`;
+    this.ui.append(this.operator.el);
+    const top = this.hintBar.getBoundingClientRect().bottom + 8;
+    void this.stage.fly(SHOTS.result, 1.0, { top, bottom: slip.el.offsetHeight + this.operator.el.offsetHeight + 40 });
+    track('part2_open', { day: this.day });
+
+    const stopCoach = this.coachPart2(slip, p2);
+    await new Promise<void>((resolve) => (slip.onPrint = resolve));
+    stopCoach();
+    const windows = this.operator.setting;
+    this.operator.disable();
+    this.operator.el.style.bottom = '';
+    const printed = await this.printPart2(slip, p2, windows);
+    const route = routeFor(printed, p2);
+    track('part2_print', { route });
+    await wait(1.0);
+    await playEnding({ route, printed, line: lineFor(route, p2), clip: p2.clips?.[ENDING_OF[route]], muted: isMuted() });
+    slip.el.remove();
+    return route;
+  }
+
+  /** The machine types part 2's letters from where the player left the rotors, with the cables that are in. */
+  private async printPart2(slip: Part2Slip, p2: Part2, windows: [number, number, number]): Promise<string> {
+    const e = new Enigma({ ...this.p.key, positions: windows, plugs: this.machine.cablePairs() });
+    this.machine.setRotorPositions(windows);
+    let out = '';
+    for (let i = 0; i < p2.cipher.length; i++) {
+      const s = e.press(p2.cipher[i]);
+      this.machine.pressKey(s.input);
+      this.machine.stepTo(s.positions);
+      this.machine.lamp(s.output, true);
+      sfx.key();
+      slip.typeAt(i, s.output);
+      out += s.output;
+      await wait(0.34);
+      this.machine.lamp(s.output, false);
+      await wait(0.1);
+    }
+    return out;
+  }
+
+  /** The first part 2 only: a ghost finger walks through the procedure, one step at a time. */
+  private coachPart2(slip: Part2Slip, p2: Part2): () => void {
+    if (isPart2Coached()) return () => {};
+    setPart2Coached();
+    const key = messageKey(this.p.key, p2);
+    let at = -1;
+    const show = (n: number) => {
+      if (n <= at) return;
+      at = n;
+      if (n === 0) coach(slip.startEl, `Turn the rotors to ${spaced(p2.clear)}: roll the thumbwheels on the machine.`, 'drag');
+      else if (n === 1) coach(slip.keyEl, `Now type ${spaced(p2.indicator)} on the keys and watch which lamps light.`);
+      else if (n === 2) coach(this.operator.el, `The lamps lit ${spaced(key)}: the real key. Turn the rotors to it.`, 'drag');
+      else coach(slip.printBtn, 'Now print. One try.');
+    };
+    show(0);
+    this.operator.onWork = (w, typed) => {
+      const showing = windowLetters(w);
+      if (at === 0 && showing === p2.clear) show(1);
+      else if (at === 1 && typed.endsWith(p2.indicator)) show(2);
+      else if (at === 2 && showing === key) show(3);
+    };
+    return () => {
+      this.operator.onWork = null;
+      dismissCoach();
+    };
+  }
+
+  /** The result card's ending line, and (on Reddit) how today's players split. */
+  private endingRow(r: DayResult) {
+    const p2 = this.p.part2;
+    if (!p2 || !r.ending || !r.route) return '';
+    const counts = this.social?.stats.endings ? { ...this.social.stats.endings } : undefined;
+    // the stats came with the page: count this player's own first ending in
+    if (counts && !this.replay && !this.reviewing) counts[r.ending]++;
+    const split = counts ? endingSplit(counts) : null;
+    return h(
+      'div',
+      { class: 'ending-row' },
+      h('b', {}, `${ENDING_NAME[r.ending]} ending`),
+      lineFor(r.route, p2),
+      split ? h('span', { class: 'split' }, `Today: ${split}`) : null,
+    );
   }
 
   private showResult(best: DayResult, now: DayResult) {
@@ -1202,6 +1319,7 @@ export class Game {
         h('div', { class: 'from' }, `from ${this.p.operator.callSign}`, this.replay && !this.reviewing ? ' · replay, not scored' : ''),
         h('div', { class: 'stamp' }, now.lost ? 'LOST' : 'BROKEN'),
       ),
+      this.endingRow(now),
       h('div', { class: 'stats' }, ...stats.map(([k, v]) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v)))),
       this.week ? h('div', { class: 'trail', 'aria-label': 'every move, in order' }, now.trail ?? '') : '',
       h(

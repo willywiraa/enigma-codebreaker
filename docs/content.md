@@ -8,11 +8,12 @@ How the intercepts are made, what keeps them fair, and how to add more.
 |---|---|
 | `scripts/operators.ts` | The radio operators: call sign, habit, crib phrase |
 | `scripts/generate-puzzles.ts` | Classic messages (`MESSAGES`) and the classic generator |
-| `scripts/generate-week.ts` | The 7 week-mode days, their stages, the week-only longer cribs, and the week generator |
+| `content/weeks/week-NN.json` | Each week's 7 days: operator, message, stages, missing cables, part 2's words, ending lines and clip prompts ([weekly pipeline](weekly-pipeline.md)) |
+| `scripts/generate-week.ts` | The week generator, with the part 2 search in `scripts/endings.ts` |
 | `src/shared/puzzles.json` | Generated classic intercepts (82) |
-| `src/shared/week.json` | Generated week days (7) |
+| `src/shared/week.json` | Generated week days, every week in order |
 
-Both JSON files are generated. Edit the scripts, not the JSON.
+Both JSON files are generated. Edit the scripts or the week files, not the JSON.
 
 ## Anatomy of a puzzle
 
@@ -28,14 +29,20 @@ Both JSON files are generated. Edit the scripts, not the JSON.
   "missing": ["CF","BI","OW"],     // cables the player works out
   "stages": ["crib","cryptogram"], // week mode only
   "turnoverAt": 17,                // week turnover days: where the middle rotor kicks
-  "menuLoop": [3,8,12]             // week menu days: one loop that works
+  "menuLoop": [3,8,12],            // week menu days: one loop that works
+  "part2": {                       // week days: the follow-up that decides the ending
+    "clear": "OGD", "indicator": "HAA", "cipher": "NSNAS",
+    "words": { "england": "MALIN", "german": "CLYDE", "unhinged": "GEESE" },
+    "lines": { "england": "…", "decoy": "…", "unhinged": "…", "gibberish": "…", "lost": "…" },
+    "clips": { "england": "library/england-sea-1.mp4", "german": "…", "unhinged": "week-01/day1-unhinged.mp4" }
+  }
 }
 ```
 
 ## Which intercept plays when
 
 - **Classic:** epoch 2026-11-11, `day % 82`. The first repeat is on **2027-02-01**, so add more well before then.
-- **Week:** epoch 2026-11-26, `day % 7`. The story loops weekly. Its days aren't tied to real weekdays.
+- **Week:** epoch 2026-11-26 (a Thursday), day N plays `week.json[N]`. Each week appends 7 days; past the last built day it loops from the start.
 - On Reddit, each post stores its own day and mode, so an old post keeps playing its own intercept.
 
 ## What makes a puzzle fair
@@ -81,60 +88,56 @@ The crib hunt needs a crib about half the message long, or the crib fits in more
 
 Known issue: under the current stricter rules, the full regeneration fails on #13 and #44 (3-cable puzzles), so `puzzles.json` still comes from the older rules. The fix is to drop those two to 2 cables.
 
-**Week days:** edit the `WEEK` list in `scripts/generate-week.ts`, run `npm run week`, and restart `npm run dev:api` if it's running.
+**Week days:** each week is a file in `content/weeks/`, written by the [weekly pipeline](weekly-pipeline.md) (or by hand). Check it with `npm run week:check`, build the new days with `npm run week:new`, and restart `npm run dev:api` if it's running. `npm run week` rebuilds every day (only cheap before launch: it changes past days' keys); `npm run week -- --day 9` rebuilds one.
 
 **New operator:** add it to `scripts/operators.ts` with a habit that gives away the crib. Write the habit as one short line: the game avoids reading-heavy text.
 
 ---
 
-## Planned: hidden endings
+## Hidden endings
 
-This is for the two-part intercept in [gameplay.md](gameplay.md#planned-two-part-intercept-and-three-endings-not-built). Not built.
+This is how part 2 is built (the player's side is in [gameplay.md](gameplay.md#part-2-and-the-three-endings)).
 
 ### What each day needs
 
-- A **true word** (England ending): the real target, five letters (DOVER, MALTA, CRETE, BREST, CAIRO…).
-- A **decoy word** (German ending): a believable wrong target, five letters (LEEDS, DERBY, ESSEX, TRURO, WELLS…).
-- An **unhinged word**, also five letters (GEESE, SOCKS, LLAMA, SPOON…).
-- **Ending lines:** England, unhinged, and German for each route (decoy, gibberish, part 1 lost).
-- **The setting** of the target and the decoy (coast, city or sea), which picks the England and German clips from the [library](weekly-pipeline.md#clip-library), and **one video prompt** for the unhinged ending.
-- Part 1's plaintext ends on a set-up such as TARGET FOLLOWS.
+In the week file, `part2` holds:
 
-### How the generator would work
+- `england`: the **true word**, the real target, five letters (MALIN, LUNDY, FOWEY…).
+- `german`: the **decoy**, a believable wrong target, five letters (CLYDE, WIGHT, POOLE…).
+- `unhinged`: an **absurd word**, also five letters (GEESE, WHALE, LLAMA…).
+- `lines`: `england`, `decoy`, `unhinged`, `gibberish` and `lost`.
+- `settings`: where the target and the decoy are (coast, city or sea), which picks the England and German clips from the [library](weekly-pipeline.md#clip-library).
+- `shot` and `motion`: the unhinged clip's subject (for its still) and what moves in it (for Flow).
 
-Part 2 has its own rotor start. The generator searches today's cables and part 2's settings so that one five-letter cipher reads:
+No word repeats within 8 weeks (`npm run week:check`).
 
-- the true word on the exact procedure;
-- the decoy with the rotors left on the clear group;
-- the unhinged word after typing the indicator without setting the key;
-- gibberish on everything else.
+### How the generator works
 
-The clear-group slip is the most tempting one, so it carries the decoy: the most common mistake hands Germany the day.
+The 1940 procedure gives three rotor settings to aim at: the message key K (the exact procedure), the clear group G (the decoy slip), and G stepped three times (the indicator typed, then printed). Write a_i for what the i-th cipher letter becomes through the cables, and R for the bare rotor wiring at each press. Decrypting from any setting gives cable(R(a_i)), so each letter needs
 
-This is the Bombe's problem run in reverse: it finds a plugboard that makes a chosen text come out of a fixed cipher at a chosen setting. Each slip leads to a known rotor setting, so the search can aim at it. Setting the rotors straight to the encrypted group can't get its own word, because where it lands depends on the cables being solved.
+- cable(true_i) = R_K[i](a_i)
+- cable(decoy_i) = R_G[i](a_i)
+- cable(unhinged_i) = R_G[i+3](a_i)
 
-The generator should also check the near misses: any rotor one notch off must print gibberish, never a real word by accident.
+Picking a_i fixes three cable ends at once, so a depth-first search over the five a_i (26 choices each) finds a consistent plugboard quickly, or proves there is none for that K and G. This is the Bombe's problem run in reverse. The cipher letters are read back once the board is complete. `scripts/endings.ts` holds the search; `scripts/test-endings.ts` checks every built day against the real machine.
 
-If a day's decoy doesn't fit, the German ending falls back to gibberish only. A single hidden word fits almost every start.
+A day's key is then built in this order (`scripts/generate-week.ts`):
 
-### Feasibility test (2026-11-30)
+1. Rotor order and ring settings (turnover days keep their right-hand rotor).
+2. **Part 2:** random K and G until the three words fit with at most 8 cables.
+3. **The missing cables** for the Cables stage: each one either a cable part 2 already fixed or two letters it left open.
+4. **Part 1's rotor start**, which part 2 doesn't touch: every one of the 17,576 starts, in random order. With most cables fixed, a start passes only if the rotors keep every swapped letter, and every letter whose cable is fixed, out of the missing letters. A precomputed table of the rotor wiring at all 17,576 settings (`Scrambler`) makes each start a few lookups.
+5. **The cables part 2 left open**, chosen per letter as before, then the usual crib, menu and turnover checks.
+6. **Near misses:** any rotor one notch off K or G, the indicator half typed or typed once too often, or the indicator used as the setting must print none of the day's or week's words. If one does, other cables are tried.
 
-These are from throwaway scripts, which aren't in the repo. Same cipher, true key vs. a slip, shared cables (at most 10), one rotor order, all 17,576 starts:
+### Measured
 
-| Hidden text | Starts that work |
+| | |
 |---|---|
-| 1 word, 5 letters | nearly all |
-| 1 word, 6 letters | 37–100% |
-| 9 letters | 3,274 (19%) |
-| 10 letters | 80 |
-| 11 letters | 6 |
-| 13 letters | 0 |
-| 17 letters (a full sentence) | 0, even with 13 cables |
-| 2 traps × 5 letters | 2 (DOVER / GEESE / SOCKS found) |
-| 2 traps × 6–9 letters | 0 |
+| Part 2 fits (K and G tried at random, at most 8 cables) | about 1 in 400 to 1 in 2,000 pairs, 25–230 ms per fit (none at all for DOVER / LEEDS / GEESE on one rotor order) |
+| Cables part 2 fixes | 6–8 of 10 |
+| Part 1 starts that give a unique crib with part 2's cables fixed | about 1 in 10,000 |
+| Week 1, per day (2026-12-01, this PC) | day 4 (no Cables stage) 0.2 s; day 1 29 s; days 7, 6, 5 and 3 5–11 min; day 2 (39 letters, turnover and Cables) 14.5 min |
+| A whole week | about 15 min, the days built in parallel |
 
-**The budget is about 10 hidden letters per message**, shared by all the traps, because they share the same cables. Three endings use exactly that: two hidden words of 5 letters, the decoy and the unhinged word. It fits, but rarely: 2 starts for one rotor order. Searching all 60 rotor orders and the ring settings should give plenty more, but that's untested.
-
-### Effects on the rest of the day
-
-The hidden words fix most of today's cables (9 of 10 in the test), so part 1's crib hunt has to be found around those cables. Part 1 keeps its own rotor start, which is the freedom it needs. Expect a few minutes of generation per day, similar to now. That's an estimate.
+The earlier feasibility test (2026-11-30, two traps one notch off the key) found the same budget: about 10 hidden letters per message, shared by all the traps, which is exactly two five-letter words beside the true one. Whole sentences don't fit.

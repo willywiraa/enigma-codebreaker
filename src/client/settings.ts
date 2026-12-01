@@ -25,3 +25,8 @@ export const setExpert = (on: boolean) => write(EXPERT, on);
 /** The ghost finger shows on a player's first intercept only. */
 export const isCoached = () => read(COACHED);
 export const setCoached = () => write(COACHED, true);
+
+/** The ghost finger walks through part 2's procedure once, then never again. */
+const PART2_COACHED = 'cb.coached.part2';
+export const isPart2Coached = () => read(PART2_COACHED);
+export const setPart2Coached = () => write(PART2_COACHED, true);

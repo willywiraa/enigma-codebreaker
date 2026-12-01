@@ -38,6 +38,10 @@ function seedDay(day: number) {
   );
   store.set(`stats:${mode}:${day}:breaks`, '41');
   store.set(`stats:${mode}:${day}:lost`, '6');
+  // how those 47 ended, for the result card's split (days with a part 2)
+  store.set(`stats:${mode}:${day}:ending:england`, '9');
+  store.set(`stats:${mode}:${day}:ending:german`, '27');
+  store.set(`stats:${mode}:${day}:ending:unhinged`, '11');
 }
 
 const env: ApiEnv = {

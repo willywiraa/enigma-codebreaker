@@ -5,7 +5,8 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   root: 'src/client',
   base: './',
-  publicDir: false,
+  // public/ (the ending clips under public/clips/) is copied as is; the Devvit build finds it on its own
+  publicDir: '../../public',
   build: { outDir: '../../dist/client', emptyOutDir: true, chunkSizeWarningLimit: 900 },
   // /api goes to `npm run dev:api` (the local stand-in for the Devvit server);
   // when that isn't running, the game falls back to plain local play.

@@ -1374,13 +1374,18 @@ body {
   cursor: default;
 }
 
-/* first-run coach */
+/* first-run coach: taps go through the finger and bubble to what they point at
+   (#ui > * would otherwise make them catch the tap) */
+#ui > .coach-finger,
+#ui > .coach-bubble,
+.coach-finger i {
+  pointer-events: none;
+}
 .coach-finger {
   position: fixed;
   z-index: 40;
   width: 0;
   height: 0;
-  pointer-events: none;
 }
 .coach-finger i {
   position: absolute;
@@ -1447,4 +1452,206 @@ body {
 }
 .result .stars span {
   color: rgba(31, 26, 21, 0.18);
+}
+
+/* ---------------------------------------------------------------- part 2 */
+.op.always .op-strip {
+  display: flex;
+}
+.op.always:not(.typed) .op-pairs::before {
+  content: 'Turn wheels · type';
+  font: 500 9px var(--caps);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  white-space: nowrap;
+}
+.part2 .groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: flex-end;
+}
+.part2 .group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.part2 .group .k {
+  font: 600 9px var(--caps);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(31, 26, 21, 0.55);
+}
+.part2 .group .v {
+  font: 22px / 1 var(--type);
+  letter-spacing: 0.32em;
+}
+.part2 .group.msg .v {
+  color: var(--red);
+}
+.part2 .steps2 {
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font: 13px / 1.35 var(--type);
+  color: rgba(31, 26, 21, 0.78);
+  counter-reset: step;
+}
+.part2 .steps2 li::before {
+  counter-increment: step;
+  content: counter(step) ' ';
+  font: 600 11px var(--caps);
+  color: var(--brass-lo);
+}
+.part2 .print-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+.part2 .printed {
+  display: flex;
+  gap: 4px;
+}
+.part2 .printed span {
+  width: 26px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  font: 24px var(--type);
+  border-bottom: 1.5px dashed rgba(31, 26, 21, 0.35);
+}
+.part2 .printed span.in {
+  animation: strike 0.16s ease-out both;
+}
+@keyframes strike {
+  0% {
+    transform: translateY(-6px) scale(1.2);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.part2 .btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* the ending: the clip, then a card with what happened */
+.ending {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(6, 8, 8, 0.82);
+  animation: ending-in 0.5s ease-out both;
+  z-index: 5;
+}
+@keyframes ending-in {
+  from {
+    opacity: 0;
+  }
+}
+.ending .film {
+  position: relative;
+  width: min(420px, 100%);
+  max-height: 62vh;
+  aspect-ratio: 9 / 16;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(201, 160, 99, 0.3), 0 18px 50px rgba(0, 0, 0, 0.7);
+}
+.ending video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ending .film .skip {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font: 500 9px var(--caps);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+.ending .card {
+  width: min(420px, 100%);
+  color: var(--ink);
+  background: linear-gradient(180deg, #f3ead4, var(--paper) 40%, var(--paper-2));
+  border-radius: 3px;
+  padding: 20px 20px 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  animation: card-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes card-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.ending .card .k {
+  font: 600 10px var(--caps);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(31, 26, 21, 0.6);
+}
+.ending .card .word {
+  margin: 6px 0 2px;
+  font: 34px / 1 var(--type);
+  letter-spacing: 0.3em;
+}
+.ending .card h2 {
+  margin: 12px 0 6px;
+  font: 600 22px var(--caps);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ending .card.england h2 {
+  color: #2f5a2a;
+}
+.ending .card.german h2 {
+  color: var(--red);
+}
+.ending .card.unhinged h2 {
+  color: var(--brass-lo);
+}
+.ending .card p {
+  margin: 0 0 14px;
+  font: 16px / 1.4 var(--type);
+}
+.ending .card .actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.result .ending-row {
+  margin: 10px 0 2px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  background: rgba(31, 26, 21, 0.06);
+  font: 13px / 1.4 var(--type);
+}
+.result .ending-row b {
+  font: 600 11px var(--caps);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+.result .ending-row .split {
+  display: block;
+  margin-top: 3px;
+  font: 500 10px var(--caps);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(31, 26, 21, 0.6);
 }

@@ -1,5 +1,6 @@
 // A player's daily progress: streak, rank and results. Pure rules, shared by
 // the browser (local play) and the Devvit server (play on Reddit, kept in Redis).
+import { ENDING_MARK, ENDING_NAME, type Ending, type Route } from './endings';
 import type { StageKind } from './puzzle';
 
 export interface DayResult {
@@ -21,6 +22,9 @@ export interface DayResult {
   helps?: number;
   /** Played on Expert rules. */
   expert?: boolean;
+  /** Days with a part 2: how the day ended, and the route that led there. */
+  ending?: Ending;
+  route?: Route;
 }
 
 export interface Progress {
@@ -89,5 +93,7 @@ export function resultSummary(day: number, r: DayResult, stages: StageKind[] | u
     ? [...stages.filter((s) => s === 'crib' || s === 'menu'), 'run', ...stages.filter((s) => s === 'turnover' || s === 'cryptogram')]
     : [];
   const plan = seq.map((s) => STAGE_LABEL[s]).join(' · ');
-  return [head, plan, r.trail ?? ''].filter(Boolean).join('\n');
+  // names the ending, never the word, so the thread stays spoiler-free
+  const ending = r.ending ? `Ending: ${ENDING_MARK[r.ending]} ${ENDING_NAME[r.ending]}` : '';
+  return [head, plan, r.trail ?? '', ending].filter(Boolean).join('\n');
 }

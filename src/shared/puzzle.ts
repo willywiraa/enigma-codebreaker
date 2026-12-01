@@ -29,6 +29,29 @@ export interface Puzzle {
   turnoverAt?: number;
   /** Week mode, menu stage: one loop that works (crib columns), for checking. */
   menuLoop?: number[];
+  /** Week mode: the five-letter follow-up that decides how the day ends. */
+  part2?: Part2;
+}
+
+/**
+ * Part 2 of a day's intercept, sent with the 1940 indicator procedure: a start
+ * setting in the clear, the message key enciphered at it, then five letters
+ * enciphered on the message key. What the machine prints decides the ending
+ * (shared/endings.ts).
+ */
+export interface Part2 {
+  /** The start setting, sent in the clear, e.g. "GKW". */
+  clear: string;
+  /** The message key enciphered at the clear setting, e.g. "XQR". */
+  indicator: string;
+  /** Five cipher letters. */
+  cipher: string;
+  /** What the tape prints on the exact procedure, the clear-group slip and the indicator slip. */
+  words: { england: string; german: string; unhinged: string };
+  /** One line for each way the day can end. */
+  lines: { england: string; decoy: string; unhinged: string; gibberish: string; lost: string };
+  /** Each ending's video, a path under the bundled clips/ folder, once one is made. */
+  clips?: { england?: string; german?: string; unhinged?: string };
 }
 
 /**
@@ -57,6 +80,7 @@ export function msToNextKey(now = Date.now()): number {
   return DAY - ((now - EPOCH_UTC) % DAY);
 }
 
+/** The day's own intercept; past the end of the set, it starts again from the top. */
 export function puzzleForDay(puzzles: Puzzle[], day: number): Puzzle {
-  return puzzles[day % puzzles.length];
+  return puzzles[day] ?? puzzles[day % puzzles.length];
 }

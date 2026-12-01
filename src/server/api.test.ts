@@ -9,6 +9,7 @@ import { chatterFrom, makeApi, puzzleFor, type ApiEnv, type KV, type RawComment 
 import { ensureDailyPost } from './daily';
 
 const DAY = 2;
+const NO_ENDINGS = { england: 0, german: 0, unhinged: 0 };
 
 function fakeEnv(opts: { asUser?: boolean; post?: boolean } = {}) {
   const store = new Map<string, string>();
@@ -69,7 +70,7 @@ test('init serves the post’s day, a fresh player and no chatter yet', async ()
   assert.equal(init.puzzle.plaintext, puzzleFor('week', DAY).plaintext);
   assert.equal(init.username, 'alice');
   assert.equal(init.progress.streak, 0);
-  assert.deepEqual(init.stats, { breaks: 0, lost: 0 });
+  assert.deepEqual(init.stats, { breaks: 0, lost: 0, endings: NO_ENDINGS });
   assert.deepEqual(init.chatter, []);
 });
 
@@ -84,10 +85,10 @@ test('a result is saved once per player and counted in the day’s stats', async
   const first = await call('POST', '/result', { result: result() });
   assert.equal(first.status, 200);
   assert.equal((first.json as ResultResponse).progress.streak, 1);
-  assert.deepEqual(first.json.stats, { breaks: 1, lost: 0 });
+  assert.deepEqual(first.json.stats, { breaks: 1, lost: 0, endings: NO_ENDINGS });
   const again = await call('POST', '/result', { result: result({ seconds: 5 }) });
   assert.equal(again.json.progress.results[DAY].seconds, 72, 'a replay must not overwrite the first result');
-  assert.deepEqual(again.json.stats, { breaks: 1, lost: 0 });
+  assert.deepEqual(again.json.stats, { breaks: 1, lost: 0, endings: NO_ENDINGS });
 });
 
 test('a lost intercept breaks the streak and counts as lost', async () => {
@@ -95,7 +96,32 @@ test('a lost intercept breaks the streak and counts as lost', async () => {
   const { json } = await call('POST', '/result', { result: result({ lost: true, wrong: 3, clean: false }) });
   assert.equal(json.progress.streak, 0);
   assert.equal(json.progress.breaks, 0);
-  assert.deepEqual(json.stats, { breaks: 0, lost: 1 });
+  assert.deepEqual(json.stats, { breaks: 0, lost: 1, endings: NO_ENDINGS });
+});
+
+test('each ending is counted once, and only with a route that leads to it', async () => {
+  const { call, as } = fakeEnv();
+  const first = await call('POST', '/result', { result: result({ ending: 'england', route: 'exact' }) });
+  assert.deepEqual(first.json.stats.endings, { england: 1, german: 0, unhinged: 0 });
+  assert.equal(first.json.progress.results[DAY].ending, 'england');
+  const again = await call('POST', '/result', { result: result({ ending: 'unhinged', route: 'unhinged' }) });
+  assert.deepEqual(again.json.stats.endings, { england: 1, german: 0, unhinged: 0 }, 'a replay must not count again');
+  as({ id: 't2_bob', name: 'bob' });
+  const forged = await call('POST', '/result', { result: result({ ending: 'england', route: 'gibberish' }) });
+  assert.equal(forged.json.progress.results[DAY].ending, undefined, 'a route that leads elsewhere is dropped');
+  assert.deepEqual(forged.json.stats.endings, { england: 1, german: 0, unhinged: 0 });
+  as({ id: 't2_carol', name: 'carol' });
+  const lost = await call('POST', '/result', { result: result({ lost: true, ending: 'german', route: 'lost' }) });
+  assert.deepEqual(lost.json.stats.endings, { england: 1, german: 1, unhinged: 0 });
+});
+
+test('the shared result names the ending, never the word', async () => {
+  const { call, comments } = fakeEnv();
+  await call('POST', '/result', { result: result({ ending: 'unhinged', route: 'unhinged' }) });
+  await call('POST', '/share');
+  const body = comments.at(-1)!.body;
+  assert.match(body, /Ending: 🤪 Unhinged/);
+  assert.doesNotMatch(body, new RegExp(puzzleFor('week', DAY).part2!.words.unhinged));
 });
 
 test('results for another day, or from logged-out players, are refused', async () => {

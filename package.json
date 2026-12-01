@@ -14,7 +14,15 @@
     "puzzles": "tsx scripts/generate-puzzles.ts",
     "puzzles:new": "tsx scripts/generate-puzzles.ts --new",
     "week": "tsx scripts/generate-week.ts",
+    "week:new": "tsx scripts/generate-week.ts --new",
+    "week:prep": "tsx scripts/week-prep.ts",
+    "week:write": "tsx scripts/week-write.ts",
+    "week:check": "tsx scripts/week-check.ts",
+    "week:stills": "tsx scripts/week-stills.ts",
+    "week:sheet": "tsx scripts/week-sheet.ts",
+    "week:publish": "tsx scripts/week-publish.ts",
     "test:enigma": "tsx scripts/test-enigma.ts",
+    "test:endings": "tsx scripts/test-endings.ts",
     "test:server": "tsx --test src/server/api.test.ts",
     "login": "node scripts/devvit.mjs login",
     "playtest": "node scripts/devvit.mjs playtest",
@@ -31,6 +39,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
     "@types/node": "^26.6.6",
     "@types/three": "^0.187.0",
     "tsx": "^4.23.15",
