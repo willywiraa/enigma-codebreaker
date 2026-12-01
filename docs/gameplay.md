@@ -161,10 +161,10 @@ The words are examples. Each day has its own.
 ### How the ending plays
 
 1. **The tape prints the word**, in the game. The machine is the reveal.
-2. **A video of 6–8 seconds** shows what happened: guns waiting at Dover, fighters circling Leeds, planes swerving through geese.
+2. **A video of 6–8 seconds** shows what happened: guns waiting on the cliffs, fighters circling the wrong town, planes swerving through geese.
 3. **A card with the ending line**, in the game's own typeface.
 
-The videos contain no text. The game draws every word, so nothing comes out garbled. A new set of videos is made each week; see [weekly-pipeline.md](weekly-pipeline.md).
+The videos contain no text. The game draws every word, so nothing comes out garbled. The England and German videos come from a library made once, so the art stays the same from day to day. Only the unhinged video is new each day. See [weekly-pipeline.md](weekly-pipeline.md#clip-library).
 
 ### Scoring
 

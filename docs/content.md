@@ -97,7 +97,7 @@ This is for the two-part intercept in [gameplay.md](gameplay.md#planned-two-part
 - A **decoy word** (German ending): a believable wrong target, five letters (LEEDS, DERBY, ESSEX, TRURO, WELLS…).
 - An **unhinged word**, also five letters (GEESE, SOCKS, LLAMA, SPOON…).
 - **Ending lines:** England, unhinged, and German for each route (decoy, gibberish, part 1 lost).
-- **Three video prompts**, one per ending (see [weekly-pipeline.md](weekly-pipeline.md)).
+- **The setting** of the target and the decoy (coast, city or sea), which picks the England and German clips from the [library](weekly-pipeline.md#clip-library), and **one video prompt** for the unhinged ending.
 - Part 1's plaintext ends on a set-up such as TARGET FOLLOWS.
 
 ### How the generator would work
