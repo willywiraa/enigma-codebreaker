@@ -4,8 +4,10 @@
 //
 // Run: npm run week:check              every week
 //      npm run week:check -- --week 2  one week
-import { lettersOnly } from '../src/shared/enigma';
+import { lettersOnly, type RotorName } from '../src/shared/enigma';
 import type { StageKind } from '../src/shared/puzzle';
+import { mulberry32 } from '../src/shared/rng';
+import { Scrambler, solvePart2 } from './endings';
 import { SETTINGS, firstDayOf, isMain, loadWeeks, type WeekDay, type WeekFile } from './week-content';
 
 const ORDER: StageKind[] = ['crib', 'menu', 'turnover', 'cryptogram'];
@@ -86,13 +88,52 @@ export function checkWeek(w: WeekFile, all: WeekFile[]): string[] {
   return out;
 }
 
+/**
+ * How easily a day's three words hide in one cipher: fits found in 9,000 random
+ * tries over three rotor orders. Measured on weeks 1–2: 2 or more built in
+ * seconds to minutes; 0 took 5–30 minutes, or never finished. Repeated letters, and
+ * the same letter in the same place in two words, are what make it rare.
+ */
+export const FIT_SLOW = 2;
+let probes: Scrambler[] | null = null;
+export function fitScore(words: { england: string; german: string; unhinged: string }): number {
+  probes ??= [['III', 'I', 'IV'], ['II', 'V', 'I'], ['IV', 'III', 'II']].map(
+    (rotors, i) => new Scrambler({ rotors: rotors as RotorName[] as [RotorName, RotorName, RotorName], rings: [3 + i, 17, 9] }),
+  );
+  const rnd = mulberry32(11);
+  const r26 = () => Math.floor(rnd() * 26);
+  let hits = 0;
+  for (const sc of probes)
+    for (let k = 0; k < 3000; k++) if (solvePart2(sc, [r26(), r26(), r26()], [r26(), r26(), r26()], words, 8, rnd)) hits++;
+  return hits;
+}
+
+/** Days whose words fit too rarely to build in reasonable time, as warnings. */
+export function slowDays(w: WeekFile): string[] {
+  return w.days.flatMap((d, i) => {
+    const p = d.part2;
+    if (!p) return [];
+    const score = fitScore(p);
+    return score < FIT_SLOW
+      ? [`week ${w.week} day ${i + 1}: ${p.england} / ${p.german} / ${p.unhinged} fit together rarely (${score} in 9,000), so the build may take half an hour or never finish. Change a word: avoid repeated letters and the same letter in the same place in two words.`]
+      : [];
+  });
+}
+
 if (isMain(import.meta.url)) {
   const weeks = loadWeeks();
   const arg = process.argv.indexOf('--week');
   const only = arg > 0 ? Number(process.argv[arg + 1]) : null;
-  const problems = weeks.filter((w) => only === null || w.week === only).flatMap((w) => checkWeek(w, weeks));
+  const checked = weeks.filter((w) => only === null || w.week === only);
+  const problems = checked.flatMap((w) => checkWeek(w, weeks));
   if (problems.length) {
     console.error(problems.map((p) => `✗ ${p}`).join('\n'));
+    process.exit(1);
+  }
+  // only the weeks still to build: built days already fit
+  const slow = (only === null ? checked.slice(-1) : checked).flatMap(slowDays);
+  if (slow.length) {
+    console.error(slow.map((p) => `! ${p}`).join('\n'));
     process.exit(1);
   }
   console.log(`✓ ${only === null ? `${weeks.length} week(s)` : `week ${only}`} check out`);

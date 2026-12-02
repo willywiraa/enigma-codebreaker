@@ -39,9 +39,8 @@ days.forEach((p, i) => {
         pos[r] = (pos[r] + by + 26) % 26;
         assert.equal(routeFor(printPart2(machine, pos, p2), p2), 'gibberish', `${label}: ${base} with rotor ${r + 1} ${by > 0 ? '+' : '-'}1`);
       }
-  // a missing cable left out prints gibberish too
-  const short = { ...machine, plugs: [...p.given] };
-  if (p.missing.length) assert.notEqual(printPart2(short, at(key), p2), p2.words.england, `${label}: without the missing cables the true word doesn't print`);
+  // (Without the missing cables part 2 may still read right: its five letters needn't pass
+  // through them. That can't happen in play: part 2 only comes once every cable is in.)
   checked++;
 });
 

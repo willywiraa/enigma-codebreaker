@@ -134,7 +134,7 @@ A day's key is then built in this order (`scripts/generate-week.ts`):
 
 | | |
 |---|---|
-| Part 2 fits (K and G tried at random, at most 8 cables) | about 1 in 400 to 1 in 2,000 pairs, 25–230 ms per fit (none at all for DOVER / LEEDS / GEESE on one rotor order) |
+| Part 2 fits (K and G tried at random, at most 8 cables) | about 1 in 200 to 1 in 5,000 pairs for most word sets, 25–230 ms per fit. Sets with repeated letters, or the same letter in the same place in two words, fit far less: BARRA / LEWIS / SEALS 0 in 27,000. `npm run week:check` scores each day (fits in 9,000 tries) and stops sets under 2. |
 | Cables part 2 fixes | 6–8 of 10 |
 | Part 1 starts that give a unique crib with part 2's cables fixed | about 1 in 10,000 |
 | Week 1, per day (2026-12-01, this PC) | day 4 (no Cables stage) 0.2 s; day 1 29 s; days 7, 6, 5 and 3 5–11 min; day 2 (39 letters, turnover and Cables) 14.5 min |

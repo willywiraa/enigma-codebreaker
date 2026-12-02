@@ -101,6 +101,7 @@ export class Game {
   private pill: HTMLElement | null = null;
   private operator: Operator;
   private resultShot = 0;
+  private thumbMarks: HTMLElement[] = [];
 
   constructor(
     private stage: Stage,
@@ -1188,7 +1189,11 @@ export class Game {
     // the machine, hands-on, with the day's key in: thumbwheels and keys work
     this.operator.enable(this.p.key, `Part 2 · <b>${this.expert ? `${p2.clear} ${p2.indicator}` : `start ${spaced(p2.clear)} · key ${spaced(p2.indicator)}`}</b>`, { windows: true });
     this.operator.el.classList.add('floating');
-    this.operator.el.style.bottom = `calc(${slip.el.offsetHeight + 22}px + var(--safe-b))`;
+    // the machine's strip sits just above the slip, wherever the slip's height settles
+    const placeStrip = () => (this.operator.el.style.bottom = `calc(${slip.el.offsetHeight + 22}px + var(--safe-b))`);
+    placeStrip();
+    const follow = new ResizeObserver(placeStrip);
+    follow.observe(slip.el);
     this.ui.append(this.operator.el);
     const top = this.hintBar.getBoundingClientRect().bottom + 8;
     void this.stage.fly(SHOTS.result, 1.0, { top, bottom: slip.el.offsetHeight + this.operator.el.offsetHeight + 40 });
@@ -1198,6 +1203,7 @@ export class Game {
     await new Promise<void>((resolve) => (slip.onPrint = resolve));
     stopCoach();
     const windows = this.operator.setting;
+    follow.disconnect();
     this.operator.disable();
     this.operator.el.style.bottom = '';
     const printed = await this.printPart2(slip, p2, windows);
@@ -1234,13 +1240,19 @@ export class Game {
     if (isPart2Coached()) return () => {};
     setPart2Coached();
     const key = messageKey(this.p.key, p2);
+    // the finger goes to the first thumbwheel that still needs turning
+    const wheelFor = (want: string) => {
+      const now = windowLetters(this.operator.setting);
+      const i = [0, 1, 2].find((r) => now[r] !== want[r]) ?? 0;
+      return this.thumbMark(i);
+    };
     let at = -1;
     const show = (n: number) => {
       if (n <= at) return;
       at = n;
-      if (n === 0) coach(slip.startEl, `Turn the rotors to ${spaced(p2.clear)}: roll the thumbwheels on the machine.`, 'drag');
+      if (n === 0) coach(wheelFor(p2.clear), `Turn the rotors to ${spaced(p2.clear)}: roll the thumbwheels, or tap the arrows by the windows.`, 'drag');
       else if (n === 1) coach(slip.keyEl, `Now type ${spaced(p2.indicator)} on the keys and watch which lamps light.`);
-      else if (n === 2) coach(this.operator.el, `The lamps lit ${spaced(key)}: the real key. Turn the rotors to it.`, 'drag');
+      else if (n === 2) coach(wheelFor(key), `The lamps lit ${spaced(key)}: the real key. Turn the rotors to it.`, 'drag');
       else coach(slip.printBtn, 'Now print. One try.');
     };
     show(0);
@@ -1254,6 +1266,22 @@ export class Game {
       this.operator.onWork = null;
       dismissCoach();
     };
+  }
+
+  /** An invisible marker that follows thumbwheel i on screen, so the coach can point at the machine itself. */
+  private thumbMark(i: number): HTMLElement {
+    let el = this.thumbMarks[i];
+    if (!el) {
+      const mark = h('div', { class: 'thumb-mark', 'aria-hidden': 'true' });
+      this.ui.append(mark);
+      const v = new THREE.Vector3();
+      this.stage.onFrame(() => {
+        const p = this.stage.project(this.machine.thumbGrips[i].getWorldPosition(v));
+        mark.style.transform = `translate(${p.x}px, ${p.y}px)`;
+      });
+      el = this.thumbMarks[i] = mark;
+    }
+    return el;
   }
 
   /** The result card's ending line, and (on Reddit) how today's players split. */

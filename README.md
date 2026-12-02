@@ -39,10 +39,11 @@ Content: `npm run week` rebuilds `src/shared/week.json` from `content/weeks/` (`
 
 ## Each new week
 
-A dev runs this every 7 days on their own PC. None of it runs inside the Reddit app. Keys go in a local `.env` (gitignored): `ANTHROPIC_API_KEY` for the writing, `FAL_KEY` for the stills.
+A dev runs this every 7 days on their own PC. None of it runs inside the Reddit app. The week is written in Claude, with no API key; the only key is `FAL_KEY` for the stills, in a local `.env` (gitignored).
 
 ```
-npm run week:prep                  # write the next week, check it, build its puzzles, make the stills and the shot sheet
+/write-week                        # in Claude: writes the next week, checks it, then runs week:prep
+npm run week:prep                  # check the newest week, build its puzzles, make the stills and the shot sheet
                                    # then make the 7 clips in Google Flow from the shot sheet
 npm run week:publish -- --week N   # finish the clips, pick the library clips, update week.json
 npm run upload                     # a new version takes the week live

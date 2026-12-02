@@ -1,6 +1,6 @@
 # Story guide for the weekly writer
 
-This is handed to the language model that writes each week (`npm run week:write`).
+Claude reads this when it writes each week (`/write-week` in Claude, no API key).
 Edit it to steer the story; the rules at the bottom are checked by `npm run week:check`.
 
 ## The game
@@ -50,6 +50,8 @@ bird call sign and a habit written as one short line that names the crib.
 - Part 2 words: five capital letters each, all three different, and no word used in the
   last 8 weeks (you are given the list). England is a real place that fits the story;
   German a believable wrong place nearby; unhinged absurd (an animal, an object, food).
+  The three must hide in one cipher: no repeated letters within a word, and no letter
+  in the same place in two of the words (the check scores this and stops slow sets).
 - `settings`: where the England target and the German decoy are: `coast`, `city` or `sea`.
 - `lines`: `england`, `decoy`, `unhinged`, `gibberish` (HQ couldn't read it) and `lost`
   (the intercept went unread). One or two short sentences each, 140 characters at most.

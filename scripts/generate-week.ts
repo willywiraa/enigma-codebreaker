@@ -26,12 +26,13 @@
 // letters out of the cipher; then the cables part 2 left open.
 //
 // Run: npm run week          rebuild every day
-//      npm run week:new      build only the days week.json doesn't have yet
+//      npm run week:new      build only new or edited days (the rest are kept)
 //      npm run week -- --day 9   rebuild one day (1-based), keep the rest
 
 import { fork } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { availableParallelism } from 'node:os';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { ALPHABET, Enigma, cleanCribPositions, idx, lettersOnly, spaceLike, type EnigmaKey, type RotorName } from '../src/shared/enigma';
 import type { Operator, Part2, Puzzle, StageKind } from '../src/shared/puzzle';
@@ -340,53 +341,101 @@ function generate(day: Day, seed: number, blocklist: Set<string>): { puzzle: Puz
 
 const seedFor = (i: number) => 0x7eec + i * 7919;
 const one = process.argv.indexOf('--one');
+/** Each day as soon as it's built, so a run that stops early loses nothing (gitignored). */
+const CACHE = fileURLToPath(new URL('../.cache/week/', import.meta.url));
+/** A day gives up after this long: its three words fit together too rarely. `--max-minutes N` changes it. */
+const maxArg = process.argv.indexOf('--max-minutes');
+const MAX_MINUTES = maxArg > 0 ? Number(process.argv[maxArg + 1]) : 40;
+
+/** What a day's cipher depends on. The habit, the ending lines and the clips can change without a rebuild. */
+const sourceOf = (d: Day, i: number) =>
+  createHash('sha1')
+    .update(JSON.stringify([i, d.op.crib, d.text, d.stages, d.swaps, d.right ?? null, d.words ?? null]))
+    .digest('hex')
+    .slice(0, 10);
+
+/** Copies what doesn't touch the cipher (operator text, ending lines, clips) from the week file onto a built day. */
+function refresh(p: Puzzle, d: Day, source: string): Puzzle {
+  p.operator = d.op;
+  p.source = source;
+  if (p.part2) {
+    if (d.lines) p.part2.lines = d.lines;
+    if (d.clips) p.part2.clips = d.clips;
+    else delete p.part2.clips;
+  }
+  return p;
+}
 
 if (one > 0) {
-  // Child process: build one day and hand it back to the parent.
+  // Child process: build one day, keep it in the cache, and hand it back to the parent.
   const i = Number(process.argv[one + 1]);
   const days = allDays();
   const blocklist = new Set(days.flatMap((d) => (d.words ? [d.words.england, d.words.german, d.words.unhinged] : [])));
   const t = Date.now();
   const { puzzle, trials } = generate(days[i], seedFor(i), blocklist);
+  puzzle.source = sourceOf(days[i], i);
+  mkdirSync(CACHE, { recursive: true });
+  writeFileSync(`${CACHE}${i}-${puzzle.source}.json`, JSON.stringify(puzzle));
   // run by hand (tsx scripts/generate-week.ts --one 3), it just prints the day
   if (process.send) process.send({ puzzle, trials, ms: Date.now() - t }, () => process.exit(0));
   else console.log(JSON.stringify({ trials, ms: Date.now() - t, puzzle }, null, 1));
 } else {
   const script = fileURLToPath(import.meta.url);
   const days = allDays();
+  const sources = days.map(sourceOf);
   const before: Puzzle[] = existsSync(WEEK_JSON) ? JSON.parse(readFileSync(WEEK_JSON, 'utf8')) : [];
+  // days built before sources were stamped: take them as built from what's there now
+  before.forEach((p, i) => {
+    if (p && !p.source && days[i]) p.source = sources[i];
+  });
   const onlyNew = process.argv.includes('--new');
   const dayArg = process.argv.indexOf('--day');
   const pick = dayArg > 0 ? Number(process.argv[dayArg + 1]) - 1 : null;
-  const todo = days.map((_, i) => i).filter((i) => (pick !== null ? i === pick : onlyNew ? !before[i] : true));
-  const out: Puzzle[] = days.map((d, i) => {
-    const old = before[i];
-    // kept days pick up clips the publish step has added since
-    if (old?.part2 && d.clips) old.part2.clips = d.clips;
-    return old;
+  const everything = !onlyNew && pick === null;
+  const cached = (i: number): Puzzle | undefined => {
+    const f = `${CACHE}${i}-${sources[i]}.json`;
+    return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Puzzle) : undefined;
+  };
+  // --new keeps every day that's still built from what its week file says, and builds the rest
+  const out: (Puzzle | undefined)[] = days.map((d, i) => {
+    if (everything || i === pick) return undefined;
+    const kept = before[i]?.source === sources[i] ? before[i] : cached(i);
+    return kept ? refresh(kept, d, sources[i]) : undefined;
   });
+  const todo = days.map((_, i) => i).filter((i) => !out[i]);
   if (!todo.length) {
     writeFileSync(WEEK_JSON, JSON.stringify(out, null, 1) + '\n');
-    console.log(`nothing new to build (${days.length} days); clips refreshed`);
+    console.log(`nothing new to build (${days.length} days); lines and clips refreshed`);
     process.exit(0);
   }
-  console.log(`building ${todo.length} of ${days.length} days…`);
-  const failed: number[] = [];
+  console.log(`building ${todo.length} of ${days.length} days (day ${todo.map((i) => i + 1).join(', ')})…`);
+  const failed: string[] = [];
   const queue = [...todo];
   const worker = async () => {
     for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
       await new Promise<void>((resolve) => {
         const child = fork(script, ['--one', String(i)]);
         let info = '';
+        let timedOut = false;
+        const timer = setTimeout(() => {
+          timedOut = true;
+          child.kill();
+        }, MAX_MINUTES * 60_000);
         child.on('message', (m) => {
           const { puzzle, trials, ms } = m as { puzzle: Puzzle; trials: number; ms: number };
-          out[i] = puzzle;
+          out[i] = refresh(puzzle, days[i], sources[i]);
           info = `${trials.toLocaleString()} trials, ${(ms / 1000).toFixed(1)}s`;
         });
         child.on('exit', (code) => {
-          if (code !== 0 || out[i] === before[i]) failed.push(i);
+          clearTimeout(timer);
+          const w = days[i].words;
+          if (timedOut)
+            failed.push(
+              `day ${i + 1}: nothing fit in ${MAX_MINUTES} minutes. Its words ${w ? `${w.england} / ${w.german} / ${w.unhinged} ` : ''}fit together too rarely: change one (npm run week:check flags slow words).`,
+            );
+          else if (code !== 0 || !out[i]) failed.push(`day ${i + 1}: see the error above`);
           else {
-            const p = out[i];
+            const p = out[i]!;
             const shown = new Enigma({ ...p.key, plugs: p.given }).run(p.cipher);
             const loop = p.menuLoop ? `  loop ${p.menuLoop.map((c) => p.crib[c] + p.cipher[p.cribPos + c]).join(' ')}` : '';
             const kick = p.turnoverAt !== undefined ? `  kick at ${p.turnoverAt + 1} (rotor ${p.key.rotors[2]})` : '';
@@ -401,7 +450,8 @@ if (one > 0) {
   };
   await Promise.all(Array.from({ length: Math.max(1, Math.min(todo.length, availableParallelism() - 1)) }, worker));
   if (failed.length) {
-    console.error(`no fair key for day ${failed.map((i) => i + 1).join(', ')}; week.json left unchanged`);
+    console.error(failed.join('\n'));
+    console.error('week.json is unchanged. The days that did build are kept: the next run only builds the rest.');
     process.exit(1);
   }
   writeFileSync(WEEK_JSON, JSON.stringify(out, null, 1) + '\n');

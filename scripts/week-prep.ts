@@ -1,63 +1,54 @@
-// Steps 1–5 of the weekly pipeline in one go, run by a dev every 7 days on
-// their own PC (nothing here runs inside the Reddit app): write the week,
-// check it, build the puzzles, make the stills, make the shot sheet. If a day
-// can't be built, the reason goes back to the writer once.
+// Steps 2–5 of the weekly pipeline, run by a dev every 7 days on their own PC
+// once the week is written in Claude (/write-week): check it, build the
+// puzzles, make the stills, make the shot sheet. Nothing here runs inside the
+// Reddit app, and no API key is needed except FAL_KEY for the stills.
 //
-// Run: npm run week:prep                    the week after the last one
-//      npm run week:prep -- --skip-write    the week file is already written (by hand, or in Claude Code)
-//      npm run week:prep -- --no-stills     skip fal.ai
-// Keys, in the local .env: ANTHROPIC_API_KEY (writing), FAL_KEY (stills).
+// Run: npm run week:prep                 the newest week file
+//      npm run week:prep -- --week 2
+//      npm run week:prep -- --no-stills  skip fal.ai
 import { spawnSync } from 'node:child_process';
-import { checkWeek } from './week-check';
-import { isMain, loadEnv, loadWeeks, saveWeek, weekNumbers } from './week-content';
-import { writeWeek } from './week-write';
+import { checkWeek, slowDays } from './week-check';
+import { isMain, loadEnv, loadWeeks, weekNumbers } from './week-content';
 
 const tsx = (script: string, ...args: string[]) =>
   spawnSync(process.execPath, ['--import', 'tsx', script, ...args], { cwd: new URL('..', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
-function build(): { ok: boolean; log: string } {
-  const run = tsx('scripts/generate-week.ts', '--new');
-  const log = `${run.stdout}${run.stderr}`;
-  process.stdout.write(log);
-  return { ok: run.status === 0, log };
-}
-
 if (isMain(import.meta.url)) {
   loadEnv();
-  const skipWrite = process.argv.includes('--skip-write');
-  const n = skipWrite ? weekNumbers().at(-1)! : weekNumbers().length + 1;
-
-  if (!skipWrite) {
-    console.log(`1. Writing week ${n}…`);
-    saveWeek(await writeWeek(n));
+  const i = process.argv.indexOf('--week');
+  const n = i > 0 ? Number(process.argv[i + 1]) : weekNumbers().at(-1)!;
+  const pad = String(n).padStart(2, '0');
+  const weeks = loadWeeks();
+  const week = weeks.find((w) => w.week === n);
+  if (!week) {
+    console.error(`No content/weeks/week-${pad}.json yet: write it first (in Claude: /write-week).`);
+    process.exit(1);
   }
-  console.log(`2. Checking week ${n}…`);
-  const problems = checkWeek(loadWeeks().find((w) => w.week === n)!, loadWeeks());
+
+  console.log(`Checking week ${n}…`);
+  // words that hide together too rarely would stall the build: catch them before it starts
+  const problems = [...checkWeek(week, weeks), ...slowDays(week)];
   if (problems.length) {
     console.error(problems.join('\n'));
     process.exit(1);
   }
-  console.log('3. Building the puzzles (a few minutes)…');
-  let built = build();
-  if (!built.ok && !skipWrite) {
-    // anything that doesn't fit goes back to the writer with the reason
-    const reason = built.log.split('\n').filter((l) => /Error|can't|no fair key/.test(l)).slice(-4).join(' ');
-    console.log('   A day did not fit; rewriting the week with the reason…');
-    saveWeek(await writeWeek(n, `The puzzle builder failed: ${reason}. Reword the days it names.`));
-    built = build();
-  }
-  if (!built.ok) {
-    console.error('The puzzles could not be built; fix the days above and run with --skip-write.');
+
+  console.log('Building the puzzles (up to about half an hour for a week; each day prints as it finishes)…');
+  const build = spawnSync(process.execPath, ['--import', 'tsx', 'scripts/generate-week.ts', '--new'], { cwd: new URL('..', import.meta.url), stdio: 'inherit' });
+  if (build.status !== 0) {
+    // the reason names the day: reword its message or change its swaps, then run again (built days are kept)
+    console.error(`\nA day did not fit. Fix it in content/weeks/week-${pad}.json and run npm run week:prep -- --week ${n} again.`);
     process.exit(1);
   }
-  if (process.argv.includes('--no-stills') || !process.env.FAL_KEY) console.log('4. Stills skipped (no FAL_KEY, or --no-stills).');
+
+  if (process.argv.includes('--no-stills') || !process.env.FAL_KEY) console.log('Stills skipped (no FAL_KEY in .env, or --no-stills).');
   else {
-    console.log('4. Making the stills on fal.ai…');
+    console.log('Making the stills on fal.ai…');
     const run = tsx('scripts/week-stills.ts', '--week', String(n));
     process.stdout.write(`${run.stdout}${run.stderr}`);
     if (run.status !== 0) process.exit(1);
   }
-  console.log('5. Shot sheet…');
+
   process.stdout.write(tsx('scripts/week-sheet.ts', '--week', String(n)).stdout);
-  console.log(`\nNext: make the 7 clips in Flow from content/weeks/week-${String(n).padStart(2, '0')}/shot-sheet.html, then npm run week:publish -- --week ${n}.`);
+  console.log(`\nNext: make the 7 clips in Flow from content/weeks/week-${pad}/shot-sheet.html, then npm run week:publish -- --week ${n}.`);
 }

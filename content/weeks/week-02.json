@@ -1,0 +1,229 @@
+{
+  "week": 2,
+  "plot": "After last week's losses, German command suspects its signals are being read. New key sheets go out by courier, a gale reshapes the convoy routes, a traitor is hunted at the U-boat base, fresh codebooks travel by trawler, a new convoy is spotted, and the wolf pack gathers in the far north. By the end of the week the Germans decide the leak was the cook, so they keep trusting Enigma. Loose ends for next week: the pack is heading for the Irish Sea, and a new convoy sails from the Clyde.",
+  "days": [
+    {
+      "operator": {
+        "callSign": "OSPREY",
+        "habit": "Always opens with attention all stations.",
+        "crib": "ATTENTION ALL STATIONS"
+      },
+      "message": "ATTENTION ALL STATIONS NEW KEYS FROM SUNDAY",
+      "stages": [
+        "crib",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "part2": {
+        "england": "BREST",
+        "german": "ROYAN",
+        "unhinged": "DUCKS",
+        "settings": {
+          "england": "coast",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "A destroyer met the courier boat off Brest. The new key sheets reached Bletchley first.",
+          "decoy": "The Navy watched Royan all night. The new keys reached the U-boats at Brest untouched.",
+          "unhinged": "The courier boat arrived packed with ducks. The keys were never found. Neither were most of the ducks.",
+          "gibberish": "HQ couldn't read it. The new keys arrived unnoticed.",
+          "lost": "The intercept went unread. The new keys reached Brest untouched."
+        },
+        "shot": "A small courier boat at a harbour mouth packed to the rails with ducks, a destroyer waiting nearby",
+        "motion": "the ducks flap and tumble over the side as the boat rocks"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "KESTREL",
+        "habit": "Never misses the Biscay weather report.",
+        "crib": "BISCAY WEATHER REPORT"
+      },
+      "message": "BISCAY WEATHER REPORT GALES BY TUESDAY NIGHT",
+      "stages": [
+        "crib",
+        "turnover",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "part2": {
+        "england": "TIREE",
+        "german": "ISLAY",
+        "unhinged": "CLOWN",
+        "settings": {
+          "england": "sea",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "Escorts were waiting off Tiree when the gale broke. The wolf pack found nothing.",
+          "decoy": "The escorts sheltered off Islay. The wolf pack found the convoy off Tiree.",
+          "unhinged": "The gale blew a circus ship onto the convoy route. Both navies spent the day rescuing clowns.",
+          "gibberish": "HQ couldn't read it. The convoy sailed into the gale alone.",
+          "lost": "The intercept went unread. The wolf pack found the convoy off Tiree."
+        },
+        "shot": "A small circus ship tossing in a storm, clowns in silhouette clinging to the rails while planes circle above",
+        "motion": "the ship rolls in the swell and a striped tent flaps loose from the deck"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "MERLIN",
+        "habit": "Only ever writes to the fleet commander.",
+        "crib": "TO THE FLEET COMMANDER"
+      },
+      "message": "TO THE FLEET COMMANDER A TRAITOR IS AT THE BASE",
+      "stages": [
+        "crib",
+        "menu",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "part2": {
+        "england": "STADE",
+        "german": "HUSUM",
+        "unhinged": "MOLES",
+        "settings": {
+          "england": "coast",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "The RAF was over Stade before the fleet arrived. It turned back to sea with nowhere to go.",
+          "decoy": "The RAF bombed an empty quay at Husum. The fleet slipped into Stade unseen.",
+          "unhinged": "The hunt for the traitor turned up nothing but moles. The officers are still digging.",
+          "gibberish": "HQ couldn't read it. The fleet moved without a trace.",
+          "lost": "The intercept went unread. The fleet slipped into Stade unseen."
+        },
+        "shot": "Officers with torches standing in a field of fresh molehills at night, seen from behind",
+        "motion": "a mole pops up and the officers swing their torches towards it"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "HERON",
+        "habit": "Always ends with nothing else to report.",
+        "crib": "NOTHING ELSE TO REPORT"
+      },
+      "message": "CODEBOOKS SENT BY SEA NOTHING ELSE TO REPORT",
+      "stages": [
+        "crib",
+        "menu",
+        "turnover"
+      ],
+      "swaps": 0,
+      "part2": {
+        "england": "KREBS",
+        "german": "ORION",
+        "unhinged": "JELLY",
+        "settings": {
+          "england": "sea",
+          "german": "sea"
+        },
+        "lines": {
+          "england": "Commandos boarded the trawler Krebs at dawn. The codebooks were on their way to Bletchley by noon.",
+          "decoy": "The Navy stopped the raider Orion and found nothing. The Krebs delivered her codebooks.",
+          "unhinged": "The boarding party found every codebook set in a crate of jelly. The ink ran. Nobody won.",
+          "gibberish": "HQ couldn't read it. The codebooks went through.",
+          "lost": "The intercept went unread. The Krebs delivered her codebooks."
+        },
+        "shot": "Sailors on a trawler deck lifting dripping books out of a huge wobbling crate of jelly",
+        "motion": "the jelly wobbles as a sailor pulls a book free"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "CURLEW",
+        "habit": "Files the same noon position report every day.",
+        "crib": "NOON POSITION REPORT"
+      },
+      "message": "NOON POSITION REPORT NEW CONVOY SEEN AT DAWN",
+      "stages": [
+        "crib",
+        "menu",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "part2": {
+        "england": "MINCH",
+        "german": "SLEAT",
+        "unhinged": "SQUID",
+        "settings": {
+          "england": "sea",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "Escorts were waiting in the Minch. The U-boats dived and lost the convoy.",
+          "decoy": "The escorts guarded Sleat. The U-boats struck the convoy in the Minch.",
+          "unhinged": "The U-boats surfaced in the Minch beside a giant squid. Both sides quietly went home.",
+          "gibberish": "HQ couldn't read it. The convoy sailed on unwarned.",
+          "lost": "The intercept went unread. The U-boats struck the convoy in the Minch."
+        },
+        "shot": "A surfaced U-boat beside the huge tentacles of a giant squid rising from a grey sea",
+        "motion": "a tentacle curls slowly over the water as the crew back away from the rail"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "SHRIKE",
+        "habit": "Always wishes every boat good hunting.",
+        "crib": "GOOD HUNTING ALL BOATS"
+      },
+      "message": "PACK MEETS AT MIDNIGHT GOOD HUNTING ALL BOATS",
+      "stages": [
+        "crib",
+        "menu",
+        "turnover",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "part2": {
+        "england": "FOULA",
+        "german": "CANNA",
+        "unhinged": "PIPES",
+        "settings": {
+          "england": "sea",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "Cruisers were waiting off Foula at midnight. The pack scattered before it could gather.",
+          "decoy": "The cruisers watched Canna all night. The pack gathered off Foula unopposed.",
+          "unhinged": "The pack surfaced off Foula beneath a full pipe band on the cliffs. Both sides stopped to listen.",
+          "gibberish": "HQ couldn't read it. The pack gathered unseen.",
+          "lost": "The intercept went unread. The pack gathered off Foula unopposed."
+        },
+        "shot": "A pipe band in silhouette on a high sea cliff at night, U-boats surfaced on the dark water below",
+        "motion": "the pipers sway and the U-boat crews turn to look up at the cliff"
+      }
+    },
+    {
+      "operator": {
+        "callSign": "OSPREY",
+        "habit": "Always opens with attention all stations.",
+        "crib": "ATTENTION ALL STATIONS"
+      },
+      "message": "ATTENTION ALL STATIONS THE LEAK WAS THE COOK",
+      "stages": [
+        "crib",
+        "cryptogram"
+      ],
+      "swaps": 3,
+      "part2": {
+        "england": "LARNE",
+        "german": "TROON",
+        "unhinged": "GRAVY",
+        "settings": {
+          "england": "coast",
+          "german": "coast"
+        },
+        "lines": {
+          "england": "Larne was ready when the pack came. The convoy sailed out on time.",
+          "decoy": "The Navy guarded Troon. The pack slipped into the approaches to Larne.",
+          "unhinged": "The order said gravy. Every cook in the pack made some, and the war paused for supper.",
+          "gibberish": "HQ couldn't read it. The pack crossed the Irish Sea unseen.",
+          "lost": "The intercept went unread. The pack slipped into the approaches to Larne."
+        },
+        "shot": "U-boat crews on deck at sunset stirring steaming pots of gravy on a calm sea",
+        "motion": "steam rises from the pots as the cooks stir and the crew hold out their bowls"
+      }
+    }
+  ]
+}

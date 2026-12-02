@@ -2,18 +2,19 @@
 
 Every 7 days a dev (Willy or Felix) prepares the next week on their own PC: the puzzles, three endings for each day, and a still image and prompt for each day's unhinged video. The England and German endings reuse clips from a [library](#clip-library) made once. The new videos are made by hand in Google Flow. Reddit never runs out of intercepts, and each week tells a new story.
 
-**Nothing in this pipeline runs inside the Reddit app.** fal.ai, the Claude API and Flow are only used on the dev's PC; their keys stay in the dev's local `.env`. The app only ships the finished week (`src/shared/week.json`) and the finished clips (`public/clips/`).
+**Nothing in this pipeline runs inside the Reddit app.** Claude, fal.ai and Flow are only used on the dev's side; the one key (fal.ai's) stays in the dev's local `.env`. The app only ships the finished week (`src/shared/week.json`) and the finished clips (`public/clips/`).
 
 ## The commands
 
 ```
-npm run week:prep                   # steps 1–5
+/write-week                         # in Claude: step 1, then it runs week:prep
+npm run week:prep                   # steps 2–5
                                     # step 6: make the 7 clips in Flow from the shot sheet
 npm run week:publish -- --week N    # step 7: finish the clips, pick the library clips, update week.json
 npm run upload                      # the new version takes the week live (then publish as usual)
 ```
 
-Keys in `.env` at the repo root (gitignored): `ANTHROPIC_API_KEY` for the writing step and `FAL_KEY` for the stills. Without `FAL_KEY`, `week:prep` skips the stills.
+The week is written in Claude (the desktop app or Claude Code, on your existing plan), so there is no API key for the writing. The only key is `FAL_KEY` for the stills, in `.env` at the repo root (gitignored). Without it, `week:prep` skips the stills.
 
 ## What a week contains
 
@@ -28,26 +29,27 @@ Week N holds days 7(N−1) to 7N−1, counted from the week epoch (Thursday 26 N
 
 | Step | Command | Done by | Output |
 |---|---|---|---|
-| 1. Write the week | `npm run week:write` | Claude (Opus 5.5) via the API, given `content/story-guide.md` and last week's file | `content/weeks/week-NN.json` |
-| 2. Check the writing | `npm run week:check` | Script | Letters only, lengths, crib rules, stage order, no repeated words in 8 weeks. Problems go back to step 1 (up to 3 rounds). |
-| 3. Build the puzzles | `npm run week:new` | Our generator, with the endings search | The new days in `week.json`. A day that doesn't fit goes back to step 1 with the reason, once. |
+| 1. Write the week | `/write-week` in Claude | Claude, in a chat with the dev, from `npm run week:brief`, `content/story-guide.md` and last week's file | `content/weeks/week-NN.json`, read and OK'd by the dev |
+| 2. Check the writing | `npm run week:check` | Script | Letters only, lengths, crib rules, stage order, no repeated words in 8 weeks, and a fit score for each day's three words (words that hide together too rarely would stall the build). Claude fixes what it lists. |
+| 3. Build the puzzles | `npm run week:new` | Our generator, with the endings search | The new or edited days in `week.json`, 15–30 minutes a week. A day that can't fit gives up after 40 minutes and names its words; built days are kept (`.cache/week/`), so the next run only builds the rest. |
 | 4. Still images | `npm run week:stills -- --week N` | fal.ai, with the [style kit](#the-style-kit) | `content/weeks/week-NN/stills/dayD-unhinged.png` |
 | 5. Shot sheet | `npm run week:sheet -- --week N` | Script | `content/weeks/week-NN/shot-sheet.html`: each new clip's still, Flow prompt and file name, and the library clips each day plays |
 | 6. Videos | by hand | Willy or Felix, in Google Flow | 7 clips saved in `content/weeks/week-NN/clips/` |
 | 7. Check and publish | `npm run week:publish -- --week N`, then `npm run upload` | Willy or Felix | Every clip gets the [same finish](#the-same-finish-on-every-clip), `week.json` gets the clips, the script prints the week's lines to read, and the upload takes it live |
 
-`npm run week:prep` runs steps 1–5 in a row. To write the week by hand (or in Claude Code, at no extra cost), save `content/weeks/week-NN.json` yourself and run `npm run week:prep -- --skip-write`.
+`/write-week` (a project skill in `.claude/skills/write-week/`) walks Claude through step 1 and then runs `npm run week:prep`, which does steps 2–5. You can also write the week file by hand and run `npm run week:prep` yourself.
 
 **When:** a week starts on Thursday 00:00 UTC, so run `week:prep` by the weekend before, make the clips over the weekend, and publish by Wednesday. Without new clips the week still plays: the publish step with `--allow-missing` ships it, and a day without a clip shows the ending card on its own.
 
 ### Rules for the writing step
 
-They're in `content/story-guide.md` (the writer's system prompt) and checked by `scripts/week-check.ts`:
+They're in `content/story-guide.md` (what Claude reads before writing) and checked by `scripts/week-check.ts`:
 
 - **The AI writes; the code ciphers.** The model never encrypts anything. The generator does the encryption and checks fairness.
 - **Messages and cribs follow the week rules** in [content.md](content.md#what-makes-a-puzzle-fair): 37–39 letters, an 18–20-letter crib, 2–3 missing cables with the cryptogram.
 - **Every day starts with the crib hunt.** Any mix of menu loop, turnover and cables can follow, in Bletchley's order.
 - **The three words are five letters each.** The true word is the real target, the decoy a believable wrong one, and the unhinged word absurd. No word repeats within 8 weeks.
+- **The three words must hide easily in one cipher:** no repeated letters within a word, and no letter in the same place in two of the day's words. In week 2, BARRA / LEWIS / SEALS (both ending in S) never built; MINCH / SLEAT / SQUID built easily.
 - **Each day names the setting** of its target and its decoy (coast, city or sea), so the publish step can pick matching library clips.
 - **The unhinged shot prompt describes only the subject**, and a separate motion line says what moves in the clip. The look comes from the style kit.
 - **A new operator needs a habit** that gives away their crib, written as one short line.
@@ -110,7 +112,7 @@ The recurring characters are a Wren at Bletchley, an RAF controller, a German co
 
 | Job | Tool | Runs on |
 |---|---|---|
-| Writing | Claude Opus 5.5 through the API (`@anthropic-ai/sdk`, structured output, server-side fallback) | The dev's PC |
+| Writing | Claude, with the `/write-week` skill (no API key) | Claude, with the dev |
 | Puzzles | `scripts/generate-week.ts` with the endings search (`scripts/endings.ts`) | The dev's PC |
 | Stills | fal.ai: `fal-ai/flux-lora` with the trained style | The dev's PC |
 | Video | Google Flow, by hand | Flow |
@@ -140,8 +142,8 @@ Felix and Willy both have Google AI Plus, so the videos cost no extra money as l
 |---|---|---|
 | Flow videos | $0 | 7 clips × about 3 takes × 10 credits (Veo 3.1 Lite) = about 210 credits |
 | fal.ai stills | about $1–2 | About 30 images (7 stills, about 4 tries each) at $0.02–0.075 per image of about 1 megapixel |
-| Claude writing | about $1 | One to three calls a week with Claude Opus 5.5 ($4 / $20 per million tokens in / out). $0 extra if the week is written in Claude Code and run with `--skip-write`. |
-| **Total** | **about $2–3** | About $10–15 a month |
+| Claude writing | $0 | Written in Claude on the existing plan |
+| **Total** | **about $1–2** | About $5–10 a month |
 
 **One-time, before the first week:** about $20–35 on fal.ai. That covers a few hundred images to find the golden set, 2–3 LoRA training runs at about $4–5 each, the character sheets, the place plates and the library stills. The 12 library clips take about 360 Flow credits, spread over a few days.
 

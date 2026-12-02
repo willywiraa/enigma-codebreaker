@@ -72,7 +72,8 @@
     "gibberish": "HQ couldn't read it. Nobody warned the convoy.",
     "lost": "The intercept went unread. The wolf pack struck off Malin Head."
    }
-  }
+  },
+  "source": "c5ef01e7fb"
  },
  {
   "operator": {
@@ -149,7 +150,8 @@
     "gibberish": "HQ couldn't read it. The fog lifted on a convoy with no cover.",
     "lost": "The intercept went unread. The bombers found the convoy off Lundy."
    }
-  }
+  },
+  "source": "e71a0c0922"
  },
  {
   "operator": {
@@ -224,7 +226,8 @@
     "gibberish": "HQ couldn't read it. The spy kept sending.",
     "lost": "The intercept went unread. The spy on the Argus kept sending."
    }
-  }
+  },
+  "source": "fb84725719"
  },
  {
   "operator": {
@@ -308,7 +311,8 @@
     "gibberish": "HQ couldn't read it. The cook slipped away.",
     "lost": "The intercept went unread. The cook slipped away off Fowey."
    }
-  }
+  },
+  "source": "55a059055e"
  },
  {
   "operator": {
@@ -390,7 +394,8 @@
     "gibberish": "HQ couldn't read it. Nobody went to look.",
     "lost": "The intercept went unread. A U-boat collected the codebook off Start Point."
    }
-  }
+  },
+  "source": "ec885bcd01"
  },
  {
   "operator": {
@@ -474,7 +479,8 @@
     "gibberish": "HQ couldn't read it. The wolf pack regrouped unseen.",
     "lost": "The intercept went unread. The wolf pack regrouped at the Faroes."
    }
-  }
+  },
+  "source": "b96cadafcc"
  },
  {
   "operator": {
@@ -549,6 +555,570 @@
     "gibberish": "HQ couldn't read it. Leith's harbour mouth was mined.",
     "lost": "The intercept went unread. Leith's harbour mouth was mined."
    }
-  }
+  },
+  "source": "fe6327652e"
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always opens with attention all stations.",
+   "crib": "ATTENTION ALL STATIONS"
+  },
+  "plaintext": "ATTENTION ALL STATIONS NEW KEYS FROM SUNDAY",
+  "crib": "ATTENTIONALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "SPWXZLWLOKNOQPVSNITICQTGNTVSYIVWSSXSU",
+  "key": {
+   "rotors": [
+    "III",
+    "IV",
+    "I"
+   ],
+   "rings": [
+    13,
+    6,
+    4
+   ],
+   "positions": [
+    13,
+    14,
+    4
+   ],
+   "plugs": [
+    "JP",
+    "GY",
+    "WZ",
+    "QT",
+    "EF",
+    "OX",
+    "BV",
+    "AM",
+    "DR",
+    "HU"
+   ]
+  },
+  "given": [
+   "BV",
+   "GY",
+   "HU",
+   "OX",
+   "QT",
+   "JP",
+   "WZ"
+  ],
+  "missing": [
+   "EF",
+   "AM",
+   "DR"
+  ],
+  "stages": [
+   "crib",
+   "cryptogram"
+  ],
+  "part2": {
+   "clear": "XWG",
+   "indicator": "UBO",
+   "cipher": "GARJR",
+   "words": {
+    "england": "BREST",
+    "german": "ROYAN",
+    "unhinged": "DUCKS"
+   },
+   "lines": {
+    "england": "A destroyer met the courier boat off Brest. The new key sheets reached Bletchley first.",
+    "decoy": "The Navy watched Royan all night. The new keys reached the U-boats at Brest untouched.",
+    "unhinged": "The courier boat arrived packed with ducks. The keys were never found. Neither were most of the ducks.",
+    "gibberish": "HQ couldn't read it. The new keys arrived unnoticed.",
+    "lost": "The intercept went unread. The new keys reached Brest untouched."
+   }
+  },
+  "source": "b74c6446b1"
+ },
+ {
+  "operator": {
+   "callSign": "KESTREL",
+   "habit": "Never misses the Biscay weather report.",
+   "crib": "BISCAY WEATHER REPORT"
+  },
+  "plaintext": "BISCAY WEATHER REPORT GALES BY TUESDAY NIGHT",
+  "crib": "BISCAYWEATHERREPORT",
+  "cribPos": 0,
+  "cipher": "WRABQCPSUZSIUFFEGHCXEWAAXEPRURRHLKQUSU",
+  "key": {
+   "rotors": [
+    "III",
+    "IV",
+    "I"
+   ],
+   "rings": [
+    1,
+    16,
+    11
+   ],
+   "positions": [
+    23,
+    19,
+    2
+   ],
+   "plugs": [
+    "BK",
+    "MY",
+    "OT",
+    "EG",
+    "RX",
+    "DN",
+    "LU",
+    "SW",
+    "IJ",
+    "FH"
+   ]
+  },
+  "given": [
+   "EG",
+   "IJ",
+   "LU",
+   "RX",
+   "SW",
+   "BK",
+   "FH"
+  ],
+  "missing": [
+   "MY",
+   "OT",
+   "DN"
+  ],
+  "stages": [
+   "crib",
+   "turnover",
+   "cryptogram"
+  ],
+  "turnoverAt": 14,
+  "part2": {
+   "clear": "KGT",
+   "indicator": "TFP",
+   "cipher": "UTFOK",
+   "words": {
+    "england": "TIREE",
+    "german": "ISLAY",
+    "unhinged": "CLOWN"
+   },
+   "lines": {
+    "england": "Escorts were waiting off Tiree when the gale broke. The wolf pack found nothing.",
+    "decoy": "The escorts sheltered off Islay. The wolf pack found the convoy off Tiree.",
+    "unhinged": "The gale blew a circus ship onto the convoy route. Both navies spent the day rescuing clowns.",
+    "gibberish": "HQ couldn't read it. The convoy sailed into the gale alone.",
+    "lost": "The intercept went unread. The wolf pack found the convoy off Tiree."
+   }
+  },
+  "source": "5bbb3491d9"
+ },
+ {
+  "operator": {
+   "callSign": "MERLIN",
+   "habit": "Only ever writes to the fleet commander.",
+   "crib": "TO THE FLEET COMMANDER"
+  },
+  "plaintext": "TO THE FLEET COMMANDER A TRAITOR IS AT THE BASE",
+  "crib": "TOTHEFLEETCOMMANDER",
+  "cribPos": 0,
+  "cipher": "OVNBHDGTPGTGHUPOIONEWEPEBBBEYOUZBDWBEK",
+  "key": {
+   "rotors": [
+    "I",
+    "IV",
+    "V"
+   ],
+   "rings": [
+    5,
+    6,
+    7
+   ],
+   "positions": [
+    11,
+    22,
+    4
+   ],
+   "plugs": [
+    "AJ",
+    "NV",
+    "IU",
+    "BD",
+    "TX",
+    "CR",
+    "QS",
+    "MO",
+    "EF",
+    "GP"
+   ]
+  },
+  "given": [
+   "BD",
+   "EF",
+   "IU",
+   "MO",
+   "TX",
+   "GP",
+   "NV"
+  ],
+  "missing": [
+   "QS",
+   "AJ",
+   "CR"
+  ],
+  "stages": [
+   "crib",
+   "menu",
+   "cryptogram"
+  ],
+  "menuLoop": [
+   0,
+   11,
+   9
+  ],
+  "part2": {
+   "clear": "EAK",
+   "indicator": "VGT",
+   "cipher": "VFDNY",
+   "words": {
+    "england": "STADE",
+    "german": "HUSUM",
+    "unhinged": "MOLES"
+   },
+   "lines": {
+    "england": "The RAF was over Stade before the fleet arrived. It turned back to sea with nowhere to go.",
+    "decoy": "The RAF bombed an empty quay at Husum. The fleet slipped into Stade unseen.",
+    "unhinged": "The hunt for the traitor turned up nothing but moles. The officers are still digging.",
+    "gibberish": "HQ couldn't read it. The fleet moved without a trace.",
+    "lost": "The intercept went unread. The fleet slipped into Stade unseen."
+   }
+  },
+  "source": "0236805741"
+ },
+ {
+  "operator": {
+   "callSign": "HERON",
+   "habit": "Always ends with nothing else to report.",
+   "crib": "NOTHING ELSE TO REPORT"
+  },
+  "plaintext": "CODEBOOKS SENT BY SEA NOTHING ELSE TO REPORT",
+  "crib": "NOTHINGELSETOREPORT",
+  "cribPos": 18,
+  "cipher": "HIVJXUIQEFPGWFBHRTTWSRVOEOWZPBLOYQGDR",
+  "key": {
+   "rotors": [
+    "V",
+    "IV",
+    "III"
+   ],
+   "rings": [
+    16,
+    10,
+    2
+   ],
+   "positions": [
+    0,
+    25,
+    4
+   ],
+   "plugs": [
+    "GL",
+    "FN",
+    "HQ",
+    "EZ",
+    "OY",
+    "AP",
+    "SU",
+    "RT",
+    "BD",
+    "CJ"
+   ]
+  },
+  "given": [
+   "BD",
+   "CJ",
+   "EZ",
+   "FN",
+   "GL",
+   "OY",
+   "RT",
+   "SU",
+   "AP",
+   "HQ"
+  ],
+  "missing": [],
+  "stages": [
+   "crib",
+   "menu",
+   "turnover"
+  ],
+  "turnoverAt": 17,
+  "menuLoop": [
+   0,
+   18,
+   13,
+   5
+  ],
+  "part2": {
+   "clear": "RMJ",
+   "indicator": "ICW",
+   "cipher": "UWGKM",
+   "words": {
+    "england": "KREBS",
+    "german": "ORION",
+    "unhinged": "JELLY"
+   },
+   "lines": {
+    "england": "Commandos boarded the trawler Krebs at dawn. The codebooks were on their way to Bletchley by noon.",
+    "decoy": "The Navy stopped the raider Orion and found nothing. The Krebs delivered her codebooks.",
+    "unhinged": "The boarding party found every codebook set in a crate of jelly. The ink ran. Nobody won.",
+    "gibberish": "HQ couldn't read it. The codebooks went through.",
+    "lost": "The intercept went unread. The Krebs delivered her codebooks."
+   }
+  },
+  "source": "4e9b55c2fe"
+ },
+ {
+  "operator": {
+   "callSign": "CURLEW",
+   "habit": "Files the same noon position report every day.",
+   "crib": "NOON POSITION REPORT"
+  },
+  "plaintext": "NOON POSITION REPORT NEW CONVOY SEEN AT DAWN",
+  "crib": "NOONPOSITIONREPORT",
+  "cribPos": 0,
+  "cipher": "UDFFMIUQXGQOPCOEVPOMOAIROMUGIZDQDKQOH",
+  "key": {
+   "rotors": [
+    "I",
+    "II",
+    "III"
+   ],
+   "rings": [
+    22,
+    12,
+    19
+   ],
+   "positions": [
+    13,
+    16,
+    11
+   ],
+   "plugs": [
+    "CV",
+    "BW",
+    "QX",
+    "JS",
+    "AI",
+    "NY",
+    "RT",
+    "DK",
+    "EH",
+    "GP"
+   ]
+  },
+  "given": [
+   "AI",
+   "CV",
+   "DK",
+   "EH",
+   "QX",
+   "RT",
+   "GP"
+  ],
+  "missing": [
+   "JS",
+   "NY",
+   "BW"
+  ],
+  "stages": [
+   "crib",
+   "menu",
+   "cryptogram"
+  ],
+  "menuLoop": [
+   2,
+   3,
+   11
+  ],
+  "part2": {
+   "clear": "HJO",
+   "indicator": "DCX",
+   "cipher": "YRDRA",
+   "words": {
+    "england": "MINCH",
+    "german": "SLEAT",
+    "unhinged": "SQUID"
+   },
+   "lines": {
+    "england": "Escorts were waiting in the Minch. The U-boats dived and lost the convoy.",
+    "decoy": "The escorts guarded Sleat. The U-boats struck the convoy in the Minch.",
+    "unhinged": "The U-boats surfaced in the Minch beside a giant squid. Both sides quietly went home.",
+    "gibberish": "HQ couldn't read it. The convoy sailed on unwarned.",
+    "lost": "The intercept went unread. The U-boats struck the convoy in the Minch."
+   }
+  },
+  "source": "8145a47c2d"
+ },
+ {
+  "operator": {
+   "callSign": "SHRIKE",
+   "habit": "Always wishes every boat good hunting.",
+   "crib": "GOOD HUNTING ALL BOATS"
+  },
+  "plaintext": "PACK MEETS AT MIDNIGHT GOOD HUNTING ALL BOATS",
+  "crib": "GOODHUNTINGALLBOATS",
+  "cribPos": 19,
+  "cipher": "ZPLSPBSRAJUDAAAONRCLAJONNDPOPSBIUNNBSR",
+  "key": {
+   "rotors": [
+    "II",
+    "III",
+    "V"
+   ],
+   "rings": [
+    16,
+    16,
+    21
+   ],
+   "positions": [
+    15,
+    11,
+    9
+   ],
+   "plugs": [
+    "EY",
+    "JM",
+    "IU",
+    "FV",
+    "NQ",
+    "BD",
+    "TW",
+    "OZ",
+    "GK",
+    "HS"
+   ]
+  },
+  "given": [
+   "FV",
+   "HS",
+   "IU",
+   "NQ",
+   "OZ",
+   "BD",
+   "JM"
+  ],
+  "missing": [
+   "GK",
+   "EY",
+   "TW"
+  ],
+  "stages": [
+   "crib",
+   "menu",
+   "turnover",
+   "cryptogram"
+  ],
+  "turnoverAt": 16,
+  "menuLoop": [
+   1,
+   11,
+   14,
+   6,
+   3
+  ],
+  "part2": {
+   "clear": "WOQ",
+   "indicator": "SFY",
+   "cipher": "UULHL",
+   "words": {
+    "england": "FOULA",
+    "german": "CANNA",
+    "unhinged": "PIPES"
+   },
+   "lines": {
+    "england": "Cruisers were waiting off Foula at midnight. The pack scattered before it could gather.",
+    "decoy": "The cruisers watched Canna all night. The pack gathered off Foula unopposed.",
+    "unhinged": "The pack surfaced off Foula beneath a full pipe band on the cliffs. Both sides stopped to listen.",
+    "gibberish": "HQ couldn't read it. The pack gathered unseen.",
+    "lost": "The intercept went unread. The pack gathered off Foula unopposed."
+   }
+  },
+  "source": "43faa128f7"
+ },
+ {
+  "operator": {
+   "callSign": "OSPREY",
+   "habit": "Always opens with attention all stations.",
+   "crib": "ATTENTION ALL STATIONS"
+  },
+  "plaintext": "ATTENTION ALL STATIONS THE LEAK WAS THE COOK",
+  "crib": "ATTENTIONALLSTATIONS",
+  "cribPos": 0,
+  "cipher": "GNGXEWZTWVBYAWEEAAMMILBAPYRLTEANKVMEL",
+  "key": {
+   "rotors": [
+    "III",
+    "II",
+    "V"
+   ],
+   "rings": [
+    14,
+    11,
+    10
+   ],
+   "positions": [
+    21,
+    24,
+    16
+   ],
+   "plugs": [
+    "HQ",
+    "VX",
+    "LR",
+    "NP",
+    "AK",
+    "DY",
+    "IU",
+    "WZ",
+    "JS",
+    "CO"
+   ]
+  },
+  "given": [
+   "AK",
+   "DY",
+   "LR",
+   "NP",
+   "VX",
+   "IU",
+   "WZ"
+  ],
+  "missing": [
+   "JS",
+   "HQ",
+   "CO"
+  ],
+  "stages": [
+   "crib",
+   "cryptogram"
+  ],
+  "part2": {
+   "clear": "OLZ",
+   "indicator": "BEA",
+   "cipher": "MHMFL",
+   "words": {
+    "england": "LARNE",
+    "german": "TROON",
+    "unhinged": "GRAVY"
+   },
+   "lines": {
+    "england": "Larne was ready when the pack came. The convoy sailed out on time.",
+    "decoy": "The Navy guarded Troon. The pack slipped into the approaches to Larne.",
+    "unhinged": "The order said gravy. Every cook in the pack made some, and the war paused for supper.",
+    "gibberish": "HQ couldn't read it. The pack crossed the Irish Sea unseen.",
+    "lost": "The intercept went unread. The pack slipped into the approaches to Larne."
+   }
+  },
+  "source": "f6720fa0bf"
  }
 ]

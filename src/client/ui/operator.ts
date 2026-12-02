@@ -52,6 +52,8 @@ export class Operator {
     this.windows = [0, 1, 2].map(() => h('span', {}, 'A'));
     this.caption = h('div', { class: 'op-caption' });
     this.pairs = h('div', { class: 'op-pairs' });
+    // part 2: an arrow above and below each window turns that rotor (quicker than a thumbwheel on a phone)
+    const columns = this.windows.map((w, i) => h('div', { class: 'op-col' }, this.stepper(i, 1), w, this.stepper(i, -1)));
     this.el = h(
       'div',
       { class: 'op fade hidden', 'aria-hidden': 'true' },
@@ -59,7 +61,7 @@ export class Operator {
       h(
         'div',
         { class: 'op-strip' },
-        h('div', { class: 'op-win', title: 'Rotor windows' }, ...this.windows),
+        h('div', { class: 'op-win', title: 'Rotor windows' }, ...columns),
         h('div', { class: 'op-legend' }, h('span', {}, 'Key'), h('span', {}, 'Lamp')),
         this.pairs,
       ),
@@ -90,8 +92,9 @@ export class Operator {
     this.wheels = wheels;
     this.positions = this.machine.rotorPositions();
     this.sinceTurn = '';
-    // part 2: the rotor windows stay in view before the first key
+    // part 2: the rotor windows (and their arrows) stay in view before the first key
     this.el.classList.toggle('always', !!opts.windows);
+    this.el.setAttribute('aria-hidden', 'false');
     this.caption.innerHTML = caption;
     this.log = [];
     this.typed = 0;
@@ -106,6 +109,38 @@ export class Operator {
     this.hovered = null;
     this.machine.hover(null);
     this.el.classList.add('hidden');
+    this.el.setAttribute('aria-hidden', 'true');
+  }
+
+  /** An arrow by rotor i's window: a tap turns it one notch, holding keeps it turning. */
+  private stepper(i: number, by: 1 | -1) {
+    const b = h('button', { class: `op-step ${by > 0 ? 'up' : 'down'}`, 'aria-label': `Rotor ${i + 1} ${by > 0 ? 'forward' : 'back'}` });
+    let timer = 0;
+    const stop = () => {
+      clearTimeout(timer);
+      timer = 0;
+    };
+    const go = (delay: number) => {
+      if (!this.active) return stop();
+      this.turn(i, by);
+      timer = window.setTimeout(() => go(85), delay);
+    };
+    b.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      try {
+        b.setPointerCapture(e.pointerId); // keep the hold even if the finger slides off the arrow
+      } catch {
+        /* a pointer the browser doesn't track: the hold still works, it just ends on leaving */
+      }
+      stop();
+      go(380);
+    });
+    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) b.addEventListener(t, stop);
+    // keyboard: Enter or Space on a focused arrow turns one notch
+    b.addEventListener('click', (e) => {
+      if (e.detail === 0 && this.active) this.turn(i, by);
+    });
+    return b;
   }
 
   // ------------------------------------------------------------- pointer

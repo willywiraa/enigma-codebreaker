@@ -1,0 +1,27 @@
+---
+name: write-week
+description: Write the next week of Codebreaker content (content/weeks/week-NN.json) right here in Claude, with no API key, then check it and build its puzzles. Use when asked to write, make or prepare the next week, week N, or a new week of intercepts, story or endings for the weekly update.
+---
+
+# Write the next week
+
+The weekly update is done by a dev in Claude: you write the week, the code ciphers it. Never encrypt anything yourself.
+
+1. Run `npm run week:brief` (or `npm run week:brief -- --week N`). It prints the week number and dates, last week's plot, the operators so far, and the words that can't be reused.
+2. Read `content/story-guide.md` (tone, story, rules) and last week's file from the brief.
+3. Write `content/weeks/week-NN.json` in the same shape as `content/weeks/week-01.json`: `week`, `plot` (a few sentences, with loose ends for next week), and 7 `days`, each with
+   - `operator` `{ callSign, habit, crib }`,
+   - `message` (capitals and single spaces; **37–39 letters** not counting spaces; contains the crib once),
+   - `stages` (`crib` first, then any of `menu`, `turnover`, `cryptogram` in that order),
+   - `swaps` (2–3 with `cryptogram`, else 0),
+   - `part2` `{ england, german, unhinged, settings: { england, german }, lines: { england, decoy, unhinged, gibberish, lost }, shot, motion }`.
+
+   Leave out `clips` and `right`. Count the letters of every message and crib before saving. Keep messages to 37–38 letters where you can: 39 builds much slower.
+
+   Pick part 2 words that hide easily in one cipher: **no repeated letters within a word, and no letter in the same place in two of the day's words** (LEWIS and SEALS both end in S: that set never built). Places and things with five different letters fit best.
+4. Run `npm run week:check -- --week N`. Fix every problem it lists (✗) and every slow word set it flags (!) by changing a word, and run it again until it passes. It takes about 20 seconds.
+5. Show the user the week, one line per day (operator, message, the three words), and get their OK before building. Change what they ask for and check again.
+6. Run `npm run week:prep -- --week N` in the background: it builds the puzzles (15–30 minutes; each day prints as it finishes), makes the stills if `FAL_KEY` is in `.env`, and writes the shot sheet. A day that can't fit gives up after 40 minutes and names its words; one that fails for another reason names it. Change that day (a word, or reword the message keeping the crib), check again, and run it again: days that already built are kept, and only new or edited days rebuild. Editing only the lines, habit or prompts never needs a rebuild.
+7. Tell the user where the shot sheet is (`content/weeks/week-NN/shot-sheet.html`) and what's next: make the 7 clips in Flow, `npm run week:publish -- --week N` (add `--allow-missing` to go live without clips), then `npm run upload`.
+
+Don't upload, publish, commit or push unless the user asks.

@@ -1655,3 +1655,62 @@ body {
   text-transform: uppercase;
   color: rgba(31, 26, 21, 0.6);
 }
+
+/* part 2: arrows by the rotor windows turn the rotors; the windows grow to finger size */
+.op-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.op-step {
+  display: none;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  width: 34px;
+  height: 24px;
+  background: transparent;
+  color: var(--brass-hi);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+}
+.op-step::before {
+  content: '';
+  display: block;
+  margin: auto;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+}
+.op-step.up::before {
+  border-bottom: 8px solid currentColor;
+}
+.op-step.down::before {
+  border-top: 8px solid currentColor;
+}
+.op-step:active {
+  color: var(--cream);
+}
+.op-step:focus-visible {
+  outline: 2px solid var(--brass-hi);
+  outline-offset: -2px;
+}
+.op.always .op-step {
+  display: block;
+}
+.op.always .op-win span {
+  width: 30px;
+  height: 32px;
+  font-size: 19px;
+}
+/* where the coach points on the machine: invisible, never in the way */
+#ui > .thumb-mark {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}

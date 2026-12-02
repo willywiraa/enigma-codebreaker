@@ -89,6 +89,8 @@ export class EnigmaMachine {
 
   readonly slipAnchor = new THREE.Object3D();
   readonly slipNormal = new THREE.Vector3();
+  /** Where each thumbwheel pokes through the cover (left, middle, right), for the coach to point at. */
+  readonly thumbGrips: THREE.Object3D[] = [];
 
   // shared materials
   private mats = (() => {
@@ -324,6 +326,7 @@ export class EnigmaMachine {
       grip.userData.rotor = i;
       grip.userData.noShadow = true;
       cover.add(grip);
+      this.thumbGrips[i] = grip;
     });
     // knurled latch knob at the front
     const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 20), this.mats.steel);

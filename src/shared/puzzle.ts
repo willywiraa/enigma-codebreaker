@@ -31,6 +31,8 @@ export interface Puzzle {
   menuLoop?: number[];
   /** Week mode: the five-letter follow-up that decides how the day ends. */
   part2?: Part2;
+  /** Week mode: a short hash of what the day was built from, so a rebuild can tell an edited day. */
+  source?: string;
 }
 
 /**
