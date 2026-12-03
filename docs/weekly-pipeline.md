@@ -10,7 +10,8 @@ Every 7 days a dev (Willy or Felix) prepares the next week on their own PC: the 
 /write-week                         # in Claude: step 1, then it runs week:prep
 npm run week:prep                   # steps 2–5
                                     # step 6: make the 21 clips in Flow from the shot sheet
-npm run week:publish -- --week N    # step 7: finish the clips, update week.json
+npm run week:publish -- --week N    # step 7: finish the clips, update week.json, keep the clips in budget
+npm run week:storage                # any time: what each week's clips take
 npm run upload                      # the new version takes the week live (then publish as usual)
 ```
 
@@ -34,7 +35,7 @@ Week N holds days 7(N−1) to 7N−1, counted from the week epoch (Thursday 26 N
 | 4. Still images | `npm run week:stills -- --week N` | fal.ai, with the [style kit](#the-style-kit) | 21 stills: `content/weeks/week-NN/stills/dayD-england.png`, `-german.png` and `-unhinged.png` |
 | 5. Shot sheet | `npm run week:sheet -- --week N` | Script | `content/weeks/week-NN/shot-sheet.html`: each clip's still, the card it leads into, its Flow prompt and file name |
 | 6. Videos | by hand | Willy or Felix, in Google Flow | 21 clips saved in `content/weeks/week-NN/clips/` as `dayD-<ending>.mp4` |
-| 7. Check and publish | `npm run week:publish -- --week N`, then `npm run upload` | Willy or Felix | Every clip gets the [same finish](#the-same-finish-on-every-clip), `week.json` gets the clips, the script prints the week's lines to read, and the upload takes it live |
+| 7. Check and publish | `npm run week:publish -- --week N`, then `npm run upload` | Willy or Felix | Every clip gets the [same finish](#the-same-finish-on-every-clip), `week.json` gets the clips, the oldest weeks' clips retire if the [budget](#keeping-the-app-small) is full, the script prints the week's lines to read, and the upload takes it live |
 
 `/write-week` (a project skill in `.claude/skills/write-week/`) walks Claude through step 1 and then runs `npm run week:prep`, which does steps 2–5. You can also write the week file by hand and run `npm run week:prep` yourself.
 
@@ -95,7 +96,7 @@ It's made once, kept in `content/style-kit/` and never changed. Every image star
 | **Place plates** | `places/` | Dover's cliffs, Hut 6, the Channel, a harbour, a U-boat pen. |
 | **Palette** | `style.json` → `palette` | 7 colours, taken from the game itself. |
 | **Golden images** | `golden/` | 6–10 images that define the look. Everything new is checked against them. |
-| **Finish settings** | `style.json` → `finish`, plus `finish.cube` | The colour grade (a LUT), grain, frame and crop given to every clip. |
+| **Finish settings** | `style.json` → `finish`, plus `finish.cube` | The colour grade (a LUT), frame, crop and encode given to every clip. Grain and the vignette are drawn by the game over the clip. |
 
 The recurring characters are a Wren at Bletchley, an RAF controller, a German commander, the radio operators and the cook.
 
@@ -109,7 +110,17 @@ The recurring characters are a Wren at Bletchley, an RAF controller, a German co
 
 ### The same finish on every clip
 
-`scripts/clips.ts` (`finishClip`) runs ffmpeg on every clip at publish: scale and crop to 720 × 1280, the colour grade once `finish.cube` exists, grain, a vignette, H.264 with fast start, and no sound (`finish.audio`). Without ffmpeg installed (`winget install ffmpeg`), clips are copied as they are, with a warning.
+`scripts/clips.ts` (`finishClip`) runs ffmpeg on every clip at publish: scale and crop to 720 × 1280, the colour grade once `finish.cube` exists, at most 8 seconds, H.264 with fast start, and no sound (`finish.audio`). Without ffmpeg installed (`winget install ffmpeg`), clips are copied as they are, with a warning.
+
+### Keeping the app small
+
+Every clip ships inside the app, and every new version carries all of `public/clips/`. Devvit allows about 1 GB for the whole app, and 21 clips a week would pass it within months. Three things keep it small:
+
+- **A lean encode** (`style.json` → `finish`): x264 tuned for flat art (`tune: animation`, `crf: 28`) with a bitrate ceiling (`maxKbps: 1000`), so no 8-second clip passes about 1 MB, however busy.
+- **Grain and the vignette are drawn by the game**, over the clip (`src/client/style.css`, `.ending .film`). Grain baked into a video is random on every frame and costs more bytes than the picture: in a test it made each clip a quarter to a third bigger.
+- **A budget for `public/clips/`**: `CLIPS_BUDGET_MB` in `scripts/clips.ts`, 300 MB. When a publish takes it past that, the oldest weeks' clips retire: their `week-NN/` folder is deleted and their days lose `clips`, so those old posts show the ending cards alone. The live week, the week before it and the week being published never retire. `npm run week:storage` shows what each week takes; `-- --retire` retires without publishing. A retired clip is still in git history and in the raw downloads.
+
+Measured on stand-ins (week 2 stills with a slow camera move, 8 seconds): about 0.2 MB a clip, and 0.5 MB for a deliberately noisy one. Real Flow clips move more and will be bigger, but the ceiling holds each to about 1 MB. So a week is at most about 21 MB, and the 300 MB budget keeps at least the last 14 weeks, likely a year or more.
 
 ## Tools
 
@@ -166,7 +177,7 @@ Prices and credit rules change, so recheck them before relying on these numbers.
 
 ## How the open problems were settled
 
-1. **Playing video in the Reddit game.** Clips ship inside the app: anything in `public/` is copied into the webview build (`dist/client`) by both the local and the Devvit builds, and the webview plays it from its own origin. The Devvit CLI (0.15.6) uploads webview files of any type and, on its side, checks only a 1 GB total (its 20 MB per-file limit applies to the separate media assets folder, not the webview). Reddit's servers may enforce more, which only a real upload with a clip shows. At about 1–3 MB per finished clip, 21 clips a week is 20–60 MB a week, which reaches 1 GB in 4–12 months, so **old weeks' clips must be pruned**: keep about the last 8–12 weeks in `public/clips/` and delete older `week-NN/` folders (an old post then shows its cards alone). **Still to test on a phone:** that the Reddit app's webview autoplays the bundled clip (it starts muted if sound is refused).
+1. **Playing video in the Reddit game.** Clips ship inside the app: anything in `public/` is copied into the webview build (`dist/client`) by both the local and the Devvit builds, and the webview plays it from its own origin. The Devvit CLI (0.15.6) uploads webview files of any type and, on its side, checks only a 1 GB total (its 20 MB per-file limit applies to the separate media assets folder, not the webview). Reddit's servers may enforce more, which only a real upload with a clip shows. Each finished clip is at most about 1 MB, and publishing keeps `public/clips/` under a 300 MB budget by retiring the oldest weeks' clips ([Keeping the app small](#keeping-the-app-small)). **Still to test on a phone:** that the Reddit app's webview autoplays the bundled clip (it starts muted if sound is refused).
 2. **Delivering a new week every week.** A new app version each week. `week.json` now holds every week in order and a day is looked up by its own index (`puzzleForDay`), so old posts keep their own day and a new week simply appends. Past the last built day it loops from the start, so a missed week still plays.
 3. **Approval.** The publish step prints every line of the week; the dev reads it before `npm run upload`. Clips are checked as they're made.
 4. **Spoilers.** `/api/init` sends the whole puzzle, now including the three words. Still to fix before a leaderboard ([Known gaps](tech-stacks.md#known-gaps)).

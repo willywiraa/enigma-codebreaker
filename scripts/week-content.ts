@@ -1,5 +1,6 @@
 // The weekly content files (content/weeks/week-NN.json): what the writing step
 // produces and every later pipeline step reads. See docs/weekly-pipeline.md.
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -95,6 +96,12 @@ export function dateOfDay(day: number) {
 
 /** The week that plays on a given date. */
 export const weekOn = (ms: number) => Math.floor(Math.max(0, ms - WEEK_EPOCH_UTC) / DAY / 7) + 1;
+
+/** Refreshes week.json from the week files: builds any day it doesn't have yet, and copies lines and clips in. */
+export function refreshWeekJson() {
+  const run = spawnSync(process.execPath, ['--import', 'tsx', 'scripts/generate-week.ts', '--new'], { stdio: 'inherit', cwd: ROOT });
+  if (run.status !== 0) throw new Error('npm run week:new failed; week.json is unchanged');
+}
 
 /** True when this module is the script being run (not imported by another). */
 export const isMain = (moduleUrl: string) => !!process.argv[1] && fileURLToPath(moduleUrl) === resolve(process.argv[1]);

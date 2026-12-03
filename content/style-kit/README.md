@@ -9,7 +9,7 @@ so the art can't drift from day to day. The plan is in
 | Image model, pinned settings, style prefix, negative prompt, LoRA | `style.json` → `image` |
 | Palette (from the game's own colours) | `style.json` → `palette` |
 | Frame (one shape, fits a phone) | `style.json` → `frame` |
-| Finish: colour grade (LUT), grain, vignette | `style.json` → `finish`, plus `finish.cube` once made |
+| Finish: colour grade (LUT) and a lean encode with a bitrate ceiling (grain and vignette are drawn by the game) | `style.json` → `finish`, plus `finish.cube` once made |
 | Golden images (6–10 that define the look) | `golden/` |
 | Character sheets (front, side, back) | `characters/` |
 | Place plates (Dover's cliffs, Hut 6, the Channel, a harbour, a U-boat pen) | `places/` |

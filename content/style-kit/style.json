@@ -48,9 +48,9 @@
   },
   "finish": {
     "lut": "content/style-kit/finish.cube",
-    "grain": 10,
-    "vignette": 0.35,
     "audio": false,
-    "crf": 26
+    "crf": 28,
+    "tune": "animation",
+    "maxKbps": 1000
   }
 }

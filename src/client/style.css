@@ -1576,8 +1576,48 @@ body {
   object-fit: cover;
   display: block;
 }
+/* the film look, drawn over every clip instead of baked into it: grain in a
+   video file costs more bytes than the picture (scripts/clips.ts) */
+.ending .film::before,
+.ending .film::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.ending .film::before {
+  background: radial-gradient(ellipse 75% 65% at 50% 50%, transparent 55%, rgba(6, 8, 8, 0.5) 100%);
+}
+.ending .film::after {
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  animation: film-grain 0.5s steps(1) infinite;
+}
+@keyframes film-grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-7%, 4%);
+  }
+  50% {
+    transform: translate(5%, -6%);
+  }
+  75% {
+    transform: translate(-3%, 7%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ending .film::after {
+    animation: none;
+  }
+}
 .ending .film .skip {
   position: absolute;
+  z-index: 2;
   right: 8px;
   bottom: 8px;
   font: 500 9px var(--caps);

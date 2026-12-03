@@ -21,6 +21,7 @@
     "week:stills": "tsx scripts/week-stills.ts",
     "week:sheet": "tsx scripts/week-sheet.ts",
     "week:publish": "tsx scripts/week-publish.ts",
+    "week:storage": "tsx scripts/week-storage.ts",
     "test:enigma": "tsx scripts/test-enigma.ts",
     "test:endings": "tsx scripts/test-endings.ts",
     "test:server": "tsx --test src/server/api.test.ts",

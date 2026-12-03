@@ -1,7 +1,8 @@
-// The style kit and the finish every clip gets. Every day has three new
-// clips, one per ending, and no clip is ever reused. See docs/weekly-pipeline.md.
+// The style kit, the finish every clip gets, and the size of what ships.
+// Every day has three new clips, one per ending, and no clip is ever reused.
+// See docs/weekly-pipeline.md.
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,14 +18,38 @@ export interface StyleKit {
     /** Extra pixels made around the frame and trimmed off (border and corner signatures). */
     overscan?: { side: number; top: number; bottom: number };
   };
-  video: { cameraMoves: string[] };
+  video: { cameraMoves: string[]; seconds: number };
   frame: { width: number; height: number };
-  finish: { lut: string; grain: number; vignette: number; audio: boolean; crf: number };
+  /**
+   * The encode every clip gets. Grain and the vignette are not in the file: the
+   * game draws them over the clip (src/client/style.css, .ending .film), since
+   * grain baked into a video costs more bytes than the picture itself.
+   */
+  finish: {
+    lut: string;
+    audio: boolean;
+    /** x264 quality: higher is smaller. */
+    crf: number;
+    /** x264 tune: "animation" suits flat poster art. */
+    tune: string;
+    /** Bitrate ceiling, so a busy clip stays small: 1000 kbps holds 8 seconds to about 1 MB. */
+    maxKbps: number;
+  };
 }
 
 /** The finished clips, which ship inside the app: public/clips/week-NN/dayD-<ending>.mp4. */
 export const CLIPS_DIR = fileURLToPath(new URL('../public/clips/', import.meta.url));
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+/**
+ * The most public/clips/ may hold, in MB. Every app version carries all of it,
+ * and Devvit allows about 1 GB for the whole app. Past this, publishing retires
+ * the oldest weeks' clips (scripts/week-storage.ts).
+ */
+export const CLIPS_BUDGET_MB = 300;
+
+/** A week's folder of finished clips. */
+export const shippedDir = (week: number, dir = CLIPS_DIR) => `${dir}week-${String(week).padStart(2, '0')}/`;
 
 export const loadStyle = (): StyleKit => JSON.parse(readFileSync(new URL('../content/style-kit/style.json', import.meta.url), 'utf8')) as StyleKit;
 
@@ -39,8 +64,9 @@ export function hasFfmpeg() {
 
 /**
  * Gives a clip the shared finish: one frame, the colour grade (once
- * finish.cube exists), grain and vignette, no sound unless the kit says so.
- * Without ffmpeg the clip is copied as it is, with a warning.
+ * finish.cube exists), at most video.seconds long, no sound unless the kit
+ * says so, and a lean encode with a bitrate ceiling. Without ffmpeg the clip
+ * is copied as it is, with a warning.
  */
 export function finishClip(src: string, dest: string, style = loadStyle()): 'finished' | 'copied' {
   mkdirSync(dirname(dest), { recursive: true });
@@ -55,11 +81,11 @@ export function finishClip(src: string, dest: string, style = loadStyle()): 'fin
     `scale=${w}:${h}:force_original_aspect_ratio=increase`,
     `crop=${w}:${h}`,
     existsSync(lut) ? `lut3d=file='${lut.replace(/\\/g, '/').replace(/:/g, '\\:')}'` : '',
-    f.grain > 0 ? `noise=alls=${f.grain}:allf=t+u` : '',
-    f.vignette > 0 ? `vignette=angle=${f.vignette}` : '',
     'format=yuv420p',
   ].filter(Boolean);
-  const args = ['-y', '-loglevel', 'error', '-i', src, '-vf', filters.join(','), '-c:v', 'libx264', '-preset', 'slow', '-crf', String(f.crf), '-movflags', '+faststart'];
+  const args = ['-y', '-loglevel', 'error', '-i', src, '-t', String(style.video.seconds), '-vf', filters.join(',')];
+  args.push('-c:v', 'libx264', '-preset', 'slow', '-tune', f.tune, '-crf', String(f.crf));
+  args.push('-maxrate', `${f.maxKbps}k`, '-bufsize', `${f.maxKbps * 2}k`, '-movflags', '+faststart');
   args.push(...(f.audio ? ['-c:a', 'aac', '-b:a', '96k'] : ['-an']), dest);
   const run = spawnSync('ffmpeg', args, { stdio: 'inherit' });
   if (run.status !== 0) throw new Error(`ffmpeg failed on ${src}`);
@@ -67,3 +93,22 @@ export function finishClip(src: string, dest: string, style = loadStyle()): 'fin
 }
 
 export const sizeMb = (path: string) => statSync(path).size / 1_048_576;
+
+/** Everything under a folder, in MB. */
+export function folderMb(dir: string): number {
+  if (!existsSync(dir)) return 0;
+  return readdirSync(dir).reduce((sum, f) => {
+    const p = `${dir}${f}`;
+    return sum + (statSync(p).isDirectory() ? folderMb(`${p}/`) : sizeMb(p));
+  }, 0);
+}
+
+/** The weeks with finished clips in public/clips/, oldest first, and what each takes. */
+export function shippedWeeks(dir = CLIPS_DIR): { week: number; mb: number }[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .map((f) => Number(f.match(/^week-(\d+)$/)?.[1]))
+    .filter((n) => n > 0)
+    .sort((a, b) => a - b)
+    .map((week) => ({ week, mb: folderMb(shippedDir(week, dir)) }));
+}

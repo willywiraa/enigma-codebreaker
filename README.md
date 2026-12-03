@@ -45,7 +45,7 @@ A dev runs this every 7 days on their own PC. None of it runs inside the Reddit 
 /write-week                        # in Claude: writes the next week, checks it, then runs week:prep
 npm run week:prep                  # check the newest week, build its puzzles, make the stills and the shot sheet
                                    # then make the 21 clips in Google Flow from the shot sheet
-npm run week:publish -- --week N   # finish the clips, update week.json
+npm run week:publish -- --week N   # finish the clips, update week.json, keep the clips in budget
 npm run upload                     # a new version takes the week live
 ```
 
