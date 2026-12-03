@@ -41,10 +41,9 @@ async function fromServer(): Promise<Today | null> {
 /** Plain local play: the bundled intercepts. Compiled out of the Reddit build, so it never ships them. */
 async function fromBundle(params: URLSearchParams): Promise<Today> {
   if (ON_REDDIT) throw new Error('The game server is not answering.');
-  // ?mode=week plays the week prototype (its own story, start date and saved
-  // progress); ?mode=cryptogram is its earlier name.
-  const m = params.get('mode');
-  const mode: Mode = m === 'week' || m === 'cryptogram' ? 'week' : 'classic';
+  // Week mode, as on Reddit (DEFAULT_MODE in src/server/api.ts). ?mode=classic
+  // plays the original intercepts, with their own start date and saved progress.
+  const mode: Mode = params.get('mode') === 'classic' ? 'classic' : 'week';
   if (mode === 'week') useProgressKey('cb.progress.week.v1');
   const set = (mode === 'week' ? (await import('../shared/week.json')).default : (await import('../shared/puzzles.json')).default) as Puzzle[];
   // ?day=N previews another intercept while developing

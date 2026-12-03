@@ -2,7 +2,7 @@
 // → result. The machine is the stage for every beat.
 //
 // classic: slide the crib → watch the run → fix 2–3 swapped letters.
-// week (prototype): each day chains 2–4 puzzle types in Bletchley's order —
+// week (the default): each day chains 2–4 puzzle types in Bletchley's order —
 //   crib hunt → menu loop → [the machine run] → rotor turnover → cryptogram —
 //   with three mistakes allowed across the whole day before the intercept is lost.
 import * as THREE from 'three';
@@ -180,7 +180,7 @@ export class Game {
         'div',
         {},
         h('div', { class: 'brand' }, 'CODEBREAKER'),
-        h('div', { class: 'issue' }, `Intercept No. ${this.day + 1} · ${this.dateLabel}${this.week ? ' · week prototype' : ''}`, this.dayPicker()),
+        h('div', { class: 'issue' }, `Intercept No. ${this.day + 1} · ${this.dateLabel}${this.week ? '' : ' · classic'}`, this.dayPicker()),
         h('div', { class: 'credit' }, 'Made by Willy & Felix'),
       ),
       h('div', { class: 'home-tools' }, modeBtn, sound),

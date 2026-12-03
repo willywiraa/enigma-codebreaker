@@ -34,7 +34,7 @@ Tapping the machine starts the day's intercept.
 
 | | Week mode | Classic |
 |---|---|---|
-| Where | **Reddit default** (`DEFAULT_MODE` in `src/server/api.ts`) | Local default; `?mode=week` switches |
+| Where | **The default**, on Reddit (`DEFAULT_MODE` in `src/server/api.ts`) and locally | `?mode=classic` locally |
 | A day is | 2–4 chained puzzles, then part 2 and one of three endings | crib → Bombe run → cables |
 | Content | A new 7-day story each week (`week.json`, from `content/weeks/`) | 82 intercepts (`puzzles.json`) |
 

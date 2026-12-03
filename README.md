@@ -15,10 +15,10 @@ A daily Enigma codebreaking game, built to run on Reddit (Devvit Web).
 
 ```
 npm install
-npm run dev                 # http://localhost:5173  (classic game)
+npm run dev                 # http://localhost:5173  (week mode, as on Reddit)
 ```
 
-- `?mode=week` plays the week prototype (multi-puzzle days); `&day=N` jumps to day N.
+- `?mode=classic` plays the original single-puzzle intercepts; `&day=N` jumps to day N.
 - `?day=N` (or `?mode=…`) always plays the bundled intercept, even with `npm run dev:api` running. The ‹ › arrows next to the intercept number step through them.
 - To play the way it works on Reddit (saved progress, the day's count, the coded comment thread), run the local stand-in server too:
 

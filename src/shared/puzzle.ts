@@ -69,7 +69,7 @@ export type Mode = 'classic' | 'week';
 
 /** Intercept No. 1 went out on this day (UTC). */
 export const EPOCH_UTC = Date.UTC(2026, 10, 11);
-/** Day 1 of the week-mode prototype's story (UTC). */
+/** Day 1 of week mode's story, the start of week 1 (UTC). */
 export const WEEK_EPOCH_UTC = Date.UTC(2026, 10, 26);
 export const epochFor = (mode: Mode) => (mode === 'week' ? WEEK_EPOCH_UTC : EPOCH_UTC);
 export const DAY = 86_400_000;
