@@ -34,3 +34,10 @@ so the art can't drift from day to day. The plan is in
    `content/library/raw/<id>.mp4`, then run `npm run week:publish -- --library`.
 
 Until step 3 is done, `npm run week:stills` runs on the prefix alone.
+
+## Status (3 Dec 2026)
+
+- Steps 1, 2 and 4 are done: the prefix in `style.json`, 8 golden images, 5 place plates and 5 character sheets.
+- The 12 library stills are in `content/library/stills/`, and the stills for weeks 1 and 2 are made (gitignored, on the PC that made them).
+- Not done yet: the LoRA (step 3), `finish.cube` (step 5) and the clips (step 6, in Flow).
+- The prefix alone gets about 7 in 10 stills right on the first try. The misses are usually a busy unhinged scene the model reads wrongly. Reword the subject (for example "flashlight", not "torch") and try 3 seeds.

@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadLibrary, isMade, loadStyle, type StyleKit } from './library';
+import { cropPng, pngSize } from './png';
 import { firstDayOf, isMain, loadEnv, loadWeek, weekDir, weekNumbers } from './week-content';
 
 interface FalImage {
@@ -19,13 +20,20 @@ interface FalImage {
   height: number;
 }
 
-/** Generates one image with the style kit and saves it as a PNG. */
+/**
+ * Generates one image with the style kit and saves it as a PNG of the frame's
+ * size. The image is made a little larger (the kit's overscan) and trimmed, which
+ * cuts the paper border and the scribbled "signature" FLUX likes to put in poster corners.
+ */
 export async function still(style: StyleKit, subject: string, seed: number, out: string) {
   const key = process.env.FAL_KEY;
   if (!key) throw new Error('FAL_KEY is not set (put it in the environment or in .env)');
   const im = style.image;
+  const { width, height } = style.frame;
+  const o = im.overscan ?? { side: 0, top: 0, bottom: 0 };
   const body: Record<string, unknown> = {
     ...im.settings,
+    image_size: { width: width + 2 * o.side, height: height + o.top + o.bottom },
     prompt: `${im.prefix} ${subject}`,
     seed,
     ...(im.lora.path ? { loras: [{ path: im.lora.path, scale: im.lora.scale }] } : {}),
@@ -42,7 +50,13 @@ export async function still(style: StyleKit, subject: string, seed: number, out:
   if (!img) throw new Error('fal.ai returned no image');
   const file = await fetch(img.url);
   if (!file.ok) throw new Error(`could not download the image (${file.status})`);
-  writeFileSync(out, Buffer.from(await file.arrayBuffer()));
+  const png = Buffer.from(await file.arrayBuffer());
+  const got = pngSize(png);
+  // Trim the overscan; if fal.ai returned another size, crop the frame from its centre instead.
+  const x = got.width === width + 2 * o.side ? o.side : Math.max(0, (got.width - width) >> 1);
+  const y = got.height === height + o.top + o.bottom ? o.top : Math.max(0, (got.height - height) >> 1);
+  const fits = got.width >= width && got.height >= height;
+  writeFileSync(out, fits ? cropPng(png, x, y, width, height) : png);
 }
 
 if (isMain(import.meta.url)) {

@@ -26,6 +26,8 @@ export interface StyleKit {
     negative: string;
     /** The request field the model takes a negative prompt in (empty: the model has none, e.g. FLUX). */
     negativeField: string;
+    /** Extra pixels made around the frame and trimmed off (border and corner signatures). */
+    overscan?: { side: number; top: number; bottom: number };
   };
   video: { cameraMoves: string[] };
   frame: { width: number; height: number };

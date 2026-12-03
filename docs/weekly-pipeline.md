@@ -14,7 +14,7 @@ npm run week:publish -- --week N    # step 7: finish the clips, pick the library
 npm run upload                      # the new version takes the week live (then publish as usual)
 ```
 
-The week is written in Claude (the desktop app or Claude Code, on your existing plan), so there is no API key for the writing. The only key is `FAL_KEY` for the stills, in `.env` at the repo root (gitignored). Without it, `week:prep` skips the stills.
+The week is written in Claude (the desktop app or Claude Code, on your existing plan), so there is no API key for the writing. The only key is `FAL_KEY` for the stills, in `.env` at the repo root (gitignored) or as a user environment variable (`FAL_KEY` or `FAL_API_KEY`). Without it, `week:prep` skips the stills.
 
 ## What a week contains
 
@@ -86,7 +86,8 @@ It's made once, kept in `content/style-kit/` and never changed. Every image star
 | Piece | Where | What it fixes |
 |---|---|---|
 | **One image model, pinned settings** | `style.json` → `image` (`fal-ai/flux-lora`) | Switching models changes the art more than anything else. |
-| **Style prefix and negative prompt** | `style.json` → `image.prefix` / `negative` | Pasted before every subject. FLUX takes no negative prompt, so `negativeField` is empty unless the model changes. |
+| **Style prefix and negative prompt** | `style.json` → `image.prefix` / `negative` | Pasted before every subject. FLUX takes no negative prompt, so `negativeField` is empty unless the model changes. Describe the look in positive words only: FLUX ignores "no flags" or "no signature" and often draws them. |
+| **Overscan** | `style.json` → `image.overscan` | Each still is made a little larger than the frame and trimmed to 720 × 1280, which cuts the paper border and the scribbled signatures FLUX puts in poster corners. |
 | **A trained style (LoRA) on fal.ai** | `style.json` → `image.lora.path` | Trained on 20–30 images that match each other. |
 | **Character sheets** | `characters/` | Each recurring character from the front, side and back. |
 | **Place plates** | `places/` | Dover's cliffs, Hut 6, the Channel, a harbour, a U-boat pen. |

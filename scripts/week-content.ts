@@ -97,4 +97,6 @@ export function loadEnv() {
   } catch {
     /* no .env: keys come from the environment */
   }
+  // The fal.ai key may also be set under the name fal.ai's own docs use.
+  process.env.FAL_KEY ??= process.env.FAL_API_KEY;
 }
