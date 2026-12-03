@@ -30,14 +30,12 @@ so the art can't drift from day to day. The plan is in
 3. Train the LoRA on fal.ai on 20–30 matching images; put its URL in `image.lora.path`.
 4. Draw the character sheets and place plates.
 5. Export a colour grade from the golden images as `finish.cube`.
-6. Make the 12 library clips listed in `content/library.json`: save each Flow download as
-   `content/library/raw/<id>.mp4`, then run `npm run week:publish -- --library`.
 
 Until step 3 is done, `npm run week:stills` runs on the prefix alone.
 
 ## Status (3 Dec 2026)
 
 - Steps 1, 2 and 4 are done: the prefix in `style.json`, 8 golden images, 5 place plates and 5 character sheets.
-- The 12 library stills are in `content/library/stills/`, and the stills for weeks 1 and 2 are made (gitignored, on the PC that made them).
-- Not done yet: the LoRA (step 3), `finish.cube` (step 5) and the clips (step 6, in Flow).
-- The prefix alone gets about 7 in 10 stills right on the first try. The misses are usually a busy unhinged scene the model reads wrongly. Reword the subject (for example "flashlight", not "torch") and try 3 seeds.
+- The 21 stills for each of weeks 1 and 2 are made (gitignored, on the PC that made them).
+- Not done yet: the LoRA (step 3) and `finish.cube` (step 5). The clips are made each week in Flow ([weekly pipeline](../../docs/weekly-pipeline.md)).
+- The prefix alone gets about 7 in 10 stills right on the first try. The misses are usually a busy scene the model reads wrongly. Reword the subject (for example "flashlight", not "torch") and try 3 seeds.

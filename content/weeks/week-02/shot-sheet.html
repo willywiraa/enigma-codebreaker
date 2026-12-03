@@ -4,12 +4,13 @@
 <style>
   body { margin: 0; padding: 24px 16px 48px; font: 15px/1.45 system-ui, sans-serif; background: #ece2c9; color: #1f1a15; }
   main { max-width: 900px; margin: 0 auto; }
-  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 0 0 10px; }
+  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 0 0 4px; } h3 { font-size: 15px; margin: 0 0 2px; }
   section { background: #f6efdc; border-radius: 6px; padding: 14px; margin: 14px 0; }
-  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid #ddcfae; }
   img, .missing { width: 180px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 4px; background: #ddcfae; }
   .missing { display: grid; place-items: center; text-align: center; font-size: 12px; padding: 8px; box-sizing: border-box; }
   .row > div { flex: 1; min-width: 240px; }
+  .note { font-size: 13px; color: #5a4a33; }
   .k { margin: 8px 0 2px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #7d5a28; }
   p { margin: 0; } pre { margin: 0; white-space: pre-wrap; font: 13px ui-monospace, monospace; background: #fff8e6; padding: 6px 8px; border-radius: 4px; }
   ol { padding-left: 20px; }
@@ -17,114 +18,276 @@
 <h1>Shot sheet · week 2</h1>
 <p>After last week's losses, German command suspects its signals are being read. New key sheets go out by courier, a gale reshapes the convoy routes, a traitor is hunted at the U-boat base, fresh codebooks travel by trawler, a new convoy is spotted, and the wolf pack gathers in the far north. By the end of the week the Germans decide the leak was the cook, so they keep trusting Enigma. Loose ends for next week: the pack is heading for the Irish Sea, and a new convoy sails from the Clyde.</p>
 <ol>
-  <li>Check each still against the golden images (content/style-kit/golden/). If it doesn't belong to the set, redo it: <code>npm run week:stills -- --week 2 --day N --force --seed 1</code>.</li>
-  <li>In Flow: start from the still (never text alone), paste the prompt, Veo 3.1 Lite, one video per request.</li>
+  <li>21 new clips this week, three a day, and none is ever reused. Flow's daily credits don't roll over, so make about three clips a day rather than all 21 at once.</li>
+  <li>Check each still against the golden images (content/style-kit/golden/). If it doesn't belong to the set, redo it: <code>npm run week:stills -- --week 2 --day N --ending german --force --seed 1</code>.</li>
+  <li>In Flow: start from the still (never text alone), paste the prompt, Veo 3.1 Lite, one video per request, portrait 9:16.</li>
   <li>Redo a clip with glitches: extra fingers, melting planes, any text, the wrong flag.</li>
   <li>Download the best take and save it under the name shown.</li>
-  <li>When all 7 are in: <code>npm run week:publish -- --week 2</code>.</li>
+  <li>When all 21 are in: <code>npm run week:publish -- --week 2</code>.</li>
 </ol>
 
 <section>
   <h2>Day 1 · Thu, 3 Dec 2026 · OSPREY</h2>
+  <p class="k">Words (for checking, don't show players)</p><p>BREST · ROYAN · DUCKS</p>
+  
   <div class="row">
-    <img src="stills/day1-unhinged.png" alt="still for day 1">
+    <img src="stills/day1-england.png" alt="england still for day 1">
     <div>
+      <h3>England</h3>
+      <p class="note">Plays when the tape prints BREST. Card: “A destroyer met the courier boat off Brest. The new key sheets reached Bletchley first.”</p>
+      <p class="k">Still (subject)</p><p>A destroyer alongside a small courier boat at sea, sailors passing a sealed leather satchel across the gap on a rope</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow pan left, the satchel swings across and is caught on the destroyer's deck</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day1-england.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day1-german.png" alt="german still for day 1">
+    <div>
+      <h3>German</h3>
+      <p class="note">Plays when the tape prints ROYAN, gibberish, or nothing. Cards: “The Navy watched Royan all night. The new keys reached the U-boats at Brest untouched.” · “HQ couldn't read it. The new keys arrived unnoticed.” · “The intercept went unread. The new keys reached Brest untouched.”</p>
+      <p class="k">Still (subject)</p><p>A courier on a quay inside a concrete U-boat base at night handing a sealed satchel to an officer seen from behind</p>
+      <p class="k">Flow prompt (paste this)</p><pre>static camera, the officer takes the satchel and the U-boats' deck lights come on one by one</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day1-german.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day1-unhinged.png" alt="unhinged still for day 1">
+    <div>
+      <h3>Unhinged</h3>
+      <p class="note">Plays when the tape prints DUCKS. Card: “The courier boat arrived packed with ducks. The keys were never found. Neither were most of the ducks.”</p>
       <p class="k">Still (subject)</p><p>A small courier boat at a harbour mouth packed to the rails with ducks, a destroyer waiting nearby</p>
       <p class="k">Flow prompt (paste this)</p><pre>slow pan right, the ducks flap and tumble over the side as the boat rocks</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day1-unhinged.mp4</pre>
-      <p class="k">Library clips this day plays</p>
-      <p>England: <em>none made for coast yet</em> · German: <em>none made for coast yet</em></p>
-      <p class="k">Words (for checking, don't show players)</p><p>BREST · ROYAN · DUCKS</p>
     </div>
   </div>
 </section>
 
 <section>
   <h2>Day 2 · Fri, 4 Dec 2026 · KESTREL</h2>
+  <p class="k">Words (for checking, don't show players)</p><p>TIREE · ISLAY · CLOWN</p>
+  
   <div class="row">
-    <img src="stills/day2-unhinged.png" alt="still for day 2">
+    <img src="stills/day2-england.png" alt="england still for day 2">
     <div>
+      <h3>England</h3>
+      <p class="note">Plays when the tape prints TIREE. Card: “Escorts were waiting off Tiree when the gale broke. The wolf pack found nothing.”</p>
+      <p class="k">Still (subject)</p><p>Escort ships ringed around a convoy as a storm breaks over a low flat island, rain sweeping across the sea</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the waves rise and fall as the escorts hold their circle around the convoy</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day2-england.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day2-german.png" alt="german still for day 2">
+    <div>
+      <h3>German</h3>
+      <p class="note">Plays when the tape prints ISLAY, gibberish, or nothing. Cards: “The escorts sheltered off Islay. The wolf pack found the convoy off Tiree.” · “HQ couldn't read it. The convoy sailed into the gale alone.” · “The intercept went unread. The wolf pack found the convoy off Tiree.”</p>
+      <p class="k">Still (subject)</p><p>U-boat conning towers rising from huge storm waves around a lone merchant ship, not one escort in sight</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow pan left, the towers close in through the spray as the merchant ship pitches in the swell</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day2-german.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day2-unhinged.png" alt="unhinged still for day 2">
+    <div>
+      <h3>Unhinged</h3>
+      <p class="note">Plays when the tape prints CLOWN. Card: “The gale blew a circus ship onto the convoy route. Both navies spent the day rescuing clowns.”</p>
       <p class="k">Still (subject)</p><p>A small ship with a red and cream striped circus tent on its deck tossing on stormy waves, clowns in silhouette clinging to the rails, planes circling above</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the ship rolls in the swell and a striped tent flaps loose from the deck</pre>
+      <p class="k">Flow prompt (paste this)</p><pre>static camera, the ship rolls in the swell and a striped tent flaps loose from the deck</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day2-unhinged.mp4</pre>
-      <p class="k">Library clips this day plays</p>
-      <p>England: <em>none made for sea yet</em> · German: <em>none made for coast yet</em></p>
-      <p class="k">Words (for checking, don't show players)</p><p>TIREE · ISLAY · CLOWN</p>
     </div>
   </div>
 </section>
 
 <section>
   <h2>Day 3 · Sat, 5 Dec 2026 · MERLIN</h2>
+  <p class="k">Words (for checking, don't show players)</p><p>STADE · HUSUM · MOLES</p>
+  
   <div class="row">
-    <img src="stills/day3-unhinged.png" alt="still for day 3">
+    <img src="stills/day3-england.png" alt="england still for day 3">
     <div>
+      <h3>England</h3>
+      <p class="note">Plays when the tape prints STADE. Card: “The RAF was over Stade before the fleet arrived. It turned back to sea with nowhere to go.”</p>
+      <p class="k">Still (subject)</p><p>Bombers flying over a river port at dawn while a line of warships turns back towards the open sea</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow pan right, the bombers pass overhead and the warships swing around in a wide arc</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day3-england.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day3-german.png" alt="german still for day 3">
+    <div>
+      <h3>German</h3>
+      <p class="note">Plays when the tape prints HUSUM, gibberish, or nothing. Cards: “The RAF bombed an empty quay at Husum. The fleet slipped into Stade unseen.” · “HQ couldn't read it. The fleet moved without a trace.” · “The intercept went unread. The fleet slipped into Stade unseen.”</p>
+      <p class="k">Still (subject)</p><p>Dark warships gliding up a quiet river into a port at night with no lights showing, a church spire on the bank</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the ships slide silently past the sleeping quay</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day3-german.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day3-unhinged.png" alt="unhinged still for day 3">
+    <div>
+      <h3>Unhinged</h3>
+      <p class="note">Plays when the tape prints MOLES. Card: “The hunt for the traitor turned up nothing but moles. The officers are still digging.”</p>
       <p class="k">Still (subject)</p><p>Three officers seen from behind shining flashlight beams across a dark field covered in dozens of fresh molehills at night</p>
       <p class="k">Flow prompt (paste this)</p><pre>slow pan left, a mole pops up and the officers swing their torches towards it</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day3-unhinged.mp4</pre>
-      <p class="k">Library clips this day plays</p>
-      <p>England: <em>none made for coast yet</em> · German: <em>none made for coast yet</em></p>
-      <p class="k">Words (for checking, don't show players)</p><p>STADE · HUSUM · MOLES</p>
     </div>
   </div>
 </section>
 
 <section>
   <h2>Day 4 · Sun, 6 Dec 2026 · HERON</h2>
+  <p class="k">Words (for checking, don't show players)</p><p>KREBS · ORION · JELLY</p>
+  
   <div class="row">
-    <img src="stills/day4-unhinged.png" alt="still for day 4">
+    <img src="stills/day4-england.png" alt="england still for day 4">
     <div>
+      <h3>England</h3>
+      <p class="note">Plays when the tape prints KREBS. Card: “Commandos boarded the trawler Krebs at dawn. The codebooks were on their way to Bletchley by noon.”</p>
+      <p class="k">Still (subject)</p><p>Commandos climbing over the rail of a small fishing trawler at dawn and carrying off a heavy wooden chest</p>
+      <p class="k">Flow prompt (paste this)</p><pre>static camera, the commandos lower the chest over the rail into a waiting launch</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day4-england.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day4-german.png" alt="german still for day 4">
+    <div>
+      <h3>German</h3>
+      <p class="note">Plays when the tape prints ORION, gibberish, or nothing. Cards: “The Navy stopped the raider Orion and found nothing. The Krebs delivered her codebooks.” · “HQ couldn't read it. The codebooks went through.” · “The intercept went unread. The Krebs delivered her codebooks.”</p>
+      <p class="k">Still (subject)</p><p>Far off along a foggy quay, sailors carrying a heavy wooden chest away from a small moored fishing boat</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow pan right, the sailors carry the chest along the quay as fog drifts past</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day4-german.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day4-unhinged.png" alt="unhinged still for day 4">
+    <div>
+      <h3>Unhinged</h3>
+      <p class="note">Plays when the tape prints JELLY. Card: “The boarding party found every codebook set in a crate of jelly. The ink ran. Nobody won.”</p>
       <p class="k">Still (subject)</p><p>Sailors on a trawler deck pulling dripping books out of a giant wobbling cube of red jelly the size of a crate</p>
-      <p class="k">Flow prompt (paste this)</p><pre>static camera, the jelly wobbles as a sailor pulls a book free</pre>
+      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the jelly wobbles as a sailor pulls a book free</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day4-unhinged.mp4</pre>
-      <p class="k">Library clips this day plays</p>
-      <p>England: <em>none made for sea yet</em> · German: <em>none made for sea yet</em></p>
-      <p class="k">Words (for checking, don't show players)</p><p>KREBS · ORION · JELLY</p>
     </div>
   </div>
 </section>
 
 <section>
   <h2>Day 5 · Mon, 7 Dec 2026 · CURLEW</h2>
+  <p class="k">Words (for checking, don't show players)</p><p>MINCH · SLEAT · SQUID</p>
+  
   <div class="row">
-    <img src="stills/day5-unhinged.png" alt="still for day 5">
+    <img src="stills/day5-england.png" alt="england still for day 5">
     <div>
+      <h3>England</h3>
+      <p class="note">Plays when the tape prints MINCH. Card: “Escorts were waiting in the Minch. The U-boats dived and lost the convoy.”</p>
+      <p class="k">Still (subject)</p><p>Escort ships guarding a convoy in a narrow channel between steep islands as U-boats dive away ahead of them</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow pan left, the U-boats slip under and the escorts' searchlights sweep the empty water</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day5-england.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day5-german.png" alt="german still for day 5">
+    <div>
+      <h3>German</h3>
+      <p class="note">Plays when the tape prints SLEAT, gibberish, or nothing. Cards: “The escorts guarded Sleat. The U-boats struck the convoy in the Minch.” · “HQ couldn't read it. The convoy sailed on unwarned.” · “The intercept went unread. The U-boats struck the convoy in the Minch.”</p>
+      <p class="k">Still (subject)</p><p>Two white torpedo trails streaking across a narrow channel between steep islands towards a line of merchant ships at dawn</p>
+      <p class="k">Flow prompt (paste this)</p><pre>static camera, the trails race towards the ships and a tall plume of water rises</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day5-german.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day5-unhinged.png" alt="unhinged still for day 5">
+    <div>
+      <h3>Unhinged</h3>
+      <p class="note">Plays when the tape prints SQUID. Card: “The U-boats surfaced in the Minch beside a giant squid. Both sides quietly went home.”</p>
       <p class="k">Still (subject)</p><p>A surfaced U-boat beside the huge tentacles of a giant squid rising from a grey sea</p>
       <p class="k">Flow prompt (paste this)</p><pre>slow pan right, a tentacle curls slowly over the water as the crew back away from the rail</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day5-unhinged.mp4</pre>
-      <p class="k">Library clips this day plays</p>
-      <p>England: <em>none made for sea yet</em> · German: <em>none made for coast yet</em></p>
-      <p class="k">Words (for checking, don't show players)</p><p>MINCH · SLEAT · SQUID</p>
     </div>
   </div>
 </section>
 
 <section>
   <h2>Day 6 · Tue, 8 Dec 2026 · SHRIKE</h2>
+  <p class="k">Words (for checking, don't show players)</p><p>FOULA · CANNA · PIPES</p>
+  
   <div class="row">
-    <img src="stills/day6-unhinged.png" alt="still for day 6">
+    <img src="stills/day6-england.png" alt="england still for day 6">
     <div>
+      <h3>England</h3>
+      <p class="note">Plays when the tape prints FOULA. Card: “Cruisers were waiting off Foula at midnight. The pack scattered before it could gather.”</p>
+      <p class="k">Still (subject)</p><p>Cruisers sweeping searchlights across a dark sea below a towering island cliff at midnight, lone U-boats racing away</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the searchlight beams cross and a U-boat dives out of the light</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day6-england.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day6-german.png" alt="german still for day 6">
+    <div>
+      <h3>German</h3>
+      <p class="note">Plays when the tape prints CANNA, gibberish, or nothing. Cards: “The cruisers watched Canna all night. The pack gathered off Foula unopposed.” · “HQ couldn't read it. The pack gathered unseen.” · “The intercept went unread. The pack gathered off Foula unopposed.”</p>
+      <p class="k">Still (subject)</p><p>A dozen surfaced U-boats gathered in the moonlight below a towering sea cliff, their crews standing on deck</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow pan left, the U-boats drift together and their crews wave from tower to tower</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day6-german.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day6-unhinged.png" alt="unhinged still for day 6">
+    <div>
+      <h3>Unhinged</h3>
+      <p class="note">Plays when the tape prints PIPES. Card: “The pack surfaced off Foula beneath a full pipe band on the cliffs. Both sides stopped to listen.”</p>
       <p class="k">Still (subject)</p><p>A pipe band in silhouette on a high sea cliff at night, U-boats surfaced on the dark water below</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the pipers sway and the U-boat crews turn to look up at the cliff</pre>
+      <p class="k">Flow prompt (paste this)</p><pre>static camera, the pipers sway and the U-boat crews turn to look up at the cliff</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day6-unhinged.mp4</pre>
-      <p class="k">Library clips this day plays</p>
-      <p>England: <em>none made for sea yet</em> · German: <em>none made for coast yet</em></p>
-      <p class="k">Words (for checking, don't show players)</p><p>FOULA · CANNA · PIPES</p>
     </div>
   </div>
 </section>
 
 <section>
   <h2>Day 7 · Wed, 9 Dec 2026 · OSPREY</h2>
+  <p class="k">Words (for checking, don't show players)</p><p>LARNE · TROON · GRAVY</p>
+  
   <div class="row">
-    <img src="stills/day7-unhinged.png" alt="still for day 7">
+    <img src="stills/day7-england.png" alt="england still for day 7">
     <div>
+      <h3>England</h3>
+      <p class="note">Plays when the tape prints LARNE. Card: “Larne was ready when the pack came. The convoy sailed out on time.”</p>
+      <p class="k">Still (subject)</p><p>A convoy steaming out of a harbour mouth under a clear morning sky, gun crews ready on the pier</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow pan right, the merchant ships file out past the pier as the gun crews watch the sea</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day7-england.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day7-german.png" alt="german still for day 7">
+    <div>
+      <h3>German</h3>
+      <p class="note">Plays when the tape prints TROON, gibberish, or nothing. Cards: “The Navy guarded Troon. The pack slipped into the approaches to Larne.” · “HQ couldn't read it. The pack crossed the Irish Sea unseen.” · “The intercept went unread. The pack slipped into the approaches to Larne.”</p>
+      <p class="k">Still (subject)</p><p>U-boats slipping past a lighthouse into a sea loch at night, only their towers above the black water</p>
+      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the towers glide past as the lighthouse beam turns</pre>
+      <p class="k">Save as</p><pre>content/weeks/week-02/clips/day7-german.mp4</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <img src="stills/day7-unhinged.png" alt="unhinged still for day 7">
+    <div>
+      <h3>Unhinged</h3>
+      <p class="note">Plays when the tape prints GRAVY. Card: “The order said gravy. Every cook in the pack made some, and the war paused for supper.”</p>
       <p class="k">Still (subject)</p><p>U-boat crews on deck at sunset stirring steaming pots of gravy on a calm sea</p>
       <p class="k">Flow prompt (paste this)</p><pre>slow pan left, steam rises from the pots as the cooks stir and the crew hold out their bowls</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day7-unhinged.mp4</pre>
-      <p class="k">Library clips this day plays</p>
-      <p>England: <em>none made for coast yet</em> · German: <em>none made for coast yet</em></p>
-      <p class="k">Words (for checking, don't show players)</p><p>LARNE · TROON · GRAVY</p>
     </div>
   </div>
 </section>

@@ -1,18 +1,22 @@
-// Step 4 of the weekly pipeline: one still per day on fal.ai, the first frame
-// of that day's unhinged clip. Every prompt is the style kit's prefix plus the
-// day's subject; the model, settings and LoRA come from the kit, and each day
-// has a fixed seed, so a rerun gives the same image.
+// Step 4 of the weekly pipeline: three stills per day on fal.ai, the first
+// frames of that day's England, German and unhinged clips (21 a week, all new).
+// Every prompt is the style kit's prefix plus the scene's subject; the model,
+// settings and LoRA come from the kit, and each still has a fixed seed, so a
+// rerun gives the same image.
 //
 // Run: npm run week:stills -- --week 2           missing stills only
-//      npm run week:stills -- --week 2 --day 3 --force   redo one (new seed: add --seed 7)
-//      npm run week:stills -- --library          the stills for library clips not made yet
+//      npm run week:stills -- --week 2 --day 3 --ending german --force   redo one (new seed: add --seed 7)
 // Runs on the dev's PC only, never in the Reddit app: the key stays in the local .env
-// (FAL_KEY) and only the finished clips ship. Costs about $0.02–0.075 per image.
+// (FAL_KEY) and only the finished clips ship. fal.ai makes stills only, never video:
+// the clips are made by hand in Google Flow. Costs about $0.02–0.075 per image.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { loadLibrary, isMade, loadStyle, type StyleKit } from './library';
+import { ENDINGS, type Ending } from '../src/shared/endings';
+import { loadStyle, type StyleKit } from './clips';
 import { cropPng, pngSize } from './png';
-import { firstDayOf, isMain, loadEnv, loadWeek, weekDir, weekNumbers } from './week-content';
+import { clipBase, firstDayOf, isMain, loadEnv, loadWeek, weekDir, weekNumbers } from './week-content';
+
+/** Keeps each ending's seeds apart, so the same day never gets the same noise twice. */
+const SEED_OFFSET: Record<Ending, number> = { unhinged: 0, england: 10_000, german: 20_000 };
 
 interface FalImage {
   url: string;
@@ -70,32 +74,33 @@ if (isMain(import.meta.url)) {
   const style = loadStyle();
   if (!style.image.lora.path) console.warn('No LoRA in the style kit yet: stills use the style prefix alone (see content/style-kit/README.md).');
 
-  if (process.argv.includes('--library')) {
-    const dir = fileURLToPath(new URL('../content/library/stills/', import.meta.url));
-    mkdirSync(dir, { recursive: true });
-    for (const [i, c] of loadLibrary().entries()) {
-      const out = `${dir}${c.id}.png`;
-      if (isMade(c) || (existsSync(out) && !force)) continue;
-      await still(style, c.shot, 9000 + i + extraSeed, out);
-      console.log(`✓ library ${c.id}`);
+  const n = Number(arg('--week') ?? weekNumbers().at(-1));
+  const onlyDay = arg('--day') ? Number(arg('--day')) : null;
+  const onlyEnding = arg('--ending') as Ending | null;
+  if (onlyEnding && !ENDINGS.includes(onlyEnding)) throw new Error(`--ending must be one of ${ENDINGS.join(', ')}`);
+  const week = loadWeek(n);
+  const dir = `${weekDir(n)}stills/`;
+  mkdirSync(dir, { recursive: true });
+  const jobs: (() => Promise<void>)[] = [];
+  for (const [i, d] of week.days.entries()) {
+    if ((onlyDay !== null && onlyDay !== i + 1) || !d.part2) continue;
+    for (const e of ENDINGS) {
+      if (onlyEnding && onlyEnding !== e) continue;
+      const scene = d.part2.scenes?.[e];
+      const out = `${dir}${clipBase(i, e)}.png`;
+      if (!scene) console.log(`· day ${i + 1} ${e}: no scene written`);
+      else if (existsSync(out) && !force) console.log(`· day ${i + 1} ${e}: still already there`);
+      else
+        jobs.push(async () => {
+          await still(style, scene.shot, firstDayOf(n) + i + 1 + SEED_OFFSET[e] + extraSeed, out);
+          console.log(`✓ day ${i + 1} ${e}: ${scene.shot}`);
+        });
     }
-  } else {
-    const n = Number(arg('--week') ?? weekNumbers().at(-1));
-    const only = arg('--day') ? Number(arg('--day')) : null;
-    const week = loadWeek(n);
-    const dir = `${weekDir(n)}stills/`;
-    mkdirSync(dir, { recursive: true });
-    for (const [i, d] of week.days.entries()) {
-      if (only !== null && only !== i + 1) continue;
-      if (!d.part2) continue;
-      const out = `${dir}day${i + 1}-unhinged.png`;
-      if (existsSync(out) && !force) {
-        console.log(`· day ${i + 1}: still already there`);
-        continue;
-      }
-      await still(style, d.part2.shot, firstDayOf(n) + i + 1 + extraSeed, out);
-      console.log(`✓ day ${i + 1}: ${d.part2.shot}`);
-    }
-    console.log(`Stills in content/weeks/week-${String(n).padStart(2, '0')}/stills/. Next: npm run week:sheet -- --week ${n}`);
   }
+  // a few at once: fal.ai allows 10 requests in flight per key
+  let next = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (next < jobs.length) await jobs[next++]();
+  }));
+  console.log(`Stills in content/weeks/week-${String(n).padStart(2, '0')}/stills/. Next: npm run week:sheet -- --week ${n}`);
 }

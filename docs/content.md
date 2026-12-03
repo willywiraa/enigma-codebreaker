@@ -34,7 +34,7 @@ Both JSON files are generated. Edit the scripts or the week files, not the JSON.
     "clear": "OGD", "indicator": "HAA", "cipher": "NSNAS",
     "words": { "england": "MALIN", "german": "CLYDE", "unhinged": "GEESE" },
     "lines": { "england": "…", "decoy": "…", "unhinged": "…", "gibberish": "…", "lost": "…" },
-    "clips": { "england": "library/england-sea-1.mp4", "german": "…", "unhinged": "week-01/day1-unhinged.mp4" }
+    "clips": { "england": "week-01/day1-england.mp4", "german": "week-01/day1-german.mp4", "unhinged": "week-01/day1-unhinged.mp4" }
   }
 }
 ```
@@ -106,8 +106,7 @@ In the week file, `part2` holds:
 - `german`: the **decoy**, a believable wrong target, five letters (CLYDE, WIGHT, POOLE…).
 - `unhinged`: an **absurd word**, also five letters (GEESE, WHALE, LLAMA…).
 - `lines`: `england`, `decoy`, `unhinged`, `gibberish` and `lost`.
-- `settings`: where the target and the decoy are (coast, city or sea), which picks the England and German clips from the [library](weekly-pipeline.md#clip-library).
-- `shot` and `motion`: the unhinged clip's subject (for its still) and what moves in it (for Flow).
+- `scenes`: one per ending (`england`, `german`, `unhinged`), each a `shot` (the clip's subject, for its still) and a `motion` (what moves in it, for Flow). Every day gets three new clips and none is ever reused; see [weekly-pipeline.md](weekly-pipeline.md#three-new-clips-a-day).
 
 No word repeats within 8 weeks (`npm run week:check`).
 

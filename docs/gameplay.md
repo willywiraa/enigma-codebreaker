@@ -170,7 +170,7 @@ Typing the cipher letters on the keys yourself works the way it did in 1940, so 
 2. **A video of 6–8 seconds** shows what happened: guns waiting on the cliffs, fighters circling the wrong town, planes swerving through geese.
 3. **A card with the ending line**, in the game's own typeface.
 
-The videos contain no text. The game draws every word, so nothing comes out garbled. The England and German videos come from a library made once, so the art stays the same from day to day. Only the unhinged video is new each day. See [weekly-pipeline.md](weekly-pipeline.md#clip-library).
+The videos contain no text. The game draws every word, so nothing comes out garbled. Every day has three new videos, one per ending, and none is ever reused; a style kit keeps them looking like one set. The decoy, gibberish and lost endings share the day's German video. See [weekly-pipeline.md](weekly-pipeline.md#three-new-clips-a-day).
 
 Until an ending has a clip, the card plays on its own. A clip plays with sound if the game's sound is on (and the browser allows it), else muted; a tap skips it.
 

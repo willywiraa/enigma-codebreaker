@@ -44,8 +44,8 @@ A dev runs this every 7 days on their own PC. None of it runs inside the Reddit 
 ```
 /write-week                        # in Claude: writes the next week, checks it, then runs week:prep
 npm run week:prep                  # check the newest week, build its puzzles, make the stills and the shot sheet
-                                   # then make the 7 clips in Google Flow from the shot sheet
-npm run week:publish -- --week N   # finish the clips, pick the library clips, update week.json
+                                   # then make the 21 clips in Google Flow from the shot sheet
+npm run week:publish -- --week N   # finish the clips, update week.json
 npm run upload                     # a new version takes the week live
 ```
 
@@ -73,6 +73,6 @@ Notes:
 - `src/server`: the Devvit server. `api.ts` holds the game API (`/api/*`), `internal.ts` the scheduler, install trigger and menu items, `devvit-env.ts` the Redis and Reddit wiring.
 - `src/shared`: Enigma, puzzles, progress rules and the coded-comment format, used by both sides.
 - `scripts`: puzzle generators, the weekly pipeline (`week-*.ts`), tests, and `dev-api.ts` (the local stand-in server).
-- `content`: the weekly content files, the story guide, the style kit and the clip library.
+- `content`: the weekly content files, the story guide and the style kit.
 - `public/clips`: the finished ending clips. They ship inside the app.
 - `devvit.json` configures the Reddit app; `vite.devvit.config.ts` builds it (`npm run build:devvit`).

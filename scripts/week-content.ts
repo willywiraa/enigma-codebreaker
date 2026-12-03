@@ -4,11 +4,19 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { RotorName } from '../src/shared/enigma';
+import type { Ending } from '../src/shared/endings';
 import { DAY, WEEK_EPOCH_UTC, type Operator, type Part2, type StageKind } from '../src/shared/puzzle';
 
-/** Where an ending's target is, so the publish step can pick a matching library clip. */
-export type Setting = 'coast' | 'city' | 'sea';
-export const SETTINGS: Setting[] = ['coast', 'city', 'sea'];
+/** One ending's clip, as written: every day has three, all new, none reused. */
+export interface Scene {
+  /** The clip's subject only, for its still (the look comes from the style kit). */
+  shot: string;
+  /** What moves in the clip, for the Flow prompt (the camera move is added from the style kit). */
+  motion: string;
+}
+
+/** A day's file name for one ending's still or clip, without the extension: day3-german. */
+export const clipBase = (dayIndex: number, ending: Ending) => `day${dayIndex + 1}-${ending}`;
 
 export interface WeekDay {
   operator: Operator;
@@ -23,12 +31,13 @@ export interface WeekDay {
     england: string;
     german: string;
     unhinged: string;
-    settings: { england: Setting; german: Setting };
     lines: Part2['lines'];
-    /** The unhinged clip's subject only, for its still (the look comes from the style kit). */
-    shot: string;
-    /** What moves in the clip, for the Flow prompt (the camera move is added from the style kit). */
-    motion: string;
+    /**
+     * Each ending's own new clip. England shows the England line happening; German
+     * shows the Germans getting away with it, which fits the decoy, gibberish and
+     * lost lines alike (all three play it); unhinged shows the absurd word.
+     */
+    scenes: Record<Ending, Scene>;
   };
   /** Filled in by the publish step: each ending's clip, under public/clips/. */
   clips?: Part2['clips'];

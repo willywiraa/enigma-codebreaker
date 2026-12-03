@@ -1,14 +1,16 @@
 // Step 2 of the weekly pipeline: checks a written week before the puzzles are
 // built. Letters only, lengths, crib rules, stage order, three five-letter
-// words with no repeats within 8 weeks, the lines and shot prompts.
+// words with no repeats within 8 weeks, the lines, and the shot prompts of the
+// day's three clips (every clip is new: no shot is ever used twice).
 //
 // Run: npm run week:check              every week
 //      npm run week:check -- --week 2  one week
 import { lettersOnly, type RotorName } from '../src/shared/enigma';
+import { ENDINGS } from '../src/shared/endings';
 import type { StageKind } from '../src/shared/puzzle';
 import { mulberry32 } from '../src/shared/rng';
 import { Scrambler, solvePart2 } from './endings';
-import { SETTINGS, firstDayOf, isMain, loadWeeks, type WeekDay, type WeekFile } from './week-content';
+import { firstDayOf, isMain, loadWeeks, type WeekDay, type WeekFile } from './week-content';
 
 const ORDER: StageKind[] = ['crib', 'menu', 'turnover', 'cryptogram'];
 const ROTORS = ['I', 'II', 'III', 'IV', 'V'];
@@ -52,14 +54,21 @@ export function checkDay(d: WeekDay, label: string): string[] {
   }
   for (const k of ['england', 'german', 'unhinged'] as const) if (!isWord(p[k])) bad(`the ${k} word must be five capital letters`);
   if (new Set([p.england, p.german, p.unhinged]).size !== 3) bad('the three words must differ');
-  for (const k of ['england', 'german'] as const) if (!SETTINGS.includes(p.settings?.[k])) bad(`settings.${k} must be one of ${SETTINGS.join(', ')}`);
   for (const k of ['england', 'decoy', 'unhinged', 'gibberish', 'lost'] as const)
     if (!isText(p.lines?.[k], LINE_MAX)) bad(`the ${k} line must be one or two short sentences (${LINE_MAX} characters at most)`);
-  if (!isText(p.shot, 200)) bad('the shot prompt must be one sentence (200 characters at most)');
-  if (!isText(p.motion, 140)) bad('the motion prompt must be one short sentence (140 characters at most)');
-  if (/\b(style|poster|palette|cinematic|photo|render|lighting)\b/i.test(p.shot ?? '')) bad('the shot prompt describes only the subject; the look comes from the style kit');
-  // the clip can't show text: the target's and decoy's names live on the card, not in the clip
-  for (const w of [p.england, p.german]) if (w && new RegExp(`\\b${w}\\b`, 'i').test(`${p.shot} ${p.motion}`)) bad(`the shot or motion prompt names "${w}"; clips hold no words`);
+  // three new clips a day, one per ending
+  for (const e of ENDINGS) {
+    const sc = p.scenes?.[e];
+    if (!sc) {
+      bad(`scenes.${e} is missing: every ending has its own new clip`);
+      continue;
+    }
+    if (!isText(sc.shot, 200)) bad(`the ${e} shot must be one sentence (200 characters at most)`);
+    if (!isText(sc.motion, 140)) bad(`the ${e} motion must be one short sentence (140 characters at most)`);
+    if (/\b(style|poster|palette|cinematic|photo|render|lighting)\b/i.test(sc.shot ?? '')) bad(`the ${e} shot describes only the subject; the look comes from the style kit`);
+    // the clip can't show text: the target's and decoy's names live on the card, not in the clip
+    for (const w of [p.england, p.german]) if (w && new RegExp(`\\b${w}\\b`, 'i').test(`${sc.shot} ${sc.motion}`)) bad(`the ${e} shot or motion names "${w}"; clips hold no words`);
+  }
   return out;
 }
 
@@ -85,6 +94,21 @@ export function checkWeek(w: WeekFile, all: WeekFile[]): string[] {
       seen.push({ word, day });
     }
   });
+  // no clip is ever reused: a shot written before, in any week, is a repeat
+  const shots = new Map<string, string>();
+  for (const o of all) {
+    if (o.week === w.week) continue;
+    o.days.forEach((d, i) => ENDINGS.forEach((e) => d.part2?.scenes?.[e] && shots.set(d.part2.scenes[e].shot.trim().toLowerCase(), `week ${o.week} day ${i + 1} ${e}`)));
+  }
+  w.days.forEach((d, i) =>
+    ENDINGS.forEach((e) => {
+      const shot = d.part2?.scenes?.[e]?.shot?.trim().toLowerCase();
+      if (!shot) return;
+      const where = shots.get(shot);
+      if (where) out.push(`week ${w.week} day ${i + 1}: the ${e} shot repeats ${where}; every clip must be new`);
+      shots.set(shot, `week ${w.week} day ${i + 1} ${e}`);
+    }),
+  );
   return out;
 }
 

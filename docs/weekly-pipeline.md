@@ -1,6 +1,6 @@
 # Weekly pipeline
 
-Every 7 days a dev (Willy or Felix) prepares the next week on their own PC: the puzzles, three endings for each day, and a still image and prompt for each day's unhinged video. The England and German endings reuse clips from a [library](#clip-library) made once. The new videos are made by hand in Google Flow. Reddit never runs out of intercepts, and each week tells a new story.
+Every 7 days a dev (Willy or Felix) prepares the next week on their own PC: the puzzles, three endings for each day, and a still image and prompt for each ending's video. **Every ending gets its own new video every day, and no clip is ever reused:** 21 a week. The videos are made by hand in Google Flow, never with fal.ai. Reddit never runs out of intercepts, and each week tells a new story.
 
 **Nothing in this pipeline runs inside the Reddit app.** Claude, fal.ai and Flow are only used on the dev's side; the one key (fal.ai's) stays in the dev's local `.env`. The app only ships the finished week (`src/shared/week.json`) and the finished clips (`public/clips/`).
 
@@ -9,8 +9,8 @@ Every 7 days a dev (Willy or Felix) prepares the next week on their own PC: the 
 ```
 /write-week                         # in Claude: step 1, then it runs week:prep
 npm run week:prep                   # steps 2–5
-                                    # step 6: make the 7 clips in Flow from the shot sheet
-npm run week:publish -- --week N    # step 7: finish the clips, pick the library clips, update week.json
+                                    # step 6: make the 21 clips in Flow from the shot sheet
+npm run week:publish -- --week N    # step 7: finish the clips, update week.json
 npm run upload                      # the new version takes the week live (then publish as usual)
 ```
 
@@ -19,8 +19,7 @@ The week is written in Claude (the desktop app or Claude Code, on your existing 
 ## What a week contains
 
 - **7 days.** Each has an operator, the part 1 message and crib, the day's stages, part 2 with its three words, and the ending lines. They live in `content/weeks/week-NN.json`; [content.md](content.md#hidden-endings) lists what a day needs.
-- **7 new videos:** one unhinged clip a day, 6–8 seconds each.
-- **The England and German endings** play clips from the library.
+- **21 new videos:** three a day, one for each ending (England, German, unhinged), 6–8 seconds each. Each shows that day's story, and none is ever played on another day.
 - **A story that continues.** Each week picks up where the last one ended (the week file's `plot`).
 
 Week N holds days 7(N−1) to 7N−1, counted from the week epoch (Thursday 26 Nov 2026, 00:00 UTC). So weeks start on **Thursdays**. Week 2 starts Thursday 3 Dec.
@@ -30,16 +29,22 @@ Week N holds days 7(N−1) to 7N−1, counted from the week epoch (Thursday 26 N
 | Step | Command | Done by | Output |
 |---|---|---|---|
 | 1. Write the week | `/write-week` in Claude | Claude, in a chat with the dev, from `npm run week:brief`, `content/story-guide.md` and last week's file | `content/weeks/week-NN.json`, read and OK'd by the dev |
-| 2. Check the writing | `npm run week:check` | Script | Letters only, lengths, crib rules, stage order, no repeated words in 8 weeks, and a fit score for each day's three words (words that hide together too rarely would stall the build). Claude fixes what it lists. |
+| 2. Check the writing | `npm run week:check` | Script | Letters only, lengths, crib rules, stage order, no repeated words in 8 weeks, three scenes a day with no shot ever repeated, and a fit score for each day's three words (words that hide together too rarely would stall the build). Claude fixes what it lists. |
 | 3. Build the puzzles | `npm run week:new` | Our generator, with the endings search | The new or edited days in `week.json`, 15–30 minutes a week. A day that can't fit gives up after 40 minutes and names its words; built days are kept (`.cache/week/`), so the next run only builds the rest. |
-| 4. Still images | `npm run week:stills -- --week N` | fal.ai, with the [style kit](#the-style-kit) | `content/weeks/week-NN/stills/dayD-unhinged.png` |
-| 5. Shot sheet | `npm run week:sheet -- --week N` | Script | `content/weeks/week-NN/shot-sheet.html`: each new clip's still, Flow prompt and file name, and the library clips each day plays |
-| 6. Videos | by hand | Willy or Felix, in Google Flow | 7 clips saved in `content/weeks/week-NN/clips/` |
+| 4. Still images | `npm run week:stills -- --week N` | fal.ai, with the [style kit](#the-style-kit) | 21 stills: `content/weeks/week-NN/stills/dayD-england.png`, `-german.png` and `-unhinged.png` |
+| 5. Shot sheet | `npm run week:sheet -- --week N` | Script | `content/weeks/week-NN/shot-sheet.html`: each clip's still, the card it leads into, its Flow prompt and file name |
+| 6. Videos | by hand | Willy or Felix, in Google Flow | 21 clips saved in `content/weeks/week-NN/clips/` as `dayD-<ending>.mp4` |
 | 7. Check and publish | `npm run week:publish -- --week N`, then `npm run upload` | Willy or Felix | Every clip gets the [same finish](#the-same-finish-on-every-clip), `week.json` gets the clips, the script prints the week's lines to read, and the upload takes it live |
 
 `/write-week` (a project skill in `.claude/skills/write-week/`) walks Claude through step 1 and then runs `npm run week:prep`, which does steps 2–5. You can also write the week file by hand and run `npm run week:prep` yourself.
 
-**When:** a week starts on Thursday 00:00 UTC, so run `week:prep` by the weekend before, make the clips over the weekend, and publish by Wednesday. Without new clips the week still plays: the publish step with `--allow-missing` ships it, and a day without a clip shows the ending card on its own.
+**When:** a week starts on Thursday 00:00 UTC. 21 clips don't fit in one weekend, because Flow's daily credits don't roll over (see [Flow credits](#flow-credits)), so the clips are made through the week before:
+
+- **Thursday:** write week N+1 and run `week:prep` (stills and shot sheet), while week N goes live.
+- **Thursday to Tuesday:** make about three or four clips a day in Flow, across both accounts.
+- **Wednesday:** `week:publish`, then `npm run upload`, so week N+1 is live on Thursday.
+
+Without every clip the week still plays: the publish step with `--allow-missing` ships it, and an ending without a clip shows its card on its own.
 
 ### Rules for the writing step
 
@@ -50,13 +55,13 @@ They're in `content/story-guide.md` (what Claude reads before writing) and check
 - **Every day starts with the crib hunt.** Any mix of menu loop, turnover and cables can follow, in Bletchley's order.
 - **The three words are five letters each.** The true word is the real target, the decoy a believable wrong one, and the unhinged word absurd. No word repeats within 8 weeks.
 - **The three words must hide easily in one cipher:** no repeated letters within a word, and no letter in the same place in two of the day's words. In week 2, BARRA / LEWIS / SEALS (both ending in S) never built; MINCH / SLEAT / SQUID built easily.
-- **Each day names the setting** of its target and its decoy (coast, city or sea), so the publish step can pick matching library clips.
-- **The unhinged shot prompt describes only the subject**, and a separate motion line says what moves in the clip. The look comes from the style kit.
+- **Each day has three scenes** (`part2.scenes`), one per ending. England shows the England line happening. German shows the Germans getting away with it; that one clip plays after the decoy, gibberish and lost cards alike, so it must fit all three. Unhinged shows the absurd word.
+- **A shot prompt describes only the subject**, and a separate motion line says what moves in the clip. The look comes from the style kit. No shot may repeat any earlier one.
 - **A new operator needs a habit** that gives away their crib, written as one short line.
 
 ## The look
 
-The goal is one look every day, not new art each time. Two things make that possible: generate as little new art as possible, and fix everything that makes the art once.
+Every clip is new art, but every clip should look like part of one set. The style kit fixes everything that makes the art, once, and every still starts from it.
 
 ### Ending videos
 
@@ -64,20 +69,17 @@ Each ending plays in three beats. The tape prints the word in the game, then the
 
 **No text inside the videos.** Video models garble letters, and the word and the line must be exact, so the game draws all text itself.
 
-### Clip library
+### Three new clips a day
 
-Most of the art is made once, so it can't drift from day to day. The 12 planned clips are listed in `content/library.json`.
-
-| Ending | Clips | Mood | Example shots |
+| Ending | Clips | Mood | Example (week 2, day 1) |
 |---|---|---|---|
-| England | Library, 6 | Calm, a win | Guns on the white cliffs at dusk; fighters scrambling; bombers turning back over the sea |
-| German | Library, 6 | Loss | Smoke over a harbour; fighters circling an empty sky; a burning dockside |
-| Unhinged | New every day | Absurd | Planes swerving through one enormous flock of geese |
+| England | New every day | Calm, a win | A destroyer meets the courier boat and takes the satchel |
+| German | New every day | Loss | The courier hands the satchel over inside a U-boat base |
+| Unhinged | New every day | Absurd | The courier boat arrives packed with ducks |
 
-- **The target's name is on the game's card, not in the video.** So one clip of guns on the cliffs works for Dover, Malta or Brest.
-- **Library clips are sorted by setting:** coast, city, sea. The publish step picks an England clip and a German clip that match the day's settings, never the same clip two days running (`scripts/library.ts`).
-- **A library clip counts as made** once its finished file is in `public/clips/library/`. Until then, those endings show the card alone.
-- **Grow the library when it feels repetitive.** Add an entry to `content/library.json` and make it the same way.
+- **Never reused.** Each clip shows its own day's story and plays only on that day (`public/clips/week-NN/dayD-<ending>.mp4`). `week:check` stops any shot that repeats an earlier one.
+- **The target's name is on the game's card, not in the video,** so the clip stays free of text.
+- **An ending counts as made** once its finished file is in `public/clips/`. Until then, that ending shows its card alone.
 
 ### The style kit
 
@@ -107,7 +109,7 @@ The recurring characters are a Wren at Bletchley, an RAF controller, a German co
 
 ### The same finish on every clip
 
-`scripts/library.ts` (`finishClip`) runs ffmpeg on every clip: scale and crop to 720 × 1280, the colour grade once `finish.cube` exists, grain, a vignette, H.264 with fast start, and no sound (`finish.audio`). Library clips get it once (`npm run week:publish -- --library`), each new clip at publish. Without ffmpeg installed (`winget install ffmpeg`), clips are copied as they are, with a warning.
+`scripts/clips.ts` (`finishClip`) runs ffmpeg on every clip at publish: scale and crop to 720 × 1280, the colour grade once `finish.cube` exists, grain, a vignette, H.264 with fast start, and no sound (`finish.audio`). Without ffmpeg installed (`winget install ffmpeg`), clips are copied as they are, with a warning.
 
 ## Tools
 
@@ -122,9 +124,9 @@ The recurring characters are a Wren at Bletchley, an RAF controller, a German co
 
 ### Making the videos in Flow
 
-For each of the 7 clips on the shot sheet:
+For each of the 21 clips on the shot sheet (about three or four a day, since Flow's daily credits don't roll over):
 
-1. **Check the still** against the golden images. If it doesn't look like part of the same set, regenerate it first: `npm run week:stills -- --week N --day D --force --seed 1`. A still costs seconds; a bad clip costs Flow credits.
+1. **Check the still** against the golden images. If it doesn't look like part of the same set, regenerate it first: `npm run week:stills -- --week N --day D --ending german --force --seed 1` (leave out `--ending` to redo all three of the day's stills). A still costs seconds; a bad clip costs Flow credits.
 2. **Start the video from the still,** never from text alone. The still carries the style.
 3. **Paste the clip's Flow prompt** from the sheet. It's the camera move plus the motion line. Describing the style again makes the video model reinterpret it.
 4. **Use Veo 3.1 Lite every time, one video per request.** Lite costs 10 credits for up to 8 seconds at 720p. Veo 3.1 Fast and Quality retire on 5 December 2026.
@@ -133,7 +135,7 @@ For each of the 7 clips on the shot sheet:
 
 ### Before the first week
 
-Build the style kit and the library once, in the order in `content/style-kit/README.md`. The library's stills come from `npm run week:stills -- --library`; save each Flow download as `content/library/raw/<id>.mp4`, then run `npm run week:publish -- --library`. After that, each week's work is mostly the 7 unhinged clips.
+Build the style kit once, in the order in `content/style-kit/README.md`. After that, each week's work is the 21 clips.
 
 ## Cost (checked 2026-12-01)
 
@@ -141,14 +143,14 @@ Felix and Willy both have Google AI Plus, so the videos cost no extra money as l
 
 | Item | Per week | How it adds up |
 |---|---|---|
-| Flow videos | $0 | 7 clips × about 3 takes × 10 credits (Veo 3.1 Lite) = about 210 credits |
-| fal.ai stills | about $1–2 | About 30 images (7 stills, about 4 tries each) at $0.02–0.075 per image of about 1 megapixel |
+| Flow videos | $0 | 21 clips × about 3 takes × 10 credits (Veo 3.1 Lite) = about 630 credits |
+| fal.ai stills | about $1–3 | About 30–45 images (21 stills, most right first time, some redone 2–4 times) at $0.02–0.075 per image of about 1 megapixel |
 | Claude writing | $0 | Written in Claude on the existing plan |
-| **Total** | **about $1–2** | About $5–10 a month |
+| **Total** | **about $1–3** | About $5–12 a month |
 
-**One-time, before the first week:** about $20–35 on fal.ai. That covers a few hundred images to find the golden set, 2–3 LoRA training runs at about $4–5 each, the character sheets, the place plates and the library stills. The 12 library clips take about 360 Flow credits, spread over a few days.
+**One-time, before the first week:** about $20–35 on fal.ai. That covers a few hundred images to find the golden set, 2–3 LoRA training runs at about $4–5 each, the character sheets and the place plates.
 
-**Time:** making the clips by hand takes part of every weekend.
+**Time:** making the clips by hand takes a little time most days: about three or four clips a day, six days a week.
 
 ### Flow credits
 
@@ -158,13 +160,13 @@ From Google's Flow help page:
 - Veo 3.1 Lite costs 10 credits per clip (up to 8 seconds, 720p).
 - A request that makes 2 videos costs 2 generations, so set it to one video.
 
-Two accounts give 100 credits a day, which is 10 Lite clips a day. A week's 21 takes fit in two days of daily credits, for example Saturday and Sunday.
+Two accounts give 100 credits a day (10 Lite takes), plus 400 a month between them. A week needs about 630 credits (63 takes), so **it only fits if both accounts spend their daily credits on six or seven days of every week.** A day missed is lost, because daily credits don't roll over. Fewer redos make it easier: at 2 takes a clip a week is 420 credits, about four days. If it doesn't fit, the options are a third account, a bigger Google plan, or publishing with `--allow-missing` so a few endings show the card alone.
 
 Prices and credit rules change, so recheck them before relying on these numbers.
 
 ## How the open problems were settled
 
-1. **Playing video in the Reddit game.** Clips ship inside the app: anything in `public/` is copied into the webview build (`dist/client`) by both the local and the Devvit builds, and the webview plays it from its own origin. The Devvit CLI (0.15.6) uploads webview files of any type and, on its side, checks only a 1 GB total (its 20 MB per-file limit applies to the separate media assets folder, not the webview). Reddit's servers may enforce more, which only a real upload with a clip shows. At about 1–3 MB per finished clip, a year of weekly clips plus the library is roughly 0.5–1 GB, so **old weeks' unhinged clips should be pruned** after a few months (the card still plays without them). **Still to test on a phone:** that the Reddit app's webview autoplays the bundled clip (it starts muted if sound is refused).
+1. **Playing video in the Reddit game.** Clips ship inside the app: anything in `public/` is copied into the webview build (`dist/client`) by both the local and the Devvit builds, and the webview plays it from its own origin. The Devvit CLI (0.15.6) uploads webview files of any type and, on its side, checks only a 1 GB total (its 20 MB per-file limit applies to the separate media assets folder, not the webview). Reddit's servers may enforce more, which only a real upload with a clip shows. At about 1–3 MB per finished clip, 21 clips a week is 20–60 MB a week, which reaches 1 GB in 4–12 months, so **old weeks' clips must be pruned**: keep about the last 8–12 weeks in `public/clips/` and delete older `week-NN/` folders (an old post then shows its cards alone). **Still to test on a phone:** that the Reddit app's webview autoplays the bundled clip (it starts muted if sound is refused).
 2. **Delivering a new week every week.** A new app version each week. `week.json` now holds every week in order and a day is looked up by its own index (`puzzleForDay`), so old posts keep their own day and a new week simply appends. Past the last built day it loops from the start, so a missed week still plays.
 3. **Approval.** The publish step prints every line of the week; the dev reads it before `npm run upload`. Clips are checked as they're made.
 4. **Spoilers.** `/api/init` sends the whole puzzle, now including the three words. Still to fix before a leaderboard ([Known gaps](tech-stacks.md#known-gaps)).

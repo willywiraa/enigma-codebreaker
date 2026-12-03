@@ -50,5 +50,5 @@ if (isMain(import.meta.url)) {
   }
 
   process.stdout.write(tsx('scripts/week-sheet.ts', '--week', String(n)).stdout);
-  console.log(`\nNext: make the 7 clips in Flow from content/weeks/week-${pad}/shot-sheet.html, then npm run week:publish -- --week ${n}.`);
+  console.log(`\nNext: make the 21 clips in Flow (three a day; daily credits don't roll over) from content/weeks/week-${pad}/shot-sheet.html, then npm run week:publish -- --week ${n}.`);
 }

@@ -52,9 +52,16 @@ bird call sign and a habit written as one short line that names the crib.
   German a believable wrong place nearby; unhinged absurd (an animal, an object, food).
   The three must hide in one cipher: no repeated letters within a word, and no letter
   in the same place in two of the words (the check scores this and stops slow sets).
-- `settings`: where the England target and the German decoy are: `coast`, `city` or `sea`.
 - `lines`: `england`, `decoy`, `unhinged`, `gibberish` (HQ couldn't read it) and `lost`
   (the intercept went unread). One or two short sentences each, 140 characters at most.
-- `shot`: the unhinged clip's subject only, one sentence, no style words (the look comes
-  from the style kit), no text or signs, faces small or from behind.
-- `motion`: what moves in that clip, one short sentence.
+- `scenes`: three new clips a day, one per ending, and none is ever reused. Each of
+  `england`, `german` and `unhinged` is `{ shot, motion }`:
+  - `england` shows the England line happening (the attack stopped, the convoy safe).
+  - `german` shows the Germans getting away with it. This one clip plays after the
+    decoy, gibberish and lost cards alike, so it must fit all three: show the German side
+    winning, not where England went.
+  - `unhinged` shows the absurd word, played straight.
+  - `shot`: the clip's subject only, one sentence (200 characters at most), no style words
+    (the look comes from the style kit), no text, signs or place names (the card names the
+    place), faces small or from behind. No shot may repeat one from any earlier day.
+  - `motion`: what moves in that clip, one short sentence (140 characters at most).

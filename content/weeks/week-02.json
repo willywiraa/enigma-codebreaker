@@ -18,10 +18,6 @@
         "england": "BREST",
         "german": "ROYAN",
         "unhinged": "DUCKS",
-        "settings": {
-          "england": "coast",
-          "german": "coast"
-        },
         "lines": {
           "england": "A destroyer met the courier boat off Brest. The new key sheets reached Bletchley first.",
           "decoy": "The Navy watched Royan all night. The new keys reached the U-boats at Brest untouched.",
@@ -29,8 +25,20 @@
           "gibberish": "HQ couldn't read it. The new keys arrived unnoticed.",
           "lost": "The intercept went unread. The new keys reached Brest untouched."
         },
-        "shot": "A small courier boat at a harbour mouth packed to the rails with ducks, a destroyer waiting nearby",
-        "motion": "the ducks flap and tumble over the side as the boat rocks"
+        "scenes": {
+          "england": {
+            "shot": "A destroyer alongside a small courier boat at sea, sailors passing a sealed leather satchel across the gap on a rope",
+            "motion": "the satchel swings across and is caught on the destroyer's deck"
+          },
+          "german": {
+            "shot": "A courier on a quay inside a concrete U-boat base at night handing a sealed satchel to an officer seen from behind",
+            "motion": "the officer takes the satchel and the U-boats' deck lights come on one by one"
+          },
+          "unhinged": {
+            "shot": "A small courier boat at a harbour mouth packed to the rails with ducks, a destroyer waiting nearby",
+            "motion": "the ducks flap and tumble over the side as the boat rocks"
+          }
+        }
       }
     },
     {
@@ -50,10 +58,6 @@
         "england": "TIREE",
         "german": "ISLAY",
         "unhinged": "CLOWN",
-        "settings": {
-          "england": "sea",
-          "german": "coast"
-        },
         "lines": {
           "england": "Escorts were waiting off Tiree when the gale broke. The wolf pack found nothing.",
           "decoy": "The escorts sheltered off Islay. The wolf pack found the convoy off Tiree.",
@@ -61,8 +65,20 @@
           "gibberish": "HQ couldn't read it. The convoy sailed into the gale alone.",
           "lost": "The intercept went unread. The wolf pack found the convoy off Tiree."
         },
-        "shot": "A small ship with a red and cream striped circus tent on its deck tossing on stormy waves, clowns in silhouette clinging to the rails, planes circling above",
-        "motion": "the ship rolls in the swell and a striped tent flaps loose from the deck"
+        "scenes": {
+          "england": {
+            "shot": "Escort ships ringed around a convoy as a storm breaks over a low flat island, rain sweeping across the sea",
+            "motion": "the waves rise and fall as the escorts hold their circle around the convoy"
+          },
+          "german": {
+            "shot": "U-boat conning towers rising from huge storm waves around a lone merchant ship, not one escort in sight",
+            "motion": "the towers close in through the spray as the merchant ship pitches in the swell"
+          },
+          "unhinged": {
+            "shot": "A small ship with a red and cream striped circus tent on its deck tossing on stormy waves, clowns in silhouette clinging to the rails, planes circling above",
+            "motion": "the ship rolls in the swell and a striped tent flaps loose from the deck"
+          }
+        }
       }
     },
     {
@@ -82,10 +98,6 @@
         "england": "STADE",
         "german": "HUSUM",
         "unhinged": "MOLES",
-        "settings": {
-          "england": "coast",
-          "german": "coast"
-        },
         "lines": {
           "england": "The RAF was over Stade before the fleet arrived. It turned back to sea with nowhere to go.",
           "decoy": "The RAF bombed an empty quay at Husum. The fleet slipped into Stade unseen.",
@@ -93,8 +105,20 @@
           "gibberish": "HQ couldn't read it. The fleet moved without a trace.",
           "lost": "The intercept went unread. The fleet slipped into Stade unseen."
         },
-        "shot": "Three officers seen from behind shining flashlight beams across a dark field covered in dozens of fresh molehills at night",
-        "motion": "a mole pops up and the officers swing their torches towards it"
+        "scenes": {
+          "england": {
+            "shot": "Bombers flying over a river port at dawn while a line of warships turns back towards the open sea",
+            "motion": "the bombers pass overhead and the warships swing around in a wide arc"
+          },
+          "german": {
+            "shot": "Dark warships gliding up a quiet river into a port at night with no lights showing, a church spire on the bank",
+            "motion": "the ships slide silently past the sleeping quay"
+          },
+          "unhinged": {
+            "shot": "Three officers seen from behind shining flashlight beams across a dark field covered in dozens of fresh molehills at night",
+            "motion": "a mole pops up and the officers swing their torches towards it"
+          }
+        }
       }
     },
     {
@@ -114,10 +138,6 @@
         "england": "KREBS",
         "german": "ORION",
         "unhinged": "JELLY",
-        "settings": {
-          "england": "sea",
-          "german": "sea"
-        },
         "lines": {
           "england": "Commandos boarded the trawler Krebs at dawn. The codebooks were on their way to Bletchley by noon.",
           "decoy": "The Navy stopped the raider Orion and found nothing. The Krebs delivered her codebooks.",
@@ -125,8 +145,20 @@
           "gibberish": "HQ couldn't read it. The codebooks went through.",
           "lost": "The intercept went unread. The Krebs delivered her codebooks."
         },
-        "shot": "Sailors on a trawler deck pulling dripping books out of a giant wobbling cube of red jelly the size of a crate",
-        "motion": "the jelly wobbles as a sailor pulls a book free"
+        "scenes": {
+          "england": {
+            "shot": "Commandos climbing over the rail of a small fishing trawler at dawn and carrying off a heavy wooden chest",
+            "motion": "the commandos lower the chest over the rail into a waiting launch"
+          },
+          "german": {
+            "shot": "Far off along a foggy quay, sailors carrying a heavy wooden chest away from a small moored fishing boat",
+            "motion": "the sailors carry the chest along the quay as fog drifts past"
+          },
+          "unhinged": {
+            "shot": "Sailors on a trawler deck pulling dripping books out of a giant wobbling cube of red jelly the size of a crate",
+            "motion": "the jelly wobbles as a sailor pulls a book free"
+          }
+        }
       }
     },
     {
@@ -146,10 +178,6 @@
         "england": "MINCH",
         "german": "SLEAT",
         "unhinged": "SQUID",
-        "settings": {
-          "england": "sea",
-          "german": "coast"
-        },
         "lines": {
           "england": "Escorts were waiting in the Minch. The U-boats dived and lost the convoy.",
           "decoy": "The escorts guarded Sleat. The U-boats struck the convoy in the Minch.",
@@ -157,8 +185,20 @@
           "gibberish": "HQ couldn't read it. The convoy sailed on unwarned.",
           "lost": "The intercept went unread. The U-boats struck the convoy in the Minch."
         },
-        "shot": "A surfaced U-boat beside the huge tentacles of a giant squid rising from a grey sea",
-        "motion": "a tentacle curls slowly over the water as the crew back away from the rail"
+        "scenes": {
+          "england": {
+            "shot": "Escort ships guarding a convoy in a narrow channel between steep islands as U-boats dive away ahead of them",
+            "motion": "the U-boats slip under and the escorts' searchlights sweep the empty water"
+          },
+          "german": {
+            "shot": "Two white torpedo trails streaking across a narrow channel between steep islands towards a line of merchant ships at dawn",
+            "motion": "the trails race towards the ships and a tall plume of water rises"
+          },
+          "unhinged": {
+            "shot": "A surfaced U-boat beside the huge tentacles of a giant squid rising from a grey sea",
+            "motion": "a tentacle curls slowly over the water as the crew back away from the rail"
+          }
+        }
       }
     },
     {
@@ -179,10 +219,6 @@
         "england": "FOULA",
         "german": "CANNA",
         "unhinged": "PIPES",
-        "settings": {
-          "england": "sea",
-          "german": "coast"
-        },
         "lines": {
           "england": "Cruisers were waiting off Foula at midnight. The pack scattered before it could gather.",
           "decoy": "The cruisers watched Canna all night. The pack gathered off Foula unopposed.",
@@ -190,8 +226,20 @@
           "gibberish": "HQ couldn't read it. The pack gathered unseen.",
           "lost": "The intercept went unread. The pack gathered off Foula unopposed."
         },
-        "shot": "A pipe band in silhouette on a high sea cliff at night, U-boats surfaced on the dark water below",
-        "motion": "the pipers sway and the U-boat crews turn to look up at the cliff"
+        "scenes": {
+          "england": {
+            "shot": "Cruisers sweeping searchlights across a dark sea below a towering island cliff at midnight, lone U-boats racing away",
+            "motion": "the searchlight beams cross and a U-boat dives out of the light"
+          },
+          "german": {
+            "shot": "A dozen surfaced U-boats gathered in the moonlight below a towering sea cliff, their crews standing on deck",
+            "motion": "the U-boats drift together and their crews wave from tower to tower"
+          },
+          "unhinged": {
+            "shot": "A pipe band in silhouette on a high sea cliff at night, U-boats surfaced on the dark water below",
+            "motion": "the pipers sway and the U-boat crews turn to look up at the cliff"
+          }
+        }
       }
     },
     {
@@ -210,10 +258,6 @@
         "england": "LARNE",
         "german": "TROON",
         "unhinged": "GRAVY",
-        "settings": {
-          "england": "coast",
-          "german": "coast"
-        },
         "lines": {
           "england": "Larne was ready when the pack came. The convoy sailed out on time.",
           "decoy": "The Navy guarded Troon. The pack slipped into the approaches to Larne.",
@@ -221,8 +265,20 @@
           "gibberish": "HQ couldn't read it. The pack crossed the Irish Sea unseen.",
           "lost": "The intercept went unread. The pack slipped into the approaches to Larne."
         },
-        "shot": "U-boat crews on deck at sunset stirring steaming pots of gravy on a calm sea",
-        "motion": "steam rises from the pots as the cooks stir and the crew hold out their bowls"
+        "scenes": {
+          "england": {
+            "shot": "A convoy steaming out of a harbour mouth under a clear morning sky, gun crews ready on the pier",
+            "motion": "the merchant ships file out past the pier as the gun crews watch the sea"
+          },
+          "german": {
+            "shot": "U-boats slipping past a lighthouse into a sea loch at night, only their towers above the black water",
+            "motion": "the towers glide past as the lighthouse beam turns"
+          },
+          "unhinged": {
+            "shot": "U-boat crews on deck at sunset stirring steaming pots of gravy on a calm sea",
+            "motion": "steam rises from the pots as the cooks stir and the crew hold out their bowls"
+          }
+        }
       }
     }
   ]

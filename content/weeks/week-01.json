@@ -18,10 +18,6 @@
         "england": "MALIN",
         "german": "CLYDE",
         "unhinged": "GEESE",
-        "settings": {
-          "england": "sea",
-          "german": "coast"
-        },
         "lines": {
           "england": "Destroyers were waiting off Malin Head. The wolf pack never got close.",
           "decoy": "Every escort guarded the Clyde. The wolf pack struck off Malin Head.",
@@ -29,8 +25,20 @@
           "gibberish": "HQ couldn't read it. Nobody warned the convoy.",
           "lost": "The intercept went unread. The wolf pack struck off Malin Head."
         },
-        "shot": "A destroyer and a surfaced U-boat both turning hard to follow one enormous flock of geese low over a grey sea",
-        "motion": "the flock wheels left and both ships heel over to follow it"
+        "scenes": {
+          "england": {
+            "shot": "A line of destroyers waiting on a grey sea below a dark headland, a U-boat periscope turning away in the foreground",
+            "motion": "the destroyers swing their guns round and the periscope slides under the waves"
+          },
+          "german": {
+            "shot": "U-boat crews standing on deck at dusk watching a burning merchant ship on the horizon, smoke rising into a red sky",
+            "motion": "black smoke rolls up from the burning ship as the U-boats slip away"
+          },
+          "unhinged": {
+            "shot": "A destroyer and a surfaced U-boat both turning hard to follow one enormous flock of geese low over a grey sea",
+            "motion": "the flock wheels left and both ships heel over to follow it"
+          }
+        }
       }
     },
     {
@@ -51,10 +59,6 @@
         "england": "LUNDY",
         "german": "WIGHT",
         "unhinged": "WHALE",
-        "settings": {
-          "england": "sea",
-          "german": "coast"
-        },
         "lines": {
           "england": "Fighters were circling Lundy when the fog lifted. The bombers turned for home.",
           "decoy": "The fighters waited over the Wight. The fog lifted off Lundy, and the bombers found the convoy.",
@@ -62,8 +66,20 @@
           "gibberish": "HQ couldn't read it. The fog lifted on a convoy with no cover.",
           "lost": "The intercept went unread. The bombers found the convoy off Lundy."
         },
-        "shot": "A huge whale surfacing through thick fog while bombers and fighters circle it from every side",
-        "motion": "the whale rolls and spouts as the planes bank around it"
+        "scenes": {
+          "england": {
+            "shot": "Fighter planes circling above a small rocky island as fog lifts off the sea, a convoy safe below and distant bombers turning away",
+            "motion": "the fog thins and the fighters bank in a wide circle over the island"
+          },
+          "german": {
+            "shot": "Bombers diving out of breaking fog towards a convoy of merchant ships, not one fighter in the sky",
+            "motion": "the fog parts and the bombers tip into a dive one after another"
+          },
+          "unhinged": {
+            "shot": "A huge whale surfacing through thick fog while bombers and fighters circle it from every side",
+            "motion": "the whale rolls and spouts as the planes bank around it"
+          }
+        }
       }
     },
     {
@@ -82,10 +98,6 @@
         "england": "ARGUS",
         "german": "EAGLE",
         "unhinged": "LLAMA",
-        "settings": {
-          "england": "sea",
-          "german": "sea"
-        },
         "lines": {
           "england": "Marines boarded HMS Argus at dawn. The spy's radio went silent.",
           "decoy": "The Navy searched HMS Eagle from bow to stern. The spy on the Argus kept sending.",
@@ -93,8 +105,20 @@
           "gibberish": "HQ couldn't read it. The spy kept sending.",
           "lost": "The intercept went unread. The spy on the Argus kept sending."
         },
-        "shot": "Sailors with torches opening a ship's hold to find a calm llama standing among the crates",
-        "motion": "torchlight sweeps across the hold and the llama turns its head"
+        "scenes": {
+          "england": {
+            "shot": "Marines in silhouette storming the plain grey deck of a warship at dawn, one of them lifting a smashed radio set high",
+            "motion": "the marines spread across the deck and one lifts the broken radio high"
+          },
+          "german": {
+            "shot": "A small figure seen from behind at a hidden radio set in a dark ship cabin, lit by one small lamp, a round porthole showing the night sea",
+            "motion": "the operator taps steadily as the small lamp flickers over the radio dials"
+          },
+          "unhinged": {
+            "shot": "Sailors with torches opening a ship's hold to find a calm llama standing among the crates",
+            "motion": "torchlight sweeps across the hold and the llama turns its head"
+          }
+        }
       }
     },
     {
@@ -115,10 +139,6 @@
         "england": "FOWEY",
         "german": "POOLE",
         "unhinged": "PIANO",
-        "settings": {
-          "england": "coast",
-          "german": "coast"
-        },
         "lines": {
           "england": "A destroyer reached Fowey first. The U-boat dived and left the cook adrift.",
           "decoy": "Police watched Poole all night. A U-boat picked up its passenger off Fowey.",
@@ -126,8 +146,20 @@
           "gibberish": "HQ couldn't read it. The cook slipped away.",
           "lost": "The intercept went unread. The cook slipped away off Fowey."
         },
-        "shot": "A small wooden lifeboat drifting on a calm sea with a grand piano in it, seabirds perched on the lid",
-        "motion": "the lifeboat bobs on the swell and the birds lift off the piano lid"
+        "scenes": {
+          "england": {
+            "shot": "A destroyer racing towards a small lifeboat in a harbour mouth while a U-boat dives away behind it",
+            "motion": "the destroyer's bow wave grows as the U-boat sinks beneath the surface"
+          },
+          "german": {
+            "shot": "A surfaced U-boat at night hauling a lone man in a cook's apron up from a small lifeboat, a dark coast behind them",
+            "motion": "the crew pull the man aboard and the empty lifeboat drifts away"
+          },
+          "unhinged": {
+            "shot": "A small wooden lifeboat drifting on a calm sea with a grand piano in it, seabirds perched on the lid",
+            "motion": "the lifeboat bobs on the swell and the birds lift off the piano lid"
+          }
+        }
       }
     },
     {
@@ -147,10 +179,6 @@
         "england": "START",
         "german": "BERRY",
         "unhinged": "SOCKS",
-        "settings": {
-          "england": "coast",
-          "german": "coast"
-        },
         "lines": {
           "england": "The Navy reached Start Point first and found the cook's codebook in the lifeboat.",
           "decoy": "The Navy searched Berry Head. A U-boat collected the codebook off Start Point.",
@@ -158,8 +186,20 @@
           "gibberish": "HQ couldn't read it. Nobody went to look.",
           "lost": "The intercept went unread. A U-boat collected the codebook off Start Point."
         },
-        "shot": "A lifeboat overflowing with thousands of knitted socks, sailors in two rowing boats staring at it",
-        "motion": "a wave tips the lifeboat and socks spill over the side"
+        "scenes": {
+          "england": {
+            "shot": "Sailors in a motor launch lifting a small black book out of an empty lifeboat beside a lighthouse on a rocky point",
+            "motion": "a sailor raises the book high as the launch rocks beside the lifeboat"
+          },
+          "german": {
+            "shot": "A U-boat crewman leaning from a rubber dinghy to take a small black book from an empty lifeboat on a dark sea",
+            "motion": "the crewman snatches the book and the dinghy pulls back towards the waiting U-boat"
+          },
+          "unhinged": {
+            "shot": "A lifeboat overflowing with thousands of knitted socks, sailors in two rowing boats staring at it",
+            "motion": "a wave tips the lifeboat and socks spill over the side"
+          }
+        }
       }
     },
     {
@@ -181,10 +221,6 @@
         "england": "FAROE",
         "german": "ARRAN",
         "unhinged": "TUBAS",
-        "settings": {
-          "england": "sea",
-          "german": "coast"
-        },
         "lines": {
           "england": "Cruisers were waiting at the Faroes. The wolf pack scattered.",
           "decoy": "The Navy guarded Arran. The wolf pack regrouped at the Faroes.",
@@ -192,8 +228,20 @@
           "gibberish": "HQ couldn't read it. The wolf pack regrouped unseen.",
           "lost": "The intercept went unread. The wolf pack regrouped at the Faroes."
         },
-        "shot": "Three sailors on a small wooden raft each playing an enormous brass tuba on a calm sea, a destroyer on one side and a surfaced U-boat on the other",
-        "motion": "the tuba players sway as both crews lean over their rails to watch"
+        "scenes": {
+          "england": {
+            "shot": "Heavy cruisers lined up among steep green islands, U-boats fleeing in every direction across the sea in front of them",
+            "motion": "the cruisers fire a salvo and the U-boats scatter, leaving long white wakes"
+          },
+          "german": {
+            "shot": "U-boat commanders seen from behind leaning over a chart table in a dim submarine control room under a red lamp",
+            "motion": "a hand slides a marker across the chart as the red lamp sways"
+          },
+          "unhinged": {
+            "shot": "Three sailors on a small wooden raft each playing an enormous brass tuba on a calm sea, a destroyer on one side and a surfaced U-boat on the other",
+            "motion": "the tuba players sway as both crews lean over their rails to watch"
+          }
+        }
       }
     },
     {
@@ -212,10 +260,6 @@
         "england": "LEITH",
         "german": "BLYTH",
         "unhinged": "GOATS",
-        "settings": {
-          "england": "coast",
-          "german": "coast"
-        },
         "lines": {
           "england": "Minesweepers cleared Leith by dawn. The convoy came home safe.",
           "decoy": "The minesweepers worked off Blyth all night. Leith's harbour mouth was mined.",
@@ -223,8 +267,20 @@
           "gibberish": "HQ couldn't read it. Leith's harbour mouth was mined.",
           "lost": "The intercept went unread. Leith's harbour mouth was mined."
         },
-        "shot": "A herd of goats swimming out to sea towards a surfaced U-boat at dusk, the crew watching from the tower",
-        "motion": "the goats paddle closer and the U-boat crew back away from the rail"
+        "scenes": {
+          "england": {
+            "shot": "Small minesweepers in a harbour mouth at dawn lifting round mines from the water, merchant ships waiting outside",
+            "motion": "a mine is hauled clear and the first merchant ship starts to move in"
+          },
+          "german": {
+            "shot": "Dark spiked sea mines floating half-sunk across a quiet harbour mouth at night, the lights of a town beyond",
+            "motion": "the mines bob gently on the dark swell as the harbour lights flicker"
+          },
+          "unhinged": {
+            "shot": "A herd of goats swimming out to sea towards a surfaced U-boat at dusk, the crew watching from the tower",
+            "motion": "the goats paddle closer and the U-boat crew back away from the rail"
+          }
+        }
       }
     }
   ]
