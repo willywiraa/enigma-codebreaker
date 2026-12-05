@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { InitResponse, PostedResponse, ResultResponse } from '../shared/api';
 import { decipher, encipher, parseCodedComment } from '../shared/coded';
-import type { DayResult } from '../shared/progress';
+import { applyResult, emptyProgress, streakOn, type DayResult, type Progress } from '../shared/progress';
 import { WEEK_EPOCH_UTC } from '../shared/puzzle';
 import { chatterFrom, ensureResultsThread, makeApi, puzzleFor, resultsThreadText, type ApiEnv, type KV, type RawComment } from './api';
 import { ensureDailyPost } from './daily';
@@ -109,6 +109,30 @@ test('a lost intercept breaks the streak and counts as lost', async () => {
   assert.equal(json.progress.streak, 0);
   assert.equal(json.progress.breaks, 0);
   assert.deepEqual(json.stats, { breaks: 0, lost: 1, endings: NO_ENDINGS });
+});
+
+test('a streak builds day by day, and a missed day lapses it', () => {
+  let p: Progress = emptyProgress();
+  for (const day of [3, 4, 5]) p = applyResult(p, result({ day })).progress;
+  assert.equal(p.streak, 3);
+  assert.equal(streakOn(p, 6), 3, 'still alive the next day');
+  assert.equal(streakOn(p, 7), 0, 'lapsed once a day is missed');
+});
+
+test('an old post played late counts, but never costs the streak', () => {
+  let p: Progress = emptyProgress();
+  for (const day of [3, 4, 5]) p = applyResult(p, result({ day })).progress;
+  const late = applyResult(p, result({ day: 1 }));
+  assert.equal(late.counted, true);
+  assert.equal(late.progress.results[1]?.day, 1, 'the late result is kept');
+  assert.equal(late.progress.breaks, 4, 'and counts as a break');
+  assert.equal(late.progress.streak, 3, 'the streak is untouched');
+  assert.equal(late.progress.lastDay, 5);
+  assert.equal(applyResult(late.progress, result({ day: 6 })).progress.streak, 4, 'the next day carries it on');
+  const lostLate = applyResult(p, result({ day: 2, lost: true }));
+  assert.equal(lostLate.progress.streak, 3, 'a late loss does not break it either');
+  assert.equal(lostLate.progress.breaks, 3);
+  assert.equal(applyResult(late.progress, result({ day: 1, seconds: 5 })).counted, false, 'a replay of the late day still does not count');
 });
 
 test('each ending is counted once, and only with a route that leads to it', async () => {

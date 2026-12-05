@@ -45,9 +45,17 @@ export function streakOn(p: Progress, day: number) {
 /**
  * Records a day's result. The first result for a day counts; replays don't.
  * A lost intercept breaks the streak; the next break starts it again at 1.
+ * An older day played late (its post opened after a later day was played)
+ * counts its result and break, but leaves the streak alone, win or lose:
+ * catching up on old posts must never cost a streak.
  */
 export function applyResult(p: Progress, r: DayResult): { progress: Progress; counted: boolean } {
   if (p.results[r.day]) return { progress: p, counted: false };
+  if (r.day < p.lastDay)
+    return {
+      counted: true,
+      progress: { ...p, breaks: p.breaks + (r.lost ? 0 : 1), results: { ...p.results, [r.day]: r } },
+    };
   const streak = r.lost ? 0 : p.lastDay === r.day - 1 ? p.streak + 1 : 1;
   return {
     counted: true,

@@ -8,7 +8,7 @@ The machine is the centre of the game. Every beat happens on it or on the paper 
 
 - One intercept a day. The key changes at **00:00 UTC**.
 - On Reddit, the app posts each day's intercept automatically. The first result a player gets for a day counts; replays are for fun and aren't scored.
-- **Streak:** days broken in a row. Missing a day or losing an intercept ends it.
+- **Streak:** days broken in a row. Missing a day or losing an intercept ends it. Old posts stay playable after their day: an older day played late counts as a break, but never touches the streak, win or lose.
 - **Rank** depends on the total number of intercepts broken:
 
   | Breaks | Rank |
@@ -33,6 +33,10 @@ Tapping the machine starts the day's intercept.
 The home screen keeps to the machine and the play button: no docket of stats (streak, rank and time are on the result card). The top bar holds the brand over the day's date (no intercept number: the game and the feed card show only the date), then Relaxed/Expert, **?** (Training) and sound. A player who has finished today's intercept on Reddit gets one button, **Read the thread** (or **Your result**), to open the result card without replaying.
 
 **Restart** (↻, at the right of the steps bar while playing): a tap arms it (it reads *Restart?*), and a second tap within 3 seconds reloads the page straight into the intercept: no home screen, the intro hurried. Only results are saved, never a run in progress, so the intercept starts over. A reload loses the browser's leave to make sound, so sound comes back with the next tap or key. In training it restarts training.
+
+### The machine's pace
+
+After the crib the machine works in full view, slow enough to enjoy: the rotors whirl while the Bombe counts (3.4 s) and settle on the stop (2 s); the stop holds with its lamp lit (2.4 s); the found cables snake into the plugboard one by one (each about 0.9 s, 0.45 s apart); and the machine types the intercept at 0.14 s a letter. On a week day that is about 25 s from Lock to the cables. The read-out after the rotor pick and the finale play a little quicker (1.3×). A tap anywhere hurries any of it (3.5×), except in training.
 
 ## Two game modes
 
@@ -83,7 +87,7 @@ A first-time player (no result on record, on Reddit or this device) starts with 
 
 - **Lessons** (`Guide.teach`): a tag over what it is about, with a picture made of letter tiles and a few words of *why*, and **Next**. The game holds still under it (a tap anywhere, or Enter, is Next too; the steps bar stays free for Skip and restart). Next takes it down.
 - **The player's turn**: then the guide names the goal and spotlights where to look, with no finger, so the player looks and judges. Only if they haven't found it after a few seconds (6 the first time, 4–5 after) does the finger come to the answer. A wrong move says why it was wrong.
-- **The machine at its own pace**: no tap-to-hurry, and the Bombe run plays at full length (week days run it at 4×).
+- **The machine at its own pace**: no tap-to-hurry (see [the machine's pace](#the-machines-pace)).
 - The beats, stage by stage (the long hints and the slip's written steps stay hidden):
   - **Crib**: ROBIN always starts with this (the crib's first word) · Enigma never turns a letter into itself (an A over an A, crossed). All spots but two are crossed off, the crib on the wrong one: *spot a letter on its twin* → its twin. Then: a twin, so the crib can't sit there · *no twins here: lock it*.
   - **Menu**: each column links two letters · a loop lets the Bombe test settings (the loop's letters round, W–E–R–W). The loop's columns glow: *link the glowing columns*. Then: loop closed, the Bombe can test it.

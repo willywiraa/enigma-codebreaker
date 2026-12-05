@@ -574,8 +574,6 @@ export class Game {
     const { key, given } = this.p;
     const turnover = this.week && this.stages.includes('turnover');
     if (this.week) {
-      // the run is a short payoff here, not the show (training shows it at its own pace)
-      setTimeScale(this.tutorial ? 1 : 4);
       this.tutSay('The Bombe tries every setting');
       this.hint(
         this.stages.includes('menu')
@@ -613,7 +611,7 @@ export class Game {
     const total = 60 * 17576;
     const t0 = { v: 0 };
     const counter = (async () => {
-      const dur = 2.8;
+      const dur = 3.4;
       let t = 0;
       while (t < dur) {
         await wait(0.05);
@@ -626,7 +624,7 @@ export class Game {
     flicker = false;
     await chatter;
     stopWhir();
-    await this.machine.landRotors(key.positions, 1.5);
+    await this.machine.landRotors(key.positions, 2.0);
     sfx.thunk();
     // the stop: one wire stays lit on its own, and it names a plugboard pair
     const [wire, partner] = given[0] ?? 'AA';
@@ -644,7 +642,7 @@ export class Game {
         ? `<em>Stop.</em> At <em>${letters}</em> the crib holds together, but the right-hand rotor's turnover notch is still unknown. One lamp stays lit on its own: <em>${wire}</em> is cabled to <em>${partner}</em>. The run gives up most of the plugboard this way.`
         : `<em>Stop.</em> At <em>${letters}</em> the crib holds together. One lamp stays lit on its own: <em>${wire}</em> is cabled to <em>${partner}</em>. The run gives up most of the plugboard this way.`,
     );
-    await wait(1.8);
+    await wait(2.4);
     this.machine.lamp(partner, false);
     this.readout.classList.add('hidden');
 
@@ -657,7 +655,7 @@ export class Game {
     for (let i = 0; i < given.length; i++) {
       plugging.push(this.machine.addCable(given[i], 'given').then(() => sfx.plugIn()));
       this.tape.setCables(i + 1, 0, CABLES);
-      await wait(0.24);
+      await wait(0.45);
     }
     await Promise.all(plugging);
     this.hint(`<em>${given.length} of ${CABLES}</em> cables recovered. Let the machine read the intercept with them.`);
@@ -668,7 +666,7 @@ export class Game {
     // ----- the machine types the intercept, lamps spell the partial decrypt
     this.tutSay('The machine reads it');
     await this.stage.fly(SHOTS.typing, 1.2, this.safeFor(this.tape.el));
-    this.noisy = await this.typeThrough({ ...key, plugs: [...given, ...this.player] }, 0.1, { noRightTurnover: turnover });
+    this.noisy = await this.typeThrough({ ...key, plugs: [...given, ...this.player] }, 0.14, { noRightTurnover: turnover });
     this.cinematic(false);
     this.guide?.clear();
     track('machine_run_done', { misdrops: this.misdrops });
@@ -890,8 +888,8 @@ export class Game {
     this.tape.setNote(null);
     this.state = 'run';
     this.cinematic(true);
-    setTimeScale(2.5);
-    await this.typeThrough({ ...this.p.key, plugs: [...this.p.given, ...this.player] }, 0.1);
+    setTimeScale(this.tutorial ? 1 : 1.3);
+    await this.typeThrough({ ...this.p.key, plugs: [...this.p.given, ...this.player] }, 0.14);
     this.guide?.clear();
     this.cinematic(false);
   }
@@ -1255,7 +1253,7 @@ export class Game {
     this.state = 'finale';
     this.step(this.seq.length);
     this.cinematic(true);
-    if (this.week) setTimeScale(2);
+    if (this.week && !this.tutorial) setTimeScale(1.3);
     this.hint(
       lost
         ? `<span class="bad">That's ${MISTAKES} mistakes.</span> The intercept is lost, but here is what it said.`
@@ -1276,7 +1274,7 @@ export class Game {
       for (const c of [...this.p.given, ...this.p.missing]) void this.machine.addCable(c, this.p.given.includes(c) ? 'given' : 'player');
     await this.stage.fly(SHOTS.typing, 1.2, this.safeFor(this.tape.el));
     await this.machine.landRotors(this.p.key.positions, 0.8);
-    await this.typeThrough({ ...this.p.key, plugs: [...this.p.given, ...(lost ? this.p.missing : this.player)] }, 0.12);
+    await this.typeThrough({ ...this.p.key, plugs: [...this.p.given, ...(lost ? this.p.missing : this.player)] }, 0.14);
     if (lost) sfx.thunk();
     else sfx.success();
     this.cinematic(false);

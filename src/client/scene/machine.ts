@@ -744,10 +744,10 @@ export class EnigmaMachine {
       pb.position.z += 0.25;
       pb.visible = false;
       tubeGeo.setDrawRange(0, 0);
-      await tween(0.14, (k) => (pa.position.z = a.pos.z + 0.25 * (1 - k)), ease.in);
-      await tween(0.26, (k) => tubeGeo.setDrawRange(0, Math.floor((total * k) / 6) * 6), ease.out);
+      await tween(0.22, (k) => (pa.position.z = a.pos.z + 0.25 * (1 - k)), ease.in);
+      await tween(0.48, (k) => tubeGeo.setDrawRange(0, Math.floor((total * k) / 6) * 6), ease.out);
       pb.visible = true;
-      await tween(0.14, (k) => (pb.position.z = b.pos.z + 0.25 * (1 - k)), ease.in);
+      await tween(0.22, (k) => (pb.position.z = b.pos.z + 0.25 * (1 - k)), ease.in);
     }
   }
 
