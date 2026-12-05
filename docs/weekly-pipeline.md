@@ -23,7 +23,7 @@ The week is written in Claude (the desktop app or Claude Code, on your existing 
 - **21 new videos:** three a day, one for each ending (England, German, unhinged), 6–8 seconds each. Each shows that day's story, and none is ever played on another day.
 - **A story that continues.** Each week picks up where the last one ended (the week file's `plot`).
 
-Week N holds days 7(N−1) to 7N−1, counted from the week epoch (Thursday 26 Nov 2026, 00:00 UTC). So weeks start on **Thursdays**. Week 2 starts Thursday 3 Dec.
+Week N holds days 7(N−1) to 7N−1, counted from the week epoch (Sunday 6 Dec 2026, 00:00 UTC, which is 07:00 in Bangkok). So weeks start on **Sundays**. Week 2 starts Sunday 13 Dec, week 3 Sunday 20 Dec. (The first run started Thursday 26 Nov; it was restarted from week 1 on 6 Dec. See [Restarting the run](content.md#restarting-the-run).)
 
 ## The steps
 
@@ -39,13 +39,13 @@ Week N holds days 7(N−1) to 7N−1, counted from the week epoch (Thursday 26 N
 
 `/write-week` (a project skill in `.claude/skills/write-week/`) walks Claude through step 1 and then runs `npm run week:prep`, which does steps 2–5. You can also write the week file by hand and run `npm run week:prep` yourself.
 
-**When:** a week starts on Thursday 00:00 UTC. 21 clips don't fit in one weekend, because Flow's daily credits don't roll over (see [Flow credits](#flow-credits)), so the clips are made through the week before:
+**When:** a week starts on Sunday 00:00 UTC. 21 clips don't fit in one weekend, because Flow's daily credits don't roll over (see [Flow credits](#flow-credits)), so the clips are made through the week before:
 
-- **Thursday:** write week N+1 and run `week:prep` (stills and shot sheet), while week N goes live.
-- **Thursday to Tuesday:** make about three or four clips a day in Flow, across both accounts.
-- **Wednesday:** `week:publish`, then `npm run upload`, so week N+1 is live on Thursday.
+- **Sunday:** write week N+1 and run `week:prep` (stills and shot sheet), while week N goes live.
+- **Sunday to Friday:** make about three or four clips a day in Flow, across both accounts.
+- **Saturday:** `week:publish`, then `npm run upload`, so week N+1 is live on Sunday.
 
-Without every clip the week still plays: the publish step with `--allow-missing` ships it, and an ending without a clip shows its card on its own.
+Without every clip the week still plays: the publish step with `--allow-missing` ships it, and an ending without a clip shows **its still** instead (a small JPEG made from `stills/`, with the clip's frame and grade), the camera slowly closing in for 5 seconds before the card. Publish again as clips come in: each finished clip replaces its still. The stills take about 1.3 MB a week.
 
 ### Rules for the writing step
 
@@ -80,7 +80,7 @@ Each ending plays in three beats. The tape prints the word in the game, then the
 
 - **Never reused.** Each clip shows its own day's story and plays only on that day (`public/clips/week-NN/dayD-<ending>.mp4`). `week:check` stops any shot that repeats an earlier one.
 - **The target's name is on the game's card, not in the video,** so the clip stays free of text.
-- **An ending counts as made** once its finished file is in `public/clips/`. Until then, that ending shows its card alone.
+- **An ending counts as made** once its finished clip is in `public/clips/`. Until then, that ending shows its still (`dayD-<ending>.jpg` beside where the clip will go), or its card alone if it has no still either.
 
 ### The style kit
 
@@ -171,7 +171,7 @@ From Google's Flow help page:
 - Veo 3.1 Lite costs 10 credits per clip (up to 8 seconds, 720p).
 - A request that makes 2 videos costs 2 generations, so set it to one video.
 
-Two accounts give 100 credits a day (10 Lite takes), plus 400 a month between them. A week needs about 630 credits (63 takes), so **it only fits if both accounts spend their daily credits on six or seven days of every week.** A day missed is lost, because daily credits don't roll over. Fewer redos make it easier: at 2 takes a clip a week is 420 credits, about four days. If it doesn't fit, the options are a third account, a bigger Google plan, or publishing with `--allow-missing` so a few endings show the card alone.
+Two accounts give 100 credits a day (10 Lite takes), plus 400 a month between them. A week needs about 630 credits (63 takes), so **it only fits if both accounts spend their daily credits on six or seven days of every week.** A day missed is lost, because daily credits don't roll over. Fewer redos make it easier: at 2 takes a clip a week is 420 credits, about four days. If it doesn't fit, the options are a third account, a bigger Google plan, or publishing with `--allow-missing` so a few endings show their still instead.
 
 Prices and credit rules change, so recheck them before relying on these numbers.
 

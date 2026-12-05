@@ -42,8 +42,16 @@ Both JSON files are generated. Edit the scripts or the week files, not the JSON.
 ## Which intercept plays when
 
 - **Classic:** epoch 2026-11-11, `day % 82`. The first repeat is on **2027-02-01**, so add more well before then.
-- **Week:** epoch 2026-11-26 (a Thursday), day N plays `week.json[N]`. Each week appends 7 days; past the last built day it loops from the start.
+- **Week:** epoch 2026-12-06 (a Sunday), day N plays `week.json[N]`. Each week appends 7 days; past the last built day it loops from the start.
 - On Reddit, each post stores its own day and mode, so an old post keeps playing its own intercept.
+
+### Restarting the run
+
+`WEEK_EPOCH_UTC` in `src/shared/puzzle.ts` names the run (`RUN`, its date), and all saved data lives under it: every Redis key on Reddit is prefixed with it (`src/server/devvit-env.ts`), and so is the local progress key. Moving the epoch therefore starts everything afresh: the scheduler posts Intercept No. 1 again, and players' progress, the day stats and the comment limits all start empty. Devvit's Redis can't list keys to delete them, so the old run's keys stay behind, unread.
+
+The posts of the old run aren't touched: a moderator removes them by hand on Reddit. Left up, an old post still plays its own day.
+
+The run was restarted once: the first started Thursday 26 Nov 2026, and week 1 started again on Sunday 6 Dec 2026.
 
 ## What makes a puzzle fair
 

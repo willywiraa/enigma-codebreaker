@@ -77,7 +77,7 @@ The first time through, a ghost fingertip coaches each new action with one line 
 
 - The decrypted message, stamped **BROKEN** or **LOST**, with the operator's call sign.
 - Stars, time, and either helps/slips (Relaxed) or puzzles/mistakes (Expert).
-- Week mode: a trail of every move in order, 🟩 right and 🟥 wrong.
+- Week mode: a trail of every move in order, marked in pencil on the card: an ink tick for a right move, a red cross for a slip, each a little askew. (The copied result spells the same trail in 🟩 and 🟥 squares, since emoji read everywhere a result is posted.)
 - Rank, streak, and "Clean break" for a run with no helps, slips, misses or mistakes.
 - **Post result** (Reddit) or **Copy result** (local): a spoiler-free summary for the thread, for example:
 
@@ -87,7 +87,7 @@ The first time through, a ghost fingertip coaches each new action with one line 
   🟩🟩🟥🟩🟩🟩
   ```
 
-- **Send a coded comment** (players who broke the day only): up to 120 letters, enciphered on today's key with word breaks kept, posted to the thread as the player. Only players who broke the same intercept can read it in the game. 5 per player per day. Moderators can decode any comment from the comment menu.
+- **Coded comment** (players who broke the day only): up to 120 letters, enciphered on today's key with word breaks kept, posted to the thread as the player. Only players who broke the same intercept can read it in the game. 5 per player per day. Moderators can decode any comment from the comment menu.
 - **Inspect machine** goes back to the machine.
 
 ## On Reddit
@@ -127,12 +127,14 @@ The machine can only hide a different **word** in the same cipher, not a whole s
 1. **Part 1** is today's puzzle, unchanged. Once the machine has read it out, part 2 follows.
 2. **Part 2** arrives on a second slip, following the real German procedure from 1940: a start setting sent in the clear, the real rotor key encrypted, then five cipher letters.
    > PART 2 · **GKW XQR** · XMAAQ
-3. The player works the machine by hand, with the controls from the home screen (the rotor windows stay in view on the slip above it):
-   1. Turn the rotors to **G K W**.
+3. The player works the machine by hand. The camera comes in close over the operator's shoulder, on the rotors, the lamps and the keys, whether the player taps, clicks or types, and on a wide screen the slip stands beside the machine instead of under it. The rotor windows stay in view on a strip above the slip. On a short screen the hint line above the machine keeps only its progress line, and the slip tightens, so the keys stay in view (the slip already lists the steps and marks the next letter).
+   1. Turn the rotors to **G K W**: roll each thumbwheel by dragging it up or down. The wheel follows the finger, a notch at a time; a tap doesn't turn it. (Keyboard players can Tab to hidden arrows by the windows; a mouse wheel over a thumbwheel turns it too.)
    2. Type **X Q R**. The lamps light **P D P**, and the slip logs them.
    3. Turn the rotors to **P D P**.
-   4. Press **Print part 2**. One try. The machine types the cipher and the tape prints the word, from wherever the rotors are, with the cables that are in.
+   4. Press **Print** (one try), then type the five cipher letters **X M A A Q** on the machine. The rotors lock, and each key prints its lamp's letter on the slip, with the cables that are in. Only the next cipher letter goes through; any other key thunks, so a slip of the finger can't spoil the print.
+   On a phone everything is typed on the machine's own keys: part 2 has no text field, so the phone's keyboard never opens.
 4. The ending plays: the printed word, a short video, then one line about what happened.
+5. **Try part 2 again** on the result card goes back to the slip, with the day's cables in, to print again and reach another ending. Only the first print is scored and counted in the day's split; the card marks a retry's ending "Retry, not scored" beside the print that counts. A lost day has no part 2 to retry.
 
 Code: `src/client/ui/part2.ts` (the slip), `Game.part2()` in `game.ts`, `src/client/ui/ending.ts` (clip and card), and the rules in `src/shared/endings.ts`.
 
@@ -156,7 +158,7 @@ The words are examples. Each day has its own.
 
 - **The decoy looks right.** LEEDS is a real town, so reading the word can't tell the player it's wrong. Only the procedure proves it. A confident wrong reading is worse than none.
 - **German is the default.** Every slip but one hands Germany the day.
-- **One print, no preview.** The tape stays blank until you print, so the player can't turn the rotors until a sensible word appears.
+- **One print, no preview.** The tape stays blank until you print, so the player can't turn the rotors until a sensible word appears. Only the first print counts: a retry from the result card shows the other endings, but never changes the score or the day's split.
 - **The procedure is taught once.** The coach walks through it on the first part 2, one step at a time as the player does each, then never again.
 - **Expert hides the labels.** Relaxed labels the groups (Start, Key, Message) and lists the four steps; Expert shows only "GKW XQR XMAAQ".
 - **Only the exact path works.** Any rotor one notch off prints gibberish (the generator checks every near miss).
@@ -172,7 +174,7 @@ Typing the cipher letters on the keys yourself works the way it did in 1940, so 
 
 The videos contain no text. The game draws every word, so nothing comes out garbled. Every day has three new videos, one per ending, and none is ever reused; a style kit keeps them looking like one set. The decoy, gibberish and lost endings share the day's German video. See [weekly-pipeline.md](weekly-pipeline.md#three-new-clips-a-day).
 
-Until an ending has a clip, the card plays on its own. A clip plays with sound if the game's sound is on (and the browser allows it), else muted; a tap skips it.
+Until an ending has a clip, its still stands in: the picture the clip will start from, fading up as the camera slowly closes in, for 5 seconds before the card (an ending with no still either shows the card on its own). A clip plays with sound if the game's sound is on (and the browser allows it), else muted; a tap skips it.
 
 ### Scoring
 

@@ -74,15 +74,8 @@ export function finishClip(src: string, dest: string, style = loadStyle()): 'fin
     copyFileSync(src, dest);
     return 'copied';
   }
-  const { width: w, height: h } = style.frame;
   const f = style.finish;
-  const lut = ROOT + f.lut;
-  const filters = [
-    `scale=${w}:${h}:force_original_aspect_ratio=increase`,
-    `crop=${w}:${h}`,
-    existsSync(lut) ? `lut3d=file='${lut.replace(/\\/g, '/').replace(/:/g, '\\:')}'` : '',
-    'format=yuv420p',
-  ].filter(Boolean);
+  const filters = [...frameFilters(style), 'format=yuv420p'];
   const args = ['-y', '-loglevel', 'error', '-i', src, '-t', String(style.video.seconds), '-vf', filters.join(',')];
   args.push('-c:v', 'libx264', '-preset', 'slow', '-tune', f.tune, '-crf', String(f.crf));
   args.push('-maxrate', `${f.maxKbps}k`, '-bufsize', `${f.maxKbps * 2}k`, '-movflags', '+faststart');
@@ -90,6 +83,31 @@ export function finishClip(src: string, dest: string, style = loadStyle()): 'fin
   const run = spawnSync('ffmpeg', args, { stdio: 'inherit' });
   if (run.status !== 0) throw new Error(`ffmpeg failed on ${src}`);
   return 'finished';
+}
+
+/**
+ * An ending's still, shipped in place of its clip until the clip is made: the
+ * clip's frame and colour grade, as a small JPEG (about 0.1–0.3 MB). Returns
+ * false without ffmpeg, and that ending shows its card alone.
+ */
+export function finishStill(src: string, dest: string, style = loadStyle()): boolean {
+  if (!hasFfmpeg()) return false;
+  mkdirSync(dirname(dest), { recursive: true });
+  const args = ['-y', '-loglevel', 'error', '-i', src, '-vf', frameFilters(style).join(','), '-frames:v', '1', '-q:v', '5', dest];
+  const run = spawnSync('ffmpeg', args, { stdio: 'inherit' });
+  if (run.status !== 0) throw new Error(`ffmpeg failed on ${src}`);
+  return true;
+}
+
+/** The frame (scaled and cropped to fill it) and the colour grade, once finish.cube exists: the same for a clip and a still. */
+function frameFilters(style: StyleKit): string[] {
+  const { width: w, height: h } = style.frame;
+  const lut = ROOT + style.finish.lut;
+  return [
+    `scale=${w}:${h}:force_original_aspect_ratio=increase`,
+    `crop=${w}:${h}`,
+    existsSync(lut) ? `lut3d=file='${lut.replace(/\\/g, '/').replace(/:/g, '\\:')}'` : '',
+  ].filter(Boolean);
 }
 
 export const sizeMb = (path: string) => statSync(path).size / 1_048_576;

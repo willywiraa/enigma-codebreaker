@@ -1,6 +1,8 @@
 // How the day ends, in three beats: the tape has printed the word (in the
 // game), then the ending's clip plays, then a card says what happened. The
 // clips hold no text: the game draws every word, so nothing comes out garbled.
+// Until an ending's clip is made, its still stands in, the camera slowly
+// closing in on it.
 import { ENDING_OF, type Ending, type Route } from '../../shared/endings';
 import { h } from './dom';
 
@@ -12,13 +14,16 @@ const HEADLINE: Record<Ending, string> = {
 
 /** Longest a clip may hold the screen, in case it stalls. */
 const MAX_CLIP_MS = 12_000;
+/** How long a still holds the screen, once it has loaded. */
+const STILL_MS = 5_000;
+const isStill = (path: string) => /\.(jpe?g|png|webp)$/i.test(path);
 
 export interface EndingShow {
   route: Route;
   /** What the tape printed (null when part 2 never arrived). */
   printed: string | null;
   line: string;
-  /** Path under the bundled clips/ folder, if this ending has a video yet. */
+  /** Path under the bundled clips/ folder: the ending's video, or its still until the video is made. */
   clip?: string;
   muted: boolean;
 }
@@ -52,6 +57,7 @@ export function playEnding(show: EndingShow): Promise<void> {
     });
 
   if (!show.clip) return card();
+  if (isStill(show.clip)) return still(overlay, show.clip, HEADLINE[ending]).then(card);
   return new Promise<void>((resolve) => {
     const video = h('video', { playsinline: true, preload: 'auto', 'aria-label': HEADLINE[ending] });
     video.muted = show.muted;
@@ -75,5 +81,40 @@ export function playEnding(show: EndingShow): Promise<void> {
       video.muted = true;
       video.play().catch(next);
     });
+  });
+}
+
+/**
+ * An ending's still, standing in for its clip until the clip is made: it fades
+ * up once loaded and the camera slowly closes in, for STILL_MS (a tap skips).
+ * One that never loads goes on to the card.
+ */
+function still(overlay: HTMLElement, path: string, label: string): Promise<void> {
+  return new Promise((resolve) => {
+    const img = h('img', { alt: label, decoding: 'async' });
+    const film = h('div', { class: 'film still' }, img, h('span', { class: 'skip' }, 'tap to skip'));
+    overlay.append(film);
+    let done = false;
+    const next = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      resolve();
+    };
+    // no longer than a clip may take, in case it never loads
+    let timer = setTimeout(next, MAX_CLIP_MS);
+    img.addEventListener(
+      'load',
+      () => {
+        if (done) return;
+        film.classList.add('on');
+        clearTimeout(timer);
+        timer = setTimeout(next, STILL_MS);
+      },
+      { once: true },
+    );
+    img.addEventListener('error', next);
+    film.addEventListener('click', next);
+    img.src = `clips/${path}`;
   });
 }

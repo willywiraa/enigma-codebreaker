@@ -39,6 +39,11 @@
             "motion": "the flock wheels left and both ships heel over to follow it"
           }
         }
+      },
+      "clips": {
+        "england": "week-01/day1-england.jpg",
+        "german": "week-01/day1-german.jpg",
+        "unhinged": "week-01/day1-unhinged.jpg"
       }
     },
     {
@@ -80,6 +85,11 @@
             "motion": "the whale rolls and spouts as the planes bank around it"
           }
         }
+      },
+      "clips": {
+        "england": "week-01/day2-england.jpg",
+        "german": "week-01/day2-german.jpg",
+        "unhinged": "week-01/day2-unhinged.jpg"
       }
     },
     {
@@ -119,6 +129,11 @@
             "motion": "torchlight sweeps across the hold and the llama turns its head"
           }
         }
+      },
+      "clips": {
+        "england": "week-01/day3-england.jpg",
+        "german": "week-01/day3-german.jpg",
+        "unhinged": "week-01/day3-unhinged.jpg"
       }
     },
     {
@@ -160,6 +175,11 @@
             "motion": "the lifeboat bobs on the swell and the birds lift off the piano lid"
           }
         }
+      },
+      "clips": {
+        "england": "week-01/day4-england.jpg",
+        "german": "week-01/day4-german.jpg",
+        "unhinged": "week-01/day4-unhinged.jpg"
       }
     },
     {
@@ -200,6 +220,11 @@
             "motion": "a wave tips the lifeboat and socks spill over the side"
           }
         }
+      },
+      "clips": {
+        "england": "week-01/day5-england.jpg",
+        "german": "week-01/day5-german.jpg",
+        "unhinged": "week-01/day5-unhinged.jpg"
       }
     },
     {
@@ -242,6 +267,11 @@
             "motion": "the tuba players sway as both crews lean over their rails to watch"
           }
         }
+      },
+      "clips": {
+        "england": "week-01/day6-england.jpg",
+        "german": "week-01/day6-german.jpg",
+        "unhinged": "week-01/day6-unhinged.jpg"
       }
     },
     {
@@ -281,6 +311,11 @@
             "motion": "the goats paddle closer and the U-boat crew back away from the rail"
           }
         }
+      },
+      "clips": {
+        "england": "week-01/day7-england.jpg",
+        "german": "week-01/day7-german.jpg",
+        "unhinged": "week-01/day7-unhinged.jpg"
       }
     }
   ]

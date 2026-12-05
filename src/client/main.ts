@@ -3,7 +3,7 @@ import '@fontsource/oswald/latin-600.css';
 import '@fontsource/special-elite/latin-400.css';
 import './style.css';
 
-import { DAY, dayIndex, epochFor, puzzleForDay, type Mode, type Puzzle } from '../shared/puzzle';
+import { DAY, dayIndex, epochFor, puzzleForDay, RUN, type Mode, type Puzzle } from '../shared/puzzle';
 import { Game, type Social } from './game';
 import { api, tryInit } from './net';
 import { replaceProgress, useProgressKey, useRemoteProgress } from './storage';
@@ -44,7 +44,7 @@ async function fromBundle(params: URLSearchParams): Promise<Today> {
   // Week mode, as on Reddit (DEFAULT_MODE in src/server/api.ts). ?mode=classic
   // plays the original intercepts, with their own start date and saved progress.
   const mode: Mode = params.get('mode') === 'classic' ? 'classic' : 'week';
-  if (mode === 'week') useProgressKey('cb.progress.week.v1');
+  if (mode === 'week') useProgressKey(`cb.progress.week.${RUN}`);
   const set = (mode === 'week' ? (await import('../shared/week.json')).default : (await import('../shared/puzzles.json')).default) as Puzzle[];
   // ?day=N previews another intercept while developing
   const q = Number(params.get('day') ?? NaN);

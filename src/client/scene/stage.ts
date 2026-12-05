@@ -18,6 +18,14 @@ export interface Shot {
   fit: [number, number];
 }
 
+/** Screen space the machine must stay clear of, in CSS px (panels over the canvas). */
+export interface SafeArea {
+  top: number;
+  bottom: number;
+  /** A panel down the right-hand side (part 2's slip on a wide screen). */
+  right?: number;
+}
+
 /** A press on something the player works by hand (a key, a thumbwheel): it owns the gesture until release. */
 export interface Grip {
   /** Pointer travel since the press, in CSS pixels. */
@@ -32,6 +40,12 @@ export const SHOTS = {
   plugboard: { target: [0, 0.62, 1.55], theta: 0, phi: 1.32, fit: [1.62, 0.72] },
   typing: { target: [0, 1.25, 0.15], theta: 0.12, phi: 0.62, fit: [1.75, 1.25] },
   result: { target: [0, 1.65, -0.3], theta: 0.55, phi: 1.12, fit: [2.8, 2.3] },
+  /**
+   * Part 2: close, over the operator's shoulder: the rotors to roll, the lamps to
+   * read and the keys to press. Centred between the thumbwheels and the front row
+   * of keys, so a short screen trims both ends evenly instead of losing the keys.
+   */
+  part2: { target: [0, 1.35, 0.2], theta: 0, phi: 0.5, fit: [1.5, 1.25] },
 } satisfies Record<string, Shot>;
 
 export class Stage {
@@ -44,7 +58,7 @@ export class Stage {
   private dust!: THREE.Points;
   private timer = new THREE.Timer();
   private elapsed = 0;
-  private safe = { top: 0, bottom: 0 };
+  private safe: Required<SafeArea> = { top: 0, bottom: 0, right: 0 };
   private shot: Shot = SHOTS.home;
   private following = false; // camera driven by a tween, not the user
   private flight = 0;
@@ -283,8 +297,8 @@ export class Stage {
   }
 
   // ---------------------------------------------------------------- camera
-  setSafeArea(top: number, bottom: number) {
-    this.safe = { top, bottom };
+  setSafeArea(top: number, bottom: number, right = 0) {
+    this.safe = { top, bottom, right };
     this.applyView();
   }
 
@@ -292,7 +306,7 @@ export class Stage {
     const w = this.host.clientWidth || 1;
     const h = this.host.clientHeight || 1;
     this.camera.aspect = w / h;
-    this.camera.setViewOffset(w, h, 0, (this.safe.bottom - this.safe.top) / 2, w, h);
+    this.camera.setViewOffset(w, h, this.safe.right / 2, (this.safe.bottom - this.safe.top) / 2, w, h);
     this.camera.updateProjectionMatrix();
   }
 
@@ -301,8 +315,9 @@ export class Stage {
     const h = this.host.clientHeight || 1;
     const t = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
     const free = Math.max(0.35, (h - this.safe.top - this.safe.bottom) / h);
+    const freeW = Math.max(0.35, (w - this.safe.right) / w);
     const tv = t * free;
-    const th = t * (w / h) * 0.94; // a little side margin
+    const th = t * (w / h) * freeW * 0.94; // a little side margin
     return Math.max(halfW / th, halfH / tv);
   }
 
@@ -319,7 +334,7 @@ export class Stage {
   }
 
   /** Glides the camera to a shot; optionally glides the safe area with it. */
-  async fly(shot: Shot, dur = 1.6, safe?: { top: number; bottom: number }) {
+  async fly(shot: Shot, dur = 1.6, safe?: SafeArea) {
     const flight = ++this.flight; // a newer flight takes the camera over from this one
     this.shot = shot;
     this.following = true;
@@ -327,7 +342,7 @@ export class Stage {
     if (this.grip) this.grip.orbit = false;
     this.controls.autoRotate = false;
     const fromSafe = { ...this.safe };
-    const toSafe = safe ?? { ...this.safe };
+    const toSafe = safe ? { right: 0, ...safe } : { ...this.safe };
     this.safe = toSafe;
     const fromT = this.controls.target.clone();
     const off = this.camera.position.clone().sub(fromT);
@@ -340,7 +355,11 @@ export class Stage {
       dur,
       (k) => {
         if (flight !== this.flight) return;
-        this.safe = { top: lerp(fromSafe.top, toSafe.top, k), bottom: lerp(fromSafe.bottom, toSafe.bottom, k) };
+        this.safe = {
+          top: lerp(fromSafe.top, toSafe.top, k),
+          bottom: lerp(fromSafe.bottom, toSafe.bottom, k),
+          right: lerp(fromSafe.right, toSafe.right, k),
+        };
         this.applyView();
         tgt.lerpVectors(fromT, to.target, k);
         const r = lerp(from.radius, to.r, k);

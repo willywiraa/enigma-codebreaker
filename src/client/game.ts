@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import type { ChatterItem, DayStats, PostedResponse } from '../shared/api';
 import { decipher, encipher, MAX_CODED } from '../shared/coded';
 import { Enigma, QWERTZ_ROWS, ROTORS, chr, idx, lettersOnly, type EnigmaKey, type KeyStroke, type RotorName } from '../shared/enigma';
-import { ENDING_NAME, ENDING_OF, endingSplit, lineFor, messageKey, routeFor, spaced, windowLetters, type Route } from '../shared/endings';
+import { ENDING_NAME, ENDING_OF, endingSplit, lineFor, messageKey, routeFor, spaced, windowLetters, type Ending, type Route } from '../shared/endings';
 import { resultSummary, STAGE_LABEL } from '../shared/progress';
 import { msToNextKey, type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
 import { isMuted, setMuted, sfx, unlockAudio, whir } from './audio';
@@ -47,6 +47,31 @@ const KICK = (r: RotorName) => chr(idx(ROTORS[r].notch) + 1);
 const PRACTICE: Wheels = { rotors: ['I', 'II', 'III'], rings: [0, 0, 0] };
 /** "an R", "a B": the article for a letter's spoken name. */
 const an = (L: string) => ('AEFHILMNORSX'.includes(L) ? 'an' : 'a');
+
+/** Pencil strokes, drawn by hand: a tick for a right move, a cross for a slip. */
+const TICK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 10.6c1.5 1.3 2.7 2.8 3.9 4.9C9.4 10.4 12.4 6.6 16.8 3.4"/></svg>';
+const CROSS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.4 4.2c3.6 3.5 7.4 7.6 11 11.9M15.6 3.8C11.8 7.4 7.6 11.9 4 16.2"/></svg>';
+
+/**
+ * The day's moves on the result card, marked in pencil the way a Hut log was:
+ * an ink tick for each right move, a red cross for each slip, each a little
+ * askew. (The copied result keeps the 🟩/🟥 squares, which read everywhere.)
+ */
+function trailMarks(trail: string): HTMLElement {
+  const moves = [...trail].filter((m) => m === '🟩' || m === '🟥');
+  const slips = moves.filter((m) => m === '🟥').length;
+  return h(
+    'div',
+    { class: 'trail', role: 'img', 'aria-label': `Every move in order: ${moves.length - slips} right, ${slips} slip${slips === 1 ? '' : 's'}` },
+    ...moves.map((m, i) =>
+      h('span', {
+        class: m === '🟩' ? 'mark ok' : 'mark slip',
+        style: `--tilt:${((i * 37) % 13) - 6}deg;--lift:${((i * 53) % 5) - 2}px`,
+        html: m === '🟩' ? TICK : CROSS,
+      }),
+    ),
+  );
+}
 
 export class Game {
   private state: State = 'home';
@@ -101,6 +126,10 @@ export class Game {
   private pill: HTMLElement | null = null;
   private operator: Operator;
   private resultShot = 0;
+  /** The result card's two results (the day's best, this play), kept to show it again after a retry. */
+  private shown: { best: DayResult; now: DayResult } | null = null;
+  /** The latest part 2 retry: shown on the result card, never scored. */
+  private retry: { ending: Ending; route: Route } | null = null;
   private thumbMarks: HTMLElement[] = [];
 
   constructor(
@@ -181,7 +210,6 @@ export class Game {
         {},
         h('div', { class: 'brand' }, 'CODEBREAKER'),
         h('div', { class: 'issue' }, `Intercept No. ${this.day + 1} · ${this.dateLabel}${this.week ? '' : ' · classic'}`, this.dayPicker()),
-        h('div', { class: 'credit' }, 'Made by Willy & Felix'),
       ),
       h('div', { class: 'home-tools' }, modeBtn, sound),
     );
@@ -1189,24 +1217,38 @@ export class Game {
     // the machine, hands-on, with the day's key in: thumbwheels and keys work
     this.operator.enable(this.p.key, `Part 2 · <b>${this.expert ? `${p2.clear} ${p2.indicator}` : `start ${spaced(p2.clear)} · key ${spaced(p2.indicator)}`}</b>`, { windows: true });
     this.operator.el.classList.add('floating');
-    // the machine's strip sits just above the slip, wherever the slip's height settles
-    const placeStrip = () => (this.operator.el.style.bottom = `calc(${slip.el.offsetHeight + 22}px + var(--safe-b))`);
-    placeStrip();
-    const follow = new ResizeObserver(placeStrip);
-    follow.observe(slip.el);
+    this.ui.classList.add('part2-on');
     this.ui.append(this.operator.el);
-    const top = this.hintBar.getBoundingClientRect().bottom + 8;
-    void this.stage.fly(SHOTS.result, 1.0, { top, bottom: slip.el.offsetHeight + this.operator.el.offsetHeight + 40 });
+    // close over the operator's shoulder: the rotors to roll, the lamps to read and
+    // the keys to press, on every screen (a mouse needs the keys as much as a finger)
+    const shot = SHOTS.part2;
+    // the slip, with the machine's strip just above it, sits under the machine on a
+    // phone and beside it on a wide screen (style.css): the machine gets the rest
+    const frame = (dur: number) => {
+      this.operator.el.style.bottom = `calc(${slip.el.offsetHeight + 22}px + var(--safe-b))`;
+      const r = slip.el.getBoundingClientRect();
+      const top = this.hintBar.getBoundingClientRect().bottom + 8;
+      const beside = r.left > innerWidth * 0.4;
+      const safe = beside ? { top, bottom: 16, right: innerWidth - r.left + 12 } : { top, bottom: slip.el.offsetHeight + this.operator.el.offsetHeight + 40 };
+      return this.stage.fly(shot, dur, safe);
+    };
+    void frame(1.0);
+    let settled = false; // the first report is the slip as it opens, already framed
+    const follow = new ResizeObserver(() => {
+      if (settled) void frame(0.3);
+      settled = true;
+    });
+    follow.observe(slip.el);
     track('part2_open', { day: this.day });
 
     const stopCoach = this.coachPart2(slip, p2);
     await new Promise<void>((resolve) => (slip.onPrint = resolve));
     stopCoach();
-    const windows = this.operator.setting;
+    const printed = await this.typePart2(slip, p2);
     follow.disconnect();
     this.operator.disable();
     this.operator.el.style.bottom = '';
-    const printed = await this.printPart2(slip, p2, windows);
+    this.ui.classList.remove('part2-on');
     const route = routeFor(printed, p2);
     track('part2_print', { route });
     await wait(1.0);
@@ -1215,24 +1257,33 @@ export class Game {
     return route;
   }
 
-  /** The machine types part 2's letters from where the player left the rotors, with the cables that are in. */
-  private async printPart2(slip: Part2Slip, p2: Part2, windows: [number, number, number]): Promise<string> {
-    const e = new Enigma({ ...this.p.key, positions: windows, plugs: this.machine.cablePairs() });
-    this.machine.setRotorPositions(windows);
-    let out = '';
-    for (let i = 0; i < p2.cipher.length; i++) {
-      const s = e.press(p2.cipher[i]);
-      this.machine.pressKey(s.input);
-      this.machine.stepTo(s.positions);
-      this.machine.lamp(s.output, true);
-      sfx.key();
-      slip.typeAt(i, s.output);
-      out += s.output;
-      await wait(0.34);
-      this.machine.lamp(s.output, false);
-      await wait(0.1);
-    }
-    return out;
+  /**
+   * Part 2's print: the rotors lock where the player left them, and the player
+   * types the message on the machine. Each key prints its lamp's letter on the
+   * slip, with the cables that are in. Only the message's next letter goes
+   * through (another key thunks), so a slip of the finger can't spoil the one print.
+   */
+  private typePart2(slip: Part2Slip, p2: Part2): Promise<string> {
+    this.hint(`Now type the message on the machine: <em>${spaced(p2.cipher)}</em>. Each lamp prints.`);
+    this.operator.lockRotors = true;
+    slip.expect(0);
+    return new Promise((resolve) => {
+      let out = '';
+      this.operator.gate = (L) => {
+        if (out.length < p2.cipher.length && L === p2.cipher[out.length]) return true;
+        slip.refuse(out.length);
+        return false;
+      };
+      this.operator.onStroke = (s) => {
+        slip.typeAt(out.length, s.output);
+        out += s.output;
+        slip.expect(out.length);
+        if (out.length < p2.cipher.length) return;
+        this.operator.onStroke = null;
+        // the last lamp stays lit a moment before the ending
+        void wait(0.6).then(() => resolve(out));
+      };
+    });
   }
 
   /** The first part 2 only: a ghost finger walks through the procedure, one step at a time. */
@@ -1250,10 +1301,10 @@ export class Game {
     const show = (n: number) => {
       if (n <= at) return;
       at = n;
-      if (n === 0) coach(wheelFor(p2.clear), `Turn the rotors to ${spaced(p2.clear)}: roll the thumbwheels, or tap the arrows by the windows.`, 'drag');
+      if (n === 0) coach(wheelFor(p2.clear), `Turn the rotors to ${spaced(p2.clear)}: roll each thumbwheel, dragging it up or down.`, 'drag');
       else if (n === 1) coach(slip.keyEl, `Now type ${spaced(p2.indicator)} on the keys and watch which lamps light.`);
       else if (n === 2) coach(wheelFor(key), `The lamps lit ${spaced(key)}: the real key. Turn the rotors to it.`, 'drag');
-      else coach(slip.printBtn, 'Now print. One try.');
+      else coach(slip.printBtn, 'Press Print, then type the message on the machine. One try.');
     };
     show(0);
     this.operator.onWork = (w, typed) => {
@@ -1292,21 +1343,53 @@ export class Game {
     // the stats came with the page: count this player's own first ending in
     if (counts && !this.replay && !this.reviewing) counts[r.ending]++;
     const split = counts ? endingSplit(counts) : null;
+    // part 2 again, for another ending: a lost day never got a part 2 to retry
+    const again = r.route === 'lost' ? null : h('button', { class: 'again' }, 'Try part 2 again');
+    again?.addEventListener('click', () => void this.retryPart2());
+    const shown = this.retry ?? { ending: r.ending, route: r.route };
     return h(
       'div',
       { class: 'ending-row' },
-      h('b', {}, `${ENDING_NAME[r.ending]} ending`),
-      lineFor(r.route, p2),
+      h('b', {}, `${ENDING_NAME[shown.ending]} ending`),
+      lineFor(shown.route, p2),
+      this.retry ? h('span', { class: 'split' }, `Retry, not scored · counted: ${ENDING_NAME[r.ending]}`) : null,
       split ? h('span', { class: 'split' }, `Today: ${split}`) : null,
+      again,
     );
   }
 
+  /**
+   * Back to part 2 from the result card, to print again and reach another ending.
+   * The day's first print stays the scored one, and the one Reddit's split counts.
+   */
+  private async retryPart2() {
+    const p2 = this.p.part2;
+    const shown = this.shown;
+    if (!p2 || !shown || this.state !== 'result') return;
+    this.resultShot++; // a result flight still landing mustn't set the camera orbiting
+    this.operator.disable();
+    this.pill?.classList.add('hidden');
+    this.resultEl?.remove();
+    this.resultEl = null;
+    // part 2 prints through the day's cables, all of them, as it did after part 1
+    this.plugDayKey();
+    this.hintBar.classList.remove('hidden');
+    track('part2_retry', { day: this.day });
+    const route = await this.part2(p2, false);
+    this.retry = { ending: ENDING_OF[route], route };
+    this.hintBar.classList.add('hidden');
+    this.state = 'result';
+    this.showResult(shown.best, shown.now);
+    this.frameResult(this.resultEl!.offsetHeight + 24, true, 1.6);
+  }
+
   private showResult(best: DayResult, now: DayResult) {
+    this.shown = { best, now };
     const breaks = totalBreaks();
     const rank = rankFor(breaks);
     const streak = currentStreak(this.day);
     const compose = h('div', { class: 'compose', style: 'display:none' });
-    const commentBtn = h('button', { class: this.week ? 'btn ghost' : 'btn' }, 'Send a coded comment');
+    const commentBtn = h('button', { class: this.week ? 'btn ghost' : 'btn' }, 'Coded comment');
     const inspectBtn = h('button', { class: 'btn ghost' }, 'Inspect machine');
     const shareLabel = this.social ? 'Post result' : 'Copy result';
     const shareBtn = h('button', { class: 'btn' }, shareLabel);
@@ -1338,18 +1421,22 @@ export class Game {
       { class: 'result away' },
       h('div', { class: 'head' }, h('span', {}, `Intercept No. ${this.day + 1}`), h('span', {}, this.dateLabel)),
       h('div', { class: 'msg' }, this.p.plaintext),
-      now.stars
-        ? h('div', { class: 'stars', 'aria-label': `${now.stars} of 3 stars` }, '★'.repeat(now.stars), h('span', {}, '★'.repeat(3 - now.stars)))
-        : '',
       h(
         'div',
         { class: 'from-row' },
-        h('div', { class: 'from' }, `from ${this.p.operator.callSign}`, this.replay && !this.reviewing ? ' · replay, not scored' : ''),
+        h(
+          'div',
+          {},
+          now.stars
+            ? h('div', { class: 'stars', 'aria-label': `${now.stars} of 3 stars` }, '★'.repeat(now.stars), h('span', {}, '★'.repeat(3 - now.stars)))
+            : '',
+          h('div', { class: 'from' }, `from ${this.p.operator.callSign}`, this.replay && !this.reviewing ? ' · replay, not scored' : ''),
+        ),
         h('div', { class: 'stamp' }, now.lost ? 'LOST' : 'BROKEN'),
       ),
       this.endingRow(now),
       h('div', { class: 'stats' }, ...stats.map(([k, v]) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v)))),
-      this.week ? h('div', { class: 'trail', 'aria-label': 'every move, in order' }, now.trail ?? '') : '',
+      this.week ? trailMarks(now.trail ?? '') : '',
       h(
         'div',
         { class: 'rank' },
@@ -1476,13 +1563,19 @@ export class Game {
     this.pill.classList.remove('hidden');
     // the card's gone: bring the machine down into its space, keyboard within reach
     this.frameResult(180, false);
-    // the plugboard holds the day's key while it's inspected: every cable in (a result
-    // read from home never ran the machine), and no stray cable from a free-hand guess
+    this.plugDayKey();
+    this.operate(true);
+    track('machine_inspect', { from: 'result' });
+  }
+
+  /**
+   * The day's whole key on the plugboard: every cable in (a result read from home
+   * never ran the machine), and no stray cable from a free-hand guess.
+   */
+  private plugDayKey() {
     const key = this.p.key.plugs.map((c) => [...c].sort().join(''));
     for (const c of this.machine.cablePairs()) if (!key.includes(c)) void this.machine.removeCable(c);
     for (const c of key) void this.machine.addCable(c, 'given');
-    this.operate(true);
-    track('machine_inspect', { from: 'result' });
   }
 
   /** Re-frames the result shot over `bottom` px of UI; the latest call wins if they overlap. */

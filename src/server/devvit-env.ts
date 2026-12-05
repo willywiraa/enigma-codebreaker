@@ -1,14 +1,22 @@
 // The API's environment on Reddit: Devvit's context, Redis and Reddit API.
 import { context, reddit, redis } from '@devvit/web/server';
+import { RUN } from '../shared/puzzle';
 import type { ApiEnv } from './api';
 
 type T3 = `t3_${string}`;
 
+/**
+ * Every key lives under the run's start date. Devvit's Redis can't list keys to
+ * delete them, so a restart (a new WEEK_EPOCH_UTC) simply starts on empty keys and
+ * the old run's are never read again: its posted days, progress, stats and limits.
+ */
+const ns = (key: string) => `${RUN}:${key}`;
+
 export const devvitEnv: ApiEnv = {
   kv: {
-    get: (key) => redis.get(key),
-    set: (key, value) => redis.set(key, value),
-    incrBy: (key, by) => redis.incrBy(key, by),
+    get: (key) => redis.get(ns(key)),
+    set: (key, value) => redis.set(ns(key), value),
+    incrBy: (key, by) => redis.incrBy(ns(key), by),
   },
 
   async user() {

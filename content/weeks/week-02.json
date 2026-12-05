@@ -39,6 +39,11 @@
             "motion": "the ducks flap and tumble over the side as the boat rocks"
           }
         }
+      },
+      "clips": {
+        "england": "week-02/day1-england.jpg",
+        "german": "week-02/day1-german.jpg",
+        "unhinged": "week-02/day1-unhinged.jpg"
       }
     },
     {
@@ -79,6 +84,11 @@
             "motion": "the ship rolls in the swell and a striped tent flaps loose from the deck"
           }
         }
+      },
+      "clips": {
+        "england": "week-02/day2-england.jpg",
+        "german": "week-02/day2-german.jpg",
+        "unhinged": "week-02/day2-unhinged.jpg"
       }
     },
     {
@@ -119,6 +129,11 @@
             "motion": "a mole pops up and the officers swing their torches towards it"
           }
         }
+      },
+      "clips": {
+        "england": "week-02/day3-england.jpg",
+        "german": "week-02/day3-german.jpg",
+        "unhinged": "week-02/day3-unhinged.jpg"
       }
     },
     {
@@ -159,6 +174,11 @@
             "motion": "the jelly wobbles as a sailor pulls a book free"
           }
         }
+      },
+      "clips": {
+        "england": "week-02/day4-england.jpg",
+        "german": "week-02/day4-german.jpg",
+        "unhinged": "week-02/day4-unhinged.jpg"
       }
     },
     {
@@ -199,6 +219,11 @@
             "motion": "a tentacle curls slowly over the water as the crew back away from the rail"
           }
         }
+      },
+      "clips": {
+        "england": "week-02/day5-england.jpg",
+        "german": "week-02/day5-german.jpg",
+        "unhinged": "week-02/day5-unhinged.jpg"
       }
     },
     {
@@ -240,6 +265,11 @@
             "motion": "the pipers sway and the U-boat crews turn to look up at the cliff"
           }
         }
+      },
+      "clips": {
+        "england": "week-02/day6-england.jpg",
+        "german": "week-02/day6-german.jpg",
+        "unhinged": "week-02/day6-unhinged.jpg"
       }
     },
     {
@@ -279,6 +309,11 @@
             "motion": "steam rises from the pots as the cooks stir and the crew hold out their bowls"
           }
         }
+      },
+      "clips": {
+        "england": "week-02/day7-england.jpg",
+        "german": "week-02/day7-german.jpg",
+        "unhinged": "week-02/day7-unhinged.jpg"
       }
     }
   ]

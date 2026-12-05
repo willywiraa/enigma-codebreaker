@@ -15,8 +15,9 @@ export type Wheels = Pick<EnigmaKey, 'rotors' | 'rings'>;
 
 /** A quick tap still shows its lamp this long, so the eye can catch it. */
 const MIN_LIT = 0.14;
-/** Pointer travel per thumbwheel notch, in CSS px. */
-const NOTCH_PX = 16;
+/** Pointer travel per thumbwheel notch, in CSS px: the rim's own travel on screen, kept within these. */
+const MIN_NOTCH_PX = 10;
+const MAX_NOTCH_PX = 36;
 const KEEP = 48;
 
 interface Held {
@@ -43,6 +44,12 @@ export class Operator {
   onFirstUse: (() => void) | null = null;
   /** After every key press and thumbwheel notch: the windows now, and the keys typed since the windows were last turned. */
   onWork: ((windows: [number, number, number], typed: string) => void) | null = null;
+  /** Every key that goes through the machine: what went in, what lit up. */
+  onStroke: ((s: KeyStroke) => void) | null = null;
+  /** Decides whether a key may go through (false: it's refused with a thunk and nothing moves). */
+  gate: ((letter: string) => boolean) | null = null;
+  /** Rotors fixed where they are (part 2 while it prints). */
+  lockRotors = false;
   private sinceTurn = '';
 
   constructor(
@@ -52,7 +59,8 @@ export class Operator {
     this.windows = [0, 1, 2].map(() => h('span', {}, 'A'));
     this.caption = h('div', { class: 'op-caption' });
     this.pairs = h('div', { class: 'op-pairs' });
-    // part 2: an arrow above and below each window turns that rotor (quicker than a thumbwheel on a phone)
+    // part 2: an arrow above and below each window turns that rotor, for the keyboard only
+    // (they stay hidden until focused: by hand, the rotors turn by rolling their thumbwheels)
     const columns = this.windows.map((w, i) => h('div', { class: 'op-col' }, this.stepper(i, 1), w, this.stepper(i, -1)));
     this.el = h(
       'div',
@@ -92,7 +100,7 @@ export class Operator {
     this.wheels = wheels;
     this.positions = this.machine.rotorPositions();
     this.sinceTurn = '';
-    // part 2: the rotor windows (and their arrows) stay in view before the first key
+    // part 2: the rotor windows stay in view before the first key
     this.el.classList.toggle('always', !!opts.windows);
     this.el.setAttribute('aria-hidden', 'false');
     this.caption.innerHTML = caption;
@@ -105,6 +113,9 @@ export class Operator {
 
   disable() {
     this.release(this.held);
+    this.onStroke = null;
+    this.gate = null;
+    this.lockRotors = false;
     this.wheels = null;
     this.hovered = null;
     this.machine.hover(null);
@@ -161,20 +172,29 @@ export class Operator {
       const held = this.press(part.key, null);
       return { release: () => this.release(held) };
     }
-    // roll the thumbwheel with the finger: up turns the window on, down turns it back; a tap clicks it on one
+    // rotors locked: the press is held (so the camera doesn't swing) and nothing turns
+    if (this.lockRotors) return { release: () => {} };
+    // roll the thumbwheel: it follows the finger as if the finger were on its rim,
+    // clicking round a notch at a time (a tap does nothing; the wheel turns only by rolling it)
+    const i = part.rotor;
+    const [a, b] = this.machine.thumbNotch(i).map((v) => this.stage.project(v));
+    let ux = b.x - a.x;
+    let uy = b.y - a.y;
+    const len = Math.hypot(ux, uy);
+    if (len < 1) [ux, uy] = [0, -1]; // seen edge-on: up turns it on
+    else [ux, uy] = [ux / len, uy / len];
+    const notchPx = Math.min(MAX_NOTCH_PX, Math.max(MIN_NOTCH_PX, len));
     let notches = 0;
-    let moved = false;
     return {
-      move: (_dx, dy) => {
+      move: (dx, dy) => {
         if (!this.active) return;
-        if (Math.abs(dy) > 6) moved = true;
-        const want = Math.trunc(-dy / NOTCH_PX);
-        for (; notches < want; notches++) this.turn(part.rotor, 1);
-        for (; notches > want; notches--) this.turn(part.rotor, -1);
+        const f = (dx * ux + dy * uy) / notchPx;
+        const want = Math.round(f);
+        for (; notches < want; notches++) this.turn(i, 1);
+        for (; notches > want; notches--) this.turn(i, -1);
+        this.machine.dragRotor(i, f - want);
       },
-      release: () => {
-        if (this.active && !moved) this.turn(part.rotor, 1);
-      },
+      release: () => this.machine.dragRotor(i, 0),
     };
   }
 
@@ -183,6 +203,7 @@ export class Operator {
     if (!this.active) return false;
     const part = this.machine.partFromRay(ray);
     if (!part || !('rotor' in part)) return false;
+    if (this.lockRotors) return true;
     const now = performance.now();
     if (now - this.wheelAt > 400) this.wheelAcc = 0;
     this.wheelAt = now;
@@ -210,8 +231,12 @@ export class Operator {
   }
 
   // ------------------------------------------------------------- the machine
-  private press(L: string, code: string | null): Held {
+  private press(L: string, code: string | null): Held | null {
     unlockAudio();
+    if (this.gate && !this.gate(L)) {
+      sfx.thunk();
+      return null;
+    }
     // a second key rolls the first one off, as a typist's fingers do
     this.release(this.held);
     const e = new Enigma({ ...this.wheels!, positions: this.positions, plugs: this.machine.cablePairs() });
@@ -229,6 +254,7 @@ export class Operator {
     if (this.typed++ === 0) this.onFirstUse?.();
     this.sinceTurn += L;
     this.onWork?.(this.setting, this.sinceTurn);
+    this.onStroke?.(s);
     return held;
   }
 
@@ -243,6 +269,7 @@ export class Operator {
   }
 
   private turn(i: number, by: number) {
+    if (this.lockRotors) return;
     unlockAudio();
     this.positions[i] = (this.positions[i] + by + 26) % 26;
     this.machine.turnRotor(i, by);

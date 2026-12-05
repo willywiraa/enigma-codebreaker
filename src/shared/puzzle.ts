@@ -52,7 +52,7 @@ export interface Part2 {
   words: { england: string; german: string; unhinged: string };
   /** One line for each way the day can end. */
   lines: { england: string; decoy: string; unhinged: string; gibberish: string; lost: string };
-  /** Each ending's video, a path under the bundled clips/ folder, once one is made. */
+  /** Each ending's video (.mp4), or until it's made its still (.jpg): a path under the bundled clips/ folder. */
   clips?: { england?: string; german?: string; unhinged?: string };
 }
 
@@ -69,8 +69,17 @@ export type Mode = 'classic' | 'week';
 
 /** Intercept No. 1 went out on this day (UTC). */
 export const EPOCH_UTC = Date.UTC(2026, 10, 11);
-/** Day 1 of week mode's story, the start of week 1 (UTC). */
-export const WEEK_EPOCH_UTC = Date.UTC(2026, 10, 26);
+/**
+ * Day 1 of week mode's story, the start of week 1 (UTC): Sunday 6 Dec 2026, so
+ * every week starts on a Sunday. (The first run started 26 Nov; it was restarted.)
+ */
+export const WEEK_EPOCH_UTC = Date.UTC(2026, 11, 6);
+/**
+ * This run of the game, named by its start date. Saved data lives under it (Redis
+ * keys on Reddit, the local progress key), so moving the start date starts every
+ * count afresh: day 1's post, players' progress, stats and comment limits.
+ */
+export const RUN = new Date(WEEK_EPOCH_UTC).toISOString().slice(0, 10);
 export const epochFor = (mode: Mode) => (mode === 'week' ? WEEK_EPOCH_UTC : EPOCH_UTC);
 export const DAY = 86_400_000;
 

@@ -160,14 +160,6 @@ body {
   color: var(--cream);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
 }
-.credit {
-  margin-top: 3px;
-  font: 600 10px var(--caps);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--brass);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
-}
 .home-bottom {
   position: absolute;
   left: 50%;
@@ -702,7 +694,10 @@ body {
   bottom: calc(10px + var(--safe-b));
   width: min(460px, calc(100% - 16px));
   max-height: calc(100% - 20px);
-  overflow: auto;
+  /* sized to fit (the compact rules below); on a tiny screen it still scrolls,
+     by finger or wheel, but never shows a scroll bar or scrolls sideways */
+  overflow: hidden auto;
+  scrollbar-width: none;
   transform: translate(-50%, 0);
   color: var(--ink);
   background: linear-gradient(180deg, #f3ead4, var(--paper) 40%, var(--paper-2));
@@ -789,12 +784,38 @@ body {
   font: 14px var(--type);
   margin-bottom: 14px;
 }
+/* every move of the day, marked in pencil on the card (game.ts, trailMarks):
+   an ink tick for a right move, a red cross for a slip */
 .trail {
-  margin: -4px 0 12px;
-  font-size: 18px;
-  letter-spacing: 3px;
-  line-height: 1;
-  min-height: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 1px;
+  margin: -2px 0 12px;
+  min-height: 22px;
+}
+.trail .mark {
+  width: 22px;
+  height: 22px;
+  transform: translateY(var(--lift, 0)) rotate(var(--tilt, 0));
+  mix-blend-mode: multiply;
+}
+.trail .mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trail .ok {
+  color: var(--ink);
+  opacity: 0.72;
+}
+.trail .slip {
+  color: var(--red);
+  opacity: 0.82;
 }
 .rank b {
   font: 600 12px var(--caps);
@@ -819,6 +840,13 @@ body {
 }
 .actions .btn {
   flex: 1;
+  min-width: 0; /* a long label wraps rather than pushing the row wider than the card */
+}
+.result .actions .btn {
+  padding: 12px 8px 11px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  line-height: 1.25;
 }
 .pill {
   position: absolute;
@@ -1444,9 +1472,13 @@ body {
 }
 
 /* result stars */
+.result::-webkit-scrollbar {
+  display: none;
+}
 .result .stars {
-  margin: 2px 0 6px;
-  font-size: 26px;
+  margin: 2px 0 4px;
+  font-size: 24px;
+  line-height: 1;
   letter-spacing: 0.12em;
   color: var(--brass);
 }
@@ -1543,6 +1575,25 @@ body {
   opacity: 0.45;
   pointer-events: none;
 }
+/* printing: the player types the message, letter by letter, on the machine */
+.part2 .group.msg .v span {
+  display: inline-block;
+}
+.part2.printing .group.msg .v span.done {
+  opacity: 0.35;
+}
+.part2.printing .group.msg .v span.next {
+  box-shadow: 0 2px 0 var(--red);
+}
+.part2.printing .printed span.next {
+  border-bottom: 2px solid var(--brass);
+  animation: caret 1s steps(2) infinite;
+}
+@keyframes caret {
+  50% {
+    border-bottom-color: transparent;
+  }
+}
 
 /* the ending: the clip, then a card with what happened */
 .ending {
@@ -1570,11 +1621,44 @@ body {
   background: #000;
   box-shadow: 0 0 0 1px rgba(201, 160, 99, 0.3), 0 18px 50px rgba(0, 0, 0, 0.7);
 }
-.ending video {
+.ending video,
+.ending .film img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+/* a still standing in for its clip (ui/ending.ts): it fades up once loaded,
+   then the camera slowly closes in until the card */
+.ending .film.still img {
+  opacity: 0;
+  transform-origin: 50% 45%;
+}
+.ending .film.still.on img {
+  animation: still-in 5.5s cubic-bezier(0.3, 0.1, 0.4, 1) both;
+}
+@keyframes still-in {
+  from {
+    opacity: 0;
+    transform: scale(1);
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ending .film.still.on img {
+    animation: still-fade 0.6s ease-out both;
+  }
+}
+@keyframes still-fade {
+  to {
+    opacity: 1;
+  }
 }
 /* the film look, drawn over every clip instead of baked into it: grain in a
    video file costs more bytes than the picture (scripts/clips.ts) */
@@ -1696,8 +1780,10 @@ body {
   color: rgba(31, 26, 21, 0.6);
 }
 
-/* part 2: arrows by the rotor windows turn the rotors; the windows grow to finger size */
+/* part 2: the rotors turn by rolling their thumbwheels on the machine; arrows by the
+   windows are there for the keyboard only, and show only when focused */
 .op-col {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1739,11 +1825,42 @@ body {
 }
 .op.always .op-step {
   display: block;
+  position: absolute;
+  left: 50%;
+  margin-left: -17px;
+  background: rgba(10, 14, 13, 0.92);
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
 }
-.op.always .op-win span {
-  width: 30px;
-  height: 32px;
-  font-size: 19px;
+.op.always .op-step.up {
+  bottom: 100%;
+}
+.op.always .op-step.down {
+  top: 100%;
+}
+.op.always .op-step:focus-visible {
+  opacity: 1;
+}
+
+/* part 2 on a wide screen: the slip and the machine's strip stand down the right-hand
+   side, and the machine gets the rest of the screen (game.ts part2 frames it there) */
+@media (min-aspect-ratio: 5/4) and (min-width: 700px) {
+  .tape-panel.part2,
+  .op.always.floating {
+    left: auto;
+    right: 12px;
+    transform: none;
+    width: 320px;
+  }
+  .part2 .steps2 {
+    flex-direction: column;
+  }
+  #ui.part2-on .hint-bar {
+    left: 12px;
+    transform: none;
+    width: calc(100% - 356px);
+  }
 }
 /* where the coach points on the machine: invisible, never in the way */
 #ui > .thumb-mark {
@@ -1753,4 +1870,115 @@ body {
   width: 28px;
   height: 28px;
   pointer-events: none;
+}
+
+/* the result card's way back to part 2, for another ending (unscored) */
+.result .ending-row .again {
+  display: block;
+  min-height: 32px;
+  margin: 6px 0 -4px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: 600 11px var(--caps);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass-lo);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.result .ending-row .again:hover,
+.result .ending-row .again:focus-visible {
+  color: var(--ink);
+}
+
+/* the result card on a small or short screen: everything a notch smaller, so the
+   whole receipt fits without scrolling (a 320 x 568 phone included) */
+@media (max-width: 480px), (max-height: 720px) {
+  .result {
+    padding: 14px 14px 12px;
+  }
+  .result .msg {
+    margin: 8px 0 6px;
+    font-size: clamp(17px, 5vw, 22px);
+    letter-spacing: 0.02em;
+  }
+  .result .stars {
+    font-size: 19px;
+  }
+  .result .stamp {
+    padding: 3px 9px 2px;
+    font-size: 20px;
+    border-width: 2.5px;
+  }
+  .result .ending-row {
+    margin-top: 8px;
+    padding: 7px 9px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .result .ending-row .again {
+    min-height: 28px;
+    margin: 2px 0 -4px;
+    padding: 4px 0;
+  }
+  .result .stats {
+    margin: 10px 0 8px;
+  }
+  .result .stats > div {
+    padding: 6px 2px 5px;
+  }
+  .result .stats .v {
+    font-size: 17px;
+  }
+  .result .trail {
+    margin-bottom: 8px;
+    min-height: 18px;
+  }
+  .result .trail .mark {
+    width: 18px;
+    height: 18px;
+  }
+  .result .rank {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .result .actions .btn {
+    padding: 10px 6px 9px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* part 2 on a short screen (a small phone, or the Reddit app under its own bars):
+   the hint bar keeps only its progress line, since the slip lists what to do and
+   marks the next letter, and the slip tightens, so the machine keeps room for its
+   rotors, lamps and keys */
+@media (max-height: 760px) {
+  #ui.part2-on .hint-bar .hint {
+    display: none;
+  }
+  .tape-panel.part2 {
+    padding: 9px 12px 10px;
+  }
+  .part2 .group .v {
+    font-size: 19px;
+  }
+  .part2 .steps2 {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .part2 .print-row {
+    margin-top: 6px;
+  }
+  .part2 .printed span {
+    width: 22px;
+    height: 28px;
+    font-size: 21px;
+  }
+  .part2 .print-row .btn {
+    padding: 10px 18px 9px;
+  }
 }

@@ -41,13 +41,6 @@ body {
   letter-spacing: 0.32em;
   color: var(--brass);
 }
-.s-credit {
-  margin-top: 2px;
-  font: 600 9px var(--caps);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--cream-dim);
-}
 .s-issue {
   font: 15px var(--type);
 }

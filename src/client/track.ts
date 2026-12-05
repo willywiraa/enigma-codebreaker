@@ -18,7 +18,8 @@ export type JourneyEvent =
   | 'coded_comment_open'
   | 'help_used'
   | 'part2_open'
-  | 'part2_print';
+  | 'part2_print'
+  | 'part2_retry';
 
 export function track(event: JourneyEvent, data: Record<string, unknown> = {}) {
   if (import.meta.env.DEV) console.debug('[journey]', event, data);

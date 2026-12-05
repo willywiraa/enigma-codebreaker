@@ -22,6 +22,7 @@ export const H = 1.3;
 const TOP = H - 0.015; // top panel surface
 const ROTOR_X = [-0.5, 0, 0.5];
 const ROTOR_AXIS = new THREE.Vector3(0, H - 0.2, -0.95);
+const THUMB_R = 0.43; // thumbwheel radius, to the tips of its teeth
 const COVER_TOP = TOP + 0.17;
 const COVER_HINGE_Z = -1.33;
 const PLUG_FACE_Z = D / 2 + 0.02;
@@ -55,6 +56,7 @@ interface Rotor {
   speed: number; // rad/s while free-spinning
   hover: number;
   nudge: number; // brief brighten when a thumbwheel clicks round
+  drag: number; // a finger part-way to the next notch (-0.5…0.5): the wheel follows it
 }
 interface Socket {
   letter: string;
@@ -432,7 +434,7 @@ export class EnigmaMachine {
         const a1 = ((i + 0.45) / teeth) * Math.PI * 2;
         const a2 = ((i + 0.55) / teeth) * Math.PI * 2;
         const a3 = ((i + 1) / teeth) * Math.PI * 2;
-        const ro = 0.43;
+        const ro = THUMB_R;
         const ri = 0.41;
         if (i === 0) s.moveTo(Math.cos(a0) * ro, Math.sin(a0) * ro);
         s.lineTo(Math.cos(a1) * ro, Math.sin(a1) * ro);
@@ -472,7 +474,7 @@ export class EnigmaMachine {
       const hub = new THREE.Mesh(hubGeo, this.mats.chrome);
       spin.add(ring, thumb, core, hub, new THREE.Mesh(pinGeo, this.mats.brass));
       assembly.add(spin);
-      this.rotors.push({ spin, thumb: thumbMat, angle: 0, target: 0, speed: 0, hover: 0, nudge: 0 });
+      this.rotors.push({ spin, thumb: thumbMat, angle: 0, target: 0, speed: 0, hover: 0, nudge: 0, drag: 0 });
     });
     // reflector (UKW) and entry wheel (ETW)
     const ukw = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.16, 40).rotateZ(-Math.PI / 2), this.mats.steel);
@@ -533,6 +535,7 @@ export class EnigmaMachine {
     this.rotors.forEach((r, i) => {
       r.angle = r.target = rotorAngle(p[i]);
       r.speed = 0;
+      r.drag = 0;
     });
     this.spinning = false;
   }
@@ -556,6 +559,23 @@ export class EnigmaMachine {
     this.spinning = false;
     r.target -= by * STEP;
     r.nudge = 1;
+  }
+
+  /** Holds rotor i part-way between notches, under a finger (0 lets it settle on its notch). */
+  dragRotor(i: number, frac: number) {
+    const r = this.rotors[i];
+    if (r) r.drag = frac;
+  }
+
+  /**
+   * The top of rotor i's thumbwheel, and where that point goes after one notch
+   * forward (world space): how far a finger on the rim travels per notch.
+   */
+  thumbNotch(i: number): [THREE.Vector3, THREE.Vector3] {
+    const top = new THREE.Vector3(ROTOR_X[i] + 0.13, ROTOR_AXIS.y + THUMB_R, ROTOR_AXIS.z);
+    // a notch forward turns the top of the wheel away from the operator (-z)
+    const next = top.clone().add(new THREE.Vector3(0, 0, -THUMB_R * STEP));
+    return [this.group.localToWorld(top), this.group.localToWorld(next)];
   }
 
   /** The letters (0–25) showing in the rotor windows, once any motion settles. */
@@ -776,7 +796,7 @@ export class EnigmaMachine {
         r.angle += r.speed * dt;
         r.target = r.angle;
       } else {
-        r.angle += (r.target - r.angle) * Math.min(1, dt * 22);
+        r.angle += (r.target - r.drag * STEP - r.angle) * Math.min(1, dt * 22);
       }
       r.spin.rotation.x = r.angle;
       r.hover += ((i === hovRotor ? 1 : 0) - r.hover) * Math.min(1, dt * 14);
