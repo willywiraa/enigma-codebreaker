@@ -58,32 +58,6 @@ body {
   letter-spacing: 0.2em;
   color: var(--brass);
 }
-.s-plan,
-.s-hut {
-  font: 600 11px var(--caps);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-.s-plan {
-  color: var(--brass-hi);
-}
-.s-hut {
-  color: var(--cream-dim);
-}
-.s-locked {
-  font: 14px var(--type);
-  letter-spacing: 0.08em;
-  color: rgba(239, 230, 208, 0.42);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.s-locked b {
-  font: 600 11px var(--caps);
-  letter-spacing: 0.06em;
-  color: var(--brass);
-  margin-right: 4px;
-}
 .s-bottom {
   margin-top: auto;
   display: flex;

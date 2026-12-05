@@ -98,7 +98,7 @@ The first time through, a ghost fingertip coaches each new action with one line 
 
 ## On Reddit
 
-- **Feed card** (`splash.html`): today's intercept; **Save England!** (Bletchley Park, 1940) over the day's three endings side by side, a frame from each clip (or its still until the clip is made); how many players broke it; a locked view of the coded thread; and the button into the full game.
+- **Feed card** (`splash.html`): today's intercept; **Save England!** (Bletchley Park, 1940) over the day's three endings side by side, a frame from each clip (or its still until the clip is made); and the button into the full game, with the streak. Nothing else: the day's stages, how many broke it and the coded thread are in the game.
   - The German ending shows what's at stake. The England and Unhinged endings stay blurred under a big question mark until the player reaches them.
   - The cards say how the intercept was read, never who wins, so the card takes no side: **Get it right** (England), **Get it wrong** (German), **Nearly right** (Unhinged).
   - Once the player has finished, their ending shows, marked **Your ending**; an ending they didn't reach keeps its question mark, or dims if it was already showing.
