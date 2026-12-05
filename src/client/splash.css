@@ -175,9 +175,10 @@ body {
   padding: 18px 6px 6px;
   background: linear-gradient(180deg, transparent, rgba(12, 17, 16, 0.85));
   font: 600 10px var(--caps);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   text-align: center;
+  white-space: nowrap;
   color: var(--cream);
 }
 /* after the player's own ending: theirs is marked, the other two dim */
@@ -195,8 +196,56 @@ body {
   color: var(--cream-dim);
   text-align: center;
 }
+/* "Save England!" over the endings */
+.s-call {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.s-call b {
+  font: 600 26px/1 var(--caps);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass-hi);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.s-call span {
+  font: 12px var(--type);
+  color: var(--cream-dim);
+}
+/* the good and the unhinged endings: blurred under a question mark until reached */
+.s-end.hidden img {
+  inset: -16px;
+  width: calc(100% + 32px);
+  height: calc(100% + 32px);
+  filter: blur(9px) saturate(0.6) brightness(0.5);
+}
+.s-q {
+  position: absolute;
+  inset: 0 0 18px;
+  display: grid;
+  place-items: center;
+  font: 600 64px/1 var(--caps);
+  color: var(--brass-hi);
+  text-shadow:
+    0 0 18px rgba(236, 210, 154, 0.35),
+    0 3px 10px rgba(0, 0, 0, 0.6);
+  animation: s-q 2.8s ease-in-out infinite;
+}
+.s-end:nth-child(3) .s-q {
+  animation-delay: -1.4s;
+}
+@keyframes s-q {
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .s-end img {
+  .s-end img,
+  .s-q {
     animation: none;
   }
 }

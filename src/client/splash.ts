@@ -7,7 +7,7 @@ import '@fontsource/special-elite/latin-400.css';
 import './splash.css';
 
 import { requestExpandedMode } from '@devvit/web/client';
-import { ENDINGS, ENDING_NAME, type Ending } from '../shared/endings';
+import { ENDINGS, type Ending } from '../shared/endings';
 import { STAGE_LABEL, streakOn } from '../shared/progress';
 import { DAY, epochFor, type Part2 } from '../shared/puzzle';
 import { tryInit } from './net';
@@ -21,20 +21,35 @@ import { h } from './ui/dom';
 const pictureOf = (clip: string) => `clips/${clip.replace(/\.mp4$/i, '.jpg')}`;
 
 /**
- * The day's three endings side by side, a teaser for part 2. Once the player has
- * finished, the ending they reached is marked and the other two dim. A picture
- * that won't load takes its card out; with none left, the row goes.
+ * What each ending card says on the feed: how the player reads the intercept,
+ * never who wins, so the card takes no side. (The game's own cards name the
+ * ending: England, German, Unhinged.)
+ */
+const TEASER: Record<Ending, string> = { england: 'Get it right', german: 'Get it wrong', unhinged: 'Nearly right' };
+
+/** The endings kept a mystery on the feed, blurred under a question mark until the player reaches them. */
+const HIDDEN: Ending[] = ['england', 'unhinged'];
+
+/**
+ * The day's three endings side by side, a teaser for part 2, under "Save
+ * England!": the German ending shows what's at stake, and the good and the
+ * unhinged ones stay blurred under a big question mark. Once the player has
+ * finished, the ending they reached shows and is marked, and the others keep
+ * their secret (or dim). A picture that won't load takes its card out; with
+ * none left, the row goes.
  */
 function endingsRow(clips: Part2['clips'], reached: Ending | undefined) {
   if (!clips) return '';
   const cards = ENDINGS.filter((e) => clips[e]).map((e) => {
     const img = h('img', { src: pictureOf(clips[e]!), alt: '', decoding: 'async' });
     const mine = reached === e;
+    const hidden = !mine && HIDDEN.includes(e);
     const card = h(
       'figure',
-      { class: `s-end${mine ? ' mine' : reached ? ' dim' : ''}` },
+      { class: `s-end${mine ? ' mine' : hidden ? ' hidden' : reached ? ' dim' : ''}` },
       img,
-      h('figcaption', {}, mine ? `${ENDING_NAME[e]} · yours` : ENDING_NAME[e]),
+      hidden ? h('span', { class: 's-q', 'aria-hidden': 'true' }, '?') : '',
+      h('figcaption', {}, mine ? 'Your ending' : TEASER[e]),
     );
     img.addEventListener('error', () => {
       card.remove();
@@ -45,9 +60,10 @@ function endingsRow(clips: Part2['clips'], reached: Ending | undefined) {
   if (!cards.length) return '';
   const row = h(
     'div',
-    { class: 's-endings', role: 'img', 'aria-label': 'Three endings: England, German and Unhinged' },
+    { class: 's-endings', role: 'img', 'aria-label': 'Save England! Three endings: one shown, two kept secret' },
+    h('div', { class: 's-call' }, h('b', {}, 'Save England!'), h('span', {}, 'Bletchley Park, 1940')),
     h('div', { class: 's-ends' }, ...cards),
-    h('div', { class: 's-ends-note' }, reached ? 'Your ending, and two more to find.' : 'Three endings. The machine decides which.'),
+    h('div', { class: 's-ends-note' }, reached ? 'Your ending. Play again tomorrow for more.' : 'Three endings. What the machine prints decides.'),
   );
   return row;
 }
