@@ -49,5 +49,5 @@ assert.equal(ENDING_OF.lost, 'german');
 assert.equal(endingSplit({ england: 1, german: 1, unhinged: 1 }), 'England 34% · German 33% · Unhinged 33%');
 assert.equal(endingSplit({ england: 0, german: 0, unhinged: 0 }), null);
 const summary = resultSummary(0, { day: 0, seconds: 90, misdrops: 0, wasted: 0, clean: true, plaintext: '', ending: 'unhinged', route: 'unhinged' }, ['crib', 'cryptogram']);
-assert.match(summary, /Ending: 🤪 Unhinged$/);
+assert.match(summary, /Ending: Unhinged$/);
 console.log(`✓ part 2 checks out on ${checked} day(s)`);

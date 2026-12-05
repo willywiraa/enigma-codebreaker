@@ -1,6 +1,6 @@
 // A player's daily progress: streak, rank and results. Pure rules, shared by
 // the browser (local play) and the Devvit server (play on Reddit, kept in Redis).
-import { ENDING_MARK, ENDING_NAME, type Ending, type Route } from './endings';
+import { ENDING_NAME, type Ending, type Route } from './endings';
 import type { StageKind } from './puzzle';
 
 export interface DayResult {
@@ -80,6 +80,9 @@ export function rankFor(breaks: number) {
 /** HUD and share labels for each beat of a day. */
 export const STAGE_LABEL: Record<StageKind | 'run', string> = { crib: 'Crib', menu: 'Menu', run: 'Bombe', turnover: 'Rotor', cryptogram: 'Cables' };
 
+/** The trail in plain text, like the pencil marks on the card: a tick for a right move, a cross for a slip. */
+const TRAIL_TEXT: Record<string, string> = { '🟩': '✓', '🟥': '✗' };
+
 const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec) % 60).padStart(2, '0')}`;
 
 /** A spoiler-free summary of a day's result, for the Reddit thread. */
@@ -93,7 +96,9 @@ export function resultSummary(day: number, r: DayResult, stages: StageKind[] | u
     ? [...stages.filter((s) => s === 'crib' || s === 'menu'), 'run', ...stages.filter((s) => s === 'turnover' || s === 'cryptogram')]
     : [];
   const plan = seq.map((s) => STAGE_LABEL[s]).join(' · ');
+  // the trail is stored as squares (older saves too): it's shared as plain marks
+  const trail = [...(r.trail ?? '')].map((m) => TRAIL_TEXT[m] ?? '').join('');
   // names the ending, never the word, so the thread stays spoiler-free
-  const ending = r.ending ? `Ending: ${ENDING_MARK[r.ending]} ${ENDING_NAME[r.ending]}` : '';
-  return [head, plan, r.trail ?? '', ending].filter(Boolean).join('\n');
+  const ending = r.ending ? `Ending: ${ENDING_NAME[r.ending]}` : '';
+  return [head, plan, trail, ending].filter(Boolean).join('\n');
 }

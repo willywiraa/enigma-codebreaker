@@ -120,7 +120,7 @@ test('the shared result names the ending, never the word', async () => {
   await call('POST', '/result', { result: result({ ending: 'unhinged', route: 'unhinged' }) });
   await call('POST', '/share');
   const body = comments.at(-1)!.body;
-  assert.match(body, /Ending: 🤪 Unhinged/);
+  assert.match(body, /Ending: Unhinged/);
   assert.doesNotMatch(body, new RegExp(puzzleFor('week', DAY).part2!.words.unhinged));
 });
 
@@ -211,7 +211,9 @@ test('sharing posts a spoiler-free summary, once', async () => {
   assert.equal((await call('POST', '/share')).status, 200);
   const body = comments[0]!.body;
   assert.match(body, /Codebreaker No\. 3: broken in 1:12/);
-  assert.match(body, /🟩🟩🟩/);
+  // the trail in plain ticks, not emoji squares, each line its own paragraph on Reddit
+  assert.match(body, /\n\n✓✓✓(\n\n|$)/);
+  assert.doesNotMatch(body, /[🟩🟥]/u);
   assert.doesNotMatch(body, new RegExp(puzzleFor('week', DAY).plaintext.split(' ')[0]!), 'no spoilers');
   assert.equal((await call('POST', '/share')).status, 429);
 });

@@ -77,15 +77,18 @@ The first time through, a ghost fingertip coaches each new action with one line 
 
 - The decrypted message, stamped **BROKEN** or **LOST**, with the operator's call sign.
 - Stars, time, and either helps/slips (Relaxed) or puzzles/mistakes (Expert).
-- Week mode: a trail of every move in order, marked in pencil on the card: an ink tick for a right move, a red cross for a slip, each a little askew. (The copied result spells the same trail in 🟩 and 🟥 squares, since emoji read everywhere a result is posted.)
+- Week mode: a trail of every move in order, marked in pencil on the card: an ink tick for a right move, a red cross for a slip, each a little askew. (The posted or copied result spells the same trail in plain ✓ and ✗, no emoji.)
 - Rank, streak, and "Clean break" for a run with no helps, slips, misses or mistakes.
-- **Post result** (Reddit) or **Copy result** (local): a spoiler-free summary for the thread, for example:
+- **Post result** (Reddit) or **Copy result** (local): a spoiler-free summary for the thread, once per player per intercept, for example:
 
   ```
   Codebreaker No. 5: broken in 3:12 ★★☆ · Expert
   Crib · Menu · Bombe · Cables
-  🟩🟩🟥🟩🟩🟩
+  ✓✓✗✓✓✓
+  Ending: England
   ```
+
+  On Reddit each line is its own paragraph, since Reddit's markdown runs single line breaks together.
 
 - **Coded comment** (players who broke the day only): up to 120 letters, enciphered on today's key with word breaks kept, posted to the thread as the player. Only players who broke the same intercept can read it in the game. 5 per player per day. Moderators can decode any comment from the comment menu.
 - **Inspect machine** goes back to the machine.
@@ -144,11 +147,11 @@ The words are examples. Each day has its own.
 
 | What the player did | Tape prints | Ending |
 |---|---|---|
-| Exact procedure | **DOVER**, the real target | ✅ **England:** *The guns at Dover were waiting. The raid turned back over the Channel.* |
-| Set the rotors to GKW and printed (used the clear group as the key) | **LEEDS**, a decoy | 🔥 **German:** *Every fighter in England circled Leeds. Dover burned.* |
-| Typed XQR, then printed without setting PDP | **GEESE** | 🤪 **Unhinged:** *Both air forces spent Friday chasing the same flock of geese over Kent. The geese won.* |
-| Anything else: wrong cables, a rotor one notch off, extra key presses | gibberish | 🔥 **German:** *HQ couldn't read it. Nobody warned Dover.* |
-| Lost part 1 (out of mistakes) | nothing; part 2 never arrives | 🔥 **German:** *The intercept went unread. Dover burned.* |
+| Exact procedure | **DOVER**, the real target | **England:** *The guns at Dover were waiting. The raid turned back over the Channel.* |
+| Set the rotors to GKW and printed (used the clear group as the key) | **LEEDS**, a decoy | **German:** *Every fighter in England circled Leeds. Dover burned.* |
+| Typed XQR, then printed without setting PDP | **GEESE** | **Unhinged:** *Both air forces spent Friday chasing the same flock of geese over Kent. The geese won.* |
+| Anything else: wrong cables, a rotor one notch off, extra key presses | gibberish | **German:** *HQ couldn't read it. Nobody warned Dover.* |
+| Lost part 1 (out of mistakes) | nothing; part 2 never arrives | **German:** *The intercept went unread. Dover burned.* |
 
 - **England** has exactly one path.
 - **German** is the default. The decoy, gibberish and a lost part 1 all lead there. They share one video; only the line changes.
@@ -186,7 +189,7 @@ Until an ending has a clip, its still stands in: the picture the clip will start
 
 - The ending and its line, under the stamp.
 - On Reddit, how today's players split across the endings, shown only after the player's own ending, e.g. "England 14% · German 52% · Unhinged 34%" (counters `stats:{mode}:{day}:ending:{england|german|unhinged}`; the server counts an ending only with a route that leads to it).
-- The shared result names the ending (✅ England, 🔥 German, 🤪 Unhinged), never the word. Flag emoji show as plain letters on Windows, so they're left out.
+- The shared result names the ending in plain words ("Ending: England", "German" or "Unhinged"), never the word the tape printed.
 - Replays play part 2 again for fun; only the first ending counts.
 
 ### Ideas not decided

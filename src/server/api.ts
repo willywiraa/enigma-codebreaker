@@ -206,7 +206,9 @@ export function makeApi(env: ApiEnv) {
     if (!done) return c.json(fail('Finish the intercept first.'), 403);
     const shared = await env.kv.incrBy(`shared:${mode}:${day}:${user.id}`, 1);
     if (shared > 1) return c.json(fail('You already posted your result for this intercept.'), 429);
-    const posted = await env.comments.submit(post.id, resultSummary(day, done, puzzleFor(mode, day).stages), user.name);
+    // Reddit's markdown runs single line breaks into one line: each line gets its own paragraph
+    const summary = resultSummary(day, done, puzzleFor(mode, day).stages).split('\n').join('\n\n');
+    const posted = await env.comments.submit(post.id, summary, user.name);
     return c.json<PostedResponse>({ type: 'posted', ...posted, chatter: [] });
   });
 

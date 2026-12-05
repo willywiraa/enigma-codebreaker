@@ -21,8 +21,6 @@ export const ENDING_OF: Record<Route, Ending> = {
 };
 
 export const ENDING_NAME: Record<Ending, string> = { england: 'England', german: 'German', unhinged: 'Unhinged' };
-/** For the shared result. No flag emoji: Windows shows them as plain letters. */
-export const ENDING_MARK: Record<Ending, string> = { england: '✅', german: '🔥', unhinged: '🤪' };
 
 /** Which route a printed part 2 took. */
 export function routeFor(printed: string, part2: Part2): Route {
