@@ -70,7 +70,9 @@ bird call sign and a habit written as one short line that names the crib.
     skimming the water. Never a static camera or a slow pan or push on its own: the check
     stops those.
   - `beats`: three sentences, timed across the 8-second clip (200 characters at most
-    each). The **start** (0–2 s) sets off from exactly what the still shows. The **build**
+    each). The **start** (0–2 s) sets off from exactly what the still shows (once the
+    stills are made, check each prompt against its picture and fit it: the image model
+    often changes the scene). The **build**
     (2–5 s) escalates: something big happens. The **payoff** (5–8 s) lands the ending's
     card, on a clear final image, since the card comes straight after. Write physical
     detail the video model can animate: spray, bow waves, wakes, smoke, muzzle flashes,

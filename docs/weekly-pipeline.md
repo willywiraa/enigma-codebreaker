@@ -138,7 +138,7 @@ Measured on stand-ins (week 2 stills with a slow camera move, 8 seconds): about 
 
 For each of the 21 clips on the shot sheet (about three or four a day, since Flow's daily credits don't roll over):
 
-1. **Check the still** against the golden images. If it doesn't look like part of the same set, regenerate it first: `npm run week:stills -- --week N --day D --ending german --force --seed 1` (leave out `--ending` to redo all three of the day's stills). A still costs seconds; a bad clip costs Flow credits.
+1. **Check the still** against the golden images. If it doesn't look like part of the same set, regenerate it first: `npm run week:stills -- --week N --day D --ending german --force --seed 1` (leave out `--ending` to redo all three of the day's stills). A still costs seconds; a bad clip costs Flow credits. Then check that the clip's prompt fits the still: the still is the first frame, and the image model often changes the scene (a whole U-boat where the shot asked for a periscope). Fit the scene's `camera`, `beats` and `sound` to what the picture shows, and run `week:sheet` again.
 2. **Start the video from the still,** never from text alone (Frames to Video, the still as the first frame, portrait 9:16). The still carries the style.
 3. **Paste the clip's whole Flow prompt** from the sheet (its Copy button), as it is: the camera move, the three timed beats (0–2 s, 2–5 s, 5–8 s), the sound line and the closing lines that hold the poster look. Big motion tends to drift towards a glossy 3D look, so the closing lines restate the flat look in a few words; they don't describe a new style.
 4. **Use Veo 3.1 Lite every time, one video per request.** Lite costs 10 credits for up to 8 seconds at 720p. Veo 3.1 Fast and Quality retire on 5 December 2026.
