@@ -84,6 +84,7 @@ Reddit post ──► splash.html  (inline feed card)
 | Route | Does |
 |---|---|
 | `GET /api/init` | Mode, day, puzzle, player name, progress, day stats, coded thread |
+| (every route) | HTTP 425 with "This intercept isn't open yet…" when the post's day hasn't come, or before the run's first day; the feed card and the game show the message as it is |
 | `POST /api/result` | Saves the day's result (first one counts) and updates the day's stats, including its ending |
 | `POST /api/coded` | Posts a coded comment as the player, top-level on the post (players who broke the day only, 5 a day). Errors, and posts nothing, if Reddit won't post it as them |
 | `POST /api/share/preview` | The result exactly as it would be posted, and the player's name, for the confirm step. Posts nothing |

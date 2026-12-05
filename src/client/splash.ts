@@ -10,7 +10,7 @@ import { requestExpandedMode } from '@devvit/web/client';
 import { ENDINGS, type Ending } from '../shared/endings';
 import { streakOn } from '../shared/progress';
 import { DAY, epochFor, type Part2 } from '../shared/puzzle';
-import { tryInit } from './net';
+import { ClosedError, tryInit } from './net';
 import { h } from './ui/dom';
 
 /**
@@ -70,9 +70,10 @@ function endingsRow(clips: Part2['clips'], reached: Ending | undefined) {
 
 async function show() {
   const root = document.getElementById('splash')!;
-  const init = await tryInit();
-  if (!init) {
-    root.replaceChildren(h('div', { class: 's-brand' }, 'CODEBREAKER'), h('div', { class: 's-wait' }, "The intercept didn't come through. Try reopening the post."));
+  const init = await tryInit().catch((err: unknown) => (err instanceof ClosedError ? err : null));
+  if (!init || init instanceof ClosedError) {
+    const why = init instanceof ClosedError ? init.message : "The intercept didn't come through. Try reopening the post.";
+    root.replaceChildren(h('div', { class: 's-brand' }, 'CODEBREAKER'), h('div', { class: 's-wait' }, why));
     return;
   }
   const { puzzle: p, day, mode, chatter, progress } = init;

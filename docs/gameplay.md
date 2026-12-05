@@ -104,6 +104,7 @@ The first time through, a ghost fingertip coaches each new action with one line 
   - Once the player has finished, their ending shows, marked **Your ending**; an ending they didn't reach keeps its question mark, or dims if it was already showing.
 - **Post title:** `Codebreaker · Intercept No. N from OSPREY · 30 Nov 2026`.
 - Logged-out players can play, but nothing is saved.
+- A post only opens on its own day or after: one whose day hasn't come (say, a post left from an earlier run, whose day number the new run hasn't reached), or any post before the run's first day, says "This intercept isn't open yet. Today's is in the newest Codebreaker post." and hands out nothing.
 
 ## The week story
 

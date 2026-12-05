@@ -12,7 +12,7 @@ import { serve } from '@hono/node-server';
 import { Hono } from 'hono';
 import { DEFAULT_MODE, makeApi, puzzleFor, type ApiEnv, type RawComment } from '../src/server/api';
 import { encipher, formatCodedComment } from '../src/shared/coded';
-import { dayIndex, epochFor } from '../src/shared/puzzle';
+import { DAY, dayIndex, epochFor } from '../src/shared/puzzle';
 
 const PORT = 5174;
 const mode = DEFAULT_MODE;
@@ -77,7 +77,8 @@ const env: ApiEnv = {
       return { id };
     },
   },
-  now: () => Date.now(),
+  // never before the day being played, so the server opens it (before the run starts, or with DEV_DAY ahead of today)
+  now: () => Math.max(Date.now(), epochFor(mode) + (pinned ?? 0) * DAY + 1),
 };
 
 const app = new Hono();

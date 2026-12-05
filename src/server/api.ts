@@ -17,7 +17,7 @@ import type {
 import { encipher, formatCodedComment, parseCodedComment, toWords } from '../shared/coded';
 import { ENDINGS, ENDING_OF, type Ending, type Route } from '../shared/endings';
 import { applyResult, emptyProgress, resultSummary, type DayResult, type Progress } from '../shared/progress';
-import { dayIndex, epochFor, puzzleForDay, type Mode, type Puzzle } from '../shared/puzzle';
+import { DAY, epochFor, puzzleForDay, type Mode, type Puzzle } from '../shared/puzzle';
 import puzzlesJson from '../shared/puzzles.json';
 import weekJson from '../shared/week.json';
 
@@ -66,13 +66,23 @@ export function puzzleFor(mode: Mode, day: number): Puzzle {
   return puzzleForDay((mode === 'week' ? weekJson : puzzlesJson) as Puzzle[], day);
 }
 
-/** The day and mode a request is about: the post's own, else today's. */
+/**
+ * The day and mode a request is about: the post's own, else today's. `open` is
+ * false for a day that hasn't come yet (or before the run's first day): a post
+ * left from an earlier run carries a day number that the new run hasn't reached,
+ * and must not hand out that day's puzzle early.
+ */
 export function whichDay(env: ApiEnv) {
   const post = env.post();
   const mode = post?.mode ?? DEFAULT_MODE;
-  const day = post?.day ?? dayIndex(env.now(), epochFor(mode));
-  return { post, mode, day };
+  // not dayIndex, which counts every moment before the run as its first day
+  const today = Math.floor((env.now() - epochFor(mode)) / DAY);
+  const day = post?.day ?? Math.max(0, today);
+  return { post, mode, day, open: day >= 0 && day <= today };
 }
+
+/** What a post shows when its day isn't open (HTTP 425, Too Early): the game shows it as it is. */
+export const NOT_OPEN = "This intercept isn't open yet. Today's is in the newest Codebreaker post.";
 
 const progressKey = (mode: Mode, userId: string) => `progress:${mode}:${userId}`;
 const statKey = (mode: Mode, day: number, what: 'breaks' | 'lost' | `ending:${Ending}`) => `stats:${mode}:${day}:${what}`;
@@ -186,6 +196,12 @@ const fail = (message: string): ErrorResponse => ({ type: 'error', message });
 
 export function makeApi(env: ApiEnv) {
   const api = new Hono();
+
+  // every route: nothing about a day (its puzzle, results, comments) before that day comes
+  api.use('*', async (c, next) => {
+    if (!whichDay(env).open) return c.json(fail(NOT_OPEN), 425);
+    await next();
+  });
 
   api.get('/init', async (c) => {
     const { post, mode, day } = whichDay(env);

@@ -305,6 +305,34 @@ test('when the parent can’t be pinned, nothing posts and the next try pins it'
   assert.equal(comments[0]!.parentId, pins[0]!.id);
 });
 
+test('a post whose day hasn’t come (one left from an earlier run) opens nothing', async () => {
+  const early = fakeEnv();
+  // the fake clock is on day 5: a post for day 9 is from the future
+  early.env.post = () => ({ id: 't3_old', day: 9, mode: 'week' });
+  for (const [method, path, body] of [
+    ['GET', '/init'],
+    ['POST', '/result', { result: result({ day: 9 }) }],
+    ['POST', '/coded', { text: 'hello' }],
+    ['POST', '/share/preview'],
+    ['POST', '/share', { confirm: true }],
+  ] as const) {
+    const { status, json } = await early.call(method, path, body);
+    assert.equal(status, 425, `${path} on a future day`);
+    assert.match(json.message, /isn't open yet/);
+    assert.equal(json.puzzle, undefined, 'no puzzle handed out');
+  }
+  early.env.post = () => ({ id: 't3_old', day: -1, mode: 'week' });
+  assert.equal((await early.call('GET', '/init')).status, 425, 'nor a day before the run began');
+  early.env.post = () => ({ id: 't3_today', day: 5, mode: 'week' });
+  assert.equal((await early.call('GET', '/init')).status, 200, 'today is open');
+  // the evening before the run begins, not even its first day is open
+  early.env.now = () => WEEK_EPOCH_UTC - 3 * 3_600_000;
+  early.env.post = () => ({ id: 't3_first', day: 0, mode: 'week' });
+  assert.equal((await early.call('GET', '/init')).status, 425, 'the first day opens at 00:00 UTC, not before');
+  early.env.now = () => WEEK_EPOCH_UTC + 1;
+  assert.equal((await early.call('GET', '/init')).status, 200);
+});
+
 test('the daily post is created once, even when asked twice at the same time', async () => {
   const { env } = fakeEnv();
   let submits = 0;

@@ -5,7 +5,7 @@ import './style.css';
 
 import { DAY, dayIndex, epochFor, puzzleForDay, RUN, type Mode, type Puzzle } from '../shared/puzzle';
 import { Game, type Social } from './game';
-import { api, tryInit } from './net';
+import { api, ClosedError, tryInit } from './net';
 import { replaceProgress, useProgressKey, useRemoteProgress } from './storage';
 import { EnigmaMachine } from './scene/machine';
 import { SHOTS, Stage } from './scene/stage';
@@ -70,7 +70,8 @@ async function boot() {
   try {
     today = (pinned ? null : await fromServer()) ?? (await fromBundle(params));
   } catch (err) {
-    document.querySelector('#boot span')!.textContent = `The intercept didn't come through. ${(err as Error).message} Try reopening the post.`;
+    document.querySelector('#boot span')!.textContent =
+      err instanceof ClosedError ? err.message : `The intercept didn't come through. ${(err as Error).message} Try reopening the post.`;
     return;
   }
   const { mode, day, puzzle, social } = today;
