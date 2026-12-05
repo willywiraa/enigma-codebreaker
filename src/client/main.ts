@@ -6,7 +6,8 @@ import './style.css';
 import { DAY, dayIndex, epochFor, puzzleForDay, RUN, type Mode, type Puzzle } from '../shared/puzzle';
 import { Game, type Social } from './game';
 import { api, ClosedError, tryInit } from './net';
-import { replaceProgress, useProgressKey, useRemoteProgress } from './storage';
+import { isTutored, takeTutorialRequest } from './settings';
+import { playedAny, replaceProgress, useProgressKey, useRemoteProgress } from './storage';
 import { EnigmaMachine } from './scene/machine';
 import { SHOTS, Stage } from './scene/stage';
 
@@ -74,14 +75,20 @@ async function boot() {
       err instanceof ClosedError ? err.message : `The intercept didn't come through. ${(err as Error).message} Try reopening the post.`;
     return;
   }
-  const { mode, day, puzzle, social } = today;
+  const { mode, day, social } = today;
   const date = new Date(epochFor(mode) + day * DAY);
   const dateLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  // Training: a first-time player starts with the tutorial intercept (Skip leaves it
+  // for good), and "?" on the home screen asks for it again. ?tutorial opens it too.
+  const tutorial = mode === 'week' && (takeTutorialRequest() || params.has('tutorial') || (!isTutored() && !playedAny()));
+  const puzzle = tutorial ? ((await import('../shared/tutorial.json')).default as unknown as Puzzle) : today.puzzle;
 
   const stage = new Stage(document.getElementById('stage')!);
-  const machine = new EnigmaMachine({ no: `No. ${day + 1}`, date: dateLabel.toUpperCase(), op: puzzle.operator.callSign });
+  const machine = new EnigmaMachine(
+    tutorial ? { no: 'TRAINING', date: '', op: puzzle.operator.callSign } : { no: `No. ${day + 1}`, date: dateLabel.toUpperCase(), op: puzzle.operator.callSign },
+  );
   stage.scene.add(machine.group);
-  const game = new Game(stage, machine, puzzle, day, dateLabel, mode, social);
+  const game = new Game(stage, machine, puzzle, day, tutorial ? 'Training' : dateLabel, mode, tutorial ? null : social, tutorial);
   if (import.meta.env.DEV) Object.assign(window, { stage, machine, game, SHOTS });
 
   requestAnimationFrame(() => document.getElementById('boot')!.classList.add('gone'));

@@ -30,3 +30,17 @@ export const setCoached = () => write(COACHED, true);
 const PART2_COACHED = 'cb.coached.part2';
 export const isPart2Coached = () => read(PART2_COACHED);
 export const setPart2Coached = () => write(PART2_COACHED, true);
+
+/** Training: done or skipped once, it never starts by itself again. */
+const TUTORED = 'cb.tutored';
+export const isTutored = () => read(TUTORED);
+export const setTutored = () => write(TUTORED, true);
+
+/** "Training" on the home screen asks for the tutorial on the next load. Reading the request clears it. */
+const TUTORIAL_NEXT = 'cb.tutorial.next';
+export const askTutorial = () => write(TUTORIAL_NEXT, true);
+export function takeTutorialRequest(): boolean {
+  const asked = read(TUTORIAL_NEXT);
+  if (asked) write(TUTORIAL_NEXT, false);
+  return asked;
+}

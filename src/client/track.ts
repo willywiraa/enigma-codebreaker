@@ -20,7 +20,10 @@ export type JourneyEvent =
   | 'help_used'
   | 'part2_open'
   | 'part2_print'
-  | 'part2_retry';
+  | 'part2_retry'
+  | 'tutorial_start'
+  | 'tutorial_skip'
+  | 'tutorial_done';
 
 export function track(event: JourneyEvent, data: Record<string, unknown> = {}) {
   if (import.meta.env.DEV) console.debug('[journey]', event, data);

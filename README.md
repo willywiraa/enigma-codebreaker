@@ -19,6 +19,7 @@ npm run dev                 # http://localhost:5173  (week mode, as on Reddit)
 ```
 
 - `?mode=classic` plays the original single-puzzle intercepts; `&day=N` jumps to day N.
+- `?tutorial` opens Training, the guided tutorial a first-time player gets (clear `cb.tutored` in localStorage to be a first-timer again).
 - `?day=N` (or `?mode=…`) always plays the bundled intercept, even with `npm run dev:api` running. The ‹ › arrows next to the intercept number step through them.
 - To play the way it works on Reddit (saved progress, the day's count, the coded comment thread), run the local stand-in server too:
 
@@ -34,6 +35,8 @@ npm run test:server         # API routes against an in-memory Redis and comment 
 npm run test:enigma         # the Enigma machine against known messages
 npm run test:endings        # every day's part 2: each route prints its word, near misses print gibberish
 ```
+
+Training: `npm run tutorial` builds the tutorial intercept from `content/tutorial/tutorial.json` and finishes its clips ([content](docs/content.md#the-tutorial)).
 
 Content: `npm run week` rebuilds `src/shared/week.json` from `content/weeks/` (`npm run week:new` builds only days it doesn't have); `npm run puzzles` regenerates the classic set. To add intercepts, append to `MESSAGES` in `scripts/generate-puzzles.ts` and run `npm run puzzles:new`: it generates only the new ones and leaves the rest unchanged.
 

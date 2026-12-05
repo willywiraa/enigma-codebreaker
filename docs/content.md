@@ -12,8 +12,22 @@ How the intercepts are made, what keeps them fair, and how to add more.
 | `scripts/generate-week.ts` | The week generator, with the part 2 search in `scripts/endings.ts` |
 | `src/shared/puzzles.json` | Generated classic intercepts (82) |
 | `src/shared/week.json` | Generated week days, every week in order |
+| `content/tutorial/tutorial.json` | The training intercept, written like a day of a week file ([the tutorial](#the-tutorial)) |
+| `src/shared/tutorial.json` | The generated training intercept (ships in the game) |
 
 Both JSON files are generated. Edit the scripts or the week files, not the JSON.
+
+## The tutorial
+
+Training is one fixed intercept (ROBIN, "WEATHER REPORT CHANNEL CLEAR BOMBERS AT DAWN": crib, menu, turnover with rotor III, two missing cables, and a part 2 with DOVER, ELHAM and SCONE). It's written in `content/tutorial/tutorial.json` exactly like a day of a week file and checked by the same rules.
+
+```
+npm run tutorial              # builds it if the message, crib, stages or words changed (minutes), else copies lines, captions and clips in
+npm run tutorial -- --rebuild # builds it again anyway
+npm run tutorial -- --stills  # first makes any missing stills on fal.ai (--force all three, --ending german one, --seed 7 a new look)
+```
+
+It writes `src/shared/tutorial.json` and `content/tutorial/shot-sheet.md`: each ending's still prompt and Flow prompt, made like a day's clips. Save the stills as `content/tutorial/stills/<ending>.png` and the clips as `content/tutorial/clips/<ending>.mp4` (england, german, unhinged), then run `npm run tutorial` again: it finishes them into `public/clips/tutorial/` and the game plays them. Until a clip is made its still stands in; with neither, the ending shows its card alone. The tutorial's clips never retire.
 
 ## Anatomy of a puzzle
 

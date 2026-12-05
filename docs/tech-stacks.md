@@ -50,7 +50,7 @@ Reddit post ──► splash.html  (inline feed card)
 
 | Path | What it is |
 |---|---|
-| `main.ts` | Boot: waits for the fonts, loads today's intercept from the server or the bundle, starts the game. Handles `?mode=` and `?day=`. |
+| `main.ts` | Boot: waits for the fonts, loads today's intercept from the server or the bundle, starts the game (or training, for a first-time player). Handles `?mode=`, `?day=` and `?tutorial`. |
 | `game.ts` | The game flow and state machine: home → intro → stages → finale → result. Also hints, help, stars, mistakes and the result screen. |
 | `scene/machine.ts` | The procedural Enigma I model: case, keys, lamps, rotors, plugboard, cables. |
 | `scene/stage.ts` | Renderer, camera shots and flights, orbit, pointer picking. |
@@ -61,9 +61,10 @@ Reddit post ──► splash.html  (inline feed card)
 | `ui/rotorpick.ts` | The turnover answer sheet (notch rule plus buttons I–V). |
 | `ui/operator.ts` | Hands-on use of the machine: keys, thumbwheels, lamps, the slip. |
 | `ui/coach.ts` | First-run coaching (a ghost fingertip with a caption). |
+| `ui/guide.ts` | The tutorial's guide: a spotlight, a ghost finger and a few words with a letter-tile picture, up until the move is done. |
 | `ui/part2.ts` | Part 2's slip: the indicator groups, the five letters, the printed word and the Print button. |
 | `ui/ending.ts` | The ending: the clip (from `clips/`, if made) and then the card. |
-| `storage.ts` / `settings.ts` | Saved progress (local or a server copy) and device settings (Expert, coaching seen, part 2 coaching seen). |
+| `storage.ts` / `settings.ts` | Saved progress (local or a server copy) and device settings (Expert, coaching seen, part 2 coaching seen, training done, training asked for). |
 | `net.ts` | Calls to `/api`. |
 | `audio.ts` | Synthesised sound effects. |
 | `track.ts` | Analytics event names. **Stub:** events are only logged in dev and not sent anywhere yet. |

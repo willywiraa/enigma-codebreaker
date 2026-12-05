@@ -1,0 +1,103 @@
+{
+ "operator": {
+  "callSign": "ROBIN",
+  "habit": "Always opens with the Channel weather report.",
+  "crib": "WEATHER REPORT CHANNEL"
+ },
+ "plaintext": "WEATHER REPORT CHANNEL CLEAR BOMBERS AT DAWN",
+ "crib": "WEATHERREPORTCHANNEL",
+ "cribPos": 0,
+ "cipher": "VIHZTGKVAGJWMRRVRYHPNHOOKNIXCQMVNKNXVH",
+ "key": {
+  "rotors": [
+   "I",
+   "IV",
+   "III"
+  ],
+  "rings": [
+   24,
+   13,
+   15
+  ],
+  "positions": [
+   1,
+   5,
+   8
+  ],
+  "plugs": [
+   "HI",
+   "CG",
+   "FM",
+   "EL",
+   "BS",
+   "WY",
+   "AK",
+   "RV",
+   "PU",
+   "OX"
+  ]
+ },
+ "given": [
+  "AK",
+  "CG",
+  "FM",
+  "HI",
+  "OX",
+  "RV",
+  "PU",
+  "WY"
+ ],
+ "missing": [
+  "BS",
+  "EL"
+ ],
+ "stages": [
+  "crib",
+  "menu",
+  "turnover",
+  "cryptogram"
+ ],
+ "turnoverAt": 13,
+ "menuLoop": [
+  0,
+  7,
+  11
+ ],
+ "part2": {
+  "clear": "VMI",
+  "indicator": "SSR",
+  "cipher": "HJSVT",
+  "words": {
+   "england": "DOVER",
+   "german": "ELHAM",
+   "unhinged": "SCONE"
+  },
+  "lines": {
+   "england": "Fighters were waiting over Dover at dawn. The bombers turned back over the Channel.",
+   "decoy": "Every fighter circled Elham. The bombers crossed the coast at Dover unopposed.",
+   "unhinged": "HQ read SCONE and sent every fighter to guard a seaside tea room. The scones were never safer.",
+   "gibberish": "HQ couldn't read it. Dover got no warning.",
+   "lost": "The intercept went unread. The bombers reached Dover at dawn."
+  },
+  "captions": {
+   "england": [
+    "Dawn over Dover. The fighters were already waiting.",
+    "The bombers turned round and went home for breakfast."
+   ],
+   "german": [
+    "Dawn. Not a single fighter in the sky.",
+    "Somewhere in Kent, a squadron guarded the wrong village."
+   ],
+   "unhinged": [
+    "The tape said SCONE. HQ sent every fighter to a tea room.",
+    "Not one scone was lost. Morale has never been higher."
+   ]
+  },
+  "clips": {
+   "england": "tutorial/england.jpg",
+   "german": "tutorial/german.jpg",
+   "unhinged": "tutorial/unhinged.jpg"
+  }
+ },
+ "source": "2265219883"
+}

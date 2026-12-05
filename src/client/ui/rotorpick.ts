@@ -41,6 +41,11 @@ export class RotorPicker {
       });
   }
 
+  /** One rotor's button (the tutorial points at it). */
+  button(r: RotorName) {
+    return this.buttons.get(r)!;
+  }
+
   /** Help: greys out rotors it can't be. */
   ruleOut(rotors: RotorName[]) {
     for (const r of rotors) {

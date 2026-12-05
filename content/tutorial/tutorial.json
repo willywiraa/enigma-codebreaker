@@ -1,0 +1,58 @@
+{
+  "operator": {
+    "callSign": "ROBIN",
+    "habit": "Always opens with the Channel weather report.",
+    "crib": "WEATHER REPORT CHANNEL"
+  },
+  "message": "WEATHER REPORT CHANNEL CLEAR BOMBERS AT DAWN",
+  "stages": ["crib", "menu", "turnover", "cryptogram"],
+  "swaps": 2,
+  "right": "III",
+  "part2": {
+    "england": "DOVER",
+    "german": "ELHAM",
+    "unhinged": "SCONE",
+    "lines": {
+      "england": "Fighters were waiting over Dover at dawn. The bombers turned back over the Channel.",
+      "decoy": "Every fighter circled Elham. The bombers crossed the coast at Dover unopposed.",
+      "unhinged": "HQ read SCONE and sent every fighter to guard a seaside tea room. The scones were never safer.",
+      "gibberish": "HQ couldn't read it. Dover got no warning.",
+      "lost": "The intercept went unread. The bombers reached Dover at dawn."
+    },
+    "scenes": {
+      "england": {
+        "shot": "Spitfires climbing out of the dawn sun over white chalk cliffs towards a formation of German bombers above the Channel",
+        "camera": "Fast chase behind the lead Spitfire's tail as it climbs out of the sun towards the bombers",
+        "beats": [
+          "The Spitfires burst out of the low sun in a tight line, the chalk cliffs bright below them.",
+          "The bomber formation breaks apart as the fighters dive through it, tracer streaking across the sky.",
+          "The bombers bank hard and turn back out over the Channel, the Spitfires peeling away above the cliffs."
+        ],
+        "sound": "wind over the cliffs, Merlin engines rising to a roar, rattling machine-gun bursts, then droning bombers fading out to sea",
+        "captions": ["Dawn over Dover. The fighters were already waiting.", "The bombers turned round and went home for breakfast."]
+      },
+      "german": {
+        "shot": "German bombers in tight formation flying low over white chalk cliffs at dawn, the sky around them empty of fighters",
+        "camera": "Fast sweeping track alongside the lead bomber as the formation crosses the cliff edge",
+        "beats": [
+          "The bomber formation roars in low over the grey sea towards the bright cliffs.",
+          "The formation crosses the cliff edge, shadows racing over the fields, the sky around it empty.",
+          "The formation sails on untouched over the harbour, gulls scattering below and not one fighter in sight."
+        ],
+        "sound": "waves on shingle, a deep drone of bomber engines swelling overhead, screeching gulls, then the drone fading inland",
+        "captions": ["Dawn. Not a single fighter in the sky.", "Somewhere in Kent, a squadron guarded the wrong village."]
+      },
+      "unhinged": {
+        "shot": "Spitfires circling low over a seaside tea room at dawn while a waitress carries out a tray piled high with scones",
+        "camera": "Fast crane up from the tray of scones to the fighters roaring low over the roof",
+        "beats": [
+          "A waitress steps out of the tea room with a towering tray of scones as the first Spitfire roars low overhead.",
+          "More fighters circle the roof in a tight ring, guarding the tea room, as customers rush out holding teacups.",
+          "The waitress lifts the tray up to the sky and every Spitfire waggles its wings in salute."
+        ],
+        "sound": "a bell over the tea room door, Merlin engines roaring low overhead, clinking teacups and a rattling tray, then engines circling round again",
+        "captions": ["The tape said SCONE. HQ sent every fighter to a tea room.", "Not one scone was lost. Morale has never been higher."]
+      }
+    }
+  }
+}

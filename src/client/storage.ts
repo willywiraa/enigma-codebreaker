@@ -42,6 +42,8 @@ export function replaceProgress(p: Progress) {
 export const currentStreak = (day: number) => streakOn(get(), day);
 export const resultFor = (day: number): DayResult | undefined => get().results[day];
 export const totalBreaks = () => get().breaks;
+/** True once any intercept has been played to the end (broken or lost): a first-time player has none. */
+export const playedAny = () => Object.keys(get().results).length > 0;
 
 export function recordResult(r: DayResult) {
   const { progress: next, counted } = applyResult(get(), r);

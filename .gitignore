@@ -13,6 +13,8 @@ Thumbs.db
 # weekly pipeline working files (raw downloads; the finished clips live in public/clips/)
 content/weeks/*/stills/
 content/weeks/*/clips/
+content/tutorial/stills/
+content/tutorial/clips/
 
 # days the week builder finished, kept between runs
 .cache/

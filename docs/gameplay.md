@@ -30,6 +30,8 @@ The game opens on the machine. Before starting, the player can operate it like t
 
 Tapping the machine starts the day's intercept.
 
+The home screen keeps to the machine and the play button: no docket of stats (streak, rank and time are on the result card). The top bar holds Relaxed/Expert, **?** (Training) and sound. A player who has finished today's intercept on Reddit gets one button, **Read the thread** (or **Your result**), to open the result card without replaying.
+
 ## Two game modes
 
 | | Week mode | Classic |
@@ -72,6 +74,19 @@ The player picks the mode with the button in the HUD. It's saved on the device.
 **Stars** (1–3) = 3 − helps − ½ × slips, never below 1 unless the day is lost.
 
 The first time through, a ghost fingertip coaches each new action with one line of text.
+
+## Training (the tutorial)
+
+A first-time player (no result on record, on Reddit or this device) starts with **Training** instead of today's intercept: one fixed intercept from ROBIN that has every puzzle type and a part 2, with its own three ending clips. It teaches by pointing, not by explaining:
+
+- A **spotlight** on the one thing to touch, a ghost finger on it, and a tag of a few words, usually with a little picture made of letter tiles (an A sitting on an A with a red cross; the noise letter → its rotor; the word with its wrong letter in red, then right in green; the letters to roll to). The long hints and the slip's written steps are hidden.
+- The guide moves on only when the player does the move, so a stray tap never loses the way. A slip in part 2 sends it back a step ("Roll to" again).
+- Crib: all spots but two are crossed off and the crib sits on the wrong one; tap its twin, then Lock. Menu: the loop glows and the finger walks it. Turnover: where the noise starts, then its rotor. Cables: the wrong letter, then the letter that makes the word read. Part 2: roll, type, roll to the lamps, Print, type the message.
+- It ends on a card with the three endings (the one reached, the others blurred under a "?"), **Today's intercept**, and **Try part 2 again** to find the others on your own.
+- **Skip tutorial** is on screen the whole time (on the home screen and in the steps bar). Skipping or finishing marks it done on the device: it never starts by itself again. The **?** button on the home screen plays it again.
+- Nothing is scored, saved or posted. Finishing it also counts as the first-run coaching, so today's intercept starts without the ghost finger.
+
+The tutorial intercept is `content/tutorial/tutorial.json`, built by `npm run tutorial` (see [content](content.md#the-tutorial)).
 
 ## Result screen
 

@@ -39,9 +39,9 @@ import { ENDINGS, type Ending } from '../src/shared/endings';
 import type { Captions, Operator, Part2, Puzzle, StageKind } from '../src/shared/puzzle';
 import { mulberry32, shuffle } from '../src/shared/rng';
 import { Scrambler, buildPart2, cablesOn, fitPart2, type Board, type EndingWords } from './endings';
-import { WEEK_JSON, loadWeeks } from './week-content';
+import { WEEK_JSON, isMain, loadWeeks } from './week-content';
 
-interface Day {
+export interface Day {
   op: Operator;
   text: string;
   stages: StageKind[];
@@ -56,7 +56,7 @@ interface Day {
 }
 
 /** Each ending's captions, as the game reads them, from the day's scenes. */
-function captionsOf(scenes: Record<Ending, { captions?: Captions }>): Part2['captions'] {
+export function captionsOf(scenes: Record<Ending, { captions?: Captions }>): Part2['captions'] {
   return Object.fromEntries(ENDINGS.filter((e) => scenes[e]?.captions?.length === 2).map((e) => [e, scenes[e].captions]));
 }
 
@@ -227,7 +227,7 @@ function findLoop(crib: string, cipherUnder: string): number[] | null {
   return null;
 }
 
-function generate(day: Day, seed: number, blocklist: Set<string>): { puzzle: Puzzle; trials: number } {
+export function generate(day: Day, seed: number, blocklist: Set<string>): { puzzle: Puzzle; trials: number } {
   const { op, text: plaintext, stages, swaps: k } = day;
   const rnd = mulberry32(seed);
   const plain = lettersOnly(plaintext);
@@ -377,7 +377,9 @@ function refresh(p: Puzzle, d: Day, source: string): Puzzle {
   return p;
 }
 
-if (one > 0) {
+if (!isMain(import.meta.url)) {
+  // imported (scripts/tutorial.ts builds the tutorial with generate): nothing to run
+} else if (one > 0) {
   // Child process: build one day, keep it in the cache, and hand it back to the parent.
   const i = Number(process.argv[one + 1]);
   const days = allDays();
