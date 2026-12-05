@@ -34,7 +34,11 @@
               "The satchel is hauled up the rope, swinging wildly over the gap, and a sailor on deck grabs it.",
               "The small boat pushes off, smoke pours from the destroyer's funnel and she surges ahead at full speed, a white bow wave rising."
             ],
-            "sound": "lapping water and a creaking rope, the satchel's thump on the deck, then the destroyer's engines roaring to full speed"
+            "sound": "lapping water and a creaking rope, the satchel's thump on the deck, then the destroyer's engines roaring to full speed",
+            "captions": [
+              "Off Brest: one satchel, passed hand to hand.",
+              "Next stop, Bletchley. Full speed."
+            ]
           },
           "german": {
             "shot": "A courier on a quay inside a concrete U-boat base at night handing a sealed satchel to an officer seen from behind",
@@ -44,7 +48,11 @@
               "Lights flick on one after another along the quay and on the dark boat offshore.",
               "The boat's engines churn the water white and it turns for the open sea, sliding away into the night."
             ],
-            "sound": "water lapping at the quay, boots snapping together, switches clunking on, then diesel engines rumbling to life and fading out to sea"
+            "sound": "water lapping at the quay, boots snapping together, switches clunking on, then diesel engines rumbling to life and fading out to sea",
+            "captions": [
+              "Night, inside the U-boat pens. A satchel changes hands.",
+              "New keys for every boat, and nobody the wiser."
+            ]
           },
           "unhinged": {
             "shot": "A small courier boat at a harbour mouth packed to the rails with ducks, a destroyer waiting nearby",
@@ -54,7 +62,11 @@
               "A wave rocks it and the ducks erupt, flapping and tumbling over the rails into the sea in a feathery cascade.",
               "Hundreds of ducks paddle off in every direction across the harbour while the destroyer's crew lean over the rail, watching them go."
             ],
-            "sound": "a chugging boat engine, a huge eruption of quacking and flapping, splashes as the ducks hit the water, then scattered quacks fading off"
+            "sound": "a chugging boat engine, a huge eruption of quacking and flapping, splashes as the ducks hit the water, then scattered quacks fading off",
+            "captions": [
+              "The tape said DUCKS. The courier boat was full of them.",
+              "The Navy searched every duck. No keys. Many complaints."
+            ]
           }
         }
       },
@@ -97,7 +109,11 @@
               "The escorts hold their ring tight, bows plunging through the crests and throwing white spray high over their decks.",
               "The clouds tear open, a shaft of light falls on the convoy, and the sea all round the ring is empty of U-boats."
             ],
-            "sound": "howling wind and lashing rain, waves crashing against steel bows, then the storm easing as the clouds break"
+            "sound": "howling wind and lashing rain, waves crashing against steel bows, then the storm easing as the clouds break",
+            "captions": [
+              "Tiree, in a rising gale. The escorts were already there.",
+              "The storm broke, and not one U-boat got through."
+            ]
           },
           "german": {
             "shot": "U-boat conning towers rising from huge storm waves around a lone merchant ship, not one escort in sight",
@@ -107,7 +123,11 @@
               "They turn as one towards the horizon, bows burying in the swell, and the small boat in front is tossed aside by their wakes.",
               "A torpedo wake streaks away across the water and a tall white plume bursts far off against the red sun as lightning flashes."
             ],
-            "sound": "roaring storm waves, the groan of steel hulls, the hiss of a torpedo run, then a distant heavy explosion and a crack of thunder"
+            "sound": "roaring storm waves, the groan of steel hulls, the hiss of a torpedo run, then a distant heavy explosion and a crack of thunder",
+            "captions": [
+              "A gale, a lone merchant ship, and no escort in sight.",
+              "The wolf pack had picked its weather well."
+            ]
           },
           "unhinged": {
             "shot": "A small ship with a red and cream striped circus tent on its deck tossing on stormy waves, clowns in silhouette clinging to the rails, planes circling above",
@@ -117,7 +137,11 @@
               "The striped tent rips loose and balloons up into the sky, flapping over the waves like a huge kite.",
               "The circling planes swerve to dodge the tent as a rescue boat bounces in and the clowns leap aboard one after another."
             ],
-            "sound": "howling wind, a wheezing circus organ playing on regardless, canvas tearing loose and snapping in the air, planes buzzing past, then boots thumping onto a deck"
+            "sound": "howling wind, a wheezing circus organ playing on regardless, canvas tearing loose and snapping in the air, planes buzzing past, then boots thumping onto a deck",
+            "captions": [
+              "The tape said CLOWN. The gale delivered one. Then several.",
+              "Both navies rescued clowns until dark. Every one bowed."
+            ]
           }
         }
       },
@@ -160,7 +184,11 @@
               "The line of warships heels round in a wide arc, wakes curling white, turning back from the river mouth.",
               "The bombers sweep past overhead as the warships steam away towards the open sea, smoke streaming behind them."
             ],
-            "sound": "the thundering drone of low bombers, ships' horns, then churning water as the warships turn away"
+            "sound": "the thundering drone of low bombers, ships' horns, then churning water as the warships turn away",
+            "captions": [
+              "Stade, at dawn. The RAF was there first.",
+              "The fleet took one look and turned back to sea."
+            ]
           },
           "german": {
             "shot": "Dark warships gliding up a quiet river into a port at night with no lights showing, a church spire on the bank",
@@ -170,7 +198,11 @@
               "Far off, searchlights sweep an empty sky over another town and distant bombs flash on the horizon.",
               "The ships glide past the church spire into the sleeping port and vanish into the shadows of the quay."
             ],
-            "sound": "near silence on the river, soft rippling water, faint far-off sirens, then the distant thump of bombs over another town"
+            "sound": "near silence on the river, soft rippling water, faint far-off sirens, then the distant thump of bombs over another town",
+            "captions": [
+              "Night on the river. Not a light showing.",
+              "The fleet tied up at the quay, and nobody saw a thing."
+            ]
           },
           "unhinged": {
             "shot": "Three officers seen from behind shining flashlight beams across a dark field covered in dozens of fresh molehills at night",
@@ -180,7 +212,11 @@
               "A mole pops up in the light, then another and another, and the two officers spin round to look.",
               "Molehills erupt all over the field like popcorn as the officers drop to their knees and start digging frantically."
             ],
-            "sound": "night crickets, the hum of the searchlight, small soft pops of earth as the moles appear, then frantic digging and flying dirt"
+            "sound": "night crickets, the hum of the searchlight, small soft pops of earth as the moles appear, then frantic digging and flying dirt",
+            "captions": [
+              "The tape said MOLES. The traitor hunt began at once.",
+              "Several suspects were found. None of them would talk."
+            ]
           }
         }
       },
@@ -223,7 +259,11 @@
               "They heave it over the rail into a waiting launch below, spray bursting as the launch rises on a wave.",
               "The launch roars away from the trawler, spray flying, the crate lashed on board as the sun breaks the horizon."
             ],
-            "sound": "boots thudding on a wooden deck, the creak of a heavy crate, a splash, then the launch's engine roaring away"
+            "sound": "boots thudding on a wooden deck, the creak of a heavy crate, a splash, then the launch's engine roaring away",
+            "captions": [
+              "Dawn, aboard the Krebs. One heavy chest, one quick exit.",
+              "The codebooks would be at Bletchley by noon."
+            ]
           },
           "german": {
             "shot": "Far off along a foggy quay, sailors carrying a heavy wooden chest away from a small moored fishing boat",
@@ -233,7 +273,11 @@
               "A truck with dim headlights backs out of the fog and the sailors heave the chest into the back.",
               "The doors slam, the truck pulls away into the fog, and the empty fishing boat rocks gently at the quay."
             ],
-            "sound": "a distant foghorn, heavy footsteps and the scrape of a wooden chest, a truck engine idling, then doors slamming and the truck driving off"
+            "sound": "a distant foghorn, heavy footsteps and the scrape of a wooden chest, a truck engine idling, then doors slamming and the truck driving off",
+            "captions": [
+              "A foggy quay. A heavy chest goes ashore.",
+              "The codebooks went through. Nobody stopped them."
+            ]
           },
           "unhinged": {
             "shot": "Sailors on a trawler deck pulling dripping books out of a giant wobbling cube of red jelly the size of a crate",
@@ -243,7 +287,11 @@
               "One plunges both arms in and yanks a dripping book free, and the huge wet wobble nearly throws them both off.",
               "He opens it and red ink pours out of the pages in streams, and the crew stare as the jelly keeps quivering."
             ],
-            "sound": "a deep wet wobbling sound, a big squelch as the book pulls free, then dripping ink and slow, squishy quivering"
+            "sound": "a deep wet wobbling sound, a big squelch as the book pulls free, then dripping ink and slow, squishy quivering",
+            "captions": [
+              "The tape said JELLY. Someone had packed accordingly.",
+              "Every page set in strawberry. Not a word could be read."
+            ]
           }
         }
       },
@@ -286,7 +334,11 @@
               "Far ahead between the cliffs, U-boats crash-dive one after another, their towers vanishing in bursts of foam.",
               "The escorts' searchlights sweep the empty water where they were as the convoy sails on safely through the channel."
             ],
-            "sound": "steady engines in the narrow channel, the rush of U-boats flooding their tanks, then the hum of searchlights over calm water"
+            "sound": "steady engines in the narrow channel, the rush of U-boats flooding their tanks, then the hum of searchlights over calm water",
+            "captions": [
+              "The Minch, at dawn. The escorts were waiting.",
+              "The U-boats dived. The convoy never saw them again."
+            ]
           },
           "german": {
             "shot": "Two white torpedo trails streaking across a narrow channel between steep islands towards a line of merchant ships at dawn",
@@ -296,7 +348,11 @@
               "The lead ship tries to turn, its bow swinging slowly round, too late, as the two figures on the rocks watch.",
               "A towering plume of white water bursts against its side, and a second rises further up the line as the red sun glares."
             ],
-            "sound": "the high whine of torpedo propellers and rushing water, a ship's horn sounding too late, then two deep booming explosions"
+            "sound": "the high whine of torpedo propellers and rushing water, a ship's horn sounding too late, then two deep booming explosions",
+            "captions": [
+              "Dawn in a narrow channel. Two white trails in the water.",
+              "No escorts. The convoy never saw them coming."
+            ]
           },
           "unhinged": {
             "shot": "A surfaced U-boat beside the huge tentacles of a giant squid rising from a grey sea",
@@ -306,7 +362,11 @@
               "One tentacle reaches down and gently taps the conning tower as the crew back away from the rail, one careful step at a time.",
               "The crew slip down the hatch, the U-boat quietly reverses away, and the squid waves its tentacles after it as it goes."
             ],
-            "sound": "eerie creaking and dripping, a gentle tap-tap on steel, a hatch closing softly, then quiet reversing engines"
+            "sound": "eerie creaking and dripping, a gentle tap-tap on steel, a hatch closing softly, then quiet reversing engines",
+            "captions": [
+              "The tape said SQUID. The U-boat surfaced to look.",
+              "The squid waved them off. With all ten arms."
+            ]
           }
         }
       },
@@ -350,7 +410,11 @@
               "It pins a racing U-boat in blinding light, and the U-boat crash-dives in a burst of white spray.",
               "The other U-boats scatter into the dark as the beam keeps sweeping, and the two watchers in the foreground follow its path."
             ],
-            "sound": "the hum and clunk of a searchlight swinging, roaring engines, a crash-dive hiss and splash, then wind over empty water"
+            "sound": "the hum and clunk of a searchlight swinging, roaring engines, a crash-dive hiss and splash, then wind over empty water",
+            "captions": [
+              "Foula, midnight. The searchlights found them first.",
+              "One beam, then another. The pack never met."
+            ]
           },
           "german": {
             "shot": "A dozen surfaced U-boats gathered in the moonlight below a towering sea cliff, their crews standing on deck",
@@ -360,7 +424,11 @@
               "More U-boats surface between them, water cascading off their decks, and the crews wave from tower to tower.",
               "Signal lamps blink from boat to boat, and the whole pack turns as one and slides off into the night together."
             ],
-            "sound": "waves against the cliff, water cascading off surfacing decks, the clack of signal lamps, then many engines rumbling together"
+            "sound": "waves against the cliff, water cascading off surfacing decks, the clack of signal lamps, then many engines rumbling together",
+            "captions": [
+              "Midnight below the cliffs: every boat on time.",
+              "Signal lamps blinked, and the whole pack slipped away."
+            ]
           },
           "unhinged": {
             "shot": "A pipe band in silhouette on a high sea cliff at night, U-boats surfaced on the dark water below",
@@ -370,7 +438,11 @@
               "The camera climbs the cliff to the pipe band marching in silhouette against the moon, kilts swinging and drones raised.",
               "The pipers halt in a line at the cliff's edge, and far below every crew stands perfectly still, caps off, listening."
             ],
-            "sound": "bagpipes playing a slow lament on the cliff, wind, waves far below on the rocks, then the pipes' last note fading into silence"
+            "sound": "bagpipes playing a slow lament on the cliff, wind, waves far below on the rocks, then the pipes' last note fading into silence",
+            "captions": [
+              "The tape said PIPES. A pipe band was waiting on the cliffs.",
+              "Nobody fires during a lament. Not even in a war."
+            ]
           }
         }
       },
@@ -412,7 +484,11 @@
               "Ship after ship follows her out past the headland, bow waves white, smoke streaming into the bright sky.",
               "The escorts race out ahead and the convoy heads into the open sea right on time, as the soldiers raise their arms."
             ],
-            "sound": "a bright morning breeze and gulls, ships' horns sounding one after another, then engines and bow waves rushing out to sea"
+            "sound": "a bright morning breeze and gulls, ships' horns sounding one after another, then engines and bow waves rushing out to sea",
+            "captions": [
+              "Larne, morning. Guns ready, escorts out in front.",
+              "The convoy sailed on time. Bletchley takes a bow."
+            ]
           },
           "german": {
             "shot": "U-boats slipping past a lighthouse into a sea loch at night, only their towers above the black water",
@@ -422,7 +498,11 @@
               "The lighthouse beam swings round towards them, and the towers sink lower until only their periscopes show.",
               "The beam passes over empty water, and the periscopes slide on into the dark of the loch."
             ],
-            "sound": "near silence, soft lapping water, the low hum of electric motors, then the faint whir of the turning lighthouse"
+            "sound": "near silence, soft lapping water, the low hum of electric motors, then the faint whir of the turning lighthouse",
+            "captions": [
+              "Past the lighthouse and into the loch, without a sound.",
+              "The beam swept empty water. The pack was already inside."
+            ]
           },
           "unhinged": {
             "shot": "U-boat crews on deck at sunset stirring steaming pots of gravy on a calm sea",
@@ -432,7 +512,11 @@
               "Crewmen climb up from below holding out their bowls, and thick gravy is ladled in with a satisfying slop.",
               "Across the calm sea more U-boats appear, steam rising from every deck, as each crew sits down to supper."
             ],
-            "sound": "bubbling, glooping pots of gravy, clinking ladles and bowls, a satisfying slop, then spoons clinking contentedly across the water"
+            "sound": "bubbling, glooping pots of gravy, clinking ladles and bowls, a satisfying slop, then spoons clinking contentedly across the water",
+            "captions": [
+              "The tape said GRAVY. Every cook in the pack obeyed.",
+              "By sunset, every boat had gone back for seconds."
+            ]
           }
         }
       },

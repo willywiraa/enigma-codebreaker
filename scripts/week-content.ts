@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { RotorName } from '../src/shared/enigma';
 import type { Ending } from '../src/shared/endings';
-import { DAY, WEEK_EPOCH_UTC, type Operator, type Part2, type StageKind } from '../src/shared/puzzle';
+import { DAY, WEEK_EPOCH_UTC, type Captions, type Operator, type Part2, type StageKind } from '../src/shared/puzzle';
 
 /** One ending's clip, as written: every day has three, all new, none reused. */
 export interface Scene {
@@ -21,6 +21,12 @@ export interface Scene {
   beats: [string, string, string];
   /** What's heard, in the order it happens: "wind and slapping waves, then deep booming depth charges". */
   sound: string;
+  /**
+   * What the game writes over the clip, so players follow it and get the joke:
+   * the setup over its first half, the punchline over its second (64 characters
+   * at most each). Not part of the Flow prompt: clips hold no text.
+   */
+  captions: Captions;
 }
 
 /** A day's file name for one ending's still or clip, without the extension: day3-german. */

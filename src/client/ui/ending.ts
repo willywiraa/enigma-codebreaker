@@ -1,8 +1,10 @@
 // How the day ends, in three beats: the tape has printed the word (in the
 // game), then the ending's clip plays, then a card says what happened. The
-// clips hold no text: the game draws every word, so nothing comes out garbled.
-// Until an ending's clip is made, its still stands in, the camera slowly
-// closing in on it.
+// clips hold no text: the game draws every word, so nothing comes out garbled,
+// including the two captions typed over each clip (the setup, then the
+// punchline). Until an ending's clip is made, its still stands in, the camera
+// slowly closing in on it, with the same captions.
+import type { Captions } from '../../shared/puzzle';
 import { ENDING_OF, type Ending, type Route } from '../../shared/endings';
 import { h } from './dom';
 
@@ -25,7 +27,27 @@ export interface EndingShow {
   line: string;
   /** Path under the bundled clips/ folder: the ending's video, or its still until the video is made. */
   clip?: string;
+  /** Written over the clip: the setup over its first half, the punchline over its second. */
+  captions?: Captions;
   muted: boolean;
+}
+
+/** When each caption shows, as parts of the clip: the setup over the first half, the punchline over the second. */
+const CAPTION_AT: [number, number][] = [
+  [0.04, 0.48],
+  [0.52, 1.01],
+];
+
+/**
+ * Puts the captions on a film and returns what moves them on: given how far
+ * through the clip it is (0 to 1), it shows the caption for that moment. They
+ * sit in the same spot, so one takes over from the other.
+ */
+function captionsOn(film: HTMLElement, captions: Captions | undefined): (at: number) => void {
+  if (!captions?.length) return () => {};
+  const lines = captions.map((text, i) => h('p', { class: `cap cap-${i + 1}` }, text));
+  film.append(h('div', { class: 'caps', 'aria-live': 'polite' }, ...lines));
+  return (at) => lines.forEach((l, i) => l.classList.toggle('on', at >= CAPTION_AT[i]![0] && at < CAPTION_AT[i]![1]));
 }
 
 /** Plays the clip (if there is one), then the card; resolves when the player carries on. */
@@ -57,14 +79,22 @@ export function playEnding(show: EndingShow): Promise<void> {
     });
 
   if (!show.clip) return card();
-  if (isStill(show.clip)) return still(overlay, show.clip, HEADLINE[ending]).then(card);
+  if (isStill(show.clip)) return still(overlay, show.clip, HEADLINE[ending], show.captions).then(card);
   return new Promise<void>((resolve) => {
     const video = h('video', { playsinline: true, preload: 'auto', 'aria-label': HEADLINE[ending] });
     video.muted = show.muted;
     video.src = `clips/${show.clip}`;
     const film = h('div', { class: 'film' }, video, h('span', { class: 'skip' }, 'tap to skip'));
     overlay.append(film);
+    const caption = captionsOn(film, show.captions);
     let done = false;
+    // the captions follow the clip itself, so a slow start or a stall keeps them in step
+    const follow = () => {
+      if (done) return;
+      if (video.duration) caption(video.currentTime / video.duration);
+      requestAnimationFrame(follow);
+    };
+    requestAnimationFrame(follow);
     const next = () => {
       if (done) return;
       done = true;
@@ -89,11 +119,12 @@ export function playEnding(show: EndingShow): Promise<void> {
  * up once loaded and the camera slowly closes in, for STILL_MS (a tap skips).
  * One that never loads goes on to the card.
  */
-function still(overlay: HTMLElement, path: string, label: string): Promise<void> {
+function still(overlay: HTMLElement, path: string, label: string, captions?: Captions): Promise<void> {
   return new Promise((resolve) => {
     const img = h('img', { alt: label, decoding: 'async' });
     const film = h('div', { class: 'film still' }, img, h('span', { class: 'skip' }, 'tap to skip'));
     overlay.append(film);
+    const caption = captionsOn(film, captions);
     let done = false;
     const next = () => {
       if (done) return;
@@ -110,6 +141,13 @@ function still(overlay: HTMLElement, path: string, label: string): Promise<void>
         film.classList.add('on');
         clearTimeout(timer);
         timer = setTimeout(next, STILL_MS);
+        const from = performance.now();
+        const follow = (now: number) => {
+          if (done) return;
+          caption((now - from) / STILL_MS);
+          requestAnimationFrame(follow);
+        };
+        requestAnimationFrame(follow);
       },
       { once: true },
     );

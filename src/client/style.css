@@ -1717,6 +1717,55 @@ body {
     animation: none;
   }
 }
+/* the two captions over a clip (ui/ending.ts): typed strips pasted on the
+   film, the setup then the punchline, one taking over from the other */
+.ending .film .caps {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  display: grid;
+  justify-items: center;
+  padding: 0 7%;
+  pointer-events: none;
+}
+.ending .film .cap {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin: 0;
+  max-width: 100%;
+  padding: 7px 11px 6px;
+  font: 16px/1.32 var(--type);
+  /* sentence case reads faster, and the tape's word in capitals stands out */
+  text-transform: none;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f3ead4, var(--paper));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(8px) rotate(-0.8deg);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.ending .film .cap-2 {
+  transform: translateY(8px) rotate(0.7deg);
+}
+.ending .film .cap.on {
+  opacity: 1;
+  transform: rotate(-0.8deg);
+}
+.ending .film .cap-2.on {
+  transform: rotate(0.7deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ending .film .cap,
+  .ending .film .cap.on {
+    transform: none;
+  }
+}
 .ending .film .skip {
   position: absolute;
   z-index: 2;

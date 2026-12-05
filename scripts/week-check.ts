@@ -17,6 +17,8 @@ const ROTORS = ['I', 'II', 'III', 'IV', 'V'];
 /** Days within which a word may not come back (8 weeks). */
 const REPEAT_WINDOW = 56;
 const LINE_MAX = 140;
+/** A caption over a clip: short enough to read in the four seconds it shows. */
+const CAPTION_MAX = 64;
 
 const isWord = (s: unknown) => typeof s === 'string' && /^[A-Z]{5}$/.test(s);
 const isText = (s: unknown, max: number) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
@@ -73,6 +75,15 @@ export function checkDay(d: WeekDay, label: string): string[] {
     else if (/\b(voices?|speech|speaks?|says|shouts?|dialogue|narrat\w*|score|soundtrack)\b/i.test(sc.sound)) bad(`the ${e} sound must be sounds in the scene only: no voices, speech or score`);
     if (/\b(style|poster|palette|cinematic|photo|render|lighting)\b/i.test(sc.shot ?? '')) bad(`the ${e} shot describes only the subject; the look comes from the style kit`);
     if (/\b(style|poster|palette|silkscreen|photorealistic|render)\b/i.test(`${sc.camera} ${beats.join(' ')}`)) bad(`the ${e} camera and beats describe only what moves; the style kit holds the look`);
+    // the captions the game writes over the clip: a setup, then the punchline
+    const caps: unknown[] = Array.isArray(sc.captions) ? sc.captions : [];
+    if (caps.length !== 2 || !caps.every((c) => isText(c, CAPTION_MAX)))
+      bad(`the ${e} captions must be two short lines, the setup then the punchline (${CAPTION_MAX} characters at most each)`);
+    // a caption may name the word its own ending printed; the German clip plays after the decoy,
+    // gibberish and lost cards alike, so its captions name none
+    const own = e === 'england' ? p.england : e === 'unhinged' ? p.unhinged : null;
+    for (const w of [p.england, p.german, p.unhinged])
+      if (w && w !== own && new RegExp(`\\b${w}\\b`, 'i').test(caps.join(' '))) bad(`the ${e} captions name "${w}": a caption names only its own ending's word, and the German ones none`);
     // the clip can't show text: the target's and decoy's names live on the card, not in the clip
     for (const w of [p.england, p.german]) if (w && new RegExp(`\\b${w}\\b`, 'i').test(`${sc.shot} ${sc.camera} ${beats.join(' ')} ${sc.sound ?? ''}`)) bad(`the ${e} scene names "${w}"; clips hold no words`);
   }

@@ -46,6 +46,7 @@ export function shotSheet(n: number): string {
       <p class="note">${plays(p, e)}</p>
       <p class="k">Still (subject)</p><p>${esc(scene?.shot ?? '')}</p>
       <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>${esc(prompt)}</pre>
+      <p class="k">Captions (the game types these over the clip: not for Flow)</p><p>${scene?.captions?.length ? scene.captions.map(esc).join('<br>') : '(none written yet)'}</p>
       <p class="k">Save as</p><pre>content/weeks/week-${pad}/clips/${base}.mp4</pre>
     </div>
   </div>`;

@@ -41,6 +41,9 @@ export interface Puzzle {
  * enciphered on the message key. What the machine prints decides the ending
  * (shared/endings.ts).
  */
+/** An ending clip's two captions: the setup over its first half, the punchline over the second. */
+export type Captions = [string, string];
+
 export interface Part2 {
   /** The start setting, sent in the clear, e.g. "GKW". */
   clear: string;
@@ -54,6 +57,11 @@ export interface Part2 {
   lines: { england: string; decoy: string; unhinged: string; gibberish: string; lost: string };
   /** Each ending's video (.mp4), or until it's made its still (.jpg): a path under the bundled clips/ folder. */
   clips?: { england?: string; german?: string; unhinged?: string };
+  /**
+   * Two captions for each ending's clip, the setup and then the punchline, which
+   * the game draws over the clip (src/client/ui/ending.ts): clips hold no text.
+   */
+  captions?: { england?: Captions; german?: Captions; unhinged?: Captions };
 }
 
 /**

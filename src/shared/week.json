@@ -76,6 +76,20 @@
     "england": "week-01/day1-england.mp4",
     "german": "week-01/day1-german.mp4",
     "unhinged": "week-01/day1-unhinged.mp4"
+   },
+   "captions": {
+    "england": [
+     "Off Malin Head, the destroyers were already waiting.",
+     "The U-boat took one look and went straight back down."
+    ],
+    "german": [
+     "Dusk. The wolf pack had the sea to itself.",
+     "Nobody came. Bletchley will be hearing about this."
+    ],
+    "unhinged": [
+     "The tape said GEESE. Both navies gave chase.",
+     "Thirty knots, flat out. The geese were not impressed."
+    ]
    }
   },
   "source": "c5ef01e7fb"
@@ -159,6 +173,20 @@
     "england": "week-01/day2-england.mp4",
     "german": "week-01/day2-german.mp4",
     "unhinged": "week-01/day2-unhinged.mp4"
+   },
+   "captions": {
+    "england": [
+     "The fog lifted over Lundy. The fighters were already up.",
+     "The bombers turned for home without dropping a thing."
+    ],
+    "german": [
+     "The fog lifted. There wasn't a fighter in the sky.",
+     "The convoy had nowhere left to hide."
+    ],
+    "unhinged": [
+     "The tape said WHALE. Both air forces went looking.",
+     "They found one. It did not notice them."
+    ]
    }
   },
   "source": "e71a0c0922"
@@ -240,6 +268,20 @@
     "england": "week-01/day3-england.jpg",
     "german": "week-01/day3-german.jpg",
     "unhinged": "week-01/day3-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "Dawn on HMS Argus. The Marines knew exactly which cabin.",
+     "One smashed radio later, the spy was off the air."
+    ],
+    "german": [
+     "Somewhere aboard, a radio key kept tapping.",
+     "The search went right past his door. Again."
+    ],
+    "unhinged": [
+     "The tape said LLAMA. The search party opened the hold.",
+     "It was not the spy. It was, however, a llama."
+    ]
    }
   },
   "source": "fb84725719"
@@ -330,6 +372,20 @@
     "england": "week-01/day4-england.jpg",
     "german": "week-01/day4-german.jpg",
     "unhinged": "week-01/day4-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "Off Fowey, a destroyer got there first.",
+     "The U-boat dived. The cook was left holding the oars."
+    ],
+    "german": [
+     "Night, off a quiet coast. A U-boat collects its cook.",
+     "Dinner aboard was about to improve."
+    ],
+    "unhinged": [
+     "The tape said PIANO. The search found the lifeboat.",
+     "The cook was gone. The piano was in tune."
+    ]
    }
   },
   "source": "55a059055e"
@@ -418,6 +474,20 @@
     "england": "week-01/day5-england.jpg",
     "german": "week-01/day5-german.jpg",
     "unhinged": "week-01/day5-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "Start Point, noon. The empty lifeboat wasn't quite empty.",
+     "The cook's codebook, on its way to Bletchley."
+    ],
+    "german": [
+     "The lifeboat was empty. The codebook wasn't.",
+     "A U-boat came up to collect. Nobody else came at all."
+    ],
+    "unhinged": [
+     "The tape said SOCKS. The lifeboat was full of them.",
+     "Both navies counted. Nobody agreed on the total."
+    ]
    }
   },
   "source": "ec885bcd01"
@@ -508,6 +578,20 @@
     "england": "week-01/day6-england.jpg",
     "german": "week-01/day6-german.jpg",
     "unhinged": "week-01/day6-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "The Faroes. Cruisers in every channel.",
+     "The wolf pack's meeting was cancelled at short notice."
+    ],
+    "german": [
+     "A red lamp, a chart, and one quiet meeting point.",
+     "The whole pack got there. Nobody saw them go."
+    ],
+    "unhinged": [
+     "The tape said TUBAS. Both fleets came to see why.",
+     "The concert went ahead. Both navies asked for an encore."
+    ]
    }
   },
   "source": "b96cadafcc"
@@ -589,6 +673,20 @@
     "england": "week-01/day7-england.jpg",
     "german": "week-01/day7-german.jpg",
     "unhinged": "week-01/day7-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "Leith, before dawn. The minesweepers worked all night.",
+     "By sunrise the harbour was clear, and the convoy came home."
+    ],
+    "german": [
+     "A quiet harbour mouth. Something was waiting in the water.",
+     "The town slept. Nobody had swept for mines."
+    ],
+    "unhinged": [
+     "One word on the tape: GOATS. The goats took it personally.",
+     "One U-boat, forty goats. The U-boat left."
+    ]
    }
   },
   "source": "fe6327652e"
@@ -670,6 +768,20 @@
     "england": "week-02/day1-england.jpg",
     "german": "week-02/day1-german.jpg",
     "unhinged": "week-02/day1-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "Off Brest: one satchel, passed hand to hand.",
+     "Next stop, Bletchley. Full speed."
+    ],
+    "german": [
+     "Night, inside the U-boat pens. A satchel changes hands.",
+     "New keys for every boat, and nobody the wiser."
+    ],
+    "unhinged": [
+     "The tape said DUCKS. The courier boat was full of them.",
+     "The Navy searched every duck. No keys. Many complaints."
+    ]
    }
   },
   "source": "b74c6446b1"
@@ -753,6 +865,20 @@
     "england": "week-02/day2-england.jpg",
     "german": "week-02/day2-german.jpg",
     "unhinged": "week-02/day2-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "Tiree, in a rising gale. The escorts were already there.",
+     "The storm broke, and not one U-boat got through."
+    ],
+    "german": [
+     "A gale, a lone merchant ship, and no escort in sight.",
+     "The wolf pack had picked its weather well."
+    ],
+    "unhinged": [
+     "The tape said CLOWN. The gale delivered one. Then several.",
+     "Both navies rescued clowns until dark. Every one bowed."
+    ]
    }
   },
   "source": "5bbb3491d9"
@@ -840,6 +966,20 @@
     "england": "week-02/day3-england.jpg",
     "german": "week-02/day3-german.jpg",
     "unhinged": "week-02/day3-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "Stade, at dawn. The RAF was there first.",
+     "The fleet took one look and turned back to sea."
+    ],
+    "german": [
+     "Night on the river. Not a light showing.",
+     "The fleet tied up at the quay, and nobody saw a thing."
+    ],
+    "unhinged": [
+     "The tape said MOLES. The traitor hunt began at once.",
+     "Several suspects were found. None of them would talk."
+    ]
    }
   },
   "source": "0236805741"
@@ -928,6 +1068,20 @@
     "england": "week-02/day4-england.jpg",
     "german": "week-02/day4-german.jpg",
     "unhinged": "week-02/day4-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "Dawn, aboard the Krebs. One heavy chest, one quick exit.",
+     "The codebooks would be at Bletchley by noon."
+    ],
+    "german": [
+     "A foggy quay. A heavy chest goes ashore.",
+     "The codebooks went through. Nobody stopped them."
+    ],
+    "unhinged": [
+     "The tape said JELLY. Someone had packed accordingly.",
+     "Every page set in strawberry. Not a word could be read."
+    ]
    }
   },
   "source": "4e9b55c2fe"
@@ -1015,6 +1169,20 @@
     "england": "week-02/day5-england.jpg",
     "german": "week-02/day5-german.jpg",
     "unhinged": "week-02/day5-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "The Minch, at dawn. The escorts were waiting.",
+     "The U-boats dived. The convoy never saw them again."
+    ],
+    "german": [
+     "Dawn in a narrow channel. Two white trails in the water.",
+     "No escorts. The convoy never saw them coming."
+    ],
+    "unhinged": [
+     "The tape said SQUID. The U-boat surfaced to look.",
+     "The squid waved them off. With all ten arms."
+    ]
    }
   },
   "source": "8145a47c2d"
@@ -1106,6 +1274,20 @@
     "england": "week-02/day6-england.jpg",
     "german": "week-02/day6-german.jpg",
     "unhinged": "week-02/day6-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "Foula, midnight. The searchlights found them first.",
+     "One beam, then another. The pack never met."
+    ],
+    "german": [
+     "Midnight below the cliffs: every boat on time.",
+     "Signal lamps blinked, and the whole pack slipped away."
+    ],
+    "unhinged": [
+     "The tape said PIPES. A pipe band was waiting on the cliffs.",
+     "Nobody fires during a lament. Not even in a war."
+    ]
    }
   },
   "source": "43faa128f7"
@@ -1187,6 +1369,20 @@
     "england": "week-02/day7-england.jpg",
     "german": "week-02/day7-german.jpg",
     "unhinged": "week-02/day7-unhinged.jpg"
+   },
+   "captions": {
+    "england": [
+     "Larne, morning. Guns ready, escorts out in front.",
+     "The convoy sailed on time. Bletchley takes a bow."
+    ],
+    "german": [
+     "Past the lighthouse and into the loch, without a sound.",
+     "The beam swept empty water. The pack was already inside."
+    ],
+    "unhinged": [
+     "The tape said GRAVY. Every cook in the pack obeyed.",
+     "By sunset, every boat had gone back for seconds."
+    ]
    }
   },
   "source": "f6720fa0bf"

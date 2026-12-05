@@ -35,7 +35,8 @@ import { availableParallelism } from 'node:os';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { ALPHABET, Enigma, cleanCribPositions, idx, lettersOnly, spaceLike, type EnigmaKey, type RotorName } from '../src/shared/enigma';
-import type { Operator, Part2, Puzzle, StageKind } from '../src/shared/puzzle';
+import { ENDINGS, type Ending } from '../src/shared/endings';
+import type { Captions, Operator, Part2, Puzzle, StageKind } from '../src/shared/puzzle';
 import { mulberry32, shuffle } from '../src/shared/rng';
 import { Scrambler, buildPart2, cablesOn, fitPart2, type Board, type EndingWords } from './endings';
 import { WEEK_JSON, loadWeeks } from './week-content';
@@ -51,6 +52,12 @@ interface Day {
   words?: EndingWords;
   lines?: Part2['lines'];
   clips?: Part2['clips'];
+  captions?: Part2['captions'];
+}
+
+/** Each ending's captions, as the game reads them, from the day's scenes. */
+function captionsOf(scenes: Record<Ending, { captions?: Captions }>): Part2['captions'] {
+  return Object.fromEntries(ENDINGS.filter((e) => scenes[e]?.captions?.length === 2).map((e) => [e, scenes[e].captions]));
 }
 
 /** Every day of every week, in play order. Turnover days without a chosen rotor take I, III and V in turn. */
@@ -70,6 +77,7 @@ function allDays(): Day[] {
           }
         : {}),
       ...(d.clips ? { clips: d.clips } : {}),
+      ...(d.part2?.scenes ? { captions: captionsOf(d.part2.scenes) } : {}),
     })),
   );
 }
@@ -323,6 +331,7 @@ function generate(day: Day, seed: number, blocklist: Set<string>): { puzzle: Puz
               const built = buildPart2(key, fit, day.words, blocklist);
               part2 = { clear: built.clear, indicator: built.indicator, cipher: built.cipher, words: day.words, lines: day.lines! };
               if (day.clips) part2.clips = day.clips;
+              if (day.captions && Object.keys(day.captions).length) part2.captions = day.captions;
             } catch {
               continue; // a near miss printed a word: try other cables
             }
@@ -354,7 +363,7 @@ const sourceOf = (d: Day, i: number) =>
     .digest('hex')
     .slice(0, 10);
 
-/** Copies what doesn't touch the cipher (operator text, ending lines, clips) from the week file onto a built day. */
+/** Copies what doesn't touch the cipher (operator text, ending lines, clips, captions) from the week file onto a built day. */
 function refresh(p: Puzzle, d: Day, source: string): Puzzle {
   p.operator = d.op;
   p.source = source;
@@ -362,6 +371,8 @@ function refresh(p: Puzzle, d: Day, source: string): Puzzle {
     if (d.lines) p.part2.lines = d.lines;
     if (d.clips) p.part2.clips = d.clips;
     else delete p.part2.clips;
+    if (d.captions && Object.keys(d.captions).length) p.part2.captions = d.captions;
+    else delete p.part2.captions;
   }
   return p;
 }

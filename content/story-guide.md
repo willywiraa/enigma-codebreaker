@@ -85,6 +85,15 @@ bird call sign and a habit written as one short line that names the crib.
     booming depth charges, honking geese. Only sounds in the scene itself: no score, and
     no voices or speech (Veo's come out as garbled half-words), but instruments played
     in the scene (a tuba, a pipe band) are fine. The check stops voices, speech and score.
+  - `captions`: two short lines the game types over the clip (64 characters at most each),
+    so players follow what they're seeing and get the joke: the **setup** shows over the
+    first half, the **punchline** over the second. Write them like a dry newsreel
+    narrator: what's happening, then a deadpan turn. Don't repeat the ending line (the card
+    says it straight after). A caption may name the word its own ending printed ("The tape
+    said WHALE."), but the German captions name none of the day's words, since that clip
+    also follows the gibberish and lost cards: say what happened, never why nobody came.
+    Never gloat over either side, and nobody is shown or said to die: the joke is on the
+    situation, the geese or the codebreakers, never on Germans or the British.
   - Comedy in `unhinged` comes from playing the absurd thing completely straight, with a
     beat of timing: the build is the chaos, the payoff the deadpan.
 
@@ -99,6 +108,7 @@ bird call sign and a habit written as one short line that names the crib.
       "The lead destroyer's forward guns swing round together and her bow lifts as she surges ahead, a white bow wave curling high.",
       "Depth charges arc off her stern and burst into tall white columns as the periscope ducks under and is gone, the sea left empty."
     ],
-    "sound": "wind and slapping waves, a heavy clank as the guns swing round, the destroyer's engines rising to a roar, then deep booming depth charges and falling spray"
+    "sound": "wind and slapping waves, a heavy clank as the guns swing round, the destroyer's engines rising to a roar, then deep booming depth charges and falling spray",
+    "captions": ["Off Malin Head, the destroyers were already waiting.", "The U-boat took one look and went straight back down."]
   }
   ```

@@ -178,12 +178,12 @@ Typing the cipher letters on the keys yourself works the way it did in 1940, so 
 ### How the ending plays
 
 1. **The tape prints the word**, in the game. The machine is the reveal.
-2. **A video of 6–8 seconds** shows what happened: guns waiting on the cliffs, fighters circling the wrong town, planes swerving through geese.
+2. **A video of 6–8 seconds** shows what happened: guns waiting on the cliffs, fighters circling the wrong town, planes swerving through geese. Two captions are typed over it on paper strips, so players follow it and get the joke: the setup over the first half, the punchline over the second ("The tape said WHALE. Both air forces went looking." then "They found one. It did not notice them.").
 3. **A card with the ending line**, in the game's own typeface.
 
-The videos contain no text. The game draws every word, so nothing comes out garbled. Every day has three new videos, one per ending, and none is ever reused; a style kit keeps them looking like one set. The decoy, gibberish and lost endings share the day's German video. See [weekly-pipeline.md](weekly-pipeline.md#three-new-clips-a-day).
+The videos contain no text. The game draws every word, captions included, so nothing comes out garbled and a caption can be changed without remaking the clip. Every day has three new videos, one per ending, and none is ever reused; a style kit keeps them looking like one set. The decoy, gibberish and lost endings share the day's German video. See [weekly-pipeline.md](weekly-pipeline.md#three-new-clips-a-day).
 
-Until an ending has a clip, its still stands in: the picture the clip will start from, fading up as the camera slowly closes in, for 5 seconds before the card (an ending with no still either shows the card on its own). A clip plays with sound if the game's sound is on (and the browser allows it), else muted; a tap skips it.
+Until an ending has a clip, its still stands in: the picture the clip will start from, fading up as the camera slowly closes in, for 5 seconds before the card, with the same two captions (an ending with no still either shows the card on its own). A clip plays with sound if the game's sound is on (and the browser allows it), else muted; a tap skips it.
 
 ### Scoring
 

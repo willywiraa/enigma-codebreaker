@@ -1208,7 +1208,7 @@ export class Game {
   private async part2(p2: Part2, lost: boolean): Promise<Route> {
     this.state = 'part2';
     if (lost) {
-      await playEnding({ route: 'lost', printed: null, line: lineFor('lost', p2), clip: p2.clips?.german, muted: isMuted() });
+      await playEnding({ route: 'lost', printed: null, line: lineFor('lost', p2), clip: p2.clips?.german, captions: p2.captions?.german, muted: isMuted() });
       return 'lost';
     }
     this.step(this.seq.length);
@@ -1255,7 +1255,7 @@ export class Game {
     const route = routeFor(printed, p2);
     track('part2_print', { route });
     await wait(1.0);
-    await playEnding({ route, printed, line: lineFor(route, p2), clip: p2.clips?.[ENDING_OF[route]], muted: isMuted() });
+    await playEnding({ route, printed, line: lineFor(route, p2), clip: p2.clips?.[ENDING_OF[route]], captions: p2.captions?.[ENDING_OF[route]], muted: isMuted() });
     slip.el.remove();
     return route;
   }
