@@ -8,10 +8,14 @@ import type { Captions } from '../../shared/puzzle';
 import { ENDING_OF, type Ending, type Route } from '../../shared/endings';
 import { h } from './dom';
 
+/**
+ * The card's headline: whether the warning landed, never which country won, so
+ * it takes no side. The German one also heads the gibberish and lost cards.
+ */
 const HEADLINE: Record<Ending, string> = {
-  england: 'England wins the day',
-  german: 'Germany wins the day',
-  unhinged: 'Nobody wins',
+  england: 'The warning got through',
+  german: 'Not this time',
+  unhinged: 'Nobody saw that coming',
 };
 
 /** Longest a clip may hold the screen, in case it stalls. */

@@ -125,9 +125,11 @@ Week 1 (`content/weeks/week-01.json`); from week 2 on, each week is written fres
 
 What the player decrypts decides how the day ends (week mode; classic days have no part 2). Every day has three endings:
 
-- **England** wins. This is the true ending, and the hard one to reach.
-- **Germany** wins.
-- **Unhinged:** something absurd happens, and nobody wins.
+- **England:** the warning gets through and Britain acts in time. This is the true ending, and the hard one to reach. The card's headline: "The warning got through".
+- **German:** Britain guards the wrong place, or never gets the warning. "Not this time".
+- **Unhinged:** something absurd happens, and nobody wins. "Nobody saw that coming".
+
+The headlines say whether the warning landed, never which country won, so the game takes no side.
 
 The machine can only hide a different **word** in the same cipher, not a whole sentence (see [content.md](content.md#hidden-endings)). So the ending comes from a short **part 2** of the message, and a video shows what happened.
 
