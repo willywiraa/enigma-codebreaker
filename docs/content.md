@@ -114,7 +114,7 @@ In the week file, `part2` holds:
 - `german`: the **decoy**, a believable wrong target, five letters (CLYDE, WIGHT, POOLE…).
 - `unhinged`: an **absurd word**, also five letters (GEESE, WHALE, LLAMA…).
 - `lines`: `england`, `decoy`, `unhinged`, `gibberish` and `lost`.
-- `scenes`: one per ending (`england`, `german`, `unhinged`), each a `shot` (the clip's subject, for its still), a `camera` (its one camera move) and three `beats` (the start, the build and the payoff, timed across the clip), which make its Flow prompt. Every day gets three new clips and none is ever reused; see [weekly-pipeline.md](weekly-pipeline.md#three-new-clips-a-day).
+- `scenes`: one per ending (`england`, `german`, `unhinged`), each a `shot` (the clip's subject, for its still), a `camera` (its one camera move) three `beats` (the start, the build and the payoff, timed across the clip) and a `sound` (what's heard, in order), which make its Flow prompt. Every day gets three new clips and none is ever reused; see [weekly-pipeline.md](weekly-pipeline.md#three-new-clips-a-day).
 
 No word repeats within 8 weeks (`npm run week:check`).
 

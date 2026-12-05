@@ -69,10 +69,12 @@ export function checkDay(d: WeekDay, label: string): string[] {
     else if (/^(static|still|slow (push|pan|zoom))\b/i.test(sc.camera.trim())) bad(`the ${e} camera "${sc.camera}" is too tame: give the clip a move with energy`);
     const beats: unknown[] = Array.isArray(sc.beats) ? sc.beats : [];
     if (beats.length !== 3 || !beats.every((b) => isText(b, 200))) bad(`the ${e} beats must be three sentences, the start, the build and the payoff (200 characters at most each)`);
+    if (!isText(sc.sound, 200)) bad(`the ${e} sound must say what's heard, in order (200 characters at most)`);
+    else if (/\b(voices?|speech|speaks?|says|shouts?|dialogue|narrat\w*|score|soundtrack)\b/i.test(sc.sound)) bad(`the ${e} sound must be sounds in the scene only: no voices, speech or score`);
     if (/\b(style|poster|palette|cinematic|photo|render|lighting)\b/i.test(sc.shot ?? '')) bad(`the ${e} shot describes only the subject; the look comes from the style kit`);
     if (/\b(style|poster|palette|silkscreen|photorealistic|render)\b/i.test(`${sc.camera} ${beats.join(' ')}`)) bad(`the ${e} camera and beats describe only what moves; the style kit holds the look`);
     // the clip can't show text: the target's and decoy's names live on the card, not in the clip
-    for (const w of [p.england, p.german]) if (w && new RegExp(`\\b${w}\\b`, 'i').test(`${sc.shot} ${sc.camera} ${beats.join(' ')}`)) bad(`the ${e} scene names "${w}"; clips hold no words`);
+    for (const w of [p.england, p.german]) if (w && new RegExp(`\\b${w}\\b`, 'i').test(`${sc.shot} ${sc.camera} ${beats.join(' ')} ${sc.sound ?? ''}`)) bad(`the ${e} scene names "${w}"; clips hold no words`);
   }
   return out;
 }

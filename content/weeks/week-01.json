@@ -33,7 +33,8 @@
               "Spray flicks off the swell as the periscope swivels, spots the line of destroyers and jerks round to flee.",
               "The lead destroyer's forward guns swing round together and her bow lifts as she surges ahead, a white bow wave curling high.",
               "Depth charges arc off her stern and burst into tall white columns as the periscope ducks under and is gone, the sea left empty."
-            ]
+            ],
+            "sound": "wind and slapping waves, a heavy clank as the guns swing round, the destroyer's engines rising to a roar, then deep booming depth charges and falling spray"
           },
           "german": {
             "shot": "U-boat crews standing on deck at dusk watching a burning merchant ship on the horizon, smoke rising into a red sky",
@@ -42,7 +43,8 @@
               "The crew stand still on the wet deck, the burning ship glowing on the horizon and the red sky pulsing with its light.",
               "A second explosion bursts orange from the ship's hull and a thick column of black smoke boils up into the red sky.",
               "The crew turn away and the U-boat slides forward, its deck awash, slipping into the dusk as the ship's glow fades behind it."
-            ]
+            ],
+            "sound": "crackling fire and low wind over the water, a deep rolling explosion, then the throb of the U-boat's diesels and the hiss of its wash as it slips away"
           },
           "unhinged": {
             "shot": "A destroyer and a surfaced U-boat both turning hard to follow one enormous flock of geese low over a grey sea",
@@ -51,7 +53,8 @@
               "The huge flock streams low over the waves, wings beating in rhythm, and both ships heel hard after it, wakes curving white.",
               "The flock suddenly wheels left as one; the destroyer and the U-boat swerve after it and almost collide, spray bursting between them.",
               "The geese climb away into the grey sky in one perfect V, leaving both ships turning in helpless circles below."
-            ]
+            ],
+            "sound": "a huge chorus of honking geese and beating wings, two ships' horns blaring as they swerve, rushing water, then honks fading away overhead"
           }
         }
       },
@@ -94,7 +97,8 @@
               "The fog peels off the sea in long drifting ribbons, uncovering the rocky island and the convoy below.",
               "The fighters bank hard in a tight circle overhead, sunlight flashing off their wings as they roar round the island.",
               "On the horizon the bombers peel off one by one and turn for home, shrinking into the haze as the convoy sails on."
-            ]
+            ],
+            "sound": "soft wind through the fog, the rising drone of fighter engines sweeping round overhead, then the bombers' engines fading into the distance"
           },
           "german": {
             "shot": "Bombers diving out of breaking fog towards a convoy of merchant ships, not one fighter in the sky",
@@ -103,7 +107,8 @@
               "The fog tears open and the bombers tip over one after another, plunging out of the grey towards the sea.",
               "The convoy rushes up below; small dark bursts of anti-aircraft fire pop around the bombers, and not one fighter comes.",
               "Bombs fall away and tall white plumes of water erupt between the merchant ships as the bombers pull up and scatter."
-            ]
+            ],
+            "sound": "the scream of diving engines, the pop of anti-aircraft guns, whistling bombs, then heavy explosions throwing up water"
           },
           "unhinged": {
             "shot": "A huge whale surfacing through thick fog while bombers and fighters circle it from every side",
@@ -112,7 +117,8 @@
               "The whale's huge back rises out of the fog, water sheeting off it in waves.",
               "Planes from both sides dive and wheel around it, splashes stitching the water, as it rolls lazily and blasts a tall spout into the air.",
               "Unbothered, the whale lifts its enormous tail high, slaps the sea and glides off into the fog while the planes keep circling."
-            ]
+            ],
+            "sound": "a deep whale groan, the roar of the blowhole spout, planes buzzing round in circles, then one enormous tail slap on the water"
           }
         }
       },
@@ -153,7 +159,8 @@
               "Marines keep pouring over the rail and spread across the grey deck at a run, silhouetted against the dawn.",
               "Sparks spit from the smashed radio in the lead marine's hands; he shakes it and a last tangle of wires drops to the deck.",
               "He thrusts it high over his head as the sun breaks the horizon behind him and the others gather round, the deck suddenly still."
-            ]
+            ],
+            "sound": "boots pounding on a steel deck, crackling sparks and radio static, wires clattering down, then a gust of wind and sudden quiet"
           },
           "german": {
             "shot": "A small figure seen from behind at a hidden radio set in a dark ship cabin, lit by one small lamp, a round porthole showing the night sea",
@@ -162,7 +169,8 @@
               "The operator's hand taps the key fast and steady; the dials glow and a needle jumps with every pulse.",
               "Shadows of passing feet slide across the gap under the cabin door; the lamp sways and the operator freezes mid-signal.",
               "The shadows move on, the tapping starts again faster, and through the porthole a searchlight sweeps the night sea and misses."
-            ]
+            ],
+            "sound": "rapid morse beeps, a creaking hull, footsteps passing outside the door, a tense hush, then the morse beeps starting again, faster"
           },
           "unhinged": {
             "shot": "Sailors with torches opening a ship's hold to find a calm llama standing among the crates",
@@ -171,7 +179,8 @@
               "The hatch swings open and torch beams slice down into the dark, sweeping across stacked crates.",
               "The beams land on the llama standing perfectly calm; the sailors stagger back and the beams wobble wildly.",
               "The llama slowly turns its long neck, gazes up into the lights and keeps chewing, completely unimpressed."
-            ]
+            ],
+            "sound": "a creaking hatch, the clatter of torches, boots scuffling backwards in a hurry, then slow, loud llama chewing"
           }
         }
       },
@@ -214,7 +223,8 @@
               "The destroyer charges through the harbour mouth, a huge white bow wave curling off her stem, smoke streaming from her funnels.",
               "Ahead, the U-boat crash-dives: water floods over its deck and the conning tower sinks in a swirl of foam.",
               "The destroyer swings broadside and slows beside the bobbing lifeboat as the U-boat's last bubbles burst on the surface."
-            ]
+            ],
+            "sound": "roaring destroyer engines and a crashing bow wave, the hiss of the U-boat flooding its tanks, then bubbles popping as the engines ease down"
           },
           "german": {
             "shot": "A surfaced U-boat at night hauling a lone man in a cook's apron up from a small lifeboat, a dark coast behind them",
@@ -223,7 +233,8 @@
               "Waves slap the hull as two crewmen lean down, grab the man's arms and haul him up the side.",
               "His apron flaps in the wind as he scrambles onto the deck, and the empty lifeboat bumps away on the swell.",
               "The hatch slams shut and the U-boat surges forward and sinks, leaving a swirl of foam and the lifeboat drifting alone."
-            ]
+            ],
+            "sound": "waves slapping the hull, boots scraping on wet steel, cloth flapping in the wind, a heavy hatch clang, then the gurgle of the U-boat diving"
           },
           "unhinged": {
             "shot": "A small wooden lifeboat drifting on a calm sea with a grand piano in it, seabirds perched on the lid",
@@ -232,7 +243,8 @@
               "The lifeboat bobs lazily on the swell while the seabirds on the piano lid shuffle and squabble.",
               "A wave lifts the boat, the piano lid bangs open and the startled birds explode upward in a flurry of wings.",
               "The lid thumps shut, the piano rocks as its keys clatter, and the boat drifts on with the birds circling overhead."
-            ]
+            ],
+            "sound": "gentle lapping water and squabbling seabirds, a loud bang of the piano lid, a burst of flapping wings, then a jangling discord of piano keys"
           }
         }
       },
@@ -274,7 +286,8 @@
               "The motor launch swings in hard beside the empty lifeboat, spray flying, and a sailor leans far out over the gap.",
               "He plunges an arm into the lifeboat and pulls out the small black book, water streaming from it.",
               "He thrusts it high in triumph as the lighthouse lamp flares, and the launch wheels round for home at full speed."
-            ]
+            ],
+            "sound": "a motor launch's engine and slapping spray, a wet splash as the book comes out, then the engine roaring up to full speed"
           },
           "german": {
             "shot": "A U-boat crewman leaning from a rubber dinghy to take a small black book from an empty lifeboat on a dark sea",
@@ -283,7 +296,8 @@
               "The dinghy noses against the lifeboat and the crewman stretches out and snatches the black book.",
               "He stuffs it inside his coat as the paddles dig in and the dinghy spins away from the lifeboat.",
               "The dark shape of the U-boat looms out of the night ahead; the dinghy slides alongside and vanishes into its shadow."
-            ]
+            ],
+            "sound": "lapping water, a soft bump of rubber on wood, quick paddle splashes, then the low throb of the waiting U-boat's engines"
           },
           "unhinged": {
             "shot": "A lifeboat overflowing with thousands of knitted socks, sailors in two rowing boats staring at it",
@@ -292,7 +306,8 @@
               "Socks heap high over the lifeboat's sides while the sailors in both rowing boats stare, oars frozen in the air.",
               "A big wave rolls in and tips the lifeboat, and an avalanche of socks pours into the sea.",
               "Socks bob all around like confetti as the sailors of both navies slowly begin fishing them out one by one."
-            ]
+            ],
+            "sound": "creaking oars and lapping water, a big wave crashing, a soft woolly whoosh as the socks pour out, then gentle plops all round"
           }
         }
       },
@@ -336,7 +351,8 @@
               "The cruisers' big guns fire a thunderous broadside; orange flashes and smoke roll down the whole line.",
               "Tall columns of water erupt across the sea and the U-boats break and scatter in every direction.",
               "Long white wakes fan out between the islands as the U-boats flee and dive, until the sea in front of the cruisers is empty."
-            ]
+            ],
+            "sound": "a thunderous broadside of big guns, shells whistling, huge splashing columns of water, then the rushing hiss of fleeing wakes"
           },
           "german": {
             "shot": "U-boat commanders seen from behind leaning over a chart table in a dim submarine control room under a red lamp",
@@ -345,7 +361,8 @@
               "The red lamp sways with the boat, pipes drip, and shadows swing across the steel walls.",
               "A hand slides a marker across the chart to a cluster of islands, and other markers glide in to join it from every side.",
               "The commanders straighten up together as the lamp swings hard and the whole boat tilts down into a dive."
-            ]
+            ],
+            "sound": "a dripping, creaking submarine, the low hum of machinery, a marker sliding on paper, then a dive klaxon and rushing water"
           },
           "unhinged": {
             "shot": "Three sailors on a small wooden raft each playing an enormous brass tuba on a calm sea, a destroyer on one side and a surfaced U-boat on the other",
@@ -354,7 +371,8 @@
               "The three tuba players sway in time, their huge brass bells glinting as the raft rocks on the swell.",
               "On both sides the crews of the destroyer and the U-boat crowd to their rails, and the gun barrels slowly droop.",
               "The players blast one big final note together, ripples ring out across the sea, and both crews throw up their arms and cheer."
-            ]
+            ],
+            "sound": "three tubas playing a slow, wobbly oompah tune, waves lapping the raft, one long booming final note, then applause and whistles from both ships"
           }
         }
       },
@@ -395,7 +413,8 @@
               "A minesweeper's crane hauls a dripping spiked mine clear of the water and swings it onto the deck.",
               "Out in the channel another mine bursts in a harmless white column of spray, far from any ship.",
               "The harbour mouth is clear, and the first merchant ship steams in past the sweepers, smoke trailing into the dawn sky."
-            ]
+            ],
+            "sound": "the creak and clank of a crane winch, dripping water, a muffled far-off blast and splash, then a merchant ship's deep horn"
           },
           "german": {
             "shot": "Dark spiked sea mines floating half-sunk across a quiet harbour mouth at night, the lights of a town beyond",
@@ -404,7 +423,8 @@
               "The camera slides low between the spiked mines as they rise and fall on the dark swell, water rolling off their horns.",
               "The harbour lights flicker, and far off the silhouette of a merchant ship starts gliding in towards the harbour mouth.",
               "The mines turn slowly on the swell to face the oncoming ship as it draws closer, and the town lights go out one by one."
-            ]
+            ],
+            "sound": "dark lapping water, mines knocking softly against each other, a ship's engine slowly growing closer, then an eerie hush"
           },
           "unhinged": {
             "shot": "A herd of goats swimming out to sea towards a surfaced U-boat at dusk, the crew watching from the tower",
@@ -413,7 +433,8 @@
               "The herd paddles determinedly through the waves, heads high and horns bobbing, straight for the U-boat.",
               "The goats reach the hull and start clambering up the slippery steel as the crew scramble back from the rail.",
               "The crew vanish down the hatch and the U-boat backs away in a hurry, leaving the goats bobbing triumphantly in its wake."
-            ]
+            ],
+            "sound": "goats bleating and splashing, hooves scrabbling on wet steel, a hatch clanging shut, then the U-boat's engines reversing in a hurry"
           }
         }
       },

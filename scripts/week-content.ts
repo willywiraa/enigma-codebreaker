@@ -19,6 +19,8 @@ export interface Scene {
    * the start from the still, the build, and a payoff that lands the ending.
    */
   beats: [string, string, string];
+  /** What's heard, in the order it happens: "wind and slapping waves, then deep booming depth charges". */
+  sound: string;
 }
 
 /** A day's file name for one ending's still or clip, without the extension: day3-german. */

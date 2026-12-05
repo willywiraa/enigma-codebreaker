@@ -14,7 +14,7 @@ The weekly update is done by a dev in Claude: you write the week, the code ciphe
    - `message` (capitals and single spaces; **37–39 letters** not counting spaces; contains the crib once),
    - `stages` (`crib` first, then any of `menu`, `turnover`, `cryptogram` in that order),
    - `swaps` (2–3 with `cryptogram`, else 0),
-   - `part2` `{ england, german, unhinged, lines: { england, decoy, unhinged, gibberish, lost }, scenes: { england: { shot, camera, beats }, german: { shot, camera, beats }, unhinged: { shot, camera, beats } } }`: three new clips a day, never reused. Each clip's Flow prompt is detailed: a camera move with energy and three timed beats (start, build, payoff); the story guide says what each clip shows and how to write them.
+   - `part2` `{ england, german, unhinged, lines: { england, decoy, unhinged, gibberish, lost }, scenes: { england: { shot, camera, beats, sound }, german: { shot, camera, beats, sound }, unhinged: { shot, camera, beats, sound } } }`: three new clips a day, never reused. Each clip's Flow prompt is detailed: a camera move with energy, three timed beats (start, build, payoff) and what's heard; the story guide says what each clip shows and how to write them.
 
    Leave out `clips` and `right`. Count the letters of every message and crib before saving. Keep messages to 37–38 letters where you can: 39 builds much slower.
 

@@ -34,7 +34,7 @@ export function shotSheet(n: number): string {
       const base = clipBase(i, e);
       const still = `stills/${base}.png`;
       const scene = p.scenes?.[e];
-      const prompt = scene?.camera && scene.beats?.length === 3 ? flowPrompt(style, scene) : '(no scene written yet)';
+      const prompt = scene?.camera && scene.beats?.length === 3 && scene.sound ? flowPrompt(style, scene) : '(no scene written yet)';
       const image = existsSync(dir + still)
         ? `<img src="${still}" alt="${e} still for day ${i + 1}">`
         : `<div class="missing">No still yet:<br>npm run week:stills -- --week ${n}</div>`;

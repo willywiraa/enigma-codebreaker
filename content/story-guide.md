@@ -55,7 +55,7 @@ bird call sign and a habit written as one short line that names the crib.
 - `lines`: `england`, `decoy`, `unhinged`, `gibberish` (HQ couldn't read it) and `lost`
   (the intercept went unread). One or two short sentences each, 140 characters at most.
 - `scenes`: three new clips a day, one per ending, and none is ever reused. Each of
-  `england`, `german` and `unhinged` is `{ shot, camera, beats }`:
+  `england`, `german` and `unhinged` is `{ shot, camera, beats, sound }`:
   - `england` shows the England line happening (the attack stopped, the convoy safe).
   - `german` shows the Germans getting away with it. This one clip plays after the
     decoy, gibberish and lost cards alike, so it must fit all three: show the German side
@@ -77,6 +77,12 @@ bird call sign and a habit written as one short line that names the crib.
     searchlights, rain, wings, steam. Keep figures small, and give hands one simple job
     (lift, haul, snatch). No style words (the style kit's closing lines hold the look),
     no text, and none of the day's words, as in the shot.
+  - `sound`: what's heard, in the order the beats happen (200 characters at most): Veo
+    makes the sound with the picture, and the game plays it when the player's sound is
+    on. Name real sounds: slapping waves, engines rising to a roar, whistling bombs,
+    booming depth charges, honking geese. Only sounds in the scene itself: no score, and
+    no voices or speech (Veo's come out as garbled half-words), but instruments played
+    in the scene (a tuba, a pipe band) are fine. The check stops voices, speech and score.
   - Comedy in `unhinged` comes from playing the absurd thing completely straight, with a
     beat of timing: the build is the chaos, the payoff the deadpan.
 
@@ -90,6 +96,7 @@ bird call sign and a habit written as one short line that names the crib.
       "Spray flicks off the swell as the periscope swivels, spots the line of destroyers and jerks round to flee.",
       "The lead destroyer's forward guns swing round together and her bow lifts as she surges ahead, a white bow wave curling high.",
       "Depth charges arc off her stern and burst into tall white columns as the periscope ducks under and is gone, the sea left empty."
-    ]
+    ],
+    "sound": "wind and slapping waves, a heavy clank as the guns swing round, the destroyer's engines rising to a roar, then deep booming depth charges and falling spray"
   }
   ```

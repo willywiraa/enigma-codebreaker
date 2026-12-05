@@ -20,6 +20,8 @@ export interface StyleKit {
   };
   video: {
     seconds: number;
+    /** Follows each clip's own sound line: what the sound may hold (sounds in the scene, no score, no voices). */
+    soundRule: string;
     /** The Flow prompt's last lines, the same on every clip: one shot, the poster look held, no text. */
     hold: string;
   };
@@ -59,18 +61,20 @@ export const loadStyle = (): StyleKit => JSON.parse(readFileSync(new URL('../con
 
 /**
  * A clip's whole Flow prompt, to paste as it is: the scene's own camera move, its
- * three beats timed across the clip (start, build, payoff), then the style kit's
- * hold on the look. The still gives the first frame, so the prompt describes only
- * what moves.
+ * three beats timed across the clip (start, build, payoff), its sound, then the
+ * style kit's rule for the sound and hold on the look. The still gives the first
+ * frame, so the prompt describes only what moves and what's heard.
  */
-export function flowPrompt(style: StyleKit, scene: { camera: string; beats: string[] }) {
+export function flowPrompt(style: StyleKit, scene: { camera: string; beats: string[]; sound: string }) {
   const s = style.video.seconds;
   const [start, build, payoff] = scene.beats;
+  const strip = (t: string) => t.trim().replace(/\.$/, '');
   return [
-    `${scene.camera.replace(/\.$/, '')}. Animate this frame as one continuous ${s}-second shot.`,
+    `${strip(scene.camera)}. Animate this frame as one continuous ${s}-second shot.`,
     `0–2 s: ${start}`,
     `2–5 s: ${build}`,
     `5–${s} s: ${payoff}`,
+    `Sound: ${strip(scene.sound)}. ${style.video.soundRule}`,
     style.video.hold,
   ].join('\n');
 }
@@ -82,10 +86,27 @@ export function hasFfmpeg() {
 }
 
 /**
+ * The sound a clip keeps (finish.audio), cut at the clip's length: one loudness
+ * for every clip, so a broadside and a foggy river play at the same level beside
+ * the game's own sounds, and a short fade at the end, so the cut never clicks.
+ * The clip's length isn't known here, so the fade goes on the start of the
+ * reversed sound. loudnorm works at 192 kHz, so the sound comes back to 48 kHz.
+ */
+const audioFilters = (seconds: number) => [
+  `atrim=0:${seconds}`,
+  'asetpts=PTS-STARTPTS',
+  'loudnorm=I=-18:TP=-2:LRA=11',
+  'aresample=48000',
+  'areverse',
+  'afade=t=in:d=0.35',
+  'areverse',
+];
+
+/**
  * Gives a clip the shared finish: one frame, the colour grade (once
- * finish.cube exists), at most video.seconds long, no sound unless the kit
- * says so, and a lean encode with a bitrate ceiling. Without ffmpeg the clip
- * is copied as it is, with a warning.
+ * finish.cube exists), at most video.seconds long, its sound evened out if the
+ * kit keeps sound, and a lean encode with a bitrate ceiling. Without ffmpeg the
+ * clip is copied as it is, with a warning.
  */
 export function finishClip(src: string, dest: string, style = loadStyle()): 'finished' | 'copied' {
   mkdirSync(dirname(dest), { recursive: true });
@@ -98,7 +119,7 @@ export function finishClip(src: string, dest: string, style = loadStyle()): 'fin
   const args = ['-y', '-loglevel', 'error', '-i', src, '-t', String(style.video.seconds), '-vf', filters.join(',')];
   args.push('-c:v', 'libx264', '-preset', 'slow', '-tune', f.tune, '-crf', String(f.crf));
   args.push('-maxrate', `${f.maxKbps}k`, '-bufsize', `${f.maxKbps * 2}k`, '-movflags', '+faststart');
-  args.push(...(f.audio ? ['-c:a', 'aac', '-b:a', '96k'] : ['-an']), dest);
+  args.push(...(f.audio ? ['-af', audioFilters(style.video.seconds).join(','), '-c:a', 'aac', '-b:a', '96k'] : ['-an']), dest);
   const run = spawnSync('ffmpeg', args, { stdio: 'inherit' });
   if (run.status !== 0) throw new Error(`ffmpeg failed on ${src}`);
   return 'finished';

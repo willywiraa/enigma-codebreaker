@@ -58,7 +58,7 @@ They're in `content/story-guide.md` (what Claude reads before writing) and check
 - **The three words must hide easily in one cipher:** no repeated letters within a word, and no letter in the same place in two of the day's words. In week 2, BARRA / LEWIS / SEALS (both ending in S) never built; MINCH / SLEAT / SQUID built easily.
 - **Each day has three scenes** (`part2.scenes`), one per ending. England shows the England line happening. German shows the Germans getting away with it; that one clip plays after the decoy, gibberish and lost cards alike, so it must fit all three. Unhinged shows the absurd word.
 - **A shot prompt describes only the subject**, for the still. The look comes from the style kit. No shot may repeat any earlier one.
-- **Each clip gets a detailed Flow prompt:** its own camera move with energy (never a static camera or a lone slow pan), then three beats timed across the 8 seconds: the start from the still, a build where something big happens, and a payoff that lands the ending's card. The beats name physical detail the video model can animate (spray, wakes, smoke, searchlights). The sheet adds the style kit's closing lines (`style.json` → `video.hold`), which hold the poster look through the motion and keep out text.
+- **Each clip gets a detailed Flow prompt:** its own camera move with energy (never a static camera or a lone slow pan), then three beats timed across the 8 seconds: the start from the still, a build where something big happens, and a payoff that lands the ending's card. The beats name physical detail the video model can animate (spray, wakes, smoke, searchlights). A sound line says what's heard, in order with the beats (Veo makes the sound with the picture). The sheet adds the style kit's closing lines: `video.soundRule` (only the scene's own sounds, no score, no voices, since Veo's voices come out as garbled half-words) and `video.hold`, which holds the poster look through the motion and keeps out text.
 - **A new operator needs a habit** that gives away their crib, written as one short line.
 
 ## The look
@@ -111,17 +111,17 @@ The recurring characters are a Wren at Bletchley, an RAF controller, a German co
 
 ### The same finish on every clip
 
-`scripts/clips.ts` (`finishClip`) runs ffmpeg on every clip at publish: scale and crop to 720 × 1280, the colour grade once `finish.cube` exists, at most 8 seconds, H.264 with fast start, and no sound (`finish.audio`). Without ffmpeg installed (`winget install ffmpeg`), clips are copied as they are, with a warning.
+`scripts/clips.ts` (`finishClip`) runs ffmpeg on every clip at publish: scale and crop to 720 × 1280, the colour grade once `finish.cube` exists, at most 8 seconds, H.264 with fast start, and Veo's sound kept (`finish.audio`): evened out to one loudness (−18 LUFS) so every clip plays at the same level beside the game's own sounds, with a short fade at the end so the cut never clicks, as 96 kbps AAC. A clip with no sound finishes without a sound track. The game plays a clip's sound when the player's sound is on. Without ffmpeg installed (`winget install ffmpeg`), clips are copied as they are, with a warning.
 
 ### Keeping the app small
 
 Every clip ships inside the app, and every new version carries all of `public/clips/`. Devvit allows about 1 GB for the whole app, and 21 clips a week would pass it within months. Three things keep it small:
 
-- **A lean encode** (`style.json` → `finish`): x264 tuned for flat art (`tune: animation`, `crf: 28`) with a bitrate ceiling (`maxKbps: 1000`), so no 8-second clip passes about 1 MB, however busy.
+- **A lean encode** (`style.json` → `finish`): x264 tuned for flat art (`tune: animation`, `crf: 28`) with a bitrate ceiling (`maxKbps: 1000`), so no 8-second clip passes about 1 MB of picture, however busy, plus about 0.1 MB of sound.
 - **Grain and the vignette are drawn by the game**, over the clip (`src/client/style.css`, `.ending .film`). Grain baked into a video is random on every frame and costs more bytes than the picture: in a test it made each clip a quarter to a third bigger.
 - **A budget for `public/clips/`**: `CLIPS_BUDGET_MB` in `scripts/clips.ts`, 300 MB. When a publish takes it past that, the oldest weeks' clips retire: their `week-NN/` folder is deleted and their days lose `clips`, so those old posts show the ending cards alone. The live week, the week before it and the week being published never retire. `npm run week:storage` shows what each week takes; `-- --retire` retires without publishing. A retired clip is still in git history and in the raw downloads.
 
-Measured on stand-ins (week 2 stills with a slow camera move, 8 seconds): about 0.2 MB a clip, and 0.5 MB for a deliberately noisy one. Real Flow clips move more and will be bigger, but the ceiling holds each to about 1 MB. So a week is at most about 21 MB, and the 300 MB budget keeps at least the last 14 weeks, likely a year or more.
+Measured on stand-ins (week 2 stills with a slow camera move, 8 seconds): about 0.2 MB a clip, and 0.5 MB for a deliberately noisy one. Real Flow clips move more and will be bigger, but the ceiling holds each to about 1.1 MB with its sound. So a week is at most about 23 MB, and the 300 MB budget keeps at least the last 13 weeks, likely a year or more.
 
 ## Tools
 
@@ -140,7 +140,7 @@ For each of the 21 clips on the shot sheet (about three or four a day, since Flo
 
 1. **Check the still** against the golden images. If it doesn't look like part of the same set, regenerate it first: `npm run week:stills -- --week N --day D --ending german --force --seed 1` (leave out `--ending` to redo all three of the day's stills). A still costs seconds; a bad clip costs Flow credits.
 2. **Start the video from the still,** never from text alone (Frames to Video, the still as the first frame, portrait 9:16). The still carries the style.
-3. **Paste the clip's whole Flow prompt** from the sheet (its Copy button), as it is: the camera move, the three timed beats (0–2 s, 2–5 s, 5–8 s) and the closing lines that hold the poster look. Big motion tends to drift towards a glossy 3D look, so the closing lines restate the flat look in a few words; they don't describe a new style.
+3. **Paste the clip's whole Flow prompt** from the sheet (its Copy button), as it is: the camera move, the three timed beats (0–2 s, 2–5 s, 5–8 s), the sound line and the closing lines that hold the poster look. Big motion tends to drift towards a glossy 3D look, so the closing lines restate the flat look in a few words; they don't describe a new style.
 4. **Use Veo 3.1 Lite every time, one video per request.** Lite costs 10 credits for up to 8 seconds at 720p. Veo 3.1 Fast and Quality retire on 5 December 2026.
 5. **Generate, and redo the clip if it has glitches:** extra fingers, melting planes, text, the wrong flag.
 6. **Download the best take** and save it under the name on the shot sheet, e.g. `content/weeks/week-02/clips/day3-unhinged.mp4`.
@@ -178,7 +178,7 @@ Prices and credit rules change, so recheck them before relying on these numbers.
 
 ## How the open problems were settled
 
-1. **Playing video in the Reddit game.** Clips ship inside the app: anything in `public/` is copied into the webview build (`dist/client`) by both the local and the Devvit builds, and the webview plays it from its own origin. The Devvit CLI (0.15.6) uploads webview files of any type and, on its side, checks only a 1 GB total (its 20 MB per-file limit applies to the separate media assets folder, not the webview). Reddit's servers may enforce more, which only a real upload with a clip shows. Each finished clip is at most about 1 MB, and publishing keeps `public/clips/` under a 300 MB budget by retiring the oldest weeks' clips ([Keeping the app small](#keeping-the-app-small)). **Still to test on a phone:** that the Reddit app's webview autoplays the bundled clip (it starts muted if sound is refused).
+1. **Playing video in the Reddit game.** Clips ship inside the app: anything in `public/` is copied into the webview build (`dist/client`) by both the local and the Devvit builds, and the webview plays it from its own origin. The Devvit CLI (0.15.6) uploads webview files of any type and, on its side, checks only a 1 GB total (its 20 MB per-file limit applies to the separate media assets folder, not the webview). Reddit's servers may enforce more, which only a real upload with a clip shows. Each finished clip is at most about 1.1 MB, and publishing keeps `public/clips/` under a 300 MB budget by retiring the oldest weeks' clips ([Keeping the app small](#keeping-the-app-small)). **Still to test on a phone:** that the Reddit app's webview autoplays the bundled clip (it starts muted if sound is refused).
 2. **Delivering a new week every week.** A new app version each week. `week.json` now holds every week in order and a day is looked up by its own index (`puzzleForDay`), so old posts keep their own day and a new week simply appends. Past the last built day it loops from the start, so a missed week still plays.
 3. **Approval.** The publish step prints every line of the week; the dev reads it before `npm run upload`. Clips are checked as they're made.
 4. **Spoilers.** `/api/init` sends the whole puzzle, now including the three words. Still to fix before a leaderboard ([Known gaps](tech-stacks.md#known-gaps)).
