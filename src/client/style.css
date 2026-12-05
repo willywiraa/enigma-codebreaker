@@ -1543,10 +1543,14 @@ body {
     opacity: 0;
   }
 }
+/* the clip's whole 9:16 frame, never cropped: its height is the least of the
+   screen's height, what the screen's width allows, and 747px (420px wide), and
+   its width follows. (A fixed width with a max-height cropped it near square.) */
 .ending .film {
   position: relative;
-  width: min(420px, 100%);
-  max-height: 62vh;
+  height: min(calc((100vw - 32px) * 16 / 9), calc(100vh - 32px), 747px);
+  height: min(calc((100vw - 32px) * 16 / 9), calc(100dvh - 32px), 747px);
+  max-width: 100%;
   aspect-ratio: 9 / 16;
   border-radius: 4px;
   overflow: hidden;
