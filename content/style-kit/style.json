@@ -26,12 +26,7 @@
     "tool": "Google Flow, by hand",
     "model": "Veo 3.1 Lite",
     "seconds": 8,
-    "cameraMoves": [
-      "slow push-in",
-      "slow pan left",
-      "static camera",
-      "slow pan right"
-    ]
+    "hold": "Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere."
   },
   "palette": [
     "#1f1a15",

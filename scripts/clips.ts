@@ -18,7 +18,11 @@ export interface StyleKit {
     /** Extra pixels made around the frame and trimmed off (border and corner signatures). */
     overscan?: { side: number; top: number; bottom: number };
   };
-  video: { cameraMoves: string[]; seconds: number };
+  video: {
+    seconds: number;
+    /** The Flow prompt's last lines, the same on every clip: one shot, the poster look held, no text. */
+    hold: string;
+  };
   frame: { width: number; height: number };
   /**
    * The encode every clip gets. Grain and the vignette are not in the file: the
@@ -53,8 +57,23 @@ export const shippedDir = (week: number, dir = CLIPS_DIR) => `${dir}week-${Strin
 
 export const loadStyle = (): StyleKit => JSON.parse(readFileSync(new URL('../content/style-kit/style.json', import.meta.url), 'utf8')) as StyleKit;
 
-/** The camera move for a clip: a small fixed set, taken in turn (pass a running clip number). */
-export const cameraMove = (style: StyleKit, n: number) => style.video.cameraMoves[n % style.video.cameraMoves.length];
+/**
+ * A clip's whole Flow prompt, to paste as it is: the scene's own camera move, its
+ * three beats timed across the clip (start, build, payoff), then the style kit's
+ * hold on the look. The still gives the first frame, so the prompt describes only
+ * what moves.
+ */
+export function flowPrompt(style: StyleKit, scene: { camera: string; beats: string[] }) {
+  const s = style.video.seconds;
+  const [start, build, payoff] = scene.beats;
+  return [
+    `${scene.camera.replace(/\.$/, '')}. Animate this frame as one continuous ${s}-second shot.`,
+    `0–2 s: ${start}`,
+    `2–5 s: ${build}`,
+    `5–${s} s: ${payoff}`,
+    style.video.hold,
+  ].join('\n');
+}
 
 let ffmpegChecked: boolean | null = null;
 export function hasFfmpeg() {

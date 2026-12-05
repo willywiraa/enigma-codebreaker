@@ -5,7 +5,7 @@
 // Run: npm run week:sheet -- --week 2   → content/weeks/week-02/shot-sheet.html
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { ENDINGS, type Ending } from '../src/shared/endings';
-import { cameraMove, loadStyle } from './clips';
+import { flowPrompt, loadStyle } from './clips';
 import { clipBase, dateOfDay, firstDayOf, isMain, loadWeeks, weekDir, weekNumbers, type WeekDay } from './week-content';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -30,11 +30,11 @@ export function shotSheet(n: number): string {
   const days = week.days.map((d, i) => {
     const day = firstDayOf(n) + i;
     const p = d.part2!;
-    const clips = ENDINGS.map((e, k) => {
+    const clips = ENDINGS.map((e) => {
       const base = clipBase(i, e);
       const still = `stills/${base}.png`;
       const scene = p.scenes?.[e];
-      const prompt = scene ? `${cameraMove(style, day * 3 + k)}, ${scene.motion}` : '(no scene written yet)';
+      const prompt = scene?.camera && scene.beats?.length === 3 ? flowPrompt(style, scene) : '(no scene written yet)';
       const image = existsSync(dir + still)
         ? `<img src="${still}" alt="${e} still for day ${i + 1}">`
         : `<div class="missing">No still yet:<br>npm run week:stills -- --week ${n}</div>`;
@@ -45,7 +45,7 @@ export function shotSheet(n: number): string {
       <h3>${TITLE[e]}</h3>
       <p class="note">${plays(p, e)}</p>
       <p class="k">Still (subject)</p><p>${esc(scene?.shot ?? '')}</p>
-      <p class="k">Flow prompt (paste this)</p><pre>${esc(prompt)}</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>${esc(prompt)}</pre>
       <p class="k">Save as</p><pre>content/weeks/week-${pad}/clips/${base}.mp4</pre>
     </div>
   </div>`;
@@ -73,19 +73,45 @@ export function shotSheet(n: number): string {
   .k { margin: 8px 0 2px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #7d5a28; }
   p { margin: 0; } pre { margin: 0; white-space: pre-wrap; font: 13px ui-monospace, monospace; background: #fff8e6; padding: 6px 8px; border-radius: 4px; }
   ol { padding-left: 20px; }
+  .copy { margin-left: 8px; font: 11px system-ui, sans-serif; letter-spacing: .06em; text-transform: none; padding: 2px 10px; border: 1px solid #c9a063; border-radius: 3px; background: #fff8e6; color: #7d5a28; cursor: pointer; }
 </style></head><body><main>
 <h1>Shot sheet · week ${n}</h1>
 <p>${esc(week.plot)}</p>
 <ol>
   <li>21 new clips this week, three a day, and none is ever reused. Flow's daily credits don't roll over, so make about three clips a day rather than all 21 at once.</li>
   <li>Check each still against the golden images (content/style-kit/golden/). If it doesn't belong to the set, redo it: <code>npm run week:stills -- --week ${n} --day N --ending german --force --seed 1</code>.</li>
-  <li>In Flow: start from the still (never text alone), paste the prompt, Veo 3.1 Lite, one video per request, portrait 9:16.</li>
+  <li>In Flow: Frames to Video, with the still as the first frame (never text alone). Set Veo 3.1 Lite, portrait 9:16, one output. Copy the clip's whole prompt below and paste it as it is: the camera move, three timed beats and the closing lines that hold the poster look.</li>
   <li>Redo a clip with glitches: extra fingers, melting planes, any text, the wrong flag.</li>
   <li>Download the best take and save it under the name shown.</li>
   <li>When all 21 are in: <code>npm run week:publish -- --week ${n}</code>.</li>
 </ol>
 ${days.join('\n')}
-</main></body></html>
+</main>
+<script>
+  // copies a clip's whole prompt; where the clipboard is blocked, selects it for Ctrl+C
+  async function copy(pre) {
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      return true;
+    } catch {}
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    }
+  }
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest('.copy');
+    if (!b) return;
+    b.textContent = (await copy(b.parentElement.nextElementSibling)) ? 'Copied' : 'Selected: press Ctrl+C';
+    setTimeout(() => (b.textContent = 'Copy'), 2000);
+  });
+</script>
+</body></html>
 `;
 }
 

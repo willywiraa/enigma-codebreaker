@@ -64,10 +64,15 @@ export function checkDay(d: WeekDay, label: string): string[] {
       continue;
     }
     if (!isText(sc.shot, 200)) bad(`the ${e} shot must be one sentence (200 characters at most)`);
-    if (!isText(sc.motion, 140)) bad(`the ${e} motion must be one short sentence (140 characters at most)`);
+    // the Flow prompt: one camera move with energy, then three beats (start, build, payoff)
+    if (!isText(sc.camera, 120)) bad(`the ${e} camera must be one camera move (120 characters at most)`);
+    else if (/^(static|still|slow (push|pan|zoom))\b/i.test(sc.camera.trim())) bad(`the ${e} camera "${sc.camera}" is too tame: give the clip a move with energy`);
+    const beats: unknown[] = Array.isArray(sc.beats) ? sc.beats : [];
+    if (beats.length !== 3 || !beats.every((b) => isText(b, 200))) bad(`the ${e} beats must be three sentences, the start, the build and the payoff (200 characters at most each)`);
     if (/\b(style|poster|palette|cinematic|photo|render|lighting)\b/i.test(sc.shot ?? '')) bad(`the ${e} shot describes only the subject; the look comes from the style kit`);
+    if (/\b(style|poster|palette|silkscreen|photorealistic|render)\b/i.test(`${sc.camera} ${beats.join(' ')}`)) bad(`the ${e} camera and beats describe only what moves; the style kit holds the look`);
     // the clip can't show text: the target's and decoy's names live on the card, not in the clip
-    for (const w of [p.england, p.german]) if (w && new RegExp(`\\b${w}\\b`, 'i').test(`${sc.shot} ${sc.motion}`)) bad(`the ${e} shot or motion names "${w}"; clips hold no words`);
+    for (const w of [p.england, p.german]) if (w && new RegExp(`\\b${w}\\b`, 'i').test(`${sc.shot} ${sc.camera} ${beats.join(' ')}`)) bad(`the ${e} scene names "${w}"; clips hold no words`);
   }
   return out;
 }

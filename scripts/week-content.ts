@@ -12,8 +12,13 @@ import { DAY, WEEK_EPOCH_UTC, type Operator, type Part2, type StageKind } from '
 export interface Scene {
   /** The clip's subject only, for its still (the look comes from the style kit). */
   shot: string;
-  /** What moves in the clip, for the Flow prompt (the camera move is added from the style kit). */
-  motion: string;
+  /** The clip's one camera move, with energy: "low fast tracking shot racing alongside the destroyer's bow". */
+  camera: string;
+  /**
+   * What happens, in three beats timed across the clip (0–2 s, 2–5 s, 5–8 s):
+   * the start from the still, the build, and a payoff that lands the ending.
+   */
+  beats: [string, string, string];
 }
 
 /** A day's file name for one ending's still or clip, without the extension: day3-german. */

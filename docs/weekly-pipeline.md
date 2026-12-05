@@ -57,7 +57,8 @@ They're in `content/story-guide.md` (what Claude reads before writing) and check
 - **The three words are five letters each.** The true word is the real target, the decoy a believable wrong one, and the unhinged word absurd. No word repeats within 8 weeks.
 - **The three words must hide easily in one cipher:** no repeated letters within a word, and no letter in the same place in two of the day's words. In week 2, BARRA / LEWIS / SEALS (both ending in S) never built; MINCH / SLEAT / SQUID built easily.
 - **Each day has three scenes** (`part2.scenes`), one per ending. England shows the England line happening. German shows the Germans getting away with it; that one clip plays after the decoy, gibberish and lost cards alike, so it must fit all three. Unhinged shows the absurd word.
-- **A shot prompt describes only the subject**, and a separate motion line says what moves in the clip. The look comes from the style kit. No shot may repeat any earlier one.
+- **A shot prompt describes only the subject**, for the still. The look comes from the style kit. No shot may repeat any earlier one.
+- **Each clip gets a detailed Flow prompt:** its own camera move with energy (never a static camera or a lone slow pan), then three beats timed across the 8 seconds: the start from the still, a build where something big happens, and a payoff that lands the ending's card. The beats name physical detail the video model can animate (spray, wakes, smoke, searchlights). The sheet adds the style kit's closing lines (`style.json` → `video.hold`), which hold the poster look through the motion and keep out text.
 - **A new operator needs a habit** that gives away their crib, written as one short line.
 
 ## The look
@@ -138,8 +139,8 @@ Measured on stand-ins (week 2 stills with a slow camera move, 8 seconds): about 
 For each of the 21 clips on the shot sheet (about three or four a day, since Flow's daily credits don't roll over):
 
 1. **Check the still** against the golden images. If it doesn't look like part of the same set, regenerate it first: `npm run week:stills -- --week N --day D --ending german --force --seed 1` (leave out `--ending` to redo all three of the day's stills). A still costs seconds; a bad clip costs Flow credits.
-2. **Start the video from the still,** never from text alone. The still carries the style.
-3. **Paste the clip's Flow prompt** from the sheet. It's the camera move plus the motion line. Describing the style again makes the video model reinterpret it.
+2. **Start the video from the still,** never from text alone (Frames to Video, the still as the first frame, portrait 9:16). The still carries the style.
+3. **Paste the clip's whole Flow prompt** from the sheet (its Copy button), as it is: the camera move, the three timed beats (0–2 s, 2–5 s, 5–8 s) and the closing lines that hold the poster look. Big motion tends to drift towards a glossy 3D look, so the closing lines restate the flat look in a few words; they don't describe a new style.
 4. **Use Veo 3.1 Lite every time, one video per request.** Lite costs 10 credits for up to 8 seconds at 720p. Veo 3.1 Fast and Quality retire on 5 December 2026.
 5. **Generate, and redo the clip if it has glitches:** extra fingers, melting planes, text, the wrong flag.
 6. **Download the best take** and save it under the name on the shot sheet, e.g. `content/weeks/week-02/clips/day3-unhinged.mp4`.

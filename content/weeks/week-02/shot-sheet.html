@@ -14,13 +14,14 @@
   .k { margin: 8px 0 2px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #7d5a28; }
   p { margin: 0; } pre { margin: 0; white-space: pre-wrap; font: 13px ui-monospace, monospace; background: #fff8e6; padding: 6px 8px; border-radius: 4px; }
   ol { padding-left: 20px; }
+  .copy { margin-left: 8px; font: 11px system-ui, sans-serif; letter-spacing: .06em; text-transform: none; padding: 2px 10px; border: 1px solid #c9a063; border-radius: 3px; background: #fff8e6; color: #7d5a28; cursor: pointer; }
 </style></head><body><main>
 <h1>Shot sheet · week 2</h1>
 <p>After last week's losses, German command suspects its signals are being read. New key sheets go out by courier, a gale reshapes the convoy routes, a traitor is hunted at the U-boat base, fresh codebooks travel by trawler, a new convoy is spotted, and the wolf pack gathers in the far north. By the end of the week the Germans decide the leak was the cook, so they keep trusting Enigma. Loose ends for next week: the pack is heading for the Irish Sea, and a new convoy sails from the Clyde.</p>
 <ol>
   <li>21 new clips this week, three a day, and none is ever reused. Flow's daily credits don't roll over, so make about three clips a day rather than all 21 at once.</li>
   <li>Check each still against the golden images (content/style-kit/golden/). If it doesn't belong to the set, redo it: <code>npm run week:stills -- --week 2 --day N --ending german --force --seed 1</code>.</li>
-  <li>In Flow: start from the still (never text alone), paste the prompt, Veo 3.1 Lite, one video per request, portrait 9:16.</li>
+  <li>In Flow: Frames to Video, with the still as the first frame (never text alone). Set Veo 3.1 Lite, portrait 9:16, one output. Copy the clip's whole prompt below and paste it as it is: the camera move, three timed beats and the closing lines that hold the poster look.</li>
   <li>Redo a clip with glitches: extra fingers, melting planes, any text, the wrong flag.</li>
   <li>Download the best take and save it under the name shown.</li>
   <li>When all 21 are in: <code>npm run week:publish -- --week 2</code>.</li>
@@ -36,7 +37,11 @@
       <h3>England</h3>
       <p class="note">Plays when the tape prints BREST. Card: “A destroyer met the courier boat off Brest. The new key sheets reached Bletchley first.”</p>
       <p class="k">Still (subject)</p><p>A destroyer alongside a small courier boat at sea, sailors passing a sealed leather satchel across the gap on a rope</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan left, the satchel swings across and is caught on the destroyer's deck</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Tracking shot running alongside both ships through the flying spray. Animate this frame as one continuous 8-second shot.
+0–2 s: The destroyer and the courier boat race side by side, hulls slamming through the waves, spray bursting between them.
+2–5 s: The leather satchel zips along the rope across the gap, swinging wildly as the two hulls rise and fall.
+5–8 s: A sailor catches it on the destroyer's deck, the courier boat peels away, and the destroyer surges ahead at full speed.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day1-england.mp4</pre>
     </div>
   </div>
@@ -47,7 +52,11 @@
       <h3>German</h3>
       <p class="note">Plays when the tape prints ROYAN, gibberish, or nothing. Cards: “The Navy watched Royan all night. The new keys reached the U-boats at Brest untouched.” · “HQ couldn't read it. The new keys arrived unnoticed.” · “The intercept went unread. The new keys reached Brest untouched.”</p>
       <p class="k">Still (subject)</p><p>A courier on a quay inside a concrete U-boat base at night handing a sealed satchel to an officer seen from behind</p>
-      <p class="k">Flow prompt (paste this)</p><pre>static camera, the officer takes the satchel and the U-boats' deck lights come on one by one</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Push in down the concrete pen from behind the officer. Animate this frame as one continuous 8-second shot.
+0–2 s: The officer takes the satchel from the courier as water drips from the concrete roof into the dark pen.
+2–5 s: He turns and lifts it high, and along the pen the U-boats' deck lights snap on one after another into the distance.
+5–8 s: Engines rumble, the water churns white, and the first U-boat begins gliding out of the pen into the night.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day1-german.mp4</pre>
     </div>
   </div>
@@ -58,7 +67,11 @@
       <h3>Unhinged</h3>
       <p class="note">Plays when the tape prints DUCKS. Card: “The courier boat arrived packed with ducks. The keys were never found. Neither were most of the ducks.”</p>
       <p class="k">Still (subject)</p><p>A small courier boat at a harbour mouth packed to the rails with ducks, a destroyer waiting nearby</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan right, the ducks flap and tumble over the side as the boat rocks</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Fast push in on the courier boat from the destroyer's deck. Animate this frame as one continuous 8-second shot.
+0–2 s: The courier boat chugs in, every inch packed with ducks, its hull riding dangerously low.
+2–5 s: A wave rocks it and the ducks erupt, flapping and tumbling over the rails into the sea in a feathery cascade.
+5–8 s: Hundreds of ducks paddle off in every direction across the harbour while the destroyer's crew lean over the rail, watching them go.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day1-unhinged.mp4</pre>
     </div>
   </div>
@@ -74,7 +87,11 @@
       <h3>England</h3>
       <p class="note">Plays when the tape prints TIREE. Card: “Escorts were waiting off Tiree when the gale broke. The wolf pack found nothing.”</p>
       <p class="k">Still (subject)</p><p>Escort ships ringed around a convoy as a storm breaks over a low flat island, rain sweeping across the sea</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the waves rise and fall as the escorts hold their circle around the convoy</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Sweeping high aerial orbit around the convoy through the driving rain. Animate this frame as one continuous 8-second shot.
+0–2 s: Rain lashes across the sea in grey sheets and huge waves heave the convoy up and down.
+2–5 s: The escorts hold their ring tight, bows plunging through the crests and throwing white spray high over their decks.
+5–8 s: The clouds tear open, a shaft of light falls on the convoy, and the sea all round the ring is empty of U-boats.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day2-england.mp4</pre>
     </div>
   </div>
@@ -85,7 +102,11 @@
       <h3>German</h3>
       <p class="note">Plays when the tape prints ISLAY, gibberish, or nothing. Cards: “The escorts sheltered off Islay. The wolf pack found the convoy off Tiree.” · “HQ couldn't read it. The convoy sailed into the gale alone.” · “The intercept went unread. The wolf pack found the convoy off Tiree.”</p>
       <p class="k">Still (subject)</p><p>U-boat conning towers rising from huge storm waves around a lone merchant ship, not one escort in sight</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan left, the towers close in through the spray as the merchant ship pitches in the swell</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Low handheld shot down in the troughs of the waves, tilting up as the towers rise. Animate this frame as one continuous 8-second shot.
+0–2 s: A giant wave rolls past and conning towers rise out of the spray one after another, circling the lone ship.
+2–5 s: The merchant ship pitches steeply, its bow burying in the swell, as the towers close in from every side.
+5–8 s: A torpedo wake streaks across the water and a tall white plume bursts against the ship's side as lightning flashes.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day2-german.mp4</pre>
     </div>
   </div>
@@ -96,7 +117,11 @@
       <h3>Unhinged</h3>
       <p class="note">Plays when the tape prints CLOWN. Card: “The gale blew a circus ship onto the convoy route. Both navies spent the day rescuing clowns.”</p>
       <p class="k">Still (subject)</p><p>A small ship with a red and cream striped circus tent on its deck tossing on stormy waves, clowns in silhouette clinging to the rails, planes circling above</p>
-      <p class="k">Flow prompt (paste this)</p><pre>static camera, the ship rolls in the swell and a striped tent flaps loose from the deck</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Wild rocking handheld shot from the deck of a nearby escort. Animate this frame as one continuous 8-second shot.
+0–2 s: The circus ship rolls steeply on the storm waves as the clowns cling to the rails, their big shoes kicking in the air.
+2–5 s: The striped tent rips loose and balloons up into the sky, flapping over the waves like a huge kite.
+5–8 s: The circling planes swerve to dodge the tent as a rescue boat bounces in and the clowns leap aboard one after another.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day2-unhinged.mp4</pre>
     </div>
   </div>
@@ -112,7 +137,11 @@
       <h3>England</h3>
       <p class="note">Plays when the tape prints STADE. Card: “The RAF was over Stade before the fleet arrived. It turned back to sea with nowhere to go.”</p>
       <p class="k">Still (subject)</p><p>Bombers flying over a river port at dawn while a line of warships turns back towards the open sea</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan right, the bombers pass overhead and the warships swing around in a wide arc</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Rising crane shot from the riverbank, climbing to the bombers' height. Animate this frame as one continuous 8-second shot.
+0–2 s: The bombers thunder in low over the river port, their shadows racing across the water and the rooftops.
+2–5 s: The line of warships heels round in a wide arc, wakes curling white, turning back from the river mouth.
+5–8 s: The bombers sweep past overhead as the warships steam away towards the open sea, smoke streaming behind them.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day3-england.mp4</pre>
     </div>
   </div>
@@ -123,7 +152,11 @@
       <h3>German</h3>
       <p class="note">Plays when the tape prints HUSUM, gibberish, or nothing. Cards: “The RAF bombed an empty quay at Husum. The fleet slipped into Stade unseen.” · “HQ couldn't read it. The fleet moved without a trace.” · “The intercept went unread. The fleet slipped into Stade unseen.”</p>
       <p class="k">Still (subject)</p><p>Dark warships gliding up a quiet river into a port at night with no lights showing, a church spire on the bank</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the ships slide silently past the sleeping quay</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Low glide just above the river surface, tracking alongside the dark ships. Animate this frame as one continuous 8-second shot.
+0–2 s: The dark warships slide silently up the black river, their bows parting the still water in thin ripples.
+2–5 s: Far off, searchlights sweep an empty sky over another town and distant bombs flash on the horizon.
+5–8 s: The ships glide past the church spire into the sleeping port and vanish into the shadows of the quay.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day3-german.mp4</pre>
     </div>
   </div>
@@ -134,7 +167,11 @@
       <h3>Unhinged</h3>
       <p class="note">Plays when the tape prints MOLES. Card: “The hunt for the traitor turned up nothing but moles. The officers are still digging.”</p>
       <p class="k">Still (subject)</p><p>Three officers seen from behind shining flashlight beams across a dark field covered in dozens of fresh molehills at night</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan left, a mole pops up and the officers swing their torches towards it</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Low ground-level shot skimming across the molehills towards the officers. Animate this frame as one continuous 8-second shot.
+0–2 s: The flashlight beams sweep back and forth across the dark field and its dozens of fresh molehills.
+2–5 s: A mole pops up, then another and another, and the officers spin round, beams flailing in every direction.
+5–8 s: Molehills erupt all over the field like popcorn as the officers drop to their knees and start digging frantically.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day3-unhinged.mp4</pre>
     </div>
   </div>
@@ -150,7 +187,11 @@
       <h3>England</h3>
       <p class="note">Plays when the tape prints KREBS. Card: “Commandos boarded the trawler Krebs at dawn. The codebooks were on their way to Bletchley by noon.”</p>
       <p class="k">Still (subject)</p><p>Commandos climbing over the rail of a small fishing trawler at dawn and carrying off a heavy wooden chest</p>
-      <p class="k">Flow prompt (paste this)</p><pre>static camera, the commandos lower the chest over the rail into a waiting launch</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Fast handheld push in from the launch, rising over the trawler's rail. Animate this frame as one continuous 8-second shot.
+0–2 s: Commandos vault over the rail of the rocking trawler, silhouetted against the dawn.
+2–5 s: Two of them heave the heavy wooden chest across the deck and swing it over the side into the waiting launch.
+5–8 s: The launch roars away from the trawler, spray flying, the chest lashed on board as the sun breaks the horizon.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day4-england.mp4</pre>
     </div>
   </div>
@@ -161,7 +202,11 @@
       <h3>German</h3>
       <p class="note">Plays when the tape prints ORION, gibberish, or nothing. Cards: “The Navy stopped the raider Orion and found nothing. The Krebs delivered her codebooks.” · “HQ couldn't read it. The codebooks went through.” · “The intercept went unread. The Krebs delivered her codebooks.”</p>
       <p class="k">Still (subject)</p><p>Far off along a foggy quay, sailors carrying a heavy wooden chest away from a small moored fishing boat</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan right, the sailors carry the chest along the quay as fog drifts past</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Push in along the quay through the drifting fog. Animate this frame as one continuous 8-second shot.
+0–2 s: Fog rolls along the quay as the sailors struggle with the heavy chest past bollards and stacked crates.
+2–5 s: A truck with dim headlights backs out of the fog and the sailors heave the chest into the back.
+5–8 s: The doors slam, the truck pulls away into the fog, and the empty fishing boat rocks gently at the quay.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day4-german.mp4</pre>
     </div>
   </div>
@@ -172,7 +217,11 @@
       <h3>Unhinged</h3>
       <p class="note">Plays when the tape prints JELLY. Card: “The boarding party found every codebook set in a crate of jelly. The ink ran. Nobody won.”</p>
       <p class="k">Still (subject)</p><p>Sailors on a trawler deck pulling dripping books out of a giant wobbling cube of red jelly the size of a crate</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the jelly wobbles as a sailor pulls a book free</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Push in on the giant jelly with a jolt each time the deck rolls. Animate this frame as one continuous 8-second shot.
+0–2 s: The giant red jelly wobbles and jiggles with every roll of the trawler as the sailors circle it.
+2–5 s: A sailor plunges both arms in and yanks a dripping book free, and the huge wet wobble knocks his crewmates off balance.
+5–8 s: He opens it, red ink pours out of the pages in streams, and the whole crew stare as the jelly keeps quivering.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day4-unhinged.mp4</pre>
     </div>
   </div>
@@ -188,7 +237,11 @@
       <h3>England</h3>
       <p class="note">Plays when the tape prints MINCH. Card: “Escorts were waiting in the Minch. The U-boats dived and lost the convoy.”</p>
       <p class="k">Still (subject)</p><p>Escort ships guarding a convoy in a narrow channel between steep islands as U-boats dive away ahead of them</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan left, the U-boats slip under and the escorts' searchlights sweep the empty water</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Swooping aerial shot down the channel, low over the escorts. Animate this frame as one continuous 8-second shot.
+0–2 s: The escorts steam ahead of the convoy through the narrow channel, steep island walls on either side.
+2–5 s: Ahead, the U-boats crash-dive one after another, their towers vanishing in bursts of foam.
+5–8 s: The escorts' searchlights sweep the empty water where they were as the convoy sails on safely through the channel.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day5-england.mp4</pre>
     </div>
   </div>
@@ -199,7 +252,11 @@
       <h3>German</h3>
       <p class="note">Plays when the tape prints SLEAT, gibberish, or nothing. Cards: “The escorts guarded Sleat. The U-boats struck the convoy in the Minch.” · “HQ couldn't read it. The convoy sailed on unwarned.” · “The intercept went unread. The U-boats struck the convoy in the Minch.”</p>
       <p class="k">Still (subject)</p><p>Two white torpedo trails streaking across a narrow channel between steep islands towards a line of merchant ships at dawn</p>
-      <p class="k">Flow prompt (paste this)</p><pre>static camera, the trails race towards the ships and a tall plume of water rises</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Fast low tracking shot racing just behind the torpedo trails. Animate this frame as one continuous 8-second shot.
+0–2 s: Two white trails streak across the channel, the camera skimming the water right behind them.
+2–5 s: The merchant ships loom larger and one tries to turn, its bow swinging slowly round, too late.
+5–8 s: A towering plume of white water bursts against its side, and a second rises further down the line as the dawn light flares.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day5-german.mp4</pre>
     </div>
   </div>
@@ -210,7 +267,11 @@
       <h3>Unhinged</h3>
       <p class="note">Plays when the tape prints SQUID. Card: “The U-boats surfaced in the Minch beside a giant squid. Both sides quietly went home.”</p>
       <p class="k">Still (subject)</p><p>A surfaced U-boat beside the huge tentacles of a giant squid rising from a grey sea</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan right, a tentacle curls slowly over the water as the crew back away from the rail</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Low push in towards the U-boat, tilting up as the tentacles rise. Animate this frame as one continuous 8-second shot.
+0–2 s: Giant tentacles rise slowly out of the grey sea around the U-boat, water streaming off them.
+2–5 s: One tentacle curls over the deck and gently taps the conning tower as the crew back away from the rail, one careful step at a time.
+5–8 s: The crew slip down the hatch, the U-boat quietly reverses away, and the tentacles wave after it as it goes.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day5-unhinged.mp4</pre>
     </div>
   </div>
@@ -226,7 +287,11 @@
       <h3>England</h3>
       <p class="note">Plays when the tape prints FOULA. Card: “Cruisers were waiting off Foula at midnight. The pack scattered before it could gather.”</p>
       <p class="k">Still (subject)</p><p>Cruisers sweeping searchlights across a dark sea below a towering island cliff at midnight, lone U-boats racing away</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the searchlight beams cross and a U-boat dives out of the light</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Fast tracking shot following a searchlight beam across the black water. Animate this frame as one continuous 8-second shot.
+0–2 s: Searchlight beams slash across the black sea and sweep up the face of the towering cliff.
+2–5 s: Two beams cross and pin a racing U-boat in blinding light, and it crash-dives in a burst of white spray.
+5–8 s: The other U-boats scatter into the dark in every direction as the beams keep sweeping the empty water.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day6-england.mp4</pre>
     </div>
   </div>
@@ -237,7 +302,11 @@
       <h3>German</h3>
       <p class="note">Plays when the tape prints CANNA, gibberish, or nothing. Cards: “The cruisers watched Canna all night. The pack gathered off Foula unopposed.” · “HQ couldn't read it. The pack gathered unseen.” · “The intercept went unread. The pack gathered off Foula unopposed.”</p>
       <p class="k">Still (subject)</p><p>A dozen surfaced U-boats gathered in the moonlight below a towering sea cliff, their crews standing on deck</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan left, the U-boats drift together and their crews wave from tower to tower</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Sweeping crane shot plunging down the cliff face to the water. Animate this frame as one continuous 8-second shot.
+0–2 s: The camera plunges down the moonlit cliff towards a dozen U-boats gathering on the water below.
+2–5 s: More U-boats surface between them, water cascading off their decks, and the crews wave from tower to tower.
+5–8 s: Signal lamps blink from boat to boat, and the whole pack turns as one and slides off into the night together.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day6-german.mp4</pre>
     </div>
   </div>
@@ -248,7 +317,11 @@
       <h3>Unhinged</h3>
       <p class="note">Plays when the tape prints PIPES. Card: “The pack surfaced off Foula beneath a full pipe band on the cliffs. Both sides stopped to listen.”</p>
       <p class="k">Still (subject)</p><p>A pipe band in silhouette on a high sea cliff at night, U-boats surfaced on the dark water below</p>
-      <p class="k">Flow prompt (paste this)</p><pre>static camera, the pipers sway and the U-boat crews turn to look up at the cliff</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Rising crane shot from the U-boats below, up the cliff to the pipers. Animate this frame as one continuous 8-second shot.
+0–2 s: On the dark water the U-boat crews turn their heads up towards the cliff.
+2–5 s: The camera climbs the cliff to the pipe band marching in silhouette against the moon, kilts swinging and drones raised.
+5–8 s: The pipers halt in a line at the cliff's edge, and far below every crew stands perfectly still, caps off, listening.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day6-unhinged.mp4</pre>
     </div>
   </div>
@@ -264,7 +337,11 @@
       <h3>England</h3>
       <p class="note">Plays when the tape prints LARNE. Card: “Larne was ready when the pack came. The convoy sailed out on time.”</p>
       <p class="k">Still (subject)</p><p>A convoy steaming out of a harbour mouth under a clear morning sky, gun crews ready on the pier</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan right, the merchant ships file out past the pier as the gun crews watch the sea</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Sweeping low tracking shot along the pier past the gun crews. Animate this frame as one continuous 8-second shot.
+0–2 s: The gun crews swing their barrels out to sea, ready, as the first merchant ship steams past the pier.
+2–5 s: Ship after ship files out of the harbour mouth, smoke streaming from their funnels into the bright sky.
+5–8 s: Escorts race out ahead throwing up white bow waves, and the convoy heads into the open sea right on time.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day7-england.mp4</pre>
     </div>
   </div>
@@ -275,7 +352,11 @@
       <h3>German</h3>
       <p class="note">Plays when the tape prints TROON, gibberish, or nothing. Cards: “The Navy guarded Troon. The pack slipped into the approaches to Larne.” · “HQ couldn't read it. The pack crossed the Irish Sea unseen.” · “The intercept went unread. The pack slipped into the approaches to Larne.”</p>
       <p class="k">Still (subject)</p><p>U-boats slipping past a lighthouse into a sea loch at night, only their towers above the black water</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow push-in, the towers glide past as the lighthouse beam turns</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Low creeping shot at water level as the conning towers glide past. Animate this frame as one continuous 8-second shot.
+0–2 s: Dark conning towers glide past just above the black water, leaving thin silver wakes.
+2–5 s: The lighthouse beam swings round towards them, and the towers sink lower until only their periscopes show.
+5–8 s: The beam passes over empty water, and the periscopes slide on into the dark of the loch.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day7-german.mp4</pre>
     </div>
   </div>
@@ -286,9 +367,38 @@
       <h3>Unhinged</h3>
       <p class="note">Plays when the tape prints GRAVY. Card: “The order said gravy. Every cook in the pack made some, and the war paused for supper.”</p>
       <p class="k">Still (subject)</p><p>U-boat crews on deck at sunset stirring steaming pots of gravy on a calm sea</p>
-      <p class="k">Flow prompt (paste this)</p><pre>slow pan left, steam rises from the pots as the cooks stir and the crew hold out their bowls</pre>
+      <p class="k">Flow prompt (paste all of it) <button class="copy" type="button">Copy</button></p><pre>Circling orbit around the U-boat's deck at sunset. Animate this frame as one continuous 8-second shot.
+0–2 s: Steam billows from huge pots as the cooks stir the gravy with long ladles, the sunset glowing orange behind them.
+2–5 s: The crew line up along the deck holding out their bowls, and thick gravy is ladled in with a satisfying slop.
+5–8 s: Across the calm sea more U-boats appear, steam rising from every deck, as each crew sits down to supper.
+Keep the flat 1940s silkscreen poster look of the first frame the whole way: flat solid colours, crisp hard edges, paper grain, small silhouette figures. Bold, fluid, hand-animated motion with real weight: spray, smoke and wakes move like animated ink. No cuts. No text, letters or numbers anywhere.</pre>
       <p class="k">Save as</p><pre>content/weeks/week-02/clips/day7-unhinged.mp4</pre>
     </div>
   </div>
 </section>
-</main></body></html>
+</main>
+<script>
+  // copies a clip's whole prompt; where the clipboard is blocked, selects it for Ctrl+C
+  async function copy(pre) {
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      return true;
+    } catch {}
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    }
+  }
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest('.copy');
+    if (!b) return;
+    b.textContent = (await copy(b.parentElement.nextElementSibling)) ? 'Copied' : 'Selected: press Ctrl+C';
+    setTimeout(() => (b.textContent = 'Copy'), 2000);
+  });
+</script>
+</body></html>

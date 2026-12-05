@@ -55,7 +55,7 @@ bird call sign and a habit written as one short line that names the crib.
 - `lines`: `england`, `decoy`, `unhinged`, `gibberish` (HQ couldn't read it) and `lost`
   (the intercept went unread). One or two short sentences each, 140 characters at most.
 - `scenes`: three new clips a day, one per ending, and none is ever reused. Each of
-  `england`, `german` and `unhinged` is `{ shot, motion }`:
+  `england`, `german` and `unhinged` is `{ shot, camera, beats }`:
   - `england` shows the England line happening (the attack stopped, the convoy safe).
   - `german` shows the Germans getting away with it. This one clip plays after the
     decoy, gibberish and lost cards alike, so it must fit all three: show the German side
@@ -64,4 +64,32 @@ bird call sign and a habit written as one short line that names the crib.
   - `shot`: the clip's subject only, one sentence (200 characters at most), no style words
     (the look comes from the style kit), no text, signs or place names (the card names the
     place), faces small or from behind. No shot may repeat one from any earlier day.
-  - `motion`: what moves in that clip, one short sentence (140 characters at most).
+  - `camera`: the clip's one continuous camera move, and it should have energy (120
+    characters at most): a low fast tracking shot racing alongside a bow, a steep dive
+    behind a bomber, a crane plunging down a cliff, a handheld rush across a deck, an orbit
+    skimming the water. Never a static camera or a slow pan or push on its own: the check
+    stops those.
+  - `beats`: three sentences, timed across the 8-second clip (200 characters at most
+    each). The **start** (0–2 s) sets off from exactly what the still shows. The **build**
+    (2–5 s) escalates: something big happens. The **payoff** (5–8 s) lands the ending's
+    card, on a clear final image, since the card comes straight after. Write physical
+    detail the video model can animate: spray, bow waves, wakes, smoke, muzzle flashes,
+    searchlights, rain, wings, steam. Keep figures small, and give hands one simple job
+    (lift, haul, snatch). No style words (the style kit's closing lines hold the look),
+    no text, and none of the day's words, as in the shot.
+  - Comedy in `unhinged` comes from playing the absurd thing completely straight, with a
+    beat of timing: the build is the chaos, the payoff the deadpan.
+
+  For example (week 1, day 1, England):
+
+  ```json
+  {
+    "shot": "A line of destroyers waiting on a grey sea below a dark headland, a U-boat periscope turning away in the foreground",
+    "camera": "Low fast dolly in skimming the waves, past the periscope towards the destroyers",
+    "beats": [
+      "Spray flicks off the swell as the periscope swivels, spots the line of destroyers and jerks round to flee.",
+      "The lead destroyer's forward guns swing round together and her bow lifts as she surges ahead, a white bow wave curling high.",
+      "Depth charges arc off her stern and burst into tall white columns as the periscope ducks under and is gone, the sea left empty."
+    ]
+  }
+  ```
