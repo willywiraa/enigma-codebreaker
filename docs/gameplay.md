@@ -79,7 +79,7 @@ The first time through, a ghost fingertip coaches each new action with one line 
 - Stars, time, and either helps/slips (Relaxed) or puzzles/mistakes (Expert).
 - Week mode: a trail of every move in order, marked in pencil on the card: an ink tick for a right move, a red cross for a slip, each a little askew. (The posted or copied result spells the same trail in plain ✓ and ✗, no emoji.)
 - Rank, streak, and "Clean break" for a run with no helps, slips, misses or mistakes.
-- **Post result** (Reddit) or **Copy result** (local): a spoiler-free summary for the thread, once per player per intercept, for example:
+- **Post result** (Reddit) or **Copy result** (local): a spoiler-free summary, once per player per intercept. On Reddit it asks first: it shows the result exactly as it will be posted, and says it posts as the player, as a reply under the post's pinned results comment. Nothing posts until they tap **Post**; **Cancel** closes it. For example:
 
   ```
   Codebreaker No. 5: broken in 3:12 ★★☆ · Expert
@@ -90,7 +90,10 @@ The first time through, a ghost fingertip coaches each new action with one line 
 
   On Reddit each line is its own paragraph, since Reddit's markdown runs single line breaks together.
 
+  Results all go under one comment per post: the app's own, pinned to the top, posted with the day's post (or with the first result, if pinning failed then). It reads "Results for Intercept No. N. Finished the intercept? Tap Post result in the game to share how you did, as a reply to this comment."
+
 - **Coded comment** (players who broke the day only): up to 120 letters, enciphered on today's key with word breaks kept, posted to the thread as the player. Only players who broke the same intercept can read it in the game. 5 per player per day. Moderators can decode any comment from the comment menu.
+- Results and coded comments post **only as the player**, never by the app for them. If Reddit won't post one as the player, nothing is posted, the game says so, and they can try again: the failed try doesn't use up their one result or count towards the 5 coded comments.
 - **Inspect machine** goes back to the machine.
 
 ## On Reddit

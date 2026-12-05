@@ -887,6 +887,24 @@ body {
   color: rgba(31, 26, 21, 0.65);
   margin-bottom: 10px;
 }
+/* Post result's confirm step: the result exactly as it will be posted */
+.confirm .k {
+  font: 600 10px var(--caps);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(31, 26, 21, 0.6);
+}
+.confirm .preview {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  font: 14px/1.45 var(--type);
+  color: var(--ink);
+  white-space: pre-line;
+  background: rgba(255, 255, 255, 0.35);
+  border-left: 3px solid rgba(31, 26, 21, 0.35);
+  user-select: text;
+  -webkit-user-select: text;
+}
 
 .toast {
   position: absolute;

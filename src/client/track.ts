@@ -16,6 +16,7 @@ export type JourneyEvent =
   | 'intercept_broken'
   | 'intercept_lost'
   | 'coded_comment_open'
+  | 'result_shared'
   | 'help_used'
   | 'part2_open'
   | 'part2_print'

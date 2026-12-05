@@ -1,6 +1,6 @@
 // Calls to the game server (src/server/api.ts). On Reddit it's the Devvit
 // server; locally it's `npm run dev:api`, reached through Vite's /api proxy.
-import type { ErrorResponse, InitResponse, PostedResponse, ResultResponse } from '../shared/api';
+import type { ErrorResponse, InitResponse, PostedResponse, ResultResponse, SharePreviewResponse, ShareRequest } from '../shared/api';
 import type { DayResult } from '../shared/progress';
 
 async function call<T>(path: string, body?: unknown): Promise<T> {
@@ -14,7 +14,10 @@ export const api = {
   init: () => call<InitResponse>('/init'),
   result: (result: DayResult) => call<ResultResponse>('/result', { result }),
   coded: (text: string) => call<PostedResponse>('/coded', { text }),
-  share: () => call<PostedResponse>('/share', {}),
+  /** The result exactly as it would be posted, for the player to confirm. Posts nothing. */
+  sharePreview: () => call<SharePreviewResponse>('/share/preview', {}),
+  /** Posts the result as the player, once they've confirmed it. */
+  share: () => call<PostedResponse>('/share', { confirm: true } satisfies ShareRequest),
 };
 
 /** The server's opening data, or null when there's no server (plain local play). */

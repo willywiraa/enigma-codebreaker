@@ -5,13 +5,13 @@ import type { InitResponse, PostedResponse, ResultResponse } from '../shared/api
 import { decipher, encipher, parseCodedComment } from '../shared/coded';
 import type { DayResult } from '../shared/progress';
 import { WEEK_EPOCH_UTC } from '../shared/puzzle';
-import { chatterFrom, makeApi, puzzleFor, type ApiEnv, type KV, type RawComment } from './api';
+import { chatterFrom, ensureResultsThread, makeApi, puzzleFor, resultsThreadText, type ApiEnv, type KV, type RawComment } from './api';
 import { ensureDailyPost } from './daily';
 
 const DAY = 2;
 const NO_ENDINGS = { england: 0, german: 0, unhinged: 0 };
 
-function fakeEnv(opts: { asUser?: boolean; post?: boolean } = {}) {
+function fakeEnv(opts: { post?: boolean } = {}) {
   const store = new Map<string, string>();
   const kv: KV = {
     get: async (k) => store.get(k),
@@ -22,19 +22,31 @@ function fakeEnv(opts: { asUser?: boolean; post?: boolean } = {}) {
       return v;
     },
   };
-  const comments: RawComment[] = [];
+  /** Everything players posted: on the post (t3_) or as replies (t1_). */
+  const comments: (RawComment & { parentId: string })[] = [];
+  /** The app's pinned comments. */
+  const pins: { id: string; postId: string; body: string }[] = [];
+  /** Reddit refusing to post as the player, or to pin the app's comment. */
+  const refuse = { user: false, pin: false };
   let user: { id: string; name: string } | null = { id: 't2_alice', name: 'alice' };
   const env: ApiEnv = {
     kv,
     user: async () => user,
     post: () => (opts.post === false ? null : { id: 't3_p1', day: DAY, mode: 'week' }),
     comments: {
-      list: async () => comments,
-      submit: async (_postId, text, by) => {
+      list: async () => comments.filter((c) => c.parentId.startsWith('t3_')),
+      submit: async (parentId, text) => {
+        if (refuse.user) throw new Error('Reddit refused to post as the player');
         const id = `t1_${comments.length + 1}`;
-        const asUser = opts.asUser !== false;
-        comments.push({ id, authorName: asUser ? by : 'enigma-codebreaker', body: asUser ? text : `u/${by} sent:\n\n${text}`, createdAt: 1000 + comments.length });
-        return { id, asUser };
+        comments.push({ id, parentId, authorName: user!.name, body: text, createdAt: 1000 + comments.length });
+        return { id };
+      },
+      pin: async (postId, text) => {
+        await new Promise((r) => setTimeout(r, 5));
+        if (refuse.pin) throw new Error('Reddit refused to pin');
+        const id = `t1_pin${pins.length + 1}`;
+        pins.push({ id, postId, body: text });
+        return { id };
       },
     },
     now: () => WEEK_EPOCH_UTC + 5 * 86_400_000,
@@ -44,7 +56,7 @@ function fakeEnv(opts: { asUser?: boolean; post?: boolean } = {}) {
     const res = await api.request(path, { method, headers: { 'content-type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) });
     return { status: res.status, json: (await res.json()) as any };
   };
-  return { env, store, comments, call, logout: () => (user = null), as: (u: { id: string; name: string }) => (user = u) };
+  return { env, store, comments, pins, refuse, call, logout: () => (user = null), as: (u: { id: string; name: string }) => (user = u) };
 }
 
 const result = (over: Partial<DayResult> = {}): DayResult => ({
@@ -118,7 +130,7 @@ test('each ending is counted once, and only with a route that leads to it', asyn
 test('the shared result names the ending, never the word', async () => {
   const { call, comments } = fakeEnv();
   await call('POST', '/result', { result: result({ ending: 'unhinged', route: 'unhinged' }) });
-  await call('POST', '/share');
+  await call('POST', '/share', { confirm: true });
   const body = comments.at(-1)!.body;
   assert.match(body, /Ending: Unhinged/);
   assert.doesNotMatch(body, new RegExp(puzzleFor('week', DAY).part2!.words.unhinged));
@@ -139,8 +151,10 @@ test('coded comments: only codebreakers can post, and only solvers’ key reads 
   await call('POST', '/result', { result: result() });
   const { status, json } = await call('POST', '/coded', { text: 'The cook did it!' });
   assert.equal(status, 200);
-  assert.equal((json as PostedResponse).asUser, true);
+  assert.equal((json as PostedResponse).id, comments[0]!.id);
   assert.equal(comments.length, 1);
+  assert.equal(comments[0]!.authorName, 'alice', 'posted as the player');
+  assert.equal(comments[0]!.parentId, 't3_p1', 'on the post itself');
   const parsed = parseCodedComment(comments[0]!.body);
   assert.ok(parsed, 'the posted comment parses back');
   assert.equal(parsed.day, DAY);
@@ -175,13 +189,18 @@ test('coded comments are capped per player per day, and empty ones refused', asy
   assert.equal((await call('POST', '/coded', { text: 'one too many' })).status, 429);
 });
 
-test('when Reddit won’t post as the player, the app posts and still credits them', async () => {
-  const { call, comments } = fakeEnv({ asUser: false });
+test('when Reddit won’t post a coded comment as the player, nothing is posted and it doesn’t count', async () => {
+  const { call, comments, pins, refuse } = fakeEnv();
   await call('POST', '/result', { result: result() });
-  const { json } = await call('POST', '/coded', { text: 'hello hut' });
-  assert.equal(json.asUser, false);
-  assert.match(comments[0]!.body, /^u\/alice sent:/);
-  assert.equal(json.chatter[0].author, 'alice');
+  refuse.user = true;
+  for (let i = 0; i < 6; i++) {
+    const { status, json } = await call('POST', '/coded', { text: 'hello hut' });
+    assert.equal(status, 502);
+    assert.match(json.message, /wouldn't post this as you/);
+  }
+  assert.equal(comments.length + pins.length, 0, 'the app never posts it for them');
+  refuse.user = false;
+  assert.equal((await call('POST', '/coded', { text: 'hello hut' })).status, 200, 'failed tries are not counted against the cap');
 });
 
 test('chatter ignores other days and ordinary comments, newest first', () => {
@@ -192,6 +211,8 @@ test('chatter ignores other days and ordinary comments, newest first', () => {
       { id: 't1_b', authorName: 'bob', body: coded(DAY, 'ABCDE FG'), createdAt: 2 },
       { id: 't1_c', authorName: 'cat', body: coded(DAY + 1, 'HIJKL'), createdAt: 3 },
       { id: 't1_d', authorName: 'dan', body: coded(DAY, 'MNOPQ'), createdAt: 4 },
+      // a "u/name sent:" line is just text: credit goes to whoever posted it
+      { id: 't1_e', authorName: 'eve', body: `u/bob sent:\n\n${coded(DAY, 'RSTUV')}`, createdAt: 0 },
     ],
     DAY,
   );
@@ -200,22 +221,88 @@ test('chatter ignores other days and ordinary comments, newest first', () => {
     [
       ['dan', 'MNOPQ'],
       ['bob', 'ABCDE FG'],
+      ['eve', 'RSTUV'],
     ],
   );
 });
 
-test('sharing posts a spoiler-free summary, once', async () => {
-  const { call, comments } = fakeEnv();
-  assert.equal((await call('POST', '/share')).status, 403);
+test('sharing posts a spoiler-free summary as the player, once, only after they confirm it', async () => {
+  const { call, comments, pins } = fakeEnv();
+  assert.equal((await call('POST', '/share/preview')).status, 403);
+  assert.equal((await call('POST', '/share', { confirm: true })).status, 403);
   await call('POST', '/result', { result: result() });
-  assert.equal((await call('POST', '/share')).status, 200);
-  const body = comments[0]!.body;
-  assert.match(body, /Codebreaker No\. 3: broken in 1:12/);
+  const preview = await call('POST', '/share/preview');
+  assert.equal(preview.status, 200);
+  assert.equal(preview.json.username, 'alice');
+  assert.equal((await call('POST', '/share')).status, 400, 'no confirm, no post');
+  assert.equal((await call('POST', '/share', { confirm: false })).status, 400);
+  assert.equal(comments.length + pins.length, 0, 'previewing and unconfirmed tries post nothing');
+  assert.equal((await call('POST', '/share', { confirm: true })).status, 200);
+  const posted = comments[0]!;
+  assert.equal(posted.body, preview.json.text.split('\n').join('\n\n'), 'posts exactly what the player confirmed');
+  assert.equal(posted.authorName, 'alice', 'posted as the player');
+  assert.match(posted.body, /Codebreaker No\. 3: broken in 1:12/);
   // the trail in plain ticks, not emoji squares, each line its own paragraph on Reddit
-  assert.match(body, /\n\n✓✓✓(\n\n|$)/);
-  assert.doesNotMatch(body, /[🟩🟥]/u);
-  assert.doesNotMatch(body, new RegExp(puzzleFor('week', DAY).plaintext.split(' ')[0]!), 'no spoilers');
-  assert.equal((await call('POST', '/share')).status, 429);
+  assert.match(posted.body, /\n\n✓✓✓(\n\n|$)/);
+  assert.doesNotMatch(posted.body, /[🟩🟥]/u);
+  assert.doesNotMatch(posted.body, new RegExp(puzzleFor('week', DAY).plaintext.split(' ')[0]!), 'no spoilers');
+  assert.equal((await call('POST', '/share', { confirm: true })).status, 429);
+  assert.equal((await call('POST', '/share/preview')).status, 429);
+});
+
+test('results go as replies under one pinned app comment per post', async () => {
+  const { call, comments, pins, as } = fakeEnv();
+  for (const name of ['alice', 'bob', 'carol']) {
+    as({ id: `t2_${name}`, name });
+    await call('POST', '/result', { result: result() });
+    assert.equal((await call('POST', '/share', { confirm: true })).status, 200);
+  }
+  assert.equal(pins.length, 1, 'one pinned comment, made once');
+  assert.equal(pins[0]!.postId, 't3_p1');
+  assert.equal(pins[0]!.body, resultsThreadText(DAY));
+  assert.deepEqual(
+    comments.map((c) => [c.authorName, c.parentId]),
+    [
+      ['alice', 't1_pin1'],
+      ['bob', 't1_pin1'],
+      ['carol', 't1_pin1'],
+    ],
+  );
+  assert.equal((await call('GET', '/init')).json.chatter.length, 0, 'results are not coded chatter');
+});
+
+test('the pinned results comment is made once, even when asked twice at the same time', async () => {
+  const { env, pins } = fakeEnv();
+  const [a, b] = await Promise.all([ensureResultsThread(env, 't3_p1', DAY), ensureResultsThread(env, 't3_p1', DAY)]);
+  assert.equal(pins.length, 1);
+  assert.equal(a, 't1_pin1');
+  assert.equal(b, 't1_pin1');
+  assert.equal(await ensureResultsThread(env, 't3_p1', DAY), 't1_pin1');
+});
+
+test('when Reddit won’t post a result as the player, nothing posts and they can try again', async () => {
+  const { call, comments, refuse } = fakeEnv();
+  await call('POST', '/result', { result: result() });
+  refuse.user = true;
+  const refused = await call('POST', '/share', { confirm: true });
+  assert.equal(refused.status, 502);
+  assert.match(refused.json.message, /wouldn't post your result as you/);
+  assert.equal(comments.length, 0, 'the app never posts it for them');
+  refuse.user = false;
+  assert.equal((await call('POST', '/share', { confirm: true })).status, 200, 'a refused post does not use up the one share');
+  assert.equal(comments.length, 1);
+});
+
+test('when the parent can’t be pinned, nothing posts and the next try pins it', async () => {
+  const { call, comments, pins, refuse } = fakeEnv();
+  await call('POST', '/result', { result: result() });
+  refuse.pin = true;
+  assert.equal((await call('POST', '/share', { confirm: true })).status, 502);
+  assert.equal(comments.length + pins.length, 0);
+  refuse.pin = false;
+  assert.equal((await call('POST', '/share', { confirm: true })).status, 200);
+  assert.equal(pins.length, 1);
+  assert.equal(comments[0]!.parentId, pins[0]!.id);
 });
 
 test('the daily post is created once, even when asked twice at the same time', async () => {

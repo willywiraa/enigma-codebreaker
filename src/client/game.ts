@@ -6,7 +6,7 @@
 //   crib hunt → menu loop → [the machine run] → rotor turnover → cryptogram —
 //   with three mistakes allowed across the whole day before the intercept is lost.
 import * as THREE from 'three';
-import type { ChatterItem, DayStats, PostedResponse } from '../shared/api';
+import type { ChatterItem, DayStats, PostedResponse, SharePreviewResponse } from '../shared/api';
 import { decipher, encipher, MAX_CODED } from '../shared/coded';
 import { Enigma, QWERTZ_ROWS, ROTORS, chr, idx, lettersOnly, type EnigmaKey, type KeyStroke, type RotorName } from '../shared/enigma';
 import { ENDING_NAME, ENDING_OF, endingSplit, lineFor, messageKey, routeFor, spaced, windowLetters, type Ending, type Route } from '../shared/endings';
@@ -39,6 +39,9 @@ export interface Social {
   stats: DayStats;
   chatter: ChatterItem[];
   coded(text: string): Promise<PostedResponse>;
+  /** The result exactly as Post result would post it. Posts nothing. */
+  sharePreview(): Promise<SharePreviewResponse>;
+  /** Posts the result as the player, after they've confirmed it. */
   share(): Promise<PostedResponse>;
 }
 /** The right window letter just after each rotor kicks the middle one over ("Royal Flags Wave Kings Above"). */
@@ -1389,6 +1392,8 @@ export class Game {
     const rank = rankFor(breaks);
     const streak = currentStreak(this.day);
     const compose = h('div', { class: 'compose', style: 'display:none' });
+    // Post result asks first: the exact text, who it posts as and where
+    const confirm = h('div', { class: 'compose confirm', style: 'display:none' });
     const commentBtn = h('button', { class: this.week ? 'btn ghost' : 'btn' }, 'Coded comment');
     const inspectBtn = h('button', { class: 'btn ghost' }, 'Inspect machine');
     const shareLabel = this.social ? 'Post result' : 'Copy result';
@@ -1449,6 +1454,7 @@ export class Game {
         ? h('div', { class: 'actions' }, shareBtn, canSend ? commentBtn : null, inspectBtn)
         : h('div', { class: 'actions' }, commentBtn, inspectBtn),
       compose,
+      confirm,
     );
     // spoiler-free summary for the day's Reddit thread
     shareBtn.addEventListener('click', () => {
@@ -1458,18 +1464,31 @@ export class Game {
         setTimeout(() => (shareBtn.textContent = shareLabel), 1200);
         return;
       }
+      if (confirm.style.display === 'block') {
+        confirm.style.display = 'none';
+        return;
+      }
+      const social = this.social;
       shareBtn.disabled = true;
-      shareBtn.textContent = 'Posting…';
-      this.social
-        .share()
-        .then((r) => (shareBtn.textContent = r.asUser ? 'Posted' : 'Posted for you'))
+      social
+        .sharePreview()
+        .then((preview) => {
+          compose.style.display = 'none';
+          this.buildConfirm(confirm, preview, () => {
+            shareBtn.textContent = 'Posted';
+            shareBtn.disabled = true;
+          });
+          confirm.style.display = 'block';
+          confirm.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          shareBtn.disabled = false;
+        })
         .catch((err: Error) => {
-          shareBtn.textContent = shareLabel;
           shareBtn.disabled = false;
           this.toast(err.message);
         });
     });
     commentBtn.addEventListener('click', () => {
+      confirm.style.display = 'none';
       compose.style.display = compose.style.display === 'none' ? 'block' : 'none';
       if (compose.style.display === 'block') {
         track('coded_comment_open');
@@ -1516,7 +1535,7 @@ export class Game {
         .then((r) => {
           input.value = '';
           render();
-          note.textContent = r.asUser ? 'Posted to the thread.' : `Posted to the thread by the app, signed u/${social.username}.`;
+          note.textContent = 'Posted to the thread.';
           social.chatter = r.chatter;
           this.renderChatter(r.chatter);
         })
@@ -1528,6 +1547,41 @@ export class Game {
     });
     box.append(input, out, note, h('div', { class: 'actions' }, send));
     input.focus();
+  }
+
+  /**
+   * Post result's confirm step: the result exactly as it will be posted, as the
+   * player, under the post's pinned results comment. Nothing posts until they tap
+   * Post; Cancel closes it. If Reddit won't post it as them, they see why and can
+   * try again.
+   */
+  private buildConfirm(box: HTMLElement, preview: SharePreviewResponse, posted: () => void) {
+    const label = 'Post';
+    const post = h('button', { class: 'btn' }, label);
+    const cancel = h('button', { class: 'btn ghost' }, 'Cancel');
+    cancel.addEventListener('click', () => (box.style.display = 'none'));
+    post.addEventListener('click', () => {
+      post.disabled = cancel.disabled = true;
+      post.textContent = 'Posting…';
+      this.social!.share()
+        .then(() => {
+          box.style.display = 'none';
+          track('result_shared', { day: this.day });
+          this.toast('Posted under the pinned results comment.');
+          posted();
+        })
+        .catch((err: Error) => {
+          this.toast(err.message);
+          post.textContent = label;
+          post.disabled = cancel.disabled = false;
+        });
+    });
+    box.replaceChildren(
+      h('div', { class: 'k' }, 'Post your result?'),
+      h('div', { class: 'preview' }, preview.text),
+      h('div', { class: 'note' }, `Posts as u/${preview.username}, as a reply under the pinned Codebreaker results comment. Nothing is posted until you tap Post.`),
+      h('div', { class: 'actions' }, post, cancel),
+    );
   }
 
   /** The day's coded comments, read on the day's key (you only see this once you've finished). */

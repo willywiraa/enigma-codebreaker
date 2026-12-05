@@ -75,7 +75,7 @@ Reddit post ──► splash.html  (inline feed card)
 |---|---|
 | `index.ts` | Entry: mounts `/api` and `/internal` on one Hono app. |
 | `api.ts` | Game routes, written against a small `ApiEnv` interface (KV, user, post, comments, clock), so the same code runs on Reddit, in `dev-api.ts` and in tests. `DEFAULT_MODE = 'week'`. |
-| `devvit-env.ts` | The real `ApiEnv`: Devvit context, Redis, Reddit API. Comments post as the player and fall back to the app ("u/name sent:"). |
+| `devvit-env.ts` | The real `ApiEnv`: Devvit context, Redis, Reddit API. Players' comments post only as the player (`runAs: 'USER'`) and throw if Reddit refuses; the one app comment per post is the pinned results comment (`runAs: 'APP'`, distinguished and stickied). |
 | `daily.ts` | One post per day, with a Redis lock so the scheduler, the install trigger and a moderator can't double-post. |
 | `internal.ts` | The daily scheduler, install trigger and moderator menu items. |
 
@@ -85,8 +85,9 @@ Reddit post ──► splash.html  (inline feed card)
 |---|---|
 | `GET /api/init` | Mode, day, puzzle, player name, progress, day stats, coded thread |
 | `POST /api/result` | Saves the day's result (first one counts) and updates the day's stats, including its ending |
-| `POST /api/coded` | Posts a coded comment (players who broke the day only, 5 a day) |
-| `POST /api/share` | Posts the spoiler-free result summary (once per day) |
+| `POST /api/coded` | Posts a coded comment as the player, top-level on the post (players who broke the day only, 5 a day). Errors, and posts nothing, if Reddit won't post it as them |
+| `POST /api/share/preview` | The result exactly as it would be posted, and the player's name, for the confirm step. Posts nothing |
+| `POST /api/share` | With `{ confirm: true }` only: posts the result as the player, as a reply under the post's pinned results comment (made on first use if it isn't there). Once per day; a refused post doesn't count |
 | `POST /internal/scheduler/daily-intercept` | Cron `0 0 * * *`: posts today's intercept |
 | `POST /internal/triggers/on-app-install` | Posts today's intercept on install |
 | `POST /internal/menu/post-create` | Moderator: post today's intercept |
@@ -117,7 +118,7 @@ Everything in `public/` (the ending clips in `public/clips/`) is copied into `di
 ## Tooling notes
 
 - `scripts/devvit.mjs` runs the Devvit CLI with its login token on `D:\Claude\Devvit\.devvit` instead of the C: profile. Set `DEVVIT_ROOT_DIR` to keep it elsewhere.
-- `scripts/dev-api.ts` is the local stand-in server: real API routes on in-memory storage, a fake player `u/local_tester`, and a fake thread with two coded comments. `DEV_DAY=3` plays day 3. It reads the puzzles once at start, so restart it after regenerating.
+- `scripts/dev-api.ts` is the local stand-in server: real API routes on in-memory storage, a fake player `u/local_tester`, and a fake thread with two coded comments. `DEV_DAY=3` plays day 3; `DEV_REFUSE_USER=1` makes Reddit refuse every post as the player, to see the error. It reads the puzzles once at start, so restart it after regenerating.
 - On Windows, Vite's watcher can miss a file that was replaced whole (the generators do this). Restart the dev server if the page runs stale code.
 
 ## Tests and checks

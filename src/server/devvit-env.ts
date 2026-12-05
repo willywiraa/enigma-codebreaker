@@ -3,6 +3,7 @@ import { context, reddit, redis } from '@devvit/web/server';
 import { RUN } from '../shared/puzzle';
 import type { ApiEnv } from './api';
 
+type T1 = `t1_${string}`;
 type T3 = `t3_${string}`;
 
 /**
@@ -42,18 +43,23 @@ export const devvitEnv: ApiEnv = {
       const all = await reddit.getComments({ postId: postId as T3, limit: 300, pageSize: 100 }).all();
       return all.map((c) => ({ id: c.id, authorName: c.authorName, body: c.body, createdAt: c.createdAt.getTime() }));
     },
-    async submit(postId, text, byName) {
+    async submit(parentId, text) {
+      // only ever as the player (the "user" scope and SUBMIT_COMMENT in devvit.json):
+      // if Reddit won't, this throws, nothing is posted, and the game shows an error
+      const c = await reddit.submitComment({ id: parentId as T1 | T3, text, runAs: 'USER' });
+      console.log(`Posted comment ${c.id} as the player.`);
+      return { id: c.id };
+    },
+    async pin(postId, text) {
+      const c = await reddit.submitComment({ id: postId as T3, text, runAs: 'APP' });
       try {
-        // needs the "user" Reddit scope in devvit.json, and the player's consent
-        const c = await reddit.submitComment({ id: postId as T3, text, runAs: 'USER' });
-        console.log(`Posted comment ${c.id} as the player u/${byName}.`);
-        return { id: c.id, asUser: true };
+        // the app account moderates the subreddits it's installed in
+        await c.distinguish(true);
       } catch (err) {
-        console.warn('Posting as the player failed; posting as the app instead.', err);
-        const c = await reddit.submitComment({ id: postId as T3, text: `u/${byName} sent:\n\n${text}`, runAs: 'APP' });
-        console.log(`Posted comment ${c.id} as the app, signed u/${byName}.`);
-        return { id: c.id, asUser: false };
+        console.warn(`Posted the results comment ${c.id} but could not pin it:`, err);
       }
+      console.log(`Pinned the results comment ${c.id} on ${postId}.`);
+      return { id: c.id };
     },
   },
 

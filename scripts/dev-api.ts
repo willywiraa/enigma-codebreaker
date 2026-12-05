@@ -3,6 +3,7 @@
 // other "players" have already posted coded comments to. With it running,
 // `npm run dev` plays the way it does on Reddit: saved progress, the community
 // count, the locked thread, Post result and Post to thread.
+// DEV_REFUSE_USER=1 npm run dev:api  Reddit refuses to post as the player: the game shows the error.
 //
 // Run: npm run dev:api   then, in another terminal: npm run dev
 // DEV_DAY=3 npm run dev:api  plays day 3 instead of today.
@@ -62,11 +63,18 @@ const env: ApiEnv = {
   },
   comments: {
     list: async () => thread,
-    submit: async (_postId, text, by) => {
-      const c = { id: `t1_${thread.length}`, authorName: by, body: text, createdAt: Date.now() };
-      thread.push(c);
-      console.log(`\n[thread] u/${by} posted:\n${text}\n`);
-      return { id: c.id, asUser: true };
+    submit: async (parentId, text) => {
+      if (process.env.DEV_REFUSE_USER) throw new Error('DEV_REFUSE_USER: Reddit refused to post as the player');
+      const c = { id: `t1_${thread.length}_${Date.now()}`, authorName: 'local_tester', body: text, createdAt: Date.now() };
+      // top-level comments make the thread; replies (results under the pinned comment) are only logged
+      if (parentId.startsWith('t3_')) thread.push(c);
+      console.log(`\n[thread] u/local_tester posted${parentId.startsWith('t1_') ? ` a reply to ${parentId}` : ''}:\n${text}\n`);
+      return { id: c.id };
+    },
+    pin: async (_postId, text) => {
+      const id = `t1_pinned_${Date.now()}`;
+      console.log(`\n[thread] the app pinned ${id}:\n${text}\n`);
+      return { id };
     },
   },
   now: () => Date.now(),

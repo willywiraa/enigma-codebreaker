@@ -5,7 +5,7 @@ import { context, reddit } from '@devvit/web/server';
 import type { TriggerResponse, UiResponse } from '@devvit/web/shared';
 import { decipher, parseCodedComment } from '../shared/coded';
 import { dayIndex, epochFor } from '../shared/puzzle';
-import { DEFAULT_MODE, puzzleFor } from './api';
+import { DEFAULT_MODE, ensureResultsThread, puzzleFor } from './api';
 import { ensureDailyPost, type NewPost } from './daily';
 import { devvitEnv } from './devvit-env';
 
@@ -21,10 +21,16 @@ async function submitDaily(p: NewPost) {
   return post.id;
 }
 
-/** Today's intercept post, created if it doesn't exist yet. */
+/**
+ * Today's intercept post, created if it doesn't exist yet, with the app's pinned
+ * comment that players' results go under (also made on the first shared result,
+ * should pinning fail here).
+ */
 async function todaysPost() {
   const day = dayIndex(Date.now(), epochFor(DEFAULT_MODE));
-  return ensureDailyPost(devvitEnv.kv, DEFAULT_MODE, day, submitDaily);
+  const post = await ensureDailyPost(devvitEnv.kv, DEFAULT_MODE, day, submitDaily);
+  if (post.id) await ensureResultsThread(devvitEnv, post.id, day).catch((err) => console.error('Could not pin the results comment:', err));
+  return post;
 }
 
 const postUrl = (id: string) => `https://www.reddit.com/r/${context.subredditName}/comments/${id.replace(/^t3_/, '')}`;

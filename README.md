@@ -63,7 +63,8 @@ You need a Reddit account and a small test subreddit you moderate.
 Notes:
 
 - The app name in `devvit.json` (`enigma-codebreaker`) must be unique on Reddit. Change it if it's taken.
-- Coded comments and results post **as the player** (Reddit API scope `user`). If Reddit refuses, the app posts them itself and signs them `u/name sent:`.
+- Coded comments and results post **only as the player** (Reddit API scope `user`, `SUBMIT_COMMENT`). If Reddit refuses, nothing is posted and the game shows an error; the app never posts them for the player.
+- Results go as replies under one pinned app comment per post, and only after the player confirms the exact text. The app posts and pins that comment with the day's post; it needs to be a moderator of the subreddit (installed apps are).
 - Coded comments can't be read without the day's key, so moderators get a comment menu item: **Decode Codebreaker comment**.
 - Reddit posts play the week mode (`DEFAULT_MODE` in `src/server/api.ts`).
 

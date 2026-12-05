@@ -46,12 +46,23 @@ export interface CodedRequest {
   text: string;
 }
 
+/** Posted as the player (never by the app for them). */
 export interface PostedResponse {
   type: 'posted';
   id: string;
-  /** False when Reddit wouldn't let the app post as the player, so the app posted it. */
-  asUser: boolean;
   chatter: ChatterItem[];
+}
+
+/** Posting a result needs the player's explicit yes, after they've read it. */
+export interface ShareRequest {
+  confirm: true;
+}
+
+/** The result exactly as it would be posted, and who it would be posted as. */
+export interface SharePreviewResponse {
+  type: 'preview';
+  text: string;
+  username: string;
 }
 
 export interface ErrorResponse {

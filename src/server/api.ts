@@ -1,7 +1,7 @@
 // The game's API (/api/*). Written against a small ApiEnv interface rather
 // than Devvit directly, so the same routes run on Reddit (devvit-env.ts) and
 // against in-memory fakes locally and in tests (scripts/dev-api.ts).
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import type {
   ChatterItem,
   CodedRequest,
@@ -11,6 +11,8 @@ import type {
   PostedResponse,
   ResultRequest,
   ResultResponse,
+  SharePreviewResponse,
+  ShareRequest,
 } from '../shared/api';
 import { encipher, formatCodedComment, parseCodedComment, toWords } from '../shared/coded';
 import { ENDINGS, ENDING_OF, type Ending, type Route } from '../shared/endings';
@@ -46,12 +48,16 @@ export interface ApiEnv {
   /** The post the game is running in, and the day/mode it was created for. */
   post(): { id: string; day?: number; mode?: Mode } | null;
   comments: {
+    /** The post's top-level comments. */
     list(postId: string): Promise<RawComment[]>;
     /**
-     * Posts as the player if Reddit allows it; otherwise as the app, with
-     * "u/name sent:" on top so the thread still credits them.
+     * Posts as the player, and only ever as the player: under the post (t3_) or as a
+     * reply to a comment (t1_). Throws when Reddit won't post it as them; nothing
+     * is then posted, and the game shows the player an error.
      */
-    submit(postId: string, text: string, byName: string): Promise<{ id: string; asUser: boolean }>;
+    submit(parentId: string, text: string): Promise<{ id: string }>;
+    /** Posts a comment as the app and pins it to the top of the post (distinguished and stickied). */
+    pin(postId: string, text: string): Promise<{ id: string }>;
   };
   now(): number;
 }
@@ -110,12 +116,46 @@ export function chatterFrom(comments: RawComment[], day: number): ChatterItem[] 
   for (const c of comments) {
     const coded = parseCodedComment(c.body);
     if (!coded || coded.day !== day) continue;
-    // posted by the app on a player's behalf: credit the player
-    const author = c.body.match(/^u\/([A-Za-z0-9_-]{3,20}) sent:/)?.[1] ?? c.authorName;
-    out.push({ id: c.id, author, groups: coded.groups, createdAt: c.createdAt });
+    out.push({ id: c.id, author: c.authorName, groups: coded.groups, createdAt: c.createdAt });
   }
   return out.sort((a, b) => b.createdAt - a.createdAt).slice(0, 50);
 }
+
+/** The app's pinned comment on each intercept post, which players' results go under as replies. */
+export const resultsThreadText = (day: number) =>
+  `**Results for Intercept No. ${day + 1}.** Finished the intercept? Tap **Post result** in the game to share how you did, as a reply to this comment. Results never give away the message.`;
+
+/**
+ * The id of a post's pinned results comment, posting and pinning it the first
+ * time. Two requests at once don't make two: the first pins it and the other
+ * waits for it. The lock is per minute, so one left behind by a request that
+ * died gives way the next minute instead of blocking the post for good.
+ */
+export async function ensureResultsThread(env: Pick<ApiEnv, 'kv' | 'comments' | 'now'>, postId: string, day: number): Promise<string | null> {
+  const key = `results-thread:${postId}`;
+  const existing = await env.kv.get(key);
+  if (existing) return existing;
+  const lock = `${key}:lock:${Math.floor(env.now() / 60_000)}`;
+  if ((await env.kv.incrBy(lock, 1)) > 1) {
+    for (let i = 0; i < 12; i++) {
+      await new Promise((r) => setTimeout(r, 250));
+      const id = await env.kv.get(key);
+      if (id) return id;
+    }
+    return null;
+  }
+  try {
+    const { id } = await env.comments.pin(postId, resultsThreadText(day));
+    await env.kv.set(key, id);
+    return id;
+  } catch (err) {
+    await env.kv.set(lock, '0'); // the next request tries again
+    throw err;
+  }
+}
+
+/** A player's spoiler-free result, one line each (Reddit's markdown needs a blank line between them, see /share). */
+const shareText = (mode: Mode, day: number, done: DayResult) => resultSummary(day, done, puzzleFor(mode, day).stages);
 
 /** Accepts only a well-formed result for the day being played. */
 function readResult(body: unknown, day: number, puzzle: Puzzle): DayResult | null {
@@ -191,25 +231,60 @@ export function makeApi(env: ApiEnv) {
     const sent = await env.kv.incrBy(`coded:${mode}:${day}:${user.id}`, 1);
     if (sent > CODED_PER_DAY) return c.json(fail(`That's ${CODED_PER_DAY} coded comments today. The key changes at midnight UTC.`), 429);
     const p = puzzleFor(mode, day);
-    const posted = await env.comments.submit(post.id, formatCodedComment(day, encipher(text, p.key)), user.name);
+    let id: string;
+    try {
+      ({ id } = await env.comments.submit(post.id, formatCodedComment(day, encipher(text, p.key))));
+    } catch (err) {
+      // never posted for them by the app: the comment is the player's, or nothing
+      console.error(`Reddit would not post u/${user.name}'s coded comment as them:`, err);
+      await env.kv.incrBy(`coded:${mode}:${day}:${user.id}`, -1);
+      return c.json(fail("Reddit wouldn't post this as you, so nothing was posted. Try again in a moment."), 502);
+    }
     const chatter = chatterFrom(await env.comments.list(post.id).catch(() => []), day);
-    return c.json<PostedResponse>({ type: 'posted', ...posted, chatter });
+    return c.json<PostedResponse>({ type: 'posted', id, chatter });
   });
 
-  /** Posts the player's spoiler-free result summary to the thread. */
-  api.post('/share', async (c) => {
+  /** Who may share and what: the player, their result, and whether it's posted already. */
+  async function sharing(c: Context) {
     const { post, mode, day } = whichDay(env);
     const user = await env.user();
-    if (!post) return c.json(fail('Sharing only works inside a Codebreaker post.'), 400);
-    if (!user) return c.json(fail('Log in to Reddit to post.'), 401);
+    if (!post) return { error: c.json(fail('Sharing only works inside a Codebreaker post.'), 400) };
+    if (!user) return { error: c.json(fail('Log in to Reddit to post.'), 401) };
     const done = (await loadProgress(env.kv, mode, user.id)).results[day];
-    if (!done) return c.json(fail('Finish the intercept first.'), 403);
-    const shared = await env.kv.incrBy(`shared:${mode}:${day}:${user.id}`, 1);
-    if (shared > 1) return c.json(fail('You already posted your result for this intercept.'), 429);
-    // Reddit's markdown runs single line breaks into one line: each line gets its own paragraph
-    const summary = resultSummary(day, done, puzzleFor(mode, day).stages).split('\n').join('\n\n');
-    const posted = await env.comments.submit(post.id, summary, user.name);
-    return c.json<PostedResponse>({ type: 'posted', ...posted, chatter: [] });
+    if (!done) return { error: c.json(fail('Finish the intercept first.'), 403) };
+    const sharedKey = `shared:${mode}:${day}:${user.id}`;
+    if (Number((await env.kv.get(sharedKey)) ?? 0) > 0) return { error: c.json(fail('You already posted your result for this intercept.'), 429) };
+    return { post, mode, day, user, done, sharedKey };
+  }
+
+  /** The exact result the player would post, for them to read and confirm first. Posts nothing. */
+  api.post('/share/preview', async (c) => {
+    const s = await sharing(c);
+    if ('error' in s) return s.error;
+    return c.json<SharePreviewResponse>({ type: 'preview', text: shareText(s.mode, s.day, s.done), username: s.user.name });
+  });
+
+  /**
+   * Posts the player's spoiler-free result as them, once they've confirmed it, as
+   * a reply under the post's pinned results comment. Only ever as the player: if
+   * Reddit won't, nothing is posted and they can try again.
+   */
+  api.post('/share', async (c) => {
+    if (((await c.req.json().catch(() => null)) as ShareRequest | null)?.confirm !== true) return c.json(fail('Check your result and confirm it first.'), 400);
+    const s = await sharing(c);
+    if ('error' in s) return s.error;
+    if ((await env.kv.incrBy(s.sharedKey, 1)) > 1) return c.json(fail('You already posted your result for this intercept.'), 429);
+    try {
+      const parent = await ensureResultsThread(env, s.post.id, s.day);
+      if (!parent) throw new Error('the pinned results comment is not up yet');
+      // Reddit's markdown runs single line breaks into one line: each line gets its own paragraph
+      const { id } = await env.comments.submit(parent, shareText(s.mode, s.day, s.done).split('\n').join('\n\n'));
+      return c.json<PostedResponse>({ type: 'posted', id, chatter: [] });
+    } catch (err) {
+      console.error(`Could not post u/${s.user.name}'s result as them:`, err);
+      await env.kv.incrBy(s.sharedKey, -1);
+      return c.json(fail("Reddit wouldn't post your result as you, so nothing was posted. Try again in a moment."), 502);
+    }
   });
 
   return api;

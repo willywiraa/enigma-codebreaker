@@ -34,7 +34,7 @@ async function fromServer(): Promise<Today | null> {
     mode: init.mode,
     day: init.day,
     puzzle: init.puzzle,
-    social: { username: init.username, stats: init.stats, chatter: init.chatter, coded: api.coded, share: api.share },
+    social: { username: init.username, stats: init.stats, chatter: init.chatter, coded: api.coded, sharePreview: api.sharePreview, share: api.share },
   };
 }
 
