@@ -95,7 +95,7 @@ async function show() {
       'div',
       { class: 's-top' },
       h('div', { class: 's-brand' }, 'CODEBREAKER'),
-      h('div', { class: 's-issue' }, `Intercept No. ${day + 1} · ${date}`),
+      h('div', { class: 's-issue' }, date),
     ),
     h('div', { class: 's-from' }, h('b', {}, p.operator.callSign), ` ${p.operator.habit}`),
     endingsRow(p.part2?.clips, done?.ending ?? undefined),

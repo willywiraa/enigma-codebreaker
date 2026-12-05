@@ -30,7 +30,9 @@ The game opens on the machine. Before starting, the player can operate it like t
 
 Tapping the machine starts the day's intercept.
 
-The home screen keeps to the machine and the play button: no docket of stats (streak, rank and time are on the result card). The top bar holds Relaxed/Expert, **?** (Training) and sound. A player who has finished today's intercept on Reddit gets one button, **Read the thread** (or **Your result**), to open the result card without replaying.
+The home screen keeps to the machine and the play button: no docket of stats (streak, rank and time are on the result card). The top bar holds the brand over the day's date (no intercept number: the game and the feed card show only the date), then Relaxed/Expert, **?** (Training) and sound. A player who has finished today's intercept on Reddit gets one button, **Read the thread** (or **Your result**), to open the result card without replaying.
+
+**Restart** (↻, at the right of the steps bar while playing): a tap arms it (it reads *Restart?*), and a second tap within 3 seconds reloads the page straight into the intercept: no home screen, the intro hurried. Only results are saved, never a run in progress, so the intercept starts over. A reload loses the browser's leave to make sound, so sound comes back with the next tap or key. In training it restarts training.
 
 ## Two game modes
 
@@ -77,11 +79,18 @@ The first time through, a ghost fingertip coaches each new action with one line 
 
 ## Training (the tutorial)
 
-A first-time player (no result on record, on Reddit or this device) starts with **Training** instead of today's intercept: one fixed intercept from ROBIN that has every puzzle type and a part 2, with its own three ending clips. It teaches by pointing, not by explaining:
+A first-time player (no result on record, on Reddit or this device) starts with **Training** instead of today's intercept: one fixed intercept from ROBIN that has every puzzle type and a part 2, with its own three ending clips. It goes at the player's pace, and it says why before it asks for a move, in pictures and a few words:
 
-- A **spotlight** on the one thing to touch, a ghost finger on it, and a tag of a few words, usually with a little picture made of letter tiles (an A sitting on an A with a red cross; the noise letter → its rotor; the word with its wrong letter in red, then right in green; the letters to roll to). The long hints and the slip's written steps are hidden.
-- The guide moves on only when the player does the move, so a stray tap never loses the way. A slip in part 2 sends it back a step ("Roll to" again).
-- Crib: all spots but two are crossed off and the crib sits on the wrong one; tap its twin, then Lock. Menu: the loop glows and the finger walks it. Turnover: where the noise starts, then its rotor. Cables: the wrong letter, then the letter that makes the word read. Part 2: roll, type, roll to the lamps, Print, type the message.
+- **Lessons** (`Guide.teach`): a tag over what it is about, with a picture made of letter tiles and a few words of *why*, and **Next**. The game holds still under it (a tap anywhere, or Enter, is Next too; the steps bar stays free for Skip and restart). Next takes it down.
+- **The player's turn**: then the guide names the goal and spotlights where to look, with no finger, so the player looks and judges. Only if they haven't found it after a few seconds (6 the first time, 4–5 after) does the finger come to the answer. A wrong move says why it was wrong.
+- **The machine at its own pace**: no tap-to-hurry, and the Bombe run plays at full length (week days run it at 4×).
+- The beats, stage by stage (the long hints and the slip's written steps stay hidden):
+  - **Crib**: ROBIN always starts with this (the crib's first word) · Enigma never turns a letter into itself (an A over an A, crossed). All spots but two are crossed off, the crib on the wrong one: *spot a letter on its twin* → its twin. Then: a twin, so the crib can't sit there · *no twins here: lock it*.
+  - **Menu**: each column links two letters · a loop lets the Bombe test settings (the loop's letters round, W–E–R–W). The loop's columns glow: *link the glowing columns*. Then: loop closed, the Bombe can test it.
+  - **Bombe**: the run, then only this setting fits the loop (its letters, lit) · cables swap letters: 8 of 10 found · the machine reads it.
+  - **Rotor**: noise from here, the middle rotor kicked · small letters, the right rotor's window · each rotor kicks at its own letter (on the rule). *Which rotor?* A wrong one shows the letter it kicks at instead.
+  - **Cables**: 2 cables missing, some letters are wrong. *Find a wrong letter* (the crib first); *which letter reads right?* (the word with a "?"). Then: one cable mends every E and L.
+  - **Part 2**: part 2 hides its key in these (the start and the key group), then roll to the start it gives · type, the lamps light the key · roll to the key the lamps lit · print · type it, the lamps print part 2. A slip sends the guide back a step.
 - It ends on a card with the three endings (the one reached, the others blurred under a "?"), **Today's intercept**, and **Try part 2 again** to find the others on your own.
 - **Skip tutorial** is on screen the whole time (on the home screen and in the steps bar). Skipping or finishing marks it done on the device: it never starts by itself again. The **?** button on the home screen plays it again.
 - Nothing is scored, saved or posted. Finishing it also counts as the first-run coaching, so today's intercept starts without the ghost finger.

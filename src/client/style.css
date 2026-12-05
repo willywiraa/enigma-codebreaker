@@ -383,6 +383,34 @@ body {
   color: rgba(239, 230, 208, 0.38);
   text-transform: uppercase;
 }
+/* the step names: they keep their size and clip at the edge on a narrow screen
+   (game.ts keepStepInView slides the current one into view), so the buttons on
+   the right always fit */
+.steps-names {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+.steps-names > * {
+  flex: none;
+  white-space: nowrap;
+}
+.steps-names.cut-r {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+}
+.steps-names.cut-l {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px);
+  mask-image: linear-gradient(90deg, transparent, #000 22px);
+}
+.steps-names.cut-l.cut-r {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
 .steps span.on {
   color: var(--brass);
 }
@@ -1164,6 +1192,66 @@ body {
 }
 .help-btn + .timer {
   margin-left: 4px;
+}
+/* the right end of the steps row: restart, Help, the timer (and Skip in training) */
+.steps-tools {
+  flex: none;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* restart: an icon; a tap arms it and drops "Restart?" under it (over the hint,
+   so the row never moves), and a second tap, on either, starts the intercept over */
+.restart-btn {
+  position: relative;
+  flex: none;
+  pointer-events: auto;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(12, 17, 16, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(239, 230, 208, 0.3);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.restart-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.restart-btn span {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 6px);
+  right: -4px;
+  padding: 8px 12px;
+  border-radius: 15px;
+  background: var(--brass);
+  color: var(--ink);
+  font: 600 11px var(--caps);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.restart-btn.armed {
+  color: var(--ink);
+  background: var(--brass);
+}
+.restart-btn.armed span {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 
 /* the crib hunt: a pip for every spot the crib could start on, and Lock */
@@ -2114,6 +2202,44 @@ body {
 }
 .guide-tag.caption .gx.yes {
   color: #7fd28f;
+}
+/* a lesson (guide.teach): why, then Next. The block holds the game still under
+   it (a tap on it is Next too), but leaves the steps bar free for Skip and restart */
+#ui > .guide-block {
+  position: fixed;
+  inset: 46px 0 0;
+  z-index: 29;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.guide-tag.teach {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(300px, calc(100vw - 20px));
+  padding: 10px 12px;
+  white-space: normal;
+}
+.guide-tag.teach .gp {
+  flex-wrap: wrap;
+}
+#ui > .guide-tag .gnext {
+  pointer-events: auto;
+  align-self: flex-end;
+  appearance: none;
+  min-height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--brass);
+  color: var(--ink);
+  font: 600 12px var(--caps);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#ui > .guide-tag .gnext::after {
+  content: ' ›';
 }
 /* the guide stands in for the long hints and the slip's written steps */
 #ui.tut .hint-bar .hint,

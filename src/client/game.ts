@@ -23,11 +23,11 @@ import { MenuBoard } from './ui/menu';
 import { RotorPicker } from './ui/rotorpick';
 import { CribRule, DecryptTape } from './ui/tape';
 import { coach, dismissCoach } from './ui/coach';
-import { ARROW, Guide, NO, YES, stack, tiles, type GuideStep } from './ui/guide';
+import { ARROW, Guide, LINK, NO, SWAP, YES, stack, tiles, type GuideStep } from './ui/guide';
 import { Operator, type Wheels } from './ui/operator';
 import { Part2Slip } from './ui/part2';
 import { playEnding } from './ui/ending';
-import { askTutorial, isCoached, isExpert, isPart2Coached, setCoached, setExpert, setPart2Coached, setTutored } from './settings';
+import { askRestart, askTutorial, isCoached, isExpert, isPart2Coached, setCoached, setExpert, setPart2Coached, setTutored } from './settings';
 
 type State = 'home' | 'intro' | 'crib' | 'menu' | 'run' | 'turnover' | 'patch' | 'finale' | 'part2' | 'result';
 const CABLES = 10;
@@ -127,6 +127,8 @@ export class Game {
   private hintBar!: HTMLElement;
   private hintEl!: HTMLElement;
   private stepEls: HTMLElement[] = [];
+  /** The step names' strip: on a narrow screen it clips, and slides to keep the current step in view. */
+  private stepNames!: HTMLElement;
   private timerEl!: HTMLElement;
   private skipEl!: HTMLElement;
   private readout!: HTMLElement;
@@ -148,6 +150,8 @@ export class Game {
   /** The guide walks part 2 through once; a retry is the player's own. */
   private tutGuided = false;
   private tutFinished = false;
+  /** Training: the cables lesson has been given. */
+  private tutCabled = false;
 
   constructor(
     private stage: Stage,
@@ -175,7 +179,7 @@ export class Game {
     this.slip = tutorial ? { no: 'TRAINING', date: '', op: p.operator.callSign } : { no: `No. ${day + 1}`, date: dateLabel.toUpperCase(), op: p.operator.callSign };
     const startPos = p.cribPos < (p.cipher.length - p.crib.length) / 2 ? p.cipher.length - p.crib.length : 0;
     // nothing lights up by itself: spotting a letter on its twin is the puzzle
-    this.crib = new CribRule(p.cipher, p.crib, startPos, tutorial ? `Training · from ${p.operator.callSign}` : `Intercept No. ${day + 1} · from ${p.operator.callSign}`);
+    this.crib = new CribRule(p.cipher, p.crib, startPos, tutorial ? `Training · from ${p.operator.callSign}` : `from ${p.operator.callSign}`);
     this.tape = new DecryptTape(p.plaintext, p.cribPos, p.crib.length, 'Decrypt');
     this.operator = new Operator(machine, stage);
     this.operator.onFirstUse = () => track('machine_operate', { from: this.state });
@@ -197,8 +201,9 @@ export class Game {
     stage.onGrab = (ray) => this.operator.grab(ray);
     stage.onWheel = (ray, e) => this.operator.wheel(ray, e);
     stage.onFrame((dt) => this.frame(dt));
-    // tap anywhere to hurry a cinematic along
+    // tap anywhere to hurry a cinematic along (not in training: it shows the machine at its own pace)
     window.addEventListener('pointerdown', () => {
+      if (this.tutorial) return;
       if (this.state === 'intro' || this.state === 'run' || this.state === 'finale') setTimeScale(Math.max(getTimeScale(), 3.5));
     });
     if (this.replay) machine.setSlip({ ...this.slip, stamp: resultFor(day)?.lost ? 'LOST' : 'BROKEN' });
@@ -243,7 +248,7 @@ export class Game {
         h('div', { class: 'brand' }, 'CODEBREAKER'),
         this.tutorial
           ? h('div', { class: 'issue' }, 'Training')
-          : h('div', { class: 'issue' }, `Intercept No. ${this.day + 1} · ${this.dateLabel}${this.week ? '' : ' · classic'}`, this.dayPicker()),
+          : h('div', { class: 'issue' }, `${this.dateLabel}${this.week ? '' : ' · classic'}`, this.dayPicker()),
       ),
       this.tutorial ? h('div', { class: 'home-tools' }, this.skipButton(), sound) : h('div', { class: 'home-tools' }, modeBtn, train, sound),
     );
@@ -312,10 +317,12 @@ export class Game {
     this.showHome(true);
     this.operate(true);
     const safe = { top: 70, bottom: this.homeBottom.offsetHeight + 24 };
-    if (fly) void this.stage.fly(SHOTS.home, 1.4, safe).then(() => this.stage.setOrbit(true));
+    // free orbit only while still home: a quick start (or a fast tap on play) may have left already
+    const orbit = (autoRotate: boolean) => this.state === 'home' && this.stage.setOrbit(true, autoRotate);
+    if (fly) void this.stage.fly(SHOTS.home, 1.4, safe).then(() => orbit(true));
     else {
       this.stage.setSafeArea(safe.top, safe.bottom);
-      void this.stage.fly(SHOTS.home, 0.01).then(() => this.stage.setOrbit(true, false));
+      void this.stage.fly(SHOTS.home, 0.01).then(() => orbit(false));
     }
   }
 
@@ -347,22 +354,65 @@ export class Game {
     const names = this.week ? this.seq.map((s) => LABEL[s]) : ['Crib', 'Machine', 'Cables'];
     if (this.p.part2) names.push('Part\u00a02');
     const steps = h('div', { class: 'steps' });
+    this.stepNames = h('div', { class: 'steps-names' });
     names.forEach((n, i) => {
-      if (i) steps.append(h('i'));
+      if (i) this.stepNames.append(h('i'));
       const s = h('span', {}, n);
       this.stepEls.push(s);
-      steps.append(s);
+      this.stepNames.append(s);
     });
+    steps.append(this.stepNames);
+    window.addEventListener('resize', () => this.keepStepInView());
     this.timerEl = h('span', { class: 'timer' }, '0:00');
     this.helpBtn = h('button', { class: 'help-btn hidden' }, 'Help');
     this.helpBtn.addEventListener('click', () => this.help());
-    steps.append(this.helpBtn, this.timerEl);
-    if (this.tutorial) steps.append(this.skipButton());
+    steps.append(h('div', { class: 'steps-tools' }, this.restartButton(), this.helpBtn, this.timerEl, this.tutorial ? this.skipButton() : null));
     this.hintEl = h('div', { class: 'hint' });
     this.hintBar = h('div', { class: 'hint-bar fade hidden' }, steps, this.hintEl);
     this.skipEl = h('div', { class: 'skip-hint fade hidden' }, 'tap to hurry the machine');
     this.readout = h('div', { class: 'readout fade hidden' });
     this.ui.append(this.hintBar, this.skipEl, this.readout);
+  }
+
+  /**
+   * Starts the intercept over, fast: a tap arms it, a second tap within a few
+   * seconds reloads the page straight into the intercept (no home screen, the
+   * intro hurried). Two taps, so a stray one never throws away a run.
+   */
+  private restartButton() {
+    const b = h('button', { class: 'restart-btn', 'aria-label': 'Restart', title: 'Start over', html: icons.restart });
+    b.append(h('span', {}, 'Restart?'));
+    let armed = 0;
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!armed) {
+        b.classList.add('armed');
+        armed = window.setTimeout(() => {
+          b.classList.remove('armed');
+          armed = 0;
+        }, 3000);
+        return;
+      }
+      track('restart', { at: this.state, day: this.day, tutorial: this.tutorial });
+      askRestart();
+      if (this.tutorial) askTutorial(); // back into training, however it was opened
+      location.reload();
+    });
+    return b;
+  }
+
+  /** After the restart button's reload: straight into the intercept, the intro hurried along. */
+  quickStart() {
+    void this.start(true);
+    setTimeScale(3.5);
+    // a reload loses the tap that lets a page make sound: the next tap or key brings it back
+    const wake = () => {
+      unlockAudio();
+      window.removeEventListener('pointerdown', wake);
+      window.removeEventListener('keydown', wake);
+    };
+    window.addEventListener('pointerdown', wake);
+    window.addEventListener('keydown', wake);
   }
 
   private hint(html: string) {
@@ -376,6 +426,16 @@ export class Game {
       el.classList.toggle('on', k === on);
       el.classList.toggle('done', k < on);
     });
+    this.keepStepInView();
+  }
+
+  /** On a narrow screen the step names clip: slide them so the current one shows, and fade the cut edges. */
+  private keepStepInView() {
+    const box = this.stepNames;
+    const cur = this.stepEls.find((el) => el.classList.contains('on'));
+    box.scrollLeft = cur ? Math.max(0, cur.offsetLeft + cur.offsetWidth + 20 - box.clientWidth) : 0;
+    box.classList.toggle('cut-l', box.scrollLeft > 0);
+    box.classList.toggle('cut-r', box.scrollLeft + box.clientWidth < box.scrollWidth - 1);
   }
 
   private stepTo(s: StageKind | 'run') {
@@ -383,7 +443,7 @@ export class Game {
   }
 
   private cinematic(on: boolean) {
-    this.skipEl.classList.toggle('hidden', !on);
+    this.skipEl.classList.toggle('hidden', !on || this.tutorial);
     if (!on) setTimeScale(1);
   }
 
@@ -394,11 +454,12 @@ export class Game {
   }
 
   // ============================================================== the run
-  private async start() {
+  /** Into the intercept. Quick (after a restart) waits for a tap before making sound: sounds made before it would all play at once. */
+  private async start(quick = false) {
     if (this.state !== 'home') return;
     this.operate(false);
     this.state = 'intro';
-    unlockAudio();
+    if (!quick) unlockAudio();
     if (this.tutorial) {
       this.guide!.clear();
       track('tutorial_start');
@@ -444,7 +505,7 @@ export class Game {
 
   /** First run: point at a real twin under the crib, so the rule clicks at once. */
   private coachCrib() {
-    if (this.tutorial) return this.tutCrib();
+    if (this.tutorial) return void this.tutCrib();
     if (!this.coaching) return;
     const at = this.crib.spot;
     const twin = this.crib.clashesAt(at)[0];
@@ -464,7 +525,7 @@ export class Game {
     const open = this.crib.openSpots();
     if (open.length === 1) {
       this.crib.moveTo(open[0], true);
-      if (this.tutorial) this.tutLock();
+      if (this.tutorial) void this.tutLock(bottom);
       return this.hint(`<span class="bad">${bottom} over ${bottom}.</span> Every other spot is out: only one is left. Press <em>Lock</em>.`);
     }
     this.hint(`<span class="bad">${bottom} over ${bottom}.</span> That spot is out. ${open.length} spots left: slide on.`);
@@ -484,7 +545,7 @@ export class Game {
         const open = this.crib.openSpots();
         if (open.length === 1) {
           this.crib.moveTo(open[0], true);
-          this.tutLock();
+          void this.tutLock(this.p.crib[clashes[0]]);
         }
       }
       const L = this.p.crib[clashes[0]];
@@ -513,9 +574,9 @@ export class Game {
     const { key, given } = this.p;
     const turnover = this.week && this.stages.includes('turnover');
     if (this.week) {
-      // the run is a short payoff here, not the show
-      setTimeScale(4);
-      this.tutSay('The machine tries every setting');
+      // the run is a short payoff here, not the show (training shows it at its own pace)
+      setTimeScale(this.tutorial ? 1 : 4);
+      this.tutSay('The Bombe tries every setting');
       this.hint(
         this.stages.includes('menu')
           ? `Menu closed. The Bombe runs it against every rotor setting…`
@@ -574,7 +635,10 @@ export class Game {
     // on a turnover day the right-hand rotor is the puzzle, so keep it hidden
     const names = turnover ? `${key.rotors[0]} · ${key.rotors[1]} · ?` : key.rotors.join(' · ');
     this.readout.innerHTML = `<div class="big">${letters}</div><div class="small">stop · rotors ${names}</div>`;
-    this.tutSay('Found it', tiles(letters.replace(/ /g, ''), 'lit'));
+    await this.tutTeach({
+      say: this.stages.includes('menu') ? 'Only this setting fits the loop' : 'Only this setting fits the crib',
+      pic: tiles(letters.replace(/ /g, ''), 'lit'),
+    });
     this.hint(
       turnover
         ? `<em>Stop.</em> At <em>${letters}</em> the crib holds together, but the right-hand rotor's turnover notch is still unknown. One lamp stays lit on its own: <em>${wire}</em> is cabled to <em>${partner}</em>. The run gives up most of the plugboard this way.`
@@ -597,10 +661,12 @@ export class Game {
     }
     await Promise.all(plugging);
     this.hint(`<em>${given.length} of ${CABLES}</em> cables recovered. Let the machine read the intercept with them.`);
-    this.tutSay(`${given.length} of ${CABLES} cables found`);
+    const [ga, gb] = given[0] ?? 'AB';
+    await this.tutTeach({ say: `Cables swap letters: ${given.length} of ${CABLES} found`, pic: tiles(ga) + SWAP + tiles(gb) });
     await wait(0.6);
 
     // ----- the machine types the intercept, lamps spell the partial decrypt
+    this.tutSay('The machine reads it');
     await this.stage.fly(SHOTS.typing, 1.2, this.safeFor(this.tape.el));
     this.noisy = await this.typeThrough({ ...key, plugs: [...given, ...this.player] }, 0.1, { noRightTurnover: turnover });
     this.cinematic(false);
@@ -752,24 +818,25 @@ export class Game {
     this.menu.show(true);
     await this.stage.fly(SHOTS.crib, 0.9, this.safeFor(this.menu.el));
     const loop = this.menu.findLoop();
-    if (this.tutorial) this.tutMenu(loop);
+    if (this.tutorial) void this.tutMenu(loop, true);
     else if (this.coaching) coach(this.menu.colEl(loop[0] ?? 0), 'Tap columns to link their two letters. Close a loop to finish.');
     await new Promise<void>((resolve) => {
       this.menu!.onToggle = (on) => {
         if (on) sfx.plugIn();
         else sfx.plugOut();
-        if (this.tutorial) this.tutMenu(loop);
+        if (this.tutorial) void this.tutMenu(loop);
       };
       this.menu!.onSolved = (loop) => {
         sfx.lock();
-        this.tutSay('Loop closed', YES);
+        this.guide?.clear();
         this.trail += '🟩';
         track('menu_closed', { columns: loop.length });
         resolve();
       };
     });
     this.solved++;
-    await wait(1.6); // let the closed loop sink in
+    await wait(this.tutorial ? 0.4 : 1.6); // let the closed loop sink in
+    await this.tutTeach({ target: this.menu.el, say: 'Loop closed: the Bombe can test it', pic: YES });
     this.menu.show(false);
   }
 
@@ -809,6 +876,7 @@ export class Game {
         this.picker!.mark(r, false);
         sfx.clash();
         if (this.miss()) return resolve();
+        if (this.tutorial) this.tutWrongRotor(r, right);
         this.hint(`<span class="bad">Not rotor ${r}:</span> it kicks over as the window turns to <em>${KICK(r)}</em>. ${this.stakes()}`);
       };
     });
@@ -1048,7 +1116,7 @@ export class Game {
       }
       const left = this.p.missing.filter((m) => !this.player.has(m)).length;
       this.hint(`<em>${pair[0]}–${pair[1]}</em> cabled: every ${pair[0]} and ${pair[1]} swapped back. ${left} more to find.`);
-      if (this.tutorial) this.tutPatch();
+      if (this.tutorial) void this.tutFixed(pair);
     });
   }
 
@@ -1324,7 +1392,7 @@ export class Game {
     this.operator.lockRotors = true;
     slip.expect(0);
     if (this.tutorial && this.ui.classList.contains('tut'))
-      this.guide!.show({ target: slip.el.querySelector<HTMLElement>('.group.msg'), say: 'Type', pic: tiles(p2.cipher), gesture: 'none', dim: false });
+      this.guide!.show({ target: slip.el.querySelector<HTMLElement>('.group.msg'), say: 'Type it: the lamps print part 2', pic: tiles(p2.cipher), gesture: 'none', dim: false });
     return new Promise((resolve) => {
       let out = '';
       this.operator.gate = (L) => {
@@ -1402,24 +1470,16 @@ export class Game {
     if (this.tutorial && this.ui.classList.contains('tut')) this.guide!.show({ say, pic, gesture: 'none' });
   }
 
-  /** A step that only asks the player to look: it moves on at their next tap, or after `ms`. */
-  private tutLook(step: GuideStep, ms: number) {
-    this.guide!.show(step);
-    return new Promise<void>((resolve) => {
-      const from = performance.now();
-      const done = () => {
-        clearTimeout(timer);
-        removeEventListener('pointerdown', onDown, true);
-        resolve();
-      };
-      const onDown = () => performance.now() - from > 400 && done();
-      const timer = setTimeout(done, ms);
-      addEventListener('pointerdown', onDown, true);
-    });
+  /** A lesson (training only): why, in a picture and a few words; the game waits for Next. */
+  private tutTeach(step: GuideStep): Promise<void> {
+    return this.tutorial && this.ui.classList.contains('tut') ? this.guide!.teach(step) : Promise.resolve();
   }
 
-  /** Crib: two spots left, the crib on the wrong one. Its twin is the lesson: tap it, then lock. */
-  private tutCrib() {
+  /**
+   * Crib: the rule first, then the player's turn. Two spots are left, the crib
+   * on the wrong one: they look for the twin; the finger only comes if they don't.
+   */
+  private async tutCrib() {
     const { cribPos } = this.p;
     const open = this.crib.openSpots();
     // every other spot has a twin (the crib fits only one): keep the nearest
@@ -1428,40 +1488,110 @@ export class Game {
     this.crib.moveTo(decoy, true);
     const col = this.crib.clashesAt(decoy)[0] ?? 0;
     const L = this.p.crib[col];
-    this.guide!.show({ target: this.crib.cellAt(decoy + col), say: 'Same letter? Tap it', pic: stack(L, L, 'bad') + NO });
+    const { callSign, crib } = this.p.operator;
+    await this.tutTeach({ target: this.crib.el, say: `${callSign} always starts with this`, pic: tiles(crib.split(' ')[0]) });
+    await this.tutTeach({ target: this.crib.el, say: 'Enigma never turns a letter into itself', pic: stack(L, L, 'bad') + NO });
+    if (this.state !== 'crib') return;
+    this.guide!.show(
+      { target: this.crib.el, say: 'Spot a letter on its twin', gesture: 'none' },
+      {
+        after: 6000,
+        step: () =>
+          this.state === 'crib' && this.crib.spot === decoy
+            ? { target: this.crib.cellAt(decoy + col), say: 'Same letter? Tap it', pic: stack(L, L, 'bad') + NO }
+            : null,
+      },
+    );
   }
 
-  private tutLock() {
-    this.guide!.show({ target: this.crib.lockBtn, say: 'No twins: lock it', pic: YES });
+  /** Crib: a twin ruled the wrong spot out (tapped, or a lock that failed), and the crib slid to the last one. */
+  private async tutLock(L: string) {
+    await this.tutTeach({ target: this.crib.el, say: "A twin: the crib can't sit there", pic: stack(L, L, 'bad') + NO });
+    if (this.state !== 'crib') return;
+    this.guide!.show(
+      { target: this.crib.el, say: 'No twins here: lock it', pic: YES, gesture: 'none' },
+      { after: 4000, step: () => (this.state === 'crib' ? { target: this.crib.lockBtn, say: 'Lock it', pic: YES } : null) },
+    );
   }
 
-  /** Menu: the loop's columns glow; the finger goes to the next one to link (or to a stray one to take back). */
-  private tutMenu(loop: number[]) {
+  /** The loop's letters in order round it, back to the first: W–E–R–W. */
+  private loopPic(loop: number[]) {
+    const edges = loop.map((k) => [this.p.cipher[this.p.cribPos + k], this.p.crib[k]]);
+    const path = [...edges[0]];
+    const used = new Set([0]);
+    while (used.size < edges.length) {
+      const at = path[path.length - 1];
+      const j = edges.findIndex((e, k) => !used.has(k) && e.includes(at));
+      if (j < 0) break;
+      used.add(j);
+      path.push(edges[j][0] === at ? edges[j][1] : edges[j][0]);
+    }
+    return path.map((L) => tiles(L)).join(LINK);
+  }
+
+  /**
+   * Menu: the first time, what a column is and why a loop; then the loop's
+   * columns glow and the player links them, the finger following only if they stall.
+   */
+  private async tutMenu(loop: number[], first = false) {
     const menu = this.menu;
     if (!menu || !loop.length) return;
+    const pair = (k: number) => tiles(this.p.cipher[this.p.cribPos + k]) + LINK + tiles(this.p.crib[k]);
+    if (first) {
+      await this.tutTeach({ target: menu.colEl(loop[0]), say: 'Each column links two letters', pic: pair(loop[0]) });
+      await this.tutTeach({ target: menu.el, say: 'A loop lets the Bombe test settings', pic: this.loopPic(loop) });
+      if (this.state !== 'menu') return;
+    }
     menu.hint(loop);
     const on = (i: number) => menu.colEl(i).classList.contains('on');
     const stray = [...Array(this.p.crib.length).keys()].find((i) => on(i) && !loop.includes(i));
-    if (stray !== undefined) return this.guide!.show({ target: menu.colEl(stray), say: 'Not this one', pic: NO });
+    if (stray !== undefined) return this.guide!.show({ target: menu.colEl(stray), say: 'Not in the loop', pic: NO });
     const next = loop.find((i) => !on(i));
     if (next === undefined) return;
     const done = loop.filter(on).length;
-    const under = this.p.cipher[this.p.cribPos + next];
-    this.guide!.show({
-      target: menu.colEl(next),
-      say: done === 0 ? 'Tap to link' : done === loop.length - 1 ? 'Close the loop' : 'Link the next',
-      pic: tiles(under) + '<i class="ga">–</i>' + tiles(this.p.crib[next]),
-    });
+    this.guide!.show(
+      { target: menu.el, say: done === 0 ? 'Link the glowing columns' : 'Keep linking', gesture: 'none' },
+      {
+        after: done === 0 ? 6000 : 4000,
+        step: () =>
+          this.state === 'menu' && !on(next)
+            ? { target: menu.colEl(next), say: done === loop.length - 1 ? 'Close the loop' : 'Tap to link', pic: pair(next) }
+            : null,
+      },
+    );
   }
 
-  /** Turnover: where the noise starts, its small letter, then the rotor that letter belongs to. */
+  /** Turnover: why it turned to noise, the rule, then the player picks; the finger comes if they stall. */
   private async tutTurnover(at: number, right: RotorName) {
     const sub = this.noisy[at] ? chr(this.noisy[at].positions[2]) : KICK(right);
     this.tape.mark([at], 'hint-cell');
-    await this.tutLook({ target: this.tape.cellAt(at), say: 'Noise from here', pic: tiles(sub, 'lit'), gesture: 'none' }, 3200);
+    await this.tutTeach({ target: this.tape.cellAt(at), say: 'Noise from here: the middle rotor kicked' });
+    await this.tutTeach({ target: this.tape.cellAt(at), say: 'Small letters: the right rotor\'s window', pic: tiles(sub, 'lit') });
+    const rule = this.picker?.el.querySelector<HTMLElement>('.rotor-rule');
+    await this.tutTeach({ target: rule, say: 'Each rotor kicks at its own letter' });
     // already picked while looking: nothing left to point at
     if (this.state !== 'turnover' || !this.picker || this.picker.button(right).classList.contains('right')) return;
-    this.guide!.show({ target: this.picker.button(right), say: 'Its rotor', pic: tiles(sub, 'lit') + ARROW + `<b class="gt wide">${right}</b>` });
+    const picker = this.picker;
+    this.guide!.show(
+      { target: picker.el, say: 'Which rotor?', pic: tiles(sub, 'lit') + ARROW + '<b class="gt wide">?</b>', gesture: 'none' },
+      { after: 7000, step: () => this.rotorAnswer(sub, right) },
+    );
+  }
+
+  private rotorAnswer(sub: string, right: RotorName): GuideStep | null {
+    if (this.state !== 'turnover' || !this.picker || this.picker.button(right).classList.contains('right')) return null;
+    return { target: this.picker.button(right), say: 'Its rotor', pic: tiles(sub, 'lit') + ARROW + `<b class="gt wide">${right}</b>` };
+  }
+
+  /** Turnover: a wrong rotor, and the letter it kicks at instead; then the right one. */
+  private tutWrongRotor(r: RotorName, right: RotorName) {
+    if (!this.picker) return;
+    const at = this.p.turnoverAt ?? 0;
+    const sub = this.noisy[at] ? chr(this.noisy[at].positions[2]) : KICK(right);
+    this.guide!.show(
+      { target: this.picker.button(r), say: `${r} kicks at ${KICK(r)}`, pic: `<b class="gt wide">${r}</b>` + ARROW + tiles(KICK(r)) + NO, gesture: 'none' },
+      { after: 2600, step: () => this.rotorAnswer(sub, right) },
+    );
   }
 
   /** The word around message letter i: where it starts, and its letters. */
@@ -1474,24 +1604,49 @@ export class Game {
     return { start: i, len: 1 };
   }
 
-  /** Cables: a wrong letter (in the crib first, which is known), shown in its word. */
-  private tutPatch() {
+  /**
+   * Cables: why some letters are wrong (the first time), then the player
+   * looks for one (in the crib first, which is known); the finger follows if they stall.
+   */
+  private async tutPatch() {
     const text = this.decrypt();
     if (text === this.plain) return;
     const { cribPos, crib } = this.p;
     let i = [...text].findIndex((c, k) => k >= cribPos && k < cribPos + crib.length && c !== this.plain[k]);
     if (i < 0) i = [...text].findIndex((c, k) => c !== this.plain[k]);
+    if (!this.tutCabled) {
+      this.tutCabled = true;
+      const k = this.p.missing.length - this.player.size;
+      await this.tutTeach({ target: this.tape.el, say: `${k} cables missing: some letters are wrong` });
+      if (this.state !== 'patch' || this.decrypt()[i] === this.plain[i]) return;
+    }
     const { start, len } = this.wordAt(i);
     const word = [...text.slice(start, start + len)].map((c, k) => tiles(c, start + k === i ? 'bad' : '')).join('');
-    this.guide!.show({ target: this.tape.cellAt(i), say: this.player.size ? 'One more' : 'Tap the wrong one', pic: word });
+    this.guide!.show(
+      { target: this.tape.el, say: this.player.size ? 'Find another wrong letter' : 'Find a wrong letter', gesture: 'none' },
+      {
+        after: this.player.size ? 5000 : 6000,
+        step: () => (this.state === 'patch' && this.decrypt()[i] !== this.plain[i] ? { target: this.tape.cellAt(i), say: 'Tap the wrong one', pic: word } : null),
+      },
+    );
   }
 
-  /** Cables: the letter that makes the word read right. */
+  /** Cables: a right cable, and why it mended more than one letter. */
+  private async tutFixed(pair: string) {
+    await this.tutTeach({ target: this.tape.el, say: `One cable mends every ${pair[0]} and ${pair[1]}`, pic: tiles(pair[0]) + SWAP + tiles(pair[1]) + YES });
+    if (this.state === 'patch') void this.tutPatch();
+  }
+
+  /** Cables: which letter makes the word read? The player reads it; the finger follows if they stall. */
   private tutOffer(i: number, want: string) {
-    const btn = [...this.tape.el.querySelectorAll<HTMLButtonElement>('.typo-btn')].find((b) => b.textContent === want);
+    const btn = () => [...this.tape.el.querySelectorAll<HTMLButtonElement>('.typo-btn')].find((b) => b.textContent === want) ?? null;
     const { start, len } = this.wordAt(i);
+    const asked = [...this.decrypt().slice(start, start + len)].map((c, k) => (start + k === i ? '<b class="gt bad">?</b>' : tiles(c))).join('');
     const word = [...this.plain.slice(start, start + len)].map((c, k) => tiles(c, start + k === i ? 'ok' : '')).join('');
-    this.guide!.show({ target: btn, say: 'Make it read', pic: word });
+    this.guide!.show(
+      { target: btn()?.closest<HTMLElement>('.typo') ?? null, say: 'Which letter reads right?', pic: asked, gesture: 'none' },
+      { after: 5000, step: () => (btn()?.isConnected ? { target: btn(), say: 'This one', pic: word } : null) },
+    );
   }
 
   /**
@@ -1512,18 +1667,25 @@ export class Game {
     };
     let at = 0;
     let shown = '';
+    let ready = false; // after the lesson
+    let stopped = false;
     const show = () => {
+      if (!ready || stopped) return;
       const n = at;
       const w = n === 0 ? wheel(p2.clear) : n === 2 ? wheel(key) : -1;
       const sig = `${n}:${w}`;
       if (sig === shown) return;
       shown = sig;
-      if (n === 0) this.guide!.show({ target: this.thumbMark(w), say: 'Roll to', pic: tiles(p2.clear), gesture: 'roll', dim: false });
-      else if (n === 1) this.guide!.show({ target: slip.keyEl, say: 'Type', pic: tiles(p2.indicator), gesture: 'none', dim: false });
-      else if (n === 2) this.guide!.show({ target: this.thumbMark(w), say: 'Roll to the lamps', pic: tiles(key, 'lit'), gesture: 'roll', dim: false });
-      else this.guide!.show({ target: slip.printBtn, say: 'Print' });
+      if (n === 0) this.guide!.show({ target: this.thumbMark(w), say: 'Roll to the start it gives', pic: tiles(p2.clear), gesture: 'roll', dim: false });
+      else if (n === 1) this.guide!.show({ target: slip.keyEl, say: 'Type: the lamps light the key', pic: tiles(p2.indicator), gesture: 'none', dim: false });
+      else if (n === 2) this.guide!.show({ target: this.thumbMark(w), say: 'Roll to the key the lamps lit', pic: tiles(key, 'lit'), gesture: 'roll', dim: false });
+      else this.guide!.show({ target: slip.printBtn, say: 'Key set: print' });
     };
-    show();
+    // why the steps: part 2's key is hidden in the slip, enciphered on a start that is sent in clear
+    void this.tutTeach({ target: slip.el, say: 'Part 2 hides its key in these', pic: tiles(p2.clear) + '<i class="ga">·</i>' + tiles(p2.indicator) }).then(() => {
+      ready = true;
+      show();
+    });
     this.operator.onWork = (w, typed) => {
       const showing = windowLetters(w);
       if (at === 0) at = showing === p2.clear ? 1 : 0;
@@ -1532,6 +1694,7 @@ export class Game {
       show();
     };
     return () => {
+      stopped = true;
       this.operator.onWork = null;
       this.guide!.clear();
     };
@@ -1682,7 +1845,7 @@ export class Game {
     this.resultEl = h(
       'div',
       { class: 'result away' },
-      h('div', { class: 'head' }, h('span', {}, `Intercept No. ${this.day + 1}`), h('span', {}, this.dateLabel)),
+      h('div', { class: 'head' }, h('span', {}, this.dateLabel)),
       h('div', { class: 'msg' }, this.p.plaintext),
       h(
         'div',

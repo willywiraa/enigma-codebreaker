@@ -6,7 +6,7 @@ import './style.css';
 import { DAY, dayIndex, epochFor, puzzleForDay, RUN, type Mode, type Puzzle } from '../shared/puzzle';
 import { Game, type Social } from './game';
 import { api, ClosedError, tryInit } from './net';
-import { isTutored, takeTutorialRequest } from './settings';
+import { isTutored, takeRestart, takeTutorialRequest } from './settings';
 import { playedAny, replaceProgress, useProgressKey, useRemoteProgress } from './storage';
 import { EnigmaMachine } from './scene/machine';
 import { SHOTS, Stage } from './scene/stage';
@@ -90,6 +90,7 @@ async function boot() {
   stage.scene.add(machine.group);
   const game = new Game(stage, machine, puzzle, day, tutorial ? 'Training' : dateLabel, mode, tutorial ? null : social, tutorial);
   if (import.meta.env.DEV) Object.assign(window, { stage, machine, game, SHOTS });
+  if (takeRestart()) game.quickStart(); // the restart button: straight back into the intercept
 
   requestAnimationFrame(() => document.getElementById('boot')!.classList.add('gone'));
 }

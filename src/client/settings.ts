@@ -44,3 +44,22 @@ export function takeTutorialRequest(): boolean {
   if (asked) write(TUTORIAL_NEXT, false);
   return asked;
 }
+
+/** The restart button: the next load goes straight into the intercept. Kept for this tab only; reading it clears it. */
+const RESTART = 'cb.restart';
+export function askRestart() {
+  try {
+    sessionStorage.setItem(RESTART, '1');
+  } catch {
+    /* no storage: the reload just opens on the home screen */
+  }
+}
+export function takeRestart(): boolean {
+  try {
+    const asked = sessionStorage.getItem(RESTART) === '1';
+    sessionStorage.removeItem(RESTART);
+    return asked;
+  } catch {
+    return false;
+  }
+}
