@@ -11,9 +11,14 @@
 // the clip is the ending's picture on the Reddit feed card: the still, or once
 // the clip is made, a small frame from it (posterFrom).
 //
+// A clip already finished is left as it is (a new encode would change every
+// byte and bloat the repo), unless the clip saved from Flow is newer: save a
+// remade clip over the old one and publish again.
+//
 // Run: npm run week:publish -- --week 2                  all 21 clips must be in
 //      npm run week:publish -- --week 2 --allow-missing  an ending without a clip shows its still
-import { existsSync, rmSync } from 'node:fs';
+//      npm run week:publish -- --week 2 --refinish       finishes every clip again (after a change to the finish)
+import { existsSync, rmSync, statSync } from 'node:fs';
 import { ENDINGS, type Ending } from '../src/shared/endings';
 import { CLIPS_DIR, finishClip, finishStill, hasFfmpeg, posterFrom, sizeMb } from './clips';
 import { clipBase, dateOfDay, firstDayOf, isMain, loadWeeks, refreshWeekJson, saveWeek, weekDir, weekNumbers, type WeekFile } from './week-content';
@@ -49,6 +54,7 @@ if (isMain(import.meta.url)) {
   const n = Number(arg('--week') ?? weekNumbers().at(-1));
   const week = loadWeeks().find((w) => w.week === n);
   if (!week) throw new Error(`no week ${n}`);
+  const refinish = process.argv.includes('--refinish');
   const missing: string[] = [];
   const bare: string[] = [];
   week.days.forEach((_, i) => {
@@ -56,11 +62,14 @@ if (isMain(import.meta.url)) {
       const src = `${weekDir(n)}clips/${clipBase(i, e)}.mp4`;
       const dest = CLIPS_DIR + shipped(n, i, e);
       const still = CLIPS_DIR + shipped(n, i, e, 'jpg');
-      if (existsSync(src)) console.log(`${finishClip(src, dest)}: day ${i + 1} ${e} (${sizeMb(dest).toFixed(2)} MB)`);
+      const fresh = existsSync(src) && (refinish || !existsSync(dest) || statSync(src).mtimeMs > statSync(dest).mtimeMs);
+      if (fresh) console.log(`${finishClip(src, dest)}: day ${i + 1} ${e} (${sizeMb(dest).toFixed(2)} MB)`);
       if (existsSync(dest)) {
         // the clip replaces its still; a frame from it becomes the ending's picture on the feed card
-        rmSync(still, { force: true });
-        posterFrom(dest, still);
+        if (fresh || !existsSync(still)) {
+          rmSync(still, { force: true });
+          posterFrom(dest, still);
+        }
         continue;
       }
       missing.push(`${clipBase(i, e)}.mp4`);
