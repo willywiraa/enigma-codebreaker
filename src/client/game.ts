@@ -11,7 +11,7 @@ import { decipher, encipher, MAX_CODED } from '../shared/coded';
 import { Enigma, QWERTZ_ROWS, ROTORS, chr, idx, lettersOnly, type EnigmaKey, type KeyStroke, type RotorName } from '../shared/enigma';
 import { ENDINGS, ENDING_NAME, ENDING_OF, endingSplit, lineFor, messageKey, routeFor, spaced, windowLetters, type Ending, type Route } from '../shared/endings';
 import { resultSummary, STAGE_LABEL } from '../shared/progress';
-import { type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
+import { dayIndex, epochFor, type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
 import { isMuted, setMuted, sfx, unlockAudio, whir } from './audio';
 import { EnigmaMachine } from './scene/machine';
 import { SHOTS, Stage } from './scene/stage';
@@ -278,15 +278,21 @@ export class Game {
     return b;
   }
 
-  /** Local play-testing only: step to the previous or next intercept (?day=N). */
+  /**
+   * Local play-testing only: step to the previous or next intercept (?day=N).
+   * It stops at today, so a tap never plays a day that hasn't come; a dev
+   * checking an upcoming day types ?day=N by hand. (On Reddit a post only
+   * opens on its day: src/server/api.ts whichDay.)
+   */
   private dayPicker() {
     if (!import.meta.env.DEV || this.social) return null;
+    const today = dayIndex(Date.now(), epochFor(this.mode));
     const link = (label: string, day: number) => {
       const q = new URLSearchParams(location.search);
       q.set('day', String(day + 1));
       return h('a', { class: 'day-step', href: `?${q}`, title: `Intercept No. ${day + 1}` }, label);
     };
-    return h('span', { class: 'day-steps' }, this.day > 0 ? link('‹', this.day - 1) : null, link('›', this.day + 1));
+    return h('span', { class: 'day-steps' }, this.day > 0 ? link('‹', this.day - 1) : null, this.day < today ? link('›', this.day + 1) : null);
   }
 
   /** Finished today (on Reddit): the result card and the coded thread, without replaying. */
