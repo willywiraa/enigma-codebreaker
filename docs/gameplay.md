@@ -95,7 +95,7 @@ The first time through, a ghost fingertip coaches each new action with one line 
 
 ## On Reddit
 
-- **Feed card** (`splash.html`): today's intercept, how many players broke it, a locked view of the coded thread, and the button into the full game.
+- **Feed card** (`splash.html`): today's intercept, the day's three endings side by side (England, German, Unhinged: a frame from each clip, or its still until the clip is made; once the player has finished, their ending is marked and the other two dim), how many players broke it, a locked view of the coded thread, and the button into the full game.
 - **Post title:** `Codebreaker · Intercept No. N from OSPREY · 30 Nov 2026`.
 - Logged-out players can play, but nothing is saved.
 

@@ -139,6 +139,22 @@ export function finishStill(src: string, dest: string, style = loadStyle()): boo
   return true;
 }
 
+/** Where in a clip its feed picture comes from: the middle of the prompt's build beat (2–5 s), where something big happens. */
+export const POSTER_AT_SECONDS = 3;
+
+/**
+ * A finished clip's picture for the Reddit feed card (src/client/splash.ts): one
+ * frame at POSTER_AT_SECONDS, small, saved beside the clip as a .jpg. The card
+ * shows the day's three endings side by side, so it never needs the full size.
+ */
+export function posterFrom(clip: string, dest: string): boolean {
+  if (!hasFfmpeg()) return false;
+  const args = ['-y', '-loglevel', 'error', '-ss', String(POSTER_AT_SECONDS), '-i', clip, '-frames:v', '1', '-vf', 'scale=360:640', '-q:v', '4', dest];
+  const run = spawnSync('ffmpeg', args, { stdio: 'inherit' });
+  if (run.status !== 0) throw new Error(`ffmpeg failed on ${clip}`);
+  return true;
+}
+
 /** The frame (scaled and cropped to fill it) and the colour grade, once finish.cube exists: the same for a clip and a still. */
 function frameFilters(style: StyleKit): string[] {
   const { width: w, height: h } = style.frame;

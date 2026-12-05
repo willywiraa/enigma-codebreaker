@@ -7,13 +7,15 @@
 //
 // Until a clip is made, its ending shows the clip's still instead: a JPEG with
 // the same frame and grade, which the game slowly closes in on. Publish again
-// as clips come in, and each one replaces its still.
+// as clips come in, and each one replaces its still. Either way the .jpg beside
+// the clip is the ending's picture on the Reddit feed card: the still, or once
+// the clip is made, a small frame from it (posterFrom).
 //
 // Run: npm run week:publish -- --week 2                  all 21 clips must be in
 //      npm run week:publish -- --week 2 --allow-missing  an ending without a clip shows its still
 import { existsSync, rmSync } from 'node:fs';
 import { ENDINGS, type Ending } from '../src/shared/endings';
-import { CLIPS_DIR, finishClip, finishStill, hasFfmpeg, sizeMb } from './clips';
+import { CLIPS_DIR, finishClip, finishStill, hasFfmpeg, posterFrom, sizeMb } from './clips';
 import { clipBase, dateOfDay, firstDayOf, isMain, loadWeeks, refreshWeekJson, saveWeek, weekDir, weekNumbers, type WeekFile } from './week-content';
 import { keepFrom, retireOldWeeks, storageReport } from './week-storage';
 
@@ -56,7 +58,9 @@ if (isMain(import.meta.url)) {
       const still = CLIPS_DIR + shipped(n, i, e, 'jpg');
       if (existsSync(src)) console.log(`${finishClip(src, dest)}: day ${i + 1} ${e} (${sizeMb(dest).toFixed(2)} MB)`);
       if (existsSync(dest)) {
-        rmSync(still, { force: true }); // the clip replaces its still
+        // the clip replaces its still; a frame from it becomes the ending's picture on the feed card
+        rmSync(still, { force: true });
+        posterFrom(dest, still);
         continue;
       }
       missing.push(`${clipBase(i, e)}.mp4`);

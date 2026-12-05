@@ -117,3 +117,86 @@ body {
   font: 22px var(--type);
   font-weight: normal;
 }
+
+/* the day's three endings, side by side: a teaser for part 2 */
+.s-endings {
+  flex: 1 1 auto;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 2px;
+}
+.s-ends {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.s-end {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid rgba(201, 160, 99, 0.35);
+  background: #1a201e;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.s-end img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  animation: s-drift 14s ease-in-out infinite alternate;
+}
+.s-end:nth-child(2) img {
+  animation-delay: -4s;
+}
+.s-end:nth-child(3) img {
+  animation-delay: -9s;
+}
+@keyframes s-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+.s-end figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 6px 6px;
+  background: linear-gradient(180deg, transparent, rgba(12, 17, 16, 0.85));
+  font: 600 10px var(--caps);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cream);
+}
+/* after the player's own ending: theirs is marked, the other two dim */
+.s-end.mine {
+  border: 2px solid var(--brass);
+}
+.s-end.mine figcaption {
+  color: var(--brass-hi);
+}
+.s-end.dim img {
+  filter: grayscale(0.7) brightness(0.55);
+}
+.s-ends-note {
+  font: 13px var(--type);
+  color: var(--cream-dim);
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-end img {
+    animation: none;
+  }
+}

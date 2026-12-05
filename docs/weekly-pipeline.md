@@ -45,7 +45,7 @@ Week N holds days 7(N−1) to 7N−1, counted from the week epoch (Sunday 6 Dec 
 - **Sunday to Friday:** make about three or four clips a day in Flow, across both accounts.
 - **Saturday:** `week:publish`, then `npm run upload`, so week N+1 is live on Sunday.
 
-Without every clip the week still plays: the publish step with `--allow-missing` ships it, and an ending without a clip shows **its still** instead (a small JPEG made from `stills/`, with the clip's frame and grade), the camera slowly closing in for 5 seconds before the card. Publish again as clips come in: each finished clip replaces its still. The stills take about 1.3 MB a week.
+Without every clip the week still plays: the publish step with `--allow-missing` ships it, and an ending without a clip shows **its still** instead (a small JPEG made from `stills/`, with the clip's frame and grade), the camera slowly closing in for 5 seconds before the card. Publish again as clips come in: each finished clip replaces its still. The .jpg beside each clip is also that ending's picture on the Reddit feed card, which shows the day's three endings side by side: the still, or once the clip is made, a small frame from it 3 seconds in, the middle of the build beat (about 30 KB, `posterFrom` in `scripts/clips.ts`). The stills take about 1.3 MB a week.
 
 ### Rules for the writing step
 
