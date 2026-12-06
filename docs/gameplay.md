@@ -130,6 +130,22 @@ The card shows rather than tells: pictures in place of labelled numbers, and sho
 - Results and coded comments post **only as the player**, never by the app for them. If Reddit won't post one as the player, nothing is posted, the game says so, and they can try again: the failed try doesn't use up their one result or count towards the 5 coded comments.
 - **Inspect** puts the card away to look at the machine.
 
+## Music
+
+Three background tracks, one at a time, quietly under the machine's own sounds: soothing and never catchy, so they don't pull at the player's attention.
+
+| Track | Plays |
+|---|---|
+| start | The home screen |
+| gameplay | From the tap on play: the intercept, part 2 included (and training's part 2 again, for another ending) |
+| ending | After the ending's clip, on the card and the result screen; also on a result opened from home |
+
+- **Sound starts with the first tap or key**, anywhere: browsers won't play sound before one. Where a browser allows sound straight away, the start screen's music begins as the game opens.
+- **An ending's clip has the room to itself:** the gameplay music fades out as the clip starts, so the clip's own sound plays alone, and the ending's music comes in under the card after it. A still has no sound of its own, so the ending's music comes in under the still.
+- **A track loops** for as long as the player stays: from a moment near its end back to one near its start that sounds the same, the two crossfaded so the join never shows.
+- **The sound button** mutes the music with everything else (the setting is kept on the device). A page in the background goes quiet and carries on where it was when it comes back.
+- The tracks are made in the Gemini app and readied by `npm run music`: [content/music/README.md](../content/music/README.md) has the prompts and the steps.
+
 ## On Reddit
 
 - **Feed card** (`splash.html`): today's intercept; **Save England!** (Bletchley Park, 1940) over the day's three endings side by side, a frame from each clip (or its still until the clip is made); and the button into the full game, with the streak. Nothing else: the day's stages, how many broke it and the coded thread are in the game.
@@ -254,7 +270,7 @@ The clips never name a creature: any player may meet any of them, so the unhinge
 
 The videos contain no text. The game draws every word, captions included, so nothing comes out garbled and a caption can be changed without remaking the clip. Every day has three new videos, one per ending, and none is ever reused; a style kit keeps them looking like one set. The decoy, gibberish and lost endings share the day's German video. See [weekly-pipeline.md](weekly-pipeline.md#three-new-clips-a-day).
 
-Until an ending has a clip, its still stands in: the picture the clip will start from, fading up as the camera slowly closes in, for 5 seconds before the card, with the same two captions (an ending with no still either shows the card on its own). A clip plays with sound if the game's sound is on (and the browser allows it), else muted; a tap skips it.
+Until an ending has a clip, its still stands in: the picture the clip will start from, fading up as the camera slowly closes in, for 5 seconds before the card, with the same two captions (an ending with no still either shows the card on its own). A clip plays with sound if the game's sound is on (and the browser allows it), else muted; a tap skips it. The music makes way for the clip ([music](#music)).
 
 ### Scoring
 

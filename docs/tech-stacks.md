@@ -12,7 +12,7 @@ Commands for running, testing and deploying are in the [README](../README.md). T
 | Server | **Hono** ^4 on `@hono/node-server`, inside Devvit's server runtime |
 | Storage | Devvit **Redis** (on Reddit) · in-memory fakes (local, tests) · `localStorage` (local play) |
 | Fonts | `@fontsource/oswald`, `@fontsource/special-elite`, bundled |
-| Sound | Web Audio, synthesised at runtime; no audio files |
+| Sound | Web Audio: the machine's sounds synthesised at runtime; three background music tracks (`public/music/`, mono AAC, about 4.3 MB), decoded and looped in the game |
 | Scripts | `tsx` for generators and the local server · `node:test` for server tests |
 
 ## How it fits together
@@ -65,11 +65,11 @@ Reddit post ──► splash.html  (inline feed card)
 | `ui/coach.ts` | First-run coaching (a ghost fingertip with a caption). |
 | `ui/guide.ts` | The tutorial's guide: a spotlight, a ghost finger and a few words with a letter-tile picture, up until the move is done. |
 | `ui/part2.ts` | Part 2's slip: the indicator groups, the five letters, the printed word and the Print button. |
-| `ui/ending.ts` | The ending: the clip (from `clips/`, if made) and then the card. |
+| `ui/ending.ts` | The ending: the clip (from `clips/`, if made) and then the card. The music fades out for the clip and the ending's track comes in after it. |
 | `ui/creature.ts` | The tap area over part 2's visitor and its "Shoo!" tag with the fuse, and the order of a visit: landing, the fuse, shooed or too late, Print. `?creature=` and `?mischief=` choose one locally. |
 | `storage.ts` / `settings.ts` | Saved progress (local or a server copy) and device settings (Expert, coaching seen, part 2 coaching seen, training done, training asked for, the device's player id for the visitor pick). |
 | `net.ts` | Calls to `/api`. |
-| `audio.ts` | Synthesised sound effects. |
+| `audio.ts` | Synthesised sound effects, and the music: `music(track)` fades over to the start, gameplay or ending track (or to none, under an ending's clip). One track is kept decoded at a time and loops at the points in `music.json` (written by `npm run music`), its join crossfaded in place. Sound starts with the first tap or key (`unlockOnGesture`), or at once where the browser allows it (`tryAutoplay`); a hidden page suspends it. |
 | `track.ts` | Analytics event names. **Stub:** events are only logged in dev and not sent anywhere yet. |
 | `splash.*` | The inline feed card. |
 
@@ -125,6 +125,7 @@ Everything in `public/` is copied into `dist/client` by both builds and ships in
 - `scripts/devvit.mjs` runs the Devvit CLI with its login token on `D:\Claude\Devvit\.devvit` instead of the C: profile. Set `DEVVIT_ROOT_DIR` to keep it elsewhere.
 - `scripts/dev-api.ts` is the local stand-in server: real API routes on in-memory storage, a fake player `u/local_tester`, and a fake thread with two coded comments. `DEV_DAY=3` plays day 3; `DEV_REFUSE_USER=1` makes Reddit refuse every post as the player, to see the error. It reads the puzzles once at start, so restart it after regenerating.
 - `scripts/creatures.ts` (`npm run creatures`, or `npm run creatures -- cat` for one) readies the hand-made exports in `content/creatures/<name>/` into `public/creatures/`, through `scripts/glb.ts`. A rigged one (`<name>.glb`) keeps only the motions named in `src/shared/creatures.ts`, with the root bone's travel pinned (the game moves the creature itself) and tracks that never move dropped. A bird's still pair (`<name>-flying.glb` and `-perched.glb`) has no motions to trim. Every copy has its mesh stored compactly and its pictures re-encoded as 512 px JPEGs. That last step uses Windows PowerShell, so the script runs on Windows.
+- `scripts/music.ts` (`npm run music`) readies the three tracks in `content/music/` (MP3s from the Gemini app, not committed) into `public/music/`. It trims the quiet lead-in and the fade at the end, and finds a loop: two moments that sound alike in harmony, tone colour and level, lined up to the sample. It writes the loop points to `src/client/music.json`, evens out the loudness to −18 LUFS and encodes 80 kbps mono AAC. It also writes each loop's join to `.cache/music/` to listen to. Needs ffmpeg.
 - Three's shader error checks are on only in dev (`stage.ts`). In a build they'd stall a frame the first time each new shader is used.
 - On Windows, Vite's watcher can miss a file that was replaced whole (the generators do this). Restart the dev server if the page runs stale code.
 

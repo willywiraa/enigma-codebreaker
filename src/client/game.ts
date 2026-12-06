@@ -14,7 +14,7 @@ import { resultSummary, STAGE_LABEL } from '../shared/progress';
 import { CREATURES, MISCHIEFS, visitFor, type Visit } from '../shared/creatures';
 import { dayIndex, epochFor, type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
 import { mulberry32, seedOf } from '../shared/rng';
-import { isMuted, setMuted, sfx, unlockAudio, whir } from './audio';
+import { isMuted, music, setMuted, sfx, unlockAudio, whir } from './audio';
 import { EnigmaMachine } from './scene/machine';
 import { SHOTS, Stage } from './scene/stage';
 import { getTimeScale, setTimeScale, wait } from './scene/tween';
@@ -346,6 +346,7 @@ export class Game {
 
   private enterHome(fly = true) {
     this.state = 'home';
+    music('start');
     this.showHome(true);
     this.operate(true);
     const safe = { top: 70, bottom: this.homeBottom.offsetHeight + 24 };
@@ -437,14 +438,7 @@ export class Game {
   quickStart() {
     void this.start(true);
     setTimeScale(3.5);
-    // a reload loses the tap that lets a page make sound: the next tap or key brings it back
-    const wake = () => {
-      unlockAudio();
-      window.removeEventListener('pointerdown', wake);
-      window.removeEventListener('keydown', wake);
-    };
-    window.addEventListener('pointerdown', wake);
-    window.addEventListener('keydown', wake);
+    // a reload loses the tap that lets a page make sound: the next tap or key brings it back (main.ts)
   }
 
   private hint(html: string) {
@@ -486,12 +480,13 @@ export class Game {
   }
 
   // ============================================================== the run
-  /** Into the intercept. Quick (after a restart) waits for a tap before making sound: sounds made before it would all play at once. */
+  /** Into the intercept. Quick (after a restart) waits for a tap before making sound (main.ts): sounds made before it would all play at once. */
   private async start(quick = false) {
     if (this.state !== 'home') return;
     this.operate(false);
     this.state = 'intro';
     if (!quick) unlockAudio();
+    music('gameplay');
     if (this.tutorial) {
       this.guide!.clear();
       track('tutorial_start');
@@ -1356,6 +1351,7 @@ export class Game {
    */
   private async part2(p2: Part2, lost: boolean): Promise<Route> {
     this.state = 'part2';
+    music('gameplay'); // (training's part 2 again, from the result)
     if (lost) {
       await playEnding({ route: 'lost', printed: null, line: lineFor('lost', p2), clip: p2.clips?.german, captions: p2.captions?.german, muted: isMuted() });
       return 'lost';
@@ -1868,6 +1864,7 @@ export class Game {
     this.tape.show(false);
     this.hintBar.classList.add('hidden');
     this.state = 'result';
+    music('ending');
     const p2 = this.p.part2;
     const go = h('button', { class: 'btn' }, "Today's intercept");
     go.addEventListener('click', leaveTraining);
@@ -1963,6 +1960,7 @@ export class Game {
 
   private showResult(best: DayResult, now: DayResult) {
     this.shown = { best, now };
+    music('ending');
     const breaks = totalBreaks();
     const rank = rankFor(breaks);
     const streak = currentStreak(this.day);

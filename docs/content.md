@@ -14,6 +14,7 @@ How the intercepts are made, what keeps them fair, and how to add more.
 | `src/shared/week.json` | Generated week days, every week in order |
 | `content/tutorial/tutorial.json` | The training intercept, written like a day of a week file ([the tutorial](#the-tutorial)) |
 | `src/shared/tutorial.json` | The generated training intercept (ships in the game) |
+| `content/music/` | The three background tracks and the prompts they were made from; `npm run music` readies them into `public/music/` ([music](../content/music/README.md)) |
 
 Both JSON files are generated. Edit the scripts or the week files, not the JSON.
 

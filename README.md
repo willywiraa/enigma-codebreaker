@@ -39,6 +39,8 @@ npm run test:endings        # every day's part 2: each route prints its word, ne
 
 Training: `npm run tutorial` builds the tutorial intercept from `content/tutorial/tutorial.json` and finishes its clips ([content](docs/content.md#the-tutorial)).
 
+Music: `npm run music` readies the three background tracks saved in `content/music/` into `public/music/`, with their loop points ([content/music](content/music/README.md)).
+
 Content: `npm run week` rebuilds `src/shared/week.json` from `content/weeks/` (`npm run week:new` builds only days it doesn't have); `npm run puzzles` regenerates the classic set. To add intercepts, append to `MESSAGES` in `scripts/generate-puzzles.ts` and run `npm run puzzles:new`: it generates only the new ones and leaves the rest unchanged.
 
 ## Each new week

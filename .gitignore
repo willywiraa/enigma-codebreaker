@@ -16,6 +16,9 @@ content/weeks/*/clips/
 content/tutorial/stills/
 content/tutorial/clips/
 
+# raw music downloads (npm run music readies them into public/music/)
+content/music/*.mp3
+
 # raw creature exports (big; npm run creatures readies them into public/creatures/)
 content/creatures/*/
 

@@ -4,7 +4,12 @@
 // including the two captions typed over each clip (the setup, then the
 // punchline). Until an ending's clip is made, its still stands in, the camera
 // slowly closing in on it, with the same captions.
+//
+// The music: the intercept's fades out as the clip starts, so the clip's own
+// sound has the room, and the ending's comes in after it, under the card. A still
+// has no sound of its own, so the ending's music comes in under it.
 import type { Captions } from '../../shared/puzzle';
+import { music } from '../audio';
 import { ENDING_OF, type Ending, type Route } from '../../shared/endings';
 import { h } from './dom';
 
@@ -63,6 +68,7 @@ export function playEnding(show: EndingShow): Promise<void> {
 
   const card = () =>
     new Promise<void>((resolve) => {
+      music('ending');
       const go = h('button', { class: 'btn' }, 'Continue');
       go.addEventListener('click', () => {
         overlay.remove();
@@ -83,7 +89,11 @@ export function playEnding(show: EndingShow): Promise<void> {
     });
 
   if (!show.clip) return card();
-  if (isStill(show.clip)) return still(overlay, show.clip, HEADLINE[ending], show.captions).then(card);
+  if (isStill(show.clip)) {
+    music('ending');
+    return still(overlay, show.clip, HEADLINE[ending], show.captions).then(card);
+  }
+  music(null);
   return new Promise<void>((resolve) => {
     const video = h('video', { playsinline: true, preload: 'auto', 'aria-label': HEADLINE[ending] });
     video.muted = show.muted;

@@ -4,6 +4,7 @@ import '@fontsource/special-elite/latin-400.css';
 import './style.css';
 
 import { DAY, dayIndex, epochFor, puzzleForDay, RUN, type Mode, type Puzzle } from '../shared/puzzle';
+import { soundState, tryAutoplay, unlockOnGesture } from './audio';
 import { Game, type Social } from './game';
 import { api, ClosedError, tryInit } from './net';
 import { isTutored, takeRestart, takeTutorialRequest } from './settings';
@@ -83,13 +84,16 @@ async function boot() {
   const tutorial = mode === 'week' && (takeTutorialRequest() || params.has('tutorial') || (!isTutored() && !playedAny()));
   const puzzle = tutorial ? ((await import('../shared/tutorial.json')).default as unknown as Puzzle) : today.puzzle;
 
+  // sound: from the first tap or key, or straight away where the browser allows it
+  unlockOnGesture();
+  void tryAutoplay();
   const stage = new Stage(document.getElementById('stage')!);
   const machine = new EnigmaMachine(
     tutorial ? { no: 'TRAINING', date: '', op: puzzle.operator.callSign } : { no: '', date: dateLabel.toUpperCase(), op: puzzle.operator.callSign },
   );
   stage.scene.add(machine.group);
   const game = new Game(stage, machine, puzzle, day, tutorial ? 'Training' : dateLabel, mode, tutorial ? null : social, tutorial);
-  if (import.meta.env.DEV) Object.assign(window, { stage, machine, game, SHOTS });
+  if (import.meta.env.DEV) Object.assign(window, { stage, machine, game, SHOTS, soundState });
   if (takeRestart()) game.quickStart(); // the restart button: straight back into the intercept
 
   requestAnimationFrame(() => document.getElementById('boot')!.classList.add('gone'));
