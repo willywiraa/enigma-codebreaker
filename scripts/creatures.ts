@@ -1,21 +1,25 @@
-// The creatures that can turn up in part 2 (docs/gameplay.md, "Creature days"),
-// made by hand in a 3D tool: rigged (four-legged, or a bird) and given their
-// motions, then exported as one GLB each, saved as
-//   content/creatures/<creature>/<creature>.glb   the raw export (big; kept out of git)
-// This readies each for the game, keeping only the motions listed in
-// src/shared/creatures.ts, and writes
-//   public/creatures/<creature>.glb               what the game loads
+// The creatures that can turn up in part 2 (docs/gameplay.md, "Visitors"),
+// made by hand in a 3D tool and exported as GLB into content/creatures/<creature>/
+// (big raw exports, kept out of git), either
+//   - rigged (four-legged) with its motions, as <creature>.glb: readied keeping
+//     only the motions listed in src/shared/creatures.ts, into
+//     public/creatures/<creature>.glb
+//   - or, for a creature with no rig listed there (the birds), as a pair of still
+//     models, <creature>-perched.glb (wings folded) and <creature>-flying.glb
+//     (wings spread, coming in to land), readied into
+//     public/creatures/<creature>-perched.glb and -flying.glb
 //
-//   npm run creatures          every creature that has an export
-//   npm run creatures -- cat   one
+//   npm run creatures            every creature that has its exports
+//   npm run creatures -- pigeon  one
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { RIGS } from '../src/shared/creatures';
-import { CREATURES, type Creature } from '../src/shared/puzzle';
-import { finishRig } from './glb';
+import { CREATURES, RIGS, type Creature } from '../src/shared/creatures';
+import { finishRig, finishStill } from './glb';
 import { ROOT } from './week-content';
 
-const exported = (c: Creature) => `${ROOT}content/creatures/${c}/${c}.glb`;
-const shipped = (c: Creature) => `${ROOT}public/creatures/${c}.glb`;
+const exported = (name: string, c: Creature) => `${ROOT}content/creatures/${c}/${name}.glb`;
+const shipped = (name: string) => `${ROOT}public/creatures/${name}.glb`;
+const mb = (n: number) => `${(n / 1048576).toFixed(1)} MB`;
+const kb = (n: number) => `${(n / 1024).toFixed(0)} kB`;
 
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 for (const c of only) if (!CREATURES.includes(c as Creature)) throw new Error(`no creature "${c}" (there are: ${CREATURES.join(', ')})`);
@@ -24,16 +28,27 @@ mkdirSync(`${ROOT}public/creatures`, { recursive: true });
 
 for (const c of which) {
   const rig = RIGS[c];
-  if (!rig) {
-    console.log(`${c}: no rig in src/shared/creatures.ts yet (it plays as its old pair of still models)`);
+  if (rig) {
+    if (!existsSync(exported(c, c))) {
+      console.log(`${c}: no export yet (save it as content/creatures/${c}/${c}.glb)`);
+      continue;
+    }
+    const raw = readFileSync(exported(c, c));
+    const { glb, motions } = await finishRig(raw, rig);
+    writeFileSync(shipped(c), glb);
+    console.log(`${c}: ${mb(raw.length)} → public/creatures/${c}.glb ${kb(glb.length)} (${motions.join(', ')})`);
     continue;
   }
-  if (!existsSync(exported(c))) {
-    console.log(`${c}: no export yet (save it as content/creatures/${c}/${c}.glb)`);
+  const poses = [`${c}-perched`, `${c}-flying`];
+  const missing = poses.filter((p) => !existsSync(exported(p, c)));
+  if (missing.length) {
+    console.log(`${c}: no ${missing.map((p) => `content/creatures/${c}/${p}.glb`).join(' or ')} yet`);
     continue;
   }
-  const raw = readFileSync(exported(c));
-  const { glb, motions } = await finishRig(raw, rig);
-  writeFileSync(shipped(c), glb);
-  console.log(`${c}: ${(raw.length / 1048576).toFixed(1)} MB → public/creatures/${c}.glb ${(glb.length / 1024).toFixed(0)} kB (${motions.join(', ')})`);
+  for (const p of poses) {
+    const raw = readFileSync(exported(p, c));
+    const glb = await finishStill(raw);
+    writeFileSync(shipped(p), glb);
+    console.log(`${p}: ${mb(raw.length)} → public/creatures/${p}.glb ${kb(glb.length)}`);
+  }
 }

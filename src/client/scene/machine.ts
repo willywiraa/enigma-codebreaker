@@ -24,6 +24,9 @@ const ROTOR_X = [-0.5, 0, 0.5];
 const ROTOR_AXIS = new THREE.Vector3(0, H - 0.2, -0.95);
 const THUMB_R = 0.43; // thumbwheel radius, to the tips of its teeth
 const COVER_TOP = TOP + 0.17;
+const KEY_CAP = 0.25; // a key's cap top, above the panel
+const KEY_ROWS_Z = [0.56, 0.86, 1.16];
+const KEY_SPACING = 0.32;
 const COVER_HINGE_Z = -1.33;
 const PLUG_FACE_Z = D / 2 + 0.02;
 const STEP = (Math.PI * 2) / 26;
@@ -77,6 +80,8 @@ export class EnigmaMachine {
   readonly lid = new THREE.Group();
   readonly cover = new THREE.Group();
   private keys = new Map<string, Key>();
+  /** Keys a creature has carried off. */
+  private taken = new Map<string, Key>();
   private lamps = new Map<string, Lamp>();
   private rotors: Rotor[] = [];
   private sockets = new Map<string, Socket>();
@@ -353,12 +358,10 @@ export class EnigmaMachine {
     });
     // a generous invisible finger target, so the gaps between caps still count
     const hitGeo = new THREE.CylinderGeometry(0.158, 0.158, 0.28, 16);
-    const rowsZ = [0.56, 0.86, 1.16];
-    const spacing = 0.32;
     QWERTZ_ROWS.forEach((row, r) => {
       [...row].forEach((ch, i) => {
         const g = new THREE.Group();
-        g.position.set((i - (row.length - 1) / 2) * spacing, TOP, rowsZ[r]);
+        g.position.set((i - (row.length - 1) / 2) * KEY_SPACING, TOP, KEY_ROWS_Z[r]);
         const stem = new THREE.Mesh(stemGeo, this.mats.steel);
         stem.position.y = 0.11;
         const body = new THREE.Mesh(bodyGeo, this.mats.bakelite);
@@ -630,6 +633,56 @@ export class EnigmaMachine {
     if (!k) return;
     k.target = after > 0 ? 1 : 0;
     k.hold = after;
+  }
+
+  /** The middle of key L's cap, on top, in the machine's frame. */
+  keyCap(letter: string): THREE.Vector3 {
+    const r = QWERTZ_ROWS.findIndex((row) => row.includes(letter));
+    const row = QWERTZ_ROWS[r] ?? '';
+    return new THREE.Vector3((row.indexOf(letter) - (row.length - 1) / 2) * KEY_SPACING, TOP + KEY_CAP, KEY_ROWS_Z[r] ?? 0);
+  }
+
+  /** Key L, taken off the keyboard whole (a creature makes off with it): it no longer moves with the machine. */
+  takeKey(letter: string): THREE.Object3D | null {
+    const k = this.keys.get(letter);
+    if (!k) return null;
+    this.keys.delete(letter);
+    this.taken.set(letter, k);
+    k.press = k.target = k.hover = 0;
+    k.face.emissiveIntensity = k.rim.emissiveIntensity = 0;
+    return k.group;
+  }
+
+  /** Key L back in its place on the keyboard. */
+  returnKey(letter: string) {
+    const k = this.taken.get(letter);
+    if (!k) return;
+    this.taken.delete(letter);
+    const { x, z } = this.keyCap(letter);
+    k.group.position.set(x, TOP, z);
+    k.group.rotation.set(0, 0, 0);
+    this.group.add(k.group);
+    this.keys.set(letter, k);
+  }
+
+  /** A spot on the case's top front edge, straight above socket L. */
+  ledgeAbove(letter: string): THREE.Vector3 {
+    const s = this.sockets.get(letter);
+    return new THREE.Vector3(s?.pos.x ?? 0, TOP, D / 2 - 0.1);
+  }
+
+  /** Socket L's face, in the machine's frame (where a plug goes in). */
+  socketAt(letter: string): THREE.Vector3 {
+    return this.sockets.get(letter)?.pos.clone() ?? new THREE.Vector3();
+  }
+
+  /** A cable pulled out of the plugboard whole (a creature makes off with it): out of the circuit, still in the scene. */
+  takeCable(pair: string): { cable: THREE.Object3D; kind: 'given' | 'player' } | null {
+    const key = this.cableKey(pair);
+    const c = this.cables.get(key);
+    if (!c) return null;
+    this.cables.delete(key);
+    return { cable: c.group, kind: c.kind };
   }
 
   /** The key or thumbwheel under a ray, unless something solid is in front of it. */

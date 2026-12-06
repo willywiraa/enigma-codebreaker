@@ -62,18 +62,7 @@ export interface Part2 {
    * the game draws over the clip (src/client/ui/ending.ts): clips hold no text.
    */
   captions?: { england?: Captions; german?: Captions; unhinged?: Captions };
-  /**
-   * A creature day: once the key group is typed and the lamps have lit the key,
-   * this creature lands on the rotors. Shooed off in time, the day goes on as
-   * ever; left there, it jams the thumbwheels, so the print can only be the
-   * unhinged word (docs/gameplay.md, "Creature days").
-   */
-  creature?: Creature;
 }
-
-/** The creatures that can turn up on part 2 (each has its cut-outs in public/creatures/). */
-export const CREATURES = ['seagull', 'cat'] as const;
-export type Creature = (typeof CREATURES)[number];
 
 /**
  * Week-mode puzzle types, in the order they can appear in a day:

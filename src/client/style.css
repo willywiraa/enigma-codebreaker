@@ -1655,6 +1655,15 @@ body {
 .part2.printing .group.msg .v span.next {
   box-shadow: 0 2px 0 var(--red);
 }
+/* a key a creature made off with: its letters struck out, and a gap where they'd print */
+.part2 .group.msg .v span.gone {
+  text-decoration: line-through 2px var(--red);
+  opacity: 0.5;
+}
+.part2 .printed span.gap {
+  color: var(--red);
+  opacity: 0.6;
+}
 .part2.printing .printed span.next {
   border-bottom: 2px solid var(--brass);
   animation: caret 1s steps(2) infinite;
@@ -2384,9 +2393,9 @@ body {
   font: 600 18px/1 var(--caps);
 }
 
-/* a creature day's visitor (ui/creature.ts): the creature is 3D, in the scene;
+/* part 2's visitor (ui/creature.ts): the creature is 3D, in the scene;
    this is an invisible tap area over it, and a "Shoo!" tag over its head whose
-   fuse burns down while it can still be shooed. After that it settles for good. */
+   fuse burns down while it can still be shooed. After that its mischief sticks. */
 #ui > .creature {
   position: absolute;
   left: 0;

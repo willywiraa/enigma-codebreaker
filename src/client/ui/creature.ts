@@ -1,27 +1,43 @@
-// A creature day's visitor (docs/gameplay.md, "Creature days"): once the lamps
-// have lit part 2's key, a seagull or a cat lands on the rotors. A tap in time
-// shoos it off; otherwise it settles there, and the thumbwheels won't turn, so
-// the print can only be what the rotors give where it sat: the unhinged word.
+// Part 2's visitor (docs/gameplay.md, "Visitors"): once the lamps have lit the
+// message key, a seagull, a cat or a pigeon comes down onto the machine and
+// gets up to something. A tap in time shoos it off; otherwise its mischief sticks:
+// - rotors: it settles on the cover for good, and the thumbwheels won't turn;
+// - keys: it walks the length of the keys, and every key it treads on steps the rotors;
+// - steal: it flies off with a key the message needs;
+// - cable: it flies off with a plug cable.
 // The creature itself is 3D, in the scene (scene/creature.ts); this is what the
 // player touches: a tap area over it and a "Shoo!" tag with a burning fuse.
-import type { Creature } from '../../shared/puzzle';
+import type { Creature, Mischief } from '../../shared/creatures';
 import { sfx } from '../audio';
-import type { CreatureActor } from '../scene/creature';
+import type { CreatureActor, Mood } from '../scene/creature';
 import { h } from './dom';
 
-/** How long the player has to shoo it off, in ms. */
+/** How long the player has to shoo it off, in ms (a walk along the keys: as long as the walk). */
 export const SHOO_MS = 4000;
 
-const CRY: Record<Creature, () => void> = { seagull: () => sfx.squawk(), cat: () => sfx.mew() };
+const CRY: Record<Creature, () => void> = { seagull: () => sfx.squawk(), cat: () => sfx.mew(), pigeon: () => sfx.coo() };
+
+/** What the visit does to the machine: the game's side of it. */
+export interface Harm {
+  /** Its feet are on the machine (the rotors: they jam). */
+  touched?(): void;
+  /** keys: the walk along them, which resolves true at the far end, and how long it takes, in ms. */
+  walk?: { ms: number; go(actor: CreatureActor): Promise<boolean> };
+  /** steal, cable: too late, it takes hold of what it came for (it carries it off). */
+  take?(actor: CreatureActor): Promise<void>;
+}
 
 export class CreatureVisit {
   readonly el: HTMLButtonElement;
-  /** Resolves when its feet touch the rotors (never, if it doesn't come). */
+  /** Resolves when its feet touch the machine (never, if it doesn't come). */
   readonly landed: Promise<void>;
-  /** Resolves true when it's shooed off in time (or never came), false when it settles on the rotors. */
+  /** Resolves true when it's shooed off in time (or never came), false when its mischief sticks. */
   readonly outcome: Promise<boolean>;
-  private tag = h('span', { class: 'cr-tag' }, 'Shoo!', h('i', { style: `animation-duration: ${SHOO_MS}ms` }));
+  private fuse = h('i', { style: `animation-duration: ${SHOO_MS}ms` });
+  private tag = h('span', { class: 'cr-tag' }, 'Shoo!', this.fuse);
   private state: 'coming' | 'landing' | 'shooable' | 'settled' | 'gone' = 'coming';
+  /** Print has been pressed: whatever it's up to happens now. */
+  private printed = false;
   private actor: CreatureActor | null = null;
   private raf = 0;
   private timer = 0;
@@ -30,14 +46,16 @@ export class CreatureVisit {
 
   constructor(
     private kind: Creature,
+    private mischief: Mischief,
     actor: Promise<CreatureActor>,
     ui: HTMLElement,
+    private harm: Harm,
   ) {
     this.el = h('button', { class: `creature ${kind}`, type: 'button', 'aria-label': `Shoo the ${kind}` });
     this.landed = new Promise((resolve) => (this.touched = resolve));
     this.outcome = new Promise((resolve) => (this.done = resolve));
     this.el.addEventListener('pointerdown', (e) => {
-      e.stopPropagation(); // never a drag on the thumbwheel underneath
+      e.stopPropagation(); // never a drag on the thumbwheel, or a press on the key, underneath
       this.tap();
     });
     this.el.addEventListener('keydown', (e) => {
@@ -58,27 +76,47 @@ export class CreatureVisit {
         this.actor = a;
         void this.land();
       },
-      // its models didn't load: no creature today, and nothing jammed
-      () => this.leave(true),
+      // its models didn't load: no visitor today, and nothing harmed
+      () => this.remove(),
     );
   }
 
-  /** Down onto the rotors; then the player has SHOO_MS to tap it off. */
+  /** Down onto the machine; then the player has until the fuse burns down to tap it off. */
   private async land() {
-    const settledFirst = this.state === 'settled'; // Print came while it was still on its way
-    this.state = settledFirst ? 'settled' : 'landing';
+    // Print came before it showed: only the rotors' visitor still comes (they're locked for the print anyway)
+    if (this.printed && this.mischief !== 'rotors') return this.remove();
+    this.state = 'landing';
     sfx.flap();
-    await this.actor!.land(() => this.touched());
+    const mood: Mood = this.mischief === 'steal' || this.mischief === 'cable' ? 'peck' : 'restless';
+    await this.actor!.land(() => {
+      this.touched();
+      this.harm.touched?.();
+    }, mood);
+    if (this.isGone()) return; // taken away meanwhile
     CRY[this.kind]();
-    if (this.state !== 'landing') {
-      if (this.state === 'settled') this.actor!.settle();
-      return;
+    if (this.printed) {
+      // Print came while it was coming down: the rotors' visitor settles (they're locked for the
+      // print anyway); any other is too late to do harm mid-print, and goes as it came
+      if (this.mischief === 'rotors') return void this.tooLate();
+      this.end(true);
+      return void this.go();
     }
     this.state = 'shooable';
     this.el.classList.add('shooable');
+    this.fuse.style.animationDuration = `${this.harm.walk?.ms ?? SHOO_MS}ms`;
     this.el.append(this.tag);
     this.el.focus({ preventScroll: true });
-    this.timer = window.setTimeout(() => this.settle(), SHOO_MS);
+    if (this.harm.walk)
+      void this.harm.walk.go(this.actor!).then((there) => {
+        if (there) void this.tooLate();
+      });
+    else this.timer = window.setTimeout(() => void this.tooLate(), SHOO_MS);
+  }
+
+  /** Print: what it's up to happens now (one still on its way does no harm). */
+  print() {
+    this.printed = true;
+    if (this.state === 'shooable') void this.tooLate();
   }
 
   private tap() {
@@ -90,39 +128,55 @@ export class CreatureVisit {
   }
 
   private async shoo() {
-    clearTimeout(this.timer);
-    this.leave(true);
+    this.end(true);
     sfx.flap();
     CRY[this.kind]();
-    await this.actor?.shoo();
+    await this.go();
+  }
+
+  /** Too late: the rotors' visitor settles for good; the others take what they came for and go. */
+  private async tooLate() {
+    if (this.state !== 'shooable' && this.state !== 'landing') return;
+    if (this.mischief === 'rotors') {
+      clearTimeout(this.timer);
+      this.state = 'settled';
+      this.tag.remove();
+      this.el.classList.remove('shooable');
+      this.el.classList.add('settled');
+      this.el.setAttribute('aria-label', `The ${this.kind} won't budge`);
+      this.actor?.settle();
+      this.done(false);
+      return;
+    }
+    this.end(false);
+    if (this.actor && this.harm.take) await this.harm.take(this.actor);
+    sfx.flap();
+    await this.go();
+  }
+
+  /** Off the machine, and the tap area with it. */
+  private async go() {
+    const a = this.actor;
     this.actor = null;
+    await a?.leave();
     cancelAnimationFrame(this.raf);
     this.el.remove();
   }
 
-  /** Too late (or Print came first): it settles on the rotors for good. */
-  settle() {
-    if (this.state === 'gone' || this.state === 'settled') return;
-    clearTimeout(this.timer);
-    const landed = this.state === 'shooable';
-    this.state = 'settled';
-    this.tag.remove();
-    this.el.classList.remove('shooable');
-    this.el.classList.add('settled');
-    this.el.setAttribute('aria-label', `The ${this.kind} won't budge`);
-    if (landed) this.actor?.settle();
-    this.done(false);
-  }
-
   remove() {
-    this.leave(true);
+    this.end(true);
     this.actor?.dispose();
     this.actor = null;
     cancelAnimationFrame(this.raf);
     this.el.remove();
   }
 
-  private leave(shooed: boolean) {
+  /** (A method, so a check after an await reads the state as it is then.) */
+  private isGone() {
+    return this.state === 'gone';
+  }
+
+  private end(shooed: boolean) {
     if (this.state === 'gone') return;
     clearTimeout(this.timer);
     this.state = 'gone';

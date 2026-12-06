@@ -63,3 +63,21 @@ export function takeRestart(): boolean {
     return false;
   }
 }
+
+/**
+ * Who this device's player is, for the random things that should stay put for
+ * them (part 2's visitor): made up once and kept. On Reddit the player's name
+ * is used instead, so it's the same on every device.
+ */
+const PLAYER = 'cb.player';
+let player = '';
+export function devicePlayer(): string {
+  if (player) return player;
+  try {
+    player = localStorage.getItem(PLAYER) ?? '';
+    if (!player) localStorage.setItem(PLAYER, (player = Math.random().toString(36).slice(2, 10)));
+  } catch {
+    /* private mode: a new one each visit */
+  }
+  return (player ||= Math.random().toString(36).slice(2, 10));
+}

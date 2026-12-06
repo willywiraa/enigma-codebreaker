@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { RotorName } from '../src/shared/enigma';
 import type { Ending } from '../src/shared/endings';
-import { DAY, WEEK_EPOCH_UTC, type Captions, type Creature, type Operator, type Part2, type StageKind } from '../src/shared/puzzle';
+import { DAY, WEEK_EPOCH_UTC, type Captions, type Operator, type Part2, type StageKind } from '../src/shared/puzzle';
 
 /** One ending's clip, as written: every day has three, all new, none reused. */
 export interface Scene {
@@ -52,12 +52,6 @@ export interface WeekDay {
      * lost lines alike (all three play it); unhinged shows the absurd word.
      */
     scenes: Record<Ending, Scene>;
-    /**
-     * A creature day (at most one a week): this creature lands on the rotors once
-     * the lamps have lit the key. Shooed off, the day goes on; left, it jams the
-     * rotors and the tape prints the unhinged word, so the unhinged clip stars it.
-     */
-    creature?: Creature;
   };
   /** Filled in by the publish step: each ending's clip, under public/clips/. */
   clips?: Part2['clips'];

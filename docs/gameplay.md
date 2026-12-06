@@ -220,22 +220,31 @@ The words are examples. Each day has its own.
 
 Typing the cipher letters on the keys yourself works the way it did in 1940, so a player can read words off the lamps before printing. That doesn't give the answer away: both the true word and the decoy are real places, and only the procedure tells them apart.
 
-### Creature days
+### Visitors
 
-About once a week, a creature gets into the machine and pushes the day toward the unhinged ending.
+Every part 2, a creature gets into the machine and makes mischief. Which creature, and what it gets up to, is picked at random for each player and day: the same every time that player opens the day (a retry from the result card included), and different from one player to the next. Each mischief is as likely as the next. It never comes in training.
 
-1. Once the lamps have lit the key (step 2), a 3D **seagull** or **cat** drops onto the rotor cover by the middle thumbwheel. The thumbwheels still turn while it's on its way, and jam the moment it touches down.
-2. A **"Shoo!"** tag with a burning fuse hangs over its head. A tap on the creature within **4 seconds** sends it off. It flies or leaps away, the thumbwheels turn again, and England is still in reach.
-3. Too late, and it settles on the rotors for good. A tap then only gets a squawk or a mew and a shrug. The rotors are stuck 3 steps past the start, which is exactly the unhinged slip, so Print gives the **unhinged word**. More key presses step the rotors on, to gibberish.
-4. Pressing Print while it's still there settles it at once.
-5. It comes back on a retry from the result card. It never comes in training.
+| Mischief | Who | When it comes | What it does | Left alone |
+|---|---|---|---|---|
+| **Sits on the rotors** | seagull, cat, pigeon | the lamps have lit the key (step 2) | drops onto the rotor cover by the middle thumbwheel; the thumbwheels jam the moment it touches down (they still turn while it's on its way) | it settles there for good, and the rotors stay 3 steps past the start: the **unhinged word** (more key presses step them on, to gibberish) |
+| **Walks the keys** | cat | the rotors show the key (step 3) | leaps onto the keys' middle row and walks it left to right; every key its front paws come to goes down through the machine, lighting its lamp and stepping the rotors on | it hops off the far end, the rotors 8 steps off the key: the player has to set them again, or the print is **gibberish** |
+| **Steals a key** | seagull, pigeon | step 2 | perches on a key the message needs (never one of the key group's) and pecks at it | it flies off with the key: its letters are struck out on the slip, the key thunks, and the print skips it (a gap, and the rotors don't step), so the rest comes out **gibberish** |
+| **Pulls a cable** | seagull, pigeon | step 2 | perches on the front edge, over a cable whose loss changes the print, and pecks at it | it yanks the cable out by its plug and flies off with it dangling: the print is **gibberish** |
 
-The day's unhinged clip stars the creature, so the jam and the video tell one story.
+- A **"Shoo!"** tag with a burning fuse hangs over its head. A tap on the creature before the fuse burns down (**4 seconds**, or the length of the cat's walk) sends it off with no harm done, or no more: keys the cat already walked on stay pressed.
+- A tap on one that has settled on the rotors only gets a squawk, a mew or a coo, and a shrug.
+- **Print** while it's still there is too late: the rotors' visitor settles, the cat hops off where it is, a key or a cable goes at once. One still on its way when Print is pressed does no harm.
+- After the ending, the key or the cable is put back.
 
-- **Setting a creature day:** `part2.creature` in the week file (`"seagull"` or `"cat"`), at most one day a week (`npm run week:check`).
-- **Seeing one locally:** `?creature=seagull` (or `cat`) brings it on any day.
-- **The models:** the cat is one rigged model, made by hand in a 3D tool, with its own motions: the leap, idling, a restless tail, sleep and a cute shrug. Its raw export goes in `content/creatures/cat/cat.glb` (not committed: it's big). `npm run creatures` readies the game's copy, `public/creatures/cat.glb` (about 0.9 MB). That copy keeps only the motions the game plays (named in `src/shared/creatures.ts`), stores the mesh compactly and shrinks the pictures to 512 px. The seagull is still its earlier pair of models (perched, and flying) until its rigged model is in. The game fetches a day's model once part 2's camera has settled, and readies it off-screen, its shadow included, so the landing never stutters.
-- **The code:** `src/client/scene/creature.ts` (the creature in the scene), `src/client/ui/creature.ts` (the tap and the fuse), and `Game.creatureLands()`.
+The clips never name a creature: any player may meet any of them, so the unhinged and German clips tell the day's own story.
+
+- **Who the player is:** the Reddit username on Reddit, else an id made up once and kept on the device (`devicePlayer()` in `src/client/settings.ts`). The pick is `visitFor()` in `src/shared/creatures.ts`.
+- **Seeing one locally:** `?creature=seagull` (`cat`, `pigeon`) and `?mischief=rotors` (`keys`, `steal`, `cable`) choose it, together or apart; `?creature=none` sends none.
+- **The models:** all made by hand in a 3D tool, with raw exports in `content/creatures/<name>/` (not committed: they're big). `npm run creatures` readies the game's copies in `public/creatures/`: it stores each mesh compactly and shrinks the pictures to 512 px.
+  - The cat is one rigged model with its own motions: the leap, idling, a walk, a restless tail, sleep and a cute shrug. Raw export `cat/cat.glb`, game copy `cat.glb` (about 0.9 MB), keeping only the motions the game plays (named in `src/shared/creatures.ts`).
+  - The seagull and the pigeon can't be rigged (no rig for their wings), so each is a pair of still models: flying in to land, wings spread and feet down, and perched, wings folded. Raw exports `<bird>/<bird>-flying.glb` and `-perched.glb`, game copies of the same names (about 0.4 MB each). The game swaps one for the other as the bird lands and leaves, and gives it a squash, a fidget, a peck and a wobble from code.
+  - The game fetches the day's models once part 2's camera has settled, and readies them off-screen, shadows included, so the landing never stutters.
+- **The code:** `src/client/scene/creature.ts` (the creature in the scene: landing, walking, carrying), `src/client/ui/creature.ts` (the tap, the fuse and the order of things), and `Game.visitorComes()` (what each mischief does to the machine).
 
 ### How the ending plays
 

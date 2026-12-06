@@ -9,9 +9,11 @@ import * as THREE from 'three';
 import type { ChatterItem, DayStats, PostedResponse, SharePreviewResponse } from '../shared/api';
 import { decipher, encipher, MAX_CODED } from '../shared/coded';
 import { Enigma, QWERTZ_ROWS, ROTORS, chr, idx, lettersOnly, type EnigmaKey, type KeyStroke, type RotorName } from '../shared/enigma';
-import { ENDINGS, ENDING_NAME, ENDING_OF, endingSplit, lineFor, messageKey, routeFor, spaced, windowLetters, type Ending, type Route } from '../shared/endings';
+import { ENDINGS, ENDING_NAME, ENDING_OF, endingSplit, lineFor, messageKey, printPart2, routeFor, spaced, windowLetters, type Ending, type Route } from '../shared/endings';
 import { resultSummary, STAGE_LABEL } from '../shared/progress';
-import { CREATURES, dayIndex, epochFor, type Creature, type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
+import { CREATURES, MISCHIEFS, visitFor, type Visit } from '../shared/creatures';
+import { dayIndex, epochFor, type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
+import { mulberry32, seedOf } from '../shared/rng';
 import { isMuted, setMuted, sfx, unlockAudio, whir } from './audio';
 import { EnigmaMachine } from './scene/machine';
 import { SHOTS, Stage } from './scene/stage';
@@ -25,11 +27,11 @@ import { CribRule, DecryptTape } from './ui/tape';
 import { coach, dismissCoach } from './ui/coach';
 import { ARROW, Guide, LINK, NO, SWAP, YES, stack, tiles, type GuideStep } from './ui/guide';
 import { Operator, type Wheels } from './ui/operator';
-import { CreatureActor, loadCreature } from './scene/creature';
-import { CreatureVisit } from './ui/creature';
+import { CreatureActor, loadCreature, type CreatureModels } from './scene/creature';
+import { CreatureVisit, type Harm } from './ui/creature';
 import { Part2Slip, part2Step } from './ui/part2';
 import { playEnding } from './ui/ending';
-import { askRestart, askTutorial, isCoached, isExpert, isPart2Coached, setCoached, setExpert, setPart2Coached, setTutored } from './settings';
+import { askRestart, askTutorial, devicePlayer, isCoached, isExpert, isPart2Coached, setCoached, setExpert, setPart2Coached, setTutored } from './settings';
 
 type State = 'home' | 'intro' | 'crib' | 'menu' | 'run' | 'turnover' | 'patch' | 'finale' | 'part2' | 'result';
 const CABLES = 10;
@@ -61,12 +63,20 @@ function leaveTraining() {
   location.replace(u.toString());
 }
 
-/** Local testing: ?creature=seagull (or cat) brings that creature to any part 2. Compiled out of the Reddit build. */
-const DEV_CREATURE: Creature | null = (() => {
-  if (!import.meta.env.DEV) return null;
-  const c = new URLSearchParams(location.search).get('creature');
-  return CREATURES.find((k) => k === c) ?? null;
+/**
+ * Local testing: ?creature=seagull (cat, pigeon) and ?mischief=rotors (keys,
+ * steal, cable) choose part 2's visitor; ?creature=none sends none. Compiled
+ * out of the Reddit build.
+ */
+const DEV_VISIT: Partial<Visit> | 'none' = (() => {
+  if (!import.meta.env.DEV) return {};
+  const q = new URLSearchParams(location.search);
+  if (q.get('creature') === 'none') return 'none';
+  return { creature: CREATURES.find((k) => k === q.get('creature')), mischief: MISCHIEFS.find((k) => k === q.get('mischief')) };
 })();
+
+/** A letter that couldn't be typed (its key is gone): the gap it leaves in the print. */
+const GAP = '–';
 
 /** Part 2's helper (the first-time coach, or training's guide): told the step after every key and notch, stopped at Print. */
 interface Part2Help {
@@ -1387,23 +1397,28 @@ export class Game {
     // one reading of where the player is, for the slip's steps and whoever is helping
     const key = messageKey(this.p.key, p2);
     const help = this.tutorial ? this.tutPart2(slip, p2, key) : this.coachPart2(slip, p2, key);
-    // a creature day: it comes once the lamps have lit the key (never in training)
-    const creature = this.tutorial ? undefined : (DEV_CREATURE ?? p2.creature);
+    // part 2's visitor, the same for this player all day (never in training): it comes
+    // once the lamps have lit the key, or once the rotors are on it, to walk the keys
+    const player = this.social?.username ?? devicePlayer();
+    const today = `${this.mode}:${this.day}`;
+    const seed = `${player}|${today}`;
+    const visitor = this.tutorial || DEV_VISIT === 'none' ? null : visitFor(player, today, DEV_VISIT);
     // fetched and readied while the player works, once the camera has settled, so
     // the readying can't catch the flight in
-    const models = creature ? wait(1.3).then(() => loadCreature(creature, this.stage)) : null;
-    let visit = null as CreatureVisit | null; // set from the work callback
+    const models = visitor ? wait(1.3).then(() => loadCreature(visitor.creature, this.stage)) : null;
+    let visit = null as { visit: CreatureVisit; mend: () => void } | null; // set from the work callback
     let printing = false;
     let at = 0;
     this.operator.onWork = (w, typed) => {
       at = part2Step(at, windowLetters(w), typed, p2, key);
       slip.stepAt(at);
       help.at(at);
-      if (creature && models && at === 2 && !visit) visit = this.creatureLands(creature, models, () => printing);
+      if (visitor && models && !visit && at === (visitor.mischief === 'keys' ? 3 : 2))
+        visit = this.visitorComes(visitor, models, { slip, p2, key, seed, printing: () => printing });
     };
     await new Promise<void>((resolve) => (slip.onPrint = resolve));
     printing = true;
-    visit?.settle(); // printing with it still there: it stays put
+    visit?.visit.print(); // printing with it still there: its mischief sticks
     this.operator.onWork = null;
     help.stop();
     const printed = await this.typePart2(slip, p2);
@@ -1417,27 +1432,112 @@ export class Game {
     await wait(1.0);
     await playEnding({ route, printed, line: lineFor(route, p2), clip: p2.clips?.[ENDING_OF[route]], captions: p2.captions?.[ENDING_OF[route]], muted: isMuted() });
     slip.el.remove();
-    visit?.remove();
+    visit?.visit.remove();
+    visit?.mend();
     return route;
   }
 
   /**
-   * A creature lands on the rotors, and the thumbwheels jam once it sits on them
-   * (they still turn while it's on its way). Shooed off in time, they turn again
-   * (unless Print has already locked them for the message).
+   * Part 2's visitor comes down onto the machine and gets up to its mischief
+   * (docs/gameplay.md, "Visitors"). Shooed off in time, it does no harm (or no
+   * more: the keys it walked on stay pressed). `mend` puts the machine right
+   * again after the ending.
    */
-  private creatureLands(kind: Creature, models: ReturnType<typeof loadCreature>, printing: () => boolean): CreatureVisit {
-    const grip = this.machine.thumbGrips[1];
-    const actor = models.then((m) => new CreatureActor(this.stage, grip.parent!, grip, m, kind));
-    const visit = new CreatureVisit(kind, actor, this.ui);
-    void visit.landed.then(() => {
-      if (this.operator.active) this.operator.lockRotors = true; // (not once the machine is put away)
-    });
+  private visitorComes(
+    v: Visit,
+    models: Promise<CreatureModels>,
+    on: { slip: Part2Slip; p2: Part2; key: string; seed: string; printing: () => boolean },
+  ): { visit: CreatureVisit; mend: () => void } {
+    const m = this.machine;
+    const op = this.operator;
+    const rnd = mulberry32(seedOf(`${on.seed}|${v.mischief}`));
+    const any = <T,>(list: T[]) => list[Math.floor(rnd() * list.length)];
+    let holder: THREE.Object3D = m.group;
+    let seat: THREE.Vector3;
+    let harm: Harm = {};
+    let mend = () => {};
+    if (v.mischief === 'rotors') {
+      // on the cover, astride the middle thumbwheel: once it's down, the thumbwheels jam
+      const grip = m.thumbGrips[1];
+      holder = grip.parent!;
+      seat = new THREE.Vector3(grip.position.x, 0.03, grip.position.z);
+      harm = {
+        touched: () => {
+          if (op.active) op.lockRotors = true; // (not once the machine is put away)
+        },
+      };
+    } else if (v.mischief === 'keys') {
+      // along the middle row, left to right, from its first key to its last: each key its
+      // front paws come to goes down through the machine, and the rotors step on
+      const caps = [...QWERTZ_ROWS[1]].map((L) => ({ L, x: m.keyCap(L).x }));
+      seat = m.keyCap(caps[0].L);
+      const end = m.keyCap(caps[caps.length - 1].L);
+      const speed = 0.55;
+      const paws = 0.3; // its front paws, ahead of its middle
+      let next = 0;
+      const tread = (x: number) => {
+        for (; next < caps.length && caps[next].x <= x + paws; next++) op.stray(caps[next].L);
+      };
+      harm = {
+        touched: () => tread(seat.x),
+        walk: { ms: (seat.distanceTo(end) / speed) * 1000, go: (a) => a.walk(end, speed, (p) => tread(p.x)) },
+      };
+    } else if (v.mischief === 'steal') {
+      // on a key the message needs (not one of the key group's, which may need typing again)
+      const want = [...new Set(on.p2.cipher)];
+      const L = any(want.filter((c) => !on.p2.indicator.includes(c))) ?? any(want);
+      seat = m.keyCap(L);
+      harm = {
+        take: async (a) => {
+          op.missing.add(L);
+          on.slip.lose(L);
+          const k = m.takeKey(L);
+          if (k) await a.carry(k, { to: new THREE.Vector3(0, -0.27, 0) }); // in its feet
+        },
+      };
+      mend = () => {
+        m.returnKey(L);
+        op.missing.delete(L);
+      };
+    } else {
+      // over a cable whose loss changes the print, perched on the front edge above its socket
+      // nearer the middle (a phone shows little more than the keys' width): it tugs, and the
+      // whole cable comes out with it
+      const at = [...on.key].map(idx);
+      const all = m.cablePairs();
+      const matters = all.filter((pair) => printPart2({ ...this.p.key, plugs: all.filter((q) => q !== pair) }, at, on.p2) !== on.p2.words.england);
+      const inner = (pair: string) => [...pair].sort((a, b) => Math.abs(m.ledgeAbove(a).x) - Math.abs(m.ledgeAbove(b).x))[0];
+      const from = matters.length ? matters : all;
+      const near = from.filter((pair) => Math.abs(m.ledgeAbove(inner(pair)).x) <= 0.8);
+      const pair = any(near.length ? near : from);
+      const end = inner(pair);
+      seat = m.ledgeAbove(end);
+      let taken: { cable: THREE.Object3D; kind: 'given' | 'player' } | null = null;
+      harm = {
+        take: async (a) => {
+          taken = m.takeCable(pair);
+          if (!taken) return;
+          sfx.thunk();
+          // yanked out by its plug, up into the creature's feet: the rest of it dangles below
+          const plug = m.socketAt(end).sub(seat); // where its plug is, from the creature's feet
+          await a.carry(taken.cable, { lift: new THREE.Vector3(0, 0.04, 0.08).sub(plug) });
+        },
+      };
+      mend = () => {
+        if (!taken) return;
+        taken.cable.removeFromParent();
+        taken.cable.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
+        void m.addCable(pair, taken.kind, false);
+      };
+    }
+    const actor = models.then((md) => new CreatureActor(this.stage, holder, seat, md, v.creature));
+    const visit = new CreatureVisit(v.creature, v.mischief, actor, this.ui, harm);
     void visit.outcome.then((shooed) => {
-      if (shooed && !printing()) this.operator.lockRotors = false;
-      track('creature', { day: this.day, creature: kind, shooed });
+      // shooed off the rotors in time: they turn again (unless Print has locked them for the message)
+      if (v.mischief === 'rotors' && shooed && !on.printing()) op.lockRotors = false;
+      track('creature', { day: this.day, creature: v.creature, mischief: v.mischief, shooed });
     });
-    return visit;
+    return { visit, mend };
   }
 
   /**
@@ -1454,20 +1554,28 @@ export class Game {
       this.guide!.show({ target: slip.el.querySelector<HTMLElement>('.group.msg'), say: 'Type it: the lamps print part 2', pic: tiles(p2.cipher), gesture: 'none', dim: false });
     return new Promise((resolve) => {
       let out = '';
+      const n = p2.cipher.length;
+      // on to the next letter; one whose key a creature made off with can't be typed:
+      // it's left out (a gap in the print), and the rotors don't step for it
+      const next = () => {
+        for (; out.length < n && this.operator.missing.has(p2.cipher[out.length]); out += GAP) slip.gapAt(out.length, GAP);
+        slip.expect(out.length);
+        if (out.length < n) return;
+        this.operator.onStroke = null;
+        // the last lamp stays lit a moment before the ending
+        void wait(0.6).then(() => resolve(out));
+      };
       this.operator.gate = (L) => {
-        if (out.length < p2.cipher.length && L === p2.cipher[out.length]) return true;
+        if (out.length < n && L === p2.cipher[out.length]) return true;
         slip.refuse(out.length);
         return false;
       };
       this.operator.onStroke = (s) => {
         slip.typeAt(out.length, s.output);
         out += s.output;
-        slip.expect(out.length);
-        if (out.length < p2.cipher.length) return;
-        this.operator.onStroke = null;
-        // the last lamp stays lit a moment before the ending
-        void wait(0.6).then(() => resolve(out));
+        next();
       };
+      next();
     });
   }
 

@@ -109,6 +109,17 @@ export class Part2Slip {
     );
   }
 
+  /** A key a creature made off with: its letters in the message are struck out (they can't be typed). */
+  lose(letter: string) {
+    for (const l of this.letters) if (l.textContent === letter) l.classList.add('gone');
+  }
+
+  /** A letter that couldn't be typed: a gap in the print. */
+  gapAt(i: number, mark: string) {
+    this.typeAt(i, mark);
+    this.cells[i]?.classList.add('gap');
+  }
+
   typeAt(i: number, letter: string) {
     const c = this.cells[i];
     if (!c) return;

@@ -1,16 +1,17 @@
-// Readies a hand-made, rigged creature model for the game (docs/gameplay.md,
-// "Creature days"). A raw export is big: every motion it was given, pictures
-// up to 4096 px, and keyframes for bones that never move. The game's copy keeps
-// only the motions it plays, pins the root bone's travel over the ground (the
-// game moves the creature itself), drops tracks that only hold a bone where it
-// rests, stores the mesh compactly, and shrinks the pictures to small JPEGs.
+// Readies a hand-made creature model for the game (docs/gameplay.md,
+// "Visitors"). A raw export is big: pictures up to 4096 px and, for a rigged one,
+// every motion it was given and keyframes for bones that never move. The game's
+// copy of a rigged model keeps only the motions it plays, pins the root bone's
+// travel over the ground (the game moves the creature itself) and drops tracks
+// that only hold a bone where it rests; every model's copy stores the mesh
+// compactly and shrinks the pictures to small JPEGs.
 // Windows only: the pictures are re-encoded with the system's own imaging
 // (System.Drawing) through PowerShell, so no image library is needed.
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { NodeIO } from '@gltf-transform/core';
+import { type Document, NodeIO } from '@gltf-transform/core';
 import { KHRMeshQuantization } from '@gltf-transform/extensions';
 import { dedup, prune, quantize, resample } from '@gltf-transform/functions';
 import type { Rig } from '../src/shared/creatures';
@@ -42,14 +43,40 @@ $g.Dispose(); $bmp.Dispose(); $img.Dispose()`;
   return jpg;
 }
 
+const io = new NodeIO().registerExtensions([KHRMeshQuantization]);
+
+async function read(glb: Uint8Array): Promise<Document> {
+  const doc = await io.readBinary(glb);
+  // the exporting tool's own notes: nothing the game reads
+  doc.getRoot().setExtras({});
+  delete doc.getRoot().getAsset().extras;
+  return doc;
+}
+
+/** What every model's copy gets: the mesh stored compactly, and the pictures as JPEGs at most `side` pixels. */
+async function finish(doc: Document, side: number): Promise<Uint8Array> {
+  const root = doc.getRoot();
+  // three.js works out the normal map's tangents itself
+  for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) prim.setAttribute('TANGENT', null);
+  // keyframes that a straight line between their neighbours would give anyway, what's left unused,
+  // and the mesh stored as small integers (KHR_mesh_quantization, which three.js reads as it is)
+  await doc.transform(resample(), prune(), dedup(), quantize());
+  for (const t of root.listTextures()) {
+    const image = t.getImage();
+    if (image) t.setImage(toJpeg(image, side, 85)).setMimeType('image/jpeg');
+  }
+  return io.writeBinary(doc);
+}
+
+/** The game's copy of a still export (one pose, no rig): the pictures at most `side` pixels. */
+export async function finishStill(glb: Uint8Array, side = 512): Promise<Uint8Array> {
+  return finish(await read(glb), side);
+}
+
 /** The game's copy of a rigged export: its motions for `rig`, the pictures at most `side` pixels. */
 export async function finishRig(glb: Uint8Array, rig: Rig, side = 512): Promise<{ glb: Uint8Array; motions: string[] }> {
-  const io = new NodeIO().registerExtensions([KHRMeshQuantization]);
-  const doc = await io.readBinary(glb);
+  const doc = await read(glb);
   const root = doc.getRoot();
-  // the exporting tool's own notes: nothing the game reads
-  root.setExtras({});
-  delete root.getAsset().extras;
 
   // the motions the game plays, and no others
   const wanted = new Set(Object.values(rig.motions));
@@ -82,15 +109,6 @@ export async function finishRig(glb: Uint8Array, rig: Rig, side = 512): Promise<
       }
     }
   }
-  // three.js works out the normal map's tangents itself
-  for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) prim.setAttribute('TANGENT', null);
-  // keyframes that a straight line between their neighbours would give anyway, what's left unused,
-  // and the mesh stored as small integers (KHR_mesh_quantization, which three.js reads as it is)
-  await doc.transform(resample(), prune(), dedup(), quantize());
-
-  for (const t of root.listTextures()) {
-    const image = t.getImage();
-    if (image) t.setImage(toJpeg(image, side, 85)).setMimeType('image/jpeg');
-  }
-  return { glb: await io.writeBinary(doc), motions: root.listAnimations().map((a) => a.getName()) };
+  const motions = root.listAnimations().map((a) => a.getName());
+  return { glb: await finish(doc, side), motions };
 }

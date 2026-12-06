@@ -19,7 +19,7 @@ npm run dev                 # http://localhost:5173  (week mode, as on Reddit)
 ```
 
 - `?mode=classic` plays the original single-puzzle intercepts; `&day=N` jumps to day N.
-- `?creature=seagull` (or `cat`) makes any day a creature day: the creature lands on the rotors in part 2 ([gameplay.md](docs/gameplay.md#creature-days)).
+- `?creature=seagull` (`cat`, `pigeon`) and `?mischief=rotors` (`keys`, `steal`, `cable`) choose part 2's visitor, which is otherwise random for each player and day; `?creature=none` sends none ([gameplay.md](docs/gameplay.md#visitors)).
 - `?tutorial` opens Training, the guided tutorial a first-time player gets (clear `cb.tutored` in localStorage to be a first-timer again).
 - `?day=N` (or `?mode=…`) always plays the bundled intercept, even with `npm run dev:api` running. The ‹ › arrows next to the date step through them, up to today (never a day that hasn't come); to check an upcoming day, type `?day=N` by hand. Players on Reddit can never open a future day: a post opens only on its day.
 - To play the way it works on Reddit (saved progress, the day's count, the coded comment thread), run the local stand-in server too:

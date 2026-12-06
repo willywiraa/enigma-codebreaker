@@ -48,8 +48,10 @@ export class Operator {
   onStroke: ((s: KeyStroke) => void) | null = null;
   /** Decides whether a key may go through (false: it's refused with a thunk and nothing moves). */
   gate: ((letter: string) => boolean) | null = null;
-  /** Rotors fixed where they are (part 2 while it prints). */
+  /** Rotors fixed where they are (part 2 while it prints, or with a creature sat on them). */
   lockRotors = false;
+  /** Keys a creature has made off with: they can't be pressed. */
+  readonly missing = new Set<string>();
   private sinceTurn = '';
 
   constructor(
@@ -233,9 +235,16 @@ export class Operator {
   }
 
   // ------------------------------------------------------------- the machine
+  /** A key pressed by something other than the player (a creature treading on it): it goes through the machine like any other. */
+  stray(L: string) {
+    if (!this.active || this.gate) return;
+    const held = this.press(L, null);
+    window.setTimeout(() => this.release(held), 220);
+  }
+
   private press(L: string, code: string | null): Held | null {
     unlockAudio();
-    if (this.gate && !this.gate(L)) {
+    if (this.missing.has(L) || (this.gate && !this.gate(L))) {
       sfx.thunk();
       return null;
     }

@@ -125,6 +125,12 @@ export const sfx = {
     tone(520, 0.16, 0.1, 'triangle', 0, 1.6);
     tone(830, 0.32, 0.09, 'triangle', 0.15, 0.6);
   },
+  /** A pigeon's coo: a soft, throaty roll, down and back up. */
+  coo() {
+    tone(410, 0.2, 0.13, 'sine', 0, 0.78);
+    tone(320, 0.42, 0.13, 'sine', 0.2, 1.2);
+    tone(160, 0.42, 0.05, 'triangle', 0.2, 1.2);
+  },
 };
 
 /** Continuous Bombe whir; returns a stop function that winds it down. */

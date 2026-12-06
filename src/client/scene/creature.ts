@@ -1,45 +1,49 @@
-// A creature day's visitor in the scene (docs/gameplay.md, "Creature days"): a
-// 3D creature that comes down onto the rotor cover by the middle thumbwheel,
-// fidgets there, and leaves when shooed. Where it goes, which way it faces and
-// how fast it travels are the game's, run on the actor's own clock from the
-// frame loop (so the machine's speed-ups never hurry it). How its body moves is
-// up to its model:
+// Part 2's visitor in the scene (docs/gameplay.md, "Visitors"): a 3D creature
+// that comes down onto the machine (the rotor cover, a key, the keys' middle
+// row, the front edge), fidgets or pecks there, walks along the keys, carries
+// off what it took, and leaves. Where it goes, which way it faces and how fast
+// it travels are the game's, run on the actor's own clock from the frame loop
+// (so the machine's speed-ups never hurry it). How its body moves is up to its model:
 // - a rigged model (src/shared/creatures.ts) plays its own motions: a crouch,
-//   the leap, the landing, its idle, settling down, a reply to a tap;
-// - a creature not rigged yet is a pair of still models, one on its perch and
-//   one on the move, swapped as it comes and goes, with a squash and a wobble.
+//   the leap, the landing, its idle, a walk, settling down, a reply to a tap;
+// - a bird (no rig for its wings) is a pair of still models, one perched with
+//   its wings folded and one flying in with them spread, swapped as it comes
+//   and goes, with a squash, a wobble and a peck.
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF, type GLTFLoaderPlugin, type GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneRigged } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { RIGS, type Motions } from '../../shared/creatures';
-import type { Creature } from '../../shared/puzzle';
+import { RIGS, type Creature, type Motions } from '../../shared/creatures';
 import type { Stage } from './stage';
 
 type Vec = [number, number, number];
 
 /**
  * Its size on the machine, in world units (the rotors are 0.5 apart): a rigged
- * creature's length, nose to tail, or the height of a still pair's perched model.
+ * creature's length, nose to tail, or the height of a bird's perched model.
  */
-const SIZE: Record<Creature, number> = { seagull: 0.95, cat: 1.15 };
-/** The height of a still pair's model on the move. */
-const AWAY_HEIGHT = 0.6;
+const SIZE: Record<Creature, number> = { seagull: 0.95, cat: 1.15, pigeon: 0.75 };
+/** A bird's wingspan, in its flying model. */
+const SPAN: Partial<Record<Creature, number>> = { seagull: 1.7, pigeon: 1.35 };
 
-/** A rigged model turned about the vertical to face +z (the way the actor's code takes as its front). */
+/** A model turned about the vertical to face +z (the way the actor's code takes as its front). */
 const FRONT: Partial<Record<Creature, number>> = { cat: -Math.PI / 2 };
 
 /** On its perch, turned this far off facing the camera, for a three-quarter view. */
-const TURN: Record<Creature, number> = { seagull: -0.35, cat: -0.4 };
+const TURN: Record<Creature, number> = { seagull: -0.35, cat: -0.4, pigeon: -0.35 };
 /** How far it leans back, face up, toward a camera that looks down on it. */
-const LEAN: Record<Creature, number> = { seagull: 0.7, cat: 0.25 };
+const LEAN: Record<Creature, number> = { seagull: 0.7, cat: 0.25, pigeon: 0.7 };
+/** How far a walking creature gets in one cycle of its walk, in world units, so its paws don't slide. */
+const STRIDE: Partial<Record<Creature, number>> = { cat: 0.75 };
 
 /**
- * Where it comes from and goes to, from its perch, in the cover's frame (x right,
- * y up, z toward the front), and the bulge of the arc between: the seagull drops
- * in from the sky and flies off up it; the cat leaps up from the desk and off the far side.
+ * Where it comes from and goes to, from its perch, in the machine's frame (x right,
+ * y up, z toward the front), and the bulge of the arc between: a bird drops in
+ * from the sky and flies off up it; the cat leaps up from the desk and off the far side.
  */
+const SKY = { from: [-2.2, 2.4, 0.4] as Vec, to: [2.6, 2.8, -0.2] as Vec, lift: 0.4 };
 const PATH: Record<Creature, { from: Vec; to: Vec; lift: number }> = {
-  seagull: { from: [-2.2, 2.4, 0.4], to: [2.6, 2.8, -0.2], lift: 0.4 },
+  seagull: SKY,
+  pigeon: SKY,
   cat: { from: [-2.0, -0.9, 0.6], to: [2.2, -0.9, 0.4], lift: 0.9 },
 };
 
@@ -152,7 +156,8 @@ function shadowStandIns(model: THREE.Object3D): THREE.Object3D {
 
 /**
  * A model standing on its holder's origin, centred over it, turned by `front`
- * and scaled so its height (or its length, nose to tail) is `size`.
+ * and scaled so its height (or its length, its longest reach across: nose to
+ * tail, or wingtip to wingtip) is `size`.
  */
 function stand(model: THREE.Object3D, size: number, by: 'height' | 'length', front = 0): THREE.Group {
   model.rotation.y = front;
@@ -180,11 +185,11 @@ interface RigModel {
   model: THREE.Object3D;
   clips: THREE.AnimationClip[];
 }
-/** A creature not rigged yet: a still model on its perch and one on the move. */
+/** A bird: a still model on its perch and one flying. */
 interface PairModels {
   kind: 'pair';
   perched: THREE.Object3D;
-  away: THREE.Object3D;
+  flying: THREE.Object3D;
 }
 export type CreatureModels = RigModel | PairModels;
 
@@ -199,11 +204,18 @@ export async function loadCreature(kind: Creature, stage: Stage): Promise<Creatu
     await stage.warm(model, shadowStandIns(model));
     return { kind: 'rig', model, clips: gltf.animations };
   }
-  const [perched, away] = await Promise.all([loadGlb(`${kind}-perched`), loadGlb(`${kind}-away`)]);
-  const pair: PairModels = { kind: 'pair', perched: stand(perched.scene, SIZE[kind], 'height'), away: stand(away.scene, AWAY_HEIGHT, 'height') };
-  for (const o of [pair.perched, pair.away]) await stage.warm(o, shadowStandIns(o));
+  const [perched, flying] = await Promise.all([loadGlb(`${kind}-perched`), loadGlb(`${kind}-flying`)]);
+  const pair: PairModels = {
+    kind: 'pair',
+    perched: stand(perched.scene, SIZE[kind], 'height', FRONT[kind]),
+    flying: stand(flying.scene, SPAN[kind] ?? SIZE[kind] * 1.8, 'length', FRONT[kind]),
+  };
+  for (const o of [pair.perched, pair.flying]) await stage.warm(o, shadowStandIns(o));
   return pair;
 }
+
+/** How it behaves on its perch: fidgeting, pecking at what's under it, or settled there for good. */
+export type Mood = 'restless' | 'peck' | 'settled';
 
 /** How a creature's body moves, while the actor carries it about. */
 interface Body {
@@ -216,8 +228,10 @@ interface Body {
   air(climb: number): void;
   /** Touching down: the seconds the landing takes. */
   touchDown(): number;
-  /** On its perch: restless while it can still be shooed, calm once it has settled. */
-  perch(mood: 'restless' | 'settled'): void;
+  /** On its perch: restless (or pecking) while it can still be shooed, calm once it has settled. */
+  perch(mood: Mood): void;
+  /** Walking, `pace` times its natural speed. */
+  walk(pace: number): void;
   /** A tap once it has settled. */
   shrug(): void;
   update(dt: number): void;
@@ -235,7 +249,7 @@ class RigBody implements Body {
   private now: keyof Motions | null = null;
   /** A motion played once, and what follows it, in seconds. */
   private then: { role: keyof Motions; in: number } | null = null;
-  private mood: 'restless' | 'settled' | null = null;
+  private mood: Mood | null = null;
   /** While restless: seconds to its next fit of restlessness. */
   private fit = 0;
   private bones: THREE.Object3D[] = [];
@@ -294,12 +308,18 @@ class RigBody implements Body {
     return this.play('land', { once: true, fade: 0.1 });
   }
 
-  perch(mood: 'restless' | 'settled') {
-    this.mood = mood;
-    if (mood === 'restless') {
+  perch(mood: Mood) {
+    this.mood = mood === 'peck' ? 'restless' : mood;
+    if (this.mood === 'restless') {
       this.play('idle', { fade: 0.3 });
       this.fit = 1.4;
     } else this.play('settled', { fade: 0.9 });
+  }
+
+  walk(pace: number) {
+    this.mood = null;
+    if (this.actions.has('walk')) this.play('walk', { fade: 0.3, speed: pace });
+    else this.play('idle', { fade: 0.3 });
   }
 
   shrug() {
@@ -342,50 +362,57 @@ class RigBody implements Body {
   }
 }
 
-/** A creature not rigged yet: a still model on its perch, another on the move. */
+/** A bird: a still model on its perch, another flying (wings spread, coming in to land). */
 class PairBody implements Body {
   readonly object = new THREE.Group();
   readonly facesTravel = false;
   private perched: THREE.Object3D;
-  private away: THREE.Object3D;
+  private flying: THREE.Object3D;
   /** Each model's own box, in its holder's frame. */
   private boxes = new Map<THREE.Object3D, THREE.Box3>();
   private t = 0;
   /** How restless it is on its perch: 1 while it can still be shooed, a little once settled. */
   private fidget = 0;
+  /** Pecking at what's under it, rather than fidgeting. */
+  private pecking = false;
   /** Seconds into the squash of its landing, or into a shrug. */
   private squash = -1;
   private shrugging = -1;
 
   constructor(m: PairModels) {
     this.perched = copyOf(m.perched, false);
-    this.away = copyOf(m.away, false);
-    for (const o of [this.perched, this.away]) this.boxes.set(o, new THREE.Box3().setFromObject(o));
+    this.flying = copyOf(m.flying, false);
+    for (const o of [this.perched, this.flying]) this.boxes.set(o, new THREE.Box3().setFromObject(o));
     this.perched.visible = false;
-    this.object.add(this.perched, this.away);
+    this.object.add(this.perched, this.flying);
   }
 
   takeOff() {
     this.fidget = 0;
+    this.pecking = false;
+    this.perched.rotation.x = 0;
     this.perched.visible = false;
-    this.away.visible = true;
+    this.flying.visible = true;
     return 0;
   }
 
   air(climb: number) {
-    this.away.rotation.z = THREE.MathUtils.clamp(climb * 0.18, -0.5, 0.5);
+    this.flying.rotation.z = THREE.MathUtils.clamp(climb * 0.18, -0.5, 0.5);
   }
 
   touchDown() {
-    this.away.visible = false;
+    this.flying.visible = false;
     this.perched.visible = true;
     this.squash = 0;
     return 0.28;
   }
 
-  perch(mood: 'restless' | 'settled') {
-    this.fidget = mood === 'restless' ? 1 : 0.25;
+  perch(mood: Mood) {
+    this.fidget = mood === 'settled' ? 0.25 : 1;
+    this.pecking = mood === 'peck';
   }
+
+  walk() {}
 
   shrug() {
     if (this.shrugging < 0 && this.squash < 0) this.shrugging = 0;
@@ -409,6 +436,15 @@ class PairBody implements Body {
       if (k >= 1) this.shrugging = -1;
       return;
     }
+    // pecking: a quick dip forward, over and over, with a shuffle between
+    if (this.pecking) {
+      const c = (this.t % 0.75) / 0.26;
+      const dip = c < 1 ? Math.sin(c * Math.PI) : 0;
+      p.rotation.x = dip * 0.55;
+      p.position.y = 0;
+      p.rotation.z = Math.sin(this.t * 4.5) * 0.04;
+      return;
+    }
     // restless on its perch: a hop and a wobble, easing to a breath once settled
     const f = this.fidget;
     if (f) {
@@ -420,7 +456,7 @@ class PairBody implements Body {
   }
 
   bounds(box: THREE.Box3, head: THREE.Vector3) {
-    const m = this.perched.visible ? this.perched : this.away;
+    const m = this.perched.visible ? this.perched : this.flying;
     const own = this.boxes.get(m)!;
     box.copy(own).applyMatrix4(m.matrixWorld);
     head.set((own.min.x + own.max.x) / 2, own.max.y, (own.min.z + own.max.z) / 2).applyMatrix4(m.matrixWorld);
@@ -430,7 +466,7 @@ class PairBody implements Body {
 }
 
 export class CreatureActor {
-  /** Where it is on the cover. */
+  /** Where it is on the machine. */
   private group = new THREE.Group();
   /** Which way it faces, and its lean; the body moves inside it. */
   private turn = new THREE.Group();
@@ -438,9 +474,10 @@ export class CreatureActor {
   private stopFrame: () => void;
   /** The move under way, run on this actor's own clock. */
   private move: { t: number; dur: number; fn: (k: number) => void; done: () => void } | null = null;
-  /** Where it's heading while in the air, from where it set off. */
+  /** Where it's heading while it travels, from where it set off. */
   private heading: THREE.Vector3 | null = null;
   private yaw = NaN;
+  /** Where it sits (or last stood), in its holder's frame. */
   private seat: THREE.Vector3;
   private v = new THREE.Vector3();
   private box = new THREE.Box3();
@@ -448,9 +485,10 @@ export class CreatureActor {
 
   constructor(
     private stage: Stage,
-    /** What it sits on: the rotor cover, which the thumbwheels' grips hang off. */
-    private cover: THREE.Object3D,
-    grip: THREE.Object3D,
+    /** What it sits on: the rotor cover (which the thumbwheels' grips hang off), or the machine itself. */
+    private holder: THREE.Object3D,
+    /** Its perch, in the holder's frame: its feet go there. */
+    seat: THREE.Vector3,
     models: CreatureModels,
     private kind: Creature,
   ) {
@@ -459,35 +497,68 @@ export class CreatureActor {
     this.turn.rotation.order = 'YXZ'; // turn, then lean
     this.turn.add(this.body.object);
     this.group.add(this.turn);
-    // on the cover's top plate, astride the middle thumbwheel
-    this.seat = new THREE.Vector3(grip.position.x, 0.03, grip.position.z);
+    this.seat = seat.clone();
     this.group.position.copy(this.seat);
     this.group.visible = false;
-    cover.add(this.group);
+    holder.add(this.group);
     this.stopFrame = stage.onFrame((dt) => this.frame(dt));
   }
 
-  /** Down onto the rotors along an arc (it comes already in the air), then the landing. `touched`: its feet on them. */
-  async land(touched?: () => void) {
+  /** Down onto its perch along an arc (it comes already in the air), then the landing. `touched`: its feet are down. */
+  async land(touched?: () => void, mood: Mood = 'restless') {
     const p = PATH[this.kind];
     this.group.visible = true;
     await this.fly(new THREE.Vector3(...p.from).add(this.seat), this.seat, 0.95, p.lift, (k) => 1 - Math.pow(1 - k, 2.2));
     touched?.();
     await this.wait(this.body.touchDown());
-    this.body.perch('restless');
+    this.body.perch(mood);
   }
 
-  /** Off the far side, and gone. */
-  async shoo() {
+  /**
+   * Walks from where it stands to `to` at `speed` (world units a second), telling
+   * `step` where it is every frame. True if it got there; false if it was stopped.
+   */
+  walk(to: THREE.Vector3, speed: number, step?: (at: THREE.Vector3) => void): Promise<boolean> {
+    const from = this.group.position.clone();
+    const stride = STRIDE[this.kind];
+    const clip = 0.67; // the walk's own cycle, in seconds
+    this.body.walk(stride ? (speed * clip) / stride : 1);
+    this.heading = to.clone().sub(from);
+    let there = false;
+    return this.run(from.distanceTo(to) / speed, (k) => {
+      this.group.position.lerpVectors(from, to, k);
+      step?.(this.group.position);
+      there = k >= 1;
+    }).then(() => {
+      this.heading = null;
+      this.seat.copy(this.group.position);
+      return there;
+    });
+  }
+
+  /**
+   * Takes hold of `thing` where it is (it goes wherever the creature goes from
+   * now on), and lifts it to `to` (in the creature's frame) or by `lift`.
+   */
+  carry(thing: THREE.Object3D, { to, lift }: { to?: THREE.Vector3; lift?: THREE.Vector3 }) {
+    this.group.attach(thing);
+    const from = thing.position.clone();
+    const end = to ?? from.clone().add(lift ?? new THREE.Vector3());
+    return this.run(0.3, (k) => thing.position.lerpVectors(from, end, k * k * (3 - 2 * k)));
+  }
+
+  /** Off the far side from wherever it is, with whatever it carries, and gone. */
+  async leave() {
     const p = PATH[this.kind];
-    const to = new THREE.Vector3(...p.to).add(this.seat);
-    this.heading = to.clone().sub(this.seat);
+    const at = this.group.position.clone();
+    const to = new THREE.Vector3(...p.to).add(at);
+    this.heading = to.clone().sub(at);
     await this.wait(this.body.takeOff());
-    await this.fly(this.seat.clone(), to, 0.85, p.lift, (k) => k * k * (1.6 - 0.6 * k));
+    await this.fly(at, to, 0.85, p.lift, (k) => k * k * (1.6 - 0.6 * k));
     this.dispose();
   }
 
-  /** It has settled on the rotors for good. */
+  /** It has settled on its perch for good. */
   settle() {
     this.body.perch('settled');
   }
@@ -514,9 +585,11 @@ export class CreatureActor {
   }
 
   dispose() {
+    this.move?.done();
+    this.move = null;
     this.stopFrame();
     this.body.dispose();
-    this.cover.remove(this.group);
+    this.holder.remove(this.group);
   }
 
   /** From `a` to `b` along an arc that bulges up by `lift`. */
@@ -565,7 +638,7 @@ export class CreatureActor {
     this.body.update(dt);
     // on its perch it faces the camera, turned about the vertical a little off it for a three-quarter
     // view; a rigged creature turns to face the way it's going while it travels
-    this.cover.worldToLocal(this.v.copy(this.stage.camera.position)).sub(this.group.position);
+    this.holder.worldToLocal(this.v.copy(this.stage.camera.position)).sub(this.group.position);
     const travelling = this.heading !== null && this.body.facesTravel;
     const want = travelling ? Math.atan2(this.heading!.x, this.heading!.z) : Math.atan2(this.v.x, this.v.z) + TURN[this.kind];
     if (Number.isNaN(this.yaw)) this.yaw = want;
