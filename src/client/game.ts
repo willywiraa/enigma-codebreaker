@@ -1993,7 +1993,8 @@ export class Game {
     this.resultEl = h(
       'div',
       { class: 'result away' },
-      h('div', { class: 'head' }, h('span', {}, this.dateLabel)),
+      // the restart icon, as while playing: straight back into the intercept, for another go
+      h('div', { class: 'head' }, h('span', {}, this.dateLabel), this.restartButton()),
       h('div', { class: 'msg' }, this.p.plaintext),
       h(
         'div',

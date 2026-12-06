@@ -710,6 +710,22 @@ body {
   color: rgba(31, 26, 21, 0.6);
   text-transform: uppercase;
 }
+/* the restart icon in the card's corner: ink on paper, and it doesn't make the
+   head row any taller (a thumb-sized button in a 12 px row) */
+.result .head {
+  align-items: center;
+}
+.result .head .restart-btn {
+  margin: -9px -6px -9px 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(31, 26, 21, 0.28);
+  color: rgba(31, 26, 21, 0.7);
+}
+.result .head .restart-btn.armed {
+  background: var(--brass);
+  box-shadow: none;
+  color: var(--ink);
+}
 .result .msg {
   margin: 12px 0 4px;
   font: clamp(20px, 5.6vw, 26px) / 1.25 var(--type);

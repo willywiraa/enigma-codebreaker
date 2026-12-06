@@ -32,7 +32,7 @@ Tapping the machine starts the day's intercept.
 
 The home screen keeps to the machine and the play button: no docket of stats (streak, rank and time are on the result card). The top bar holds the brand over the day's date (no intercept number: the game and the feed card show only the date), then Relaxed/Expert, **?** (Training) and sound. A player who has finished today's intercept on Reddit gets one button, **Read the thread** (or **Your result**), to open the result card without replaying.
 
-**Restart** (↻, at the right of the steps bar while playing): a tap arms it (it reads *Restart?*), and a second tap within 3 seconds reloads the page straight into the intercept: no home screen, the intro hurried. Only results are saved, never a run in progress, so the intercept starts over. A reload loses the browser's leave to make sound, so sound comes back with the next tap or key. In training it restarts training.
+**Restart** (↻, at the right of the steps bar while playing, and in the result card's corner for another go): a tap arms it (it reads *Restart?*), and a second tap within 3 seconds reloads the page straight into the intercept: no home screen, the intro hurried. Only results are saved, never a run in progress, so the intercept starts over. A reload loses the browser's leave to make sound, so sound comes back with the next tap or key. In training it restarts training.
 
 ### The machine's pace
 
@@ -106,6 +106,7 @@ The tutorial intercept is `content/tutorial/tutorial.json`, built by `npm run tu
 The card shows rather than tells: pictures in place of labelled numbers, and short button names.
 
 - The date, the decrypted message, stars, and a **BROKEN** or **LOST** stamp. A replay adds "Replay, not scored".
+- **Restart** (↻) in the top corner, on every result, lost or broken: two taps go straight back into the intercept, as a replay (see [Restart](#home-screen)). A broken day's **Another ending** goes back to part 2 only.
 - One ruled line for the day:
   - Week mode: a trail of every move in order, marked in pencil: an ink tick for a right move, a red cross for a slip, each a little askew. (The shared result spells the same trail in plain ✓ and ✗, no emoji.)
   - The time.
