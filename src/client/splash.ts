@@ -20,12 +20,8 @@ import { h } from './ui/dom';
  */
 const pictureOf = (clip: string) => `clips/${clip.replace(/\.mp4$/i, '.jpg')}`;
 
-/**
- * What each ending card says on the feed: how the player reads the intercept,
- * never who wins, so the card takes no side. (The game's own cards name the
- * ending: England, German, Unhinged.)
- */
-const TEASER: Record<Ending, string> = { england: 'Get it right', german: 'Get it wrong', unhinged: 'Nearly right' };
+/** What each ending card says on the feed. (The game's own cards name the ending: England, German, Unhinged.) */
+const TEASER: Record<Ending, string> = { england: 'Good ending', german: 'Bad ending', unhinged: 'Secret ending' };
 
 /** The endings kept a mystery on the feed, blurred under a question mark until the player reaches them. */
 const HIDDEN: Ending[] = ['england', 'unhinged'];

@@ -152,7 +152,8 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-align: center;
-  white-space: nowrap;
+  line-height: 1.35;
+  text-wrap: balance; /* a card too narrow for its label breaks it onto two even lines */
   color: var(--cream);
 }
 /* after the player's own ending: theirs is marked, the other two dim */

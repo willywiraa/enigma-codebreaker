@@ -134,7 +134,7 @@ The card shows rather than tells: pictures in place of labelled numbers, and sho
 
 - **Feed card** (`splash.html`): today's intercept; **Save England!** (Bletchley Park, 1940) over the day's three endings side by side, a frame from each clip (or its still until the clip is made); and the button into the full game, with the streak. Nothing else: the day's stages, how many broke it and the coded thread are in the game.
   - The German ending shows what's at stake. The England and Unhinged endings stay blurred under a big question mark until the player reaches them.
-  - The cards say how the intercept was read, never who wins, so the card takes no side: **Get it right** (England), **Get it wrong** (German), **Nearly right** (Unhinged).
+  - The cards are labelled **Good ending** (England), **Bad ending** (German) and **Secret ending** (Unhinged).
   - Once the player has finished, their ending shows, marked **Your ending**; an ending they didn't reach keeps its question mark, or dims if it was already showing.
 - **Post title:** `Codebreaker · Intercept No. N from OSPREY · 30 Nov 2026`.
 - Logged-out players can play, but nothing is saved.
