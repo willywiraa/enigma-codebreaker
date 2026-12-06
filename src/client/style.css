@@ -1559,6 +1559,18 @@ body {
   font: 600 11px var(--caps);
   color: var(--brass-lo);
 }
+/* the steps follow the player: done ones struck through and blurred, the one at hand plain, the rest dimmed */
+.part2 .steps2 li {
+  transition: opacity 0.4s, filter 0.4s;
+}
+.part2 .steps2 li.done {
+  text-decoration: line-through 1.5px;
+  filter: blur(1px);
+  opacity: 0.5;
+}
+.part2 .steps2 li.later {
+  opacity: 0.32;
+}
 .part2 .print-row {
   display: flex;
   align-items: center;

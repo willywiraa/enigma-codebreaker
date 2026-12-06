@@ -173,6 +173,14 @@ The machine can only hide a different **word** in the same cipher, not a whole s
    3. Turn the rotors to **P D P**.
    4. Press **Print** (one try), then type the five cipher letters **X M A A Q** on the machine. The rotors lock, and each key prints its lamp's letter on the slip, with the cables that are in. Only the next cipher letter goes through; any other key thunks, so a slip of the finger can't spoil the print.
    On a phone everything is typed on the machine's own keys: part 2 has no text field, so the phone's keyboard never opens.
+
+   On Relaxed, the written steps follow the player. A step that's done is struck through and blurred. The step at hand stays plain, and the steps after it are dimmed. A step counts as done only when it's really done:
+   - Step 1: the start is in the windows.
+   - Step 2: the key group has been typed from the start. A wrong letter goes back to step 1, because the rotors have moved off the start.
+   - Step 3: the rotors show the message key. Nudging a wheel off it makes step 3 current again.
+   - Step 4: Print has been pressed and the whole message typed.
+
+   Print works at any step. A step skipped on the way to Print stays dimmed, not struck through. The first-time coach (and training) reads the steps the same way, so a slip sends it back a step too. Code: `part2Step` in `src/client/ui/part2.ts`.
 4. The ending plays: the printed word, a short video, then one line about what happened.
 5. **Try part 2 again** on the result card goes back to the slip, with the day's cables in, to print again and reach another ending. Only the first print is scored and counted in the day's split; the card marks a retry's ending "Retry, not scored" beside the print that counts. A lost day has no part 2 to retry.
 
@@ -200,7 +208,7 @@ The words are examples. Each day has its own.
 - **German is the default.** Every slip but one hands Germany the day.
 - **One print, no preview.** The tape stays blank until you print, so the player can't turn the rotors until a sensible word appears. Only the first print counts: a retry from the result card shows the other endings, but never changes the score or the day's split.
 - **The procedure is taught once.** The coach walks through it on the first part 2, one step at a time as the player does each, then never again.
-- **Expert hides the labels.** Relaxed labels the groups (Start, Key, Message) and lists the four steps; Expert shows only "GKW XQR XMAAQ".
+- **Expert hides the labels.** Relaxed labels the groups (Start, Key, Message) and lists the four steps, marking each one off as it's done, so skipping step 3 shows before Print. Expert shows only "GKW XQR XMAAQ", with no steps to mark.
 - **Only the exact path works.** Any rotor one notch off prints gibberish (the generator checks every near miss).
 - **No help in part 2.** The Help button is part 1 only, and part 2 doesn't add to the time.
 

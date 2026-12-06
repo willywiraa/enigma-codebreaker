@@ -25,7 +25,7 @@ import { CribRule, DecryptTape } from './ui/tape';
 import { coach, dismissCoach } from './ui/coach';
 import { ARROW, Guide, LINK, NO, SWAP, YES, stack, tiles, type GuideStep } from './ui/guide';
 import { Operator, type Wheels } from './ui/operator';
-import { Part2Slip } from './ui/part2';
+import { Part2Slip, part2Step } from './ui/part2';
 import { playEnding } from './ui/ending';
 import { askRestart, askTutorial, isCoached, isExpert, isPart2Coached, setCoached, setExpert, setPart2Coached, setTutored } from './settings';
 
@@ -58,6 +58,13 @@ function leaveTraining() {
   u.searchParams.delete('tutorial');
   location.replace(u.toString());
 }
+
+/** Part 2's helper (the first-time coach, or training's guide): told the step after every key and notch, stopped at Print. */
+interface Part2Help {
+  at(n: number): void;
+  stop(): void;
+}
+const NO_HELP: Part2Help = { at() {}, stop() {} };
 
 /** Pencil strokes, drawn by hand: a tick for a right move, a cross for a slip. */
 const TICK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 10.6c1.5 1.3 2.7 2.8 3.9 4.9C9.4 10.4 12.4 6.6 16.8 3.4"/></svg>';
@@ -1368,9 +1375,18 @@ export class Game {
     track('part2_open', { day: this.day });
 
     this.guide?.clear();
-    const stopCoach = this.tutorial ? this.tutPart2(slip, p2) : this.coachPart2(slip, p2);
+    // one reading of where the player is, for the slip's steps and whoever is helping
+    const key = messageKey(this.p.key, p2);
+    const help = this.tutorial ? this.tutPart2(slip, p2, key) : this.coachPart2(slip, p2, key);
+    let at = 0;
+    this.operator.onWork = (w, typed) => {
+      at = part2Step(at, windowLetters(w), typed, p2, key);
+      slip.stepAt(at);
+      help.at(at);
+    };
     await new Promise<void>((resolve) => (slip.onPrint = resolve));
-    stopCoach();
+    this.operator.onWork = null;
+    help.stop();
     const printed = await this.typePart2(slip, p2);
     follow.disconnect();
     this.operator.disable();
@@ -1416,11 +1432,10 @@ export class Game {
     });
   }
 
-  /** The first part 2 only: a ghost finger walks through the procedure, one step at a time. */
-  private coachPart2(slip: Part2Slip, p2: Part2): () => void {
-    if (isPart2Coached()) return () => {};
+  /** The first part 2 only: a ghost finger walks through the procedure, one step at a time (back a step after a slip). */
+  private coachPart2(slip: Part2Slip, p2: Part2, key: string): Part2Help {
+    if (isPart2Coached()) return NO_HELP;
     setPart2Coached();
-    const key = messageKey(this.p.key, p2);
     // the finger goes to the first thumbwheel that still needs turning
     const wheelFor = (want: string) => {
       const now = windowLetters(this.operator.setting);
@@ -1429,7 +1444,7 @@ export class Game {
     };
     let at = -1;
     const show = (n: number) => {
-      if (n <= at) return;
+      if (n === at) return;
       at = n;
       if (n === 0) coach(wheelFor(p2.clear), `Turn the rotors to ${spaced(p2.clear)}: roll each thumbwheel, dragging it up or down.`, 'drag');
       else if (n === 1) coach(slip.keyEl, `Now type ${spaced(p2.indicator)} on the keys and watch which lamps light.`);
@@ -1437,16 +1452,7 @@ export class Game {
       else coach(slip.printBtn, 'Press Print, then type the message on the machine. One try.');
     };
     show(0);
-    this.operator.onWork = (w, typed) => {
-      const showing = windowLetters(w);
-      if (at === 0 && showing === p2.clear) show(1);
-      else if (at === 1 && typed.endsWith(p2.indicator)) show(2);
-      else if (at === 2 && showing === key) show(3);
-    };
-    return () => {
-      this.operator.onWork = null;
-      dismissCoach();
-    };
+    return { at: show, stop: dismissCoach };
   }
 
   /** An invisible marker that follows thumbwheel i on screen, so the coach can point at the machine itself. */
@@ -1657,14 +1663,13 @@ export class Game {
    * Part 2, the first time through: roll to the start, type the key group, roll
    * to what the lamps lit, print. A slip of the finger sends the guide back a step.
    */
-  private tutPart2(slip: Part2Slip, p2: Part2): () => void {
+  private tutPart2(slip: Part2Slip, p2: Part2, key: string): Part2Help {
     if (this.tutGuided) {
       // a retry is the player's own: the written steps and hints come back
       this.ui.classList.remove('tut');
-      return () => {};
+      return NO_HELP;
     }
     this.tutGuided = true;
-    const key = messageKey(this.p.key, p2);
     const wheel = (want: string) => {
       const now = windowLetters(this.operator.setting);
       return [0, 1, 2].find((r) => now[r] !== want[r]) ?? 0;
@@ -1690,17 +1695,15 @@ export class Game {
       ready = true;
       show();
     });
-    this.operator.onWork = (w, typed) => {
-      const showing = windowLetters(w);
-      if (at === 0) at = showing === p2.clear ? 1 : 0;
-      else if (at === 1) at = typed.endsWith(p2.indicator) ? 2 : p2.indicator.startsWith(typed) && (typed || showing === p2.clear) ? 1 : 0;
-      else at = showing === key ? 3 : 2;
-      show();
-    };
-    return () => {
-      stopped = true;
-      this.operator.onWork = null;
-      this.guide!.clear();
+    return {
+      at: (n) => {
+        at = n;
+        show();
+      },
+      stop: () => {
+        stopped = true;
+        this.guide!.clear();
+      },
     };
   }
 
