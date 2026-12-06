@@ -40,7 +40,7 @@ export interface Social {
   stats: DayStats;
   chatter: ChatterItem[];
   coded(text: string): Promise<PostedResponse>;
-  /** The result exactly as Post result would post it. Posts nothing. */
+  /** The result exactly as Share would post it. Posts nothing. */
   sharePreview(): Promise<SharePreviewResponse>;
   /** Posts the result as the player, after they've confirmed it. */
   share(): Promise<PostedResponse>;
@@ -183,7 +183,7 @@ export class Game {
     this.seq = this.week
       ? [...this.stages.filter((s) => s === 'crib' || s === 'menu'), 'run', ...this.stages.filter((s) => s === 'turnover' || s === 'cryptogram')]
       : ['crib', 'run', 'cryptogram'];
-    this.slip = tutorial ? { no: 'TRAINING', date: '', op: p.operator.callSign } : { no: `No. ${day + 1}`, date: dateLabel.toUpperCase(), op: p.operator.callSign };
+    this.slip = tutorial ? { no: 'TRAINING', date: '', op: p.operator.callSign } : { no: '', date: dateLabel.toUpperCase(), op: p.operator.callSign };
     const startPos = p.cribPos < (p.cipher.length - p.crib.length) / 2 ? p.cipher.length - p.crib.length : 0;
     // nothing lights up by itself: spotting a letter on its twin is the puzzle
     this.crib = new CribRule(p.cipher, p.crib, startPos, tutorial ? `Training · from ${p.operator.callSign}` : `from ${p.operator.callSign}`);
@@ -1724,7 +1724,7 @@ export class Game {
     const p2 = this.p.part2;
     const go = h('button', { class: 'btn' }, "Today's intercept");
     go.addEventListener('click', leaveTraining);
-    const again = h('button', { class: 'btn ghost' }, 'Try part 2 again');
+    const again = h('button', { class: 'btn ghost' }, 'Another ending');
     again.addEventListener('click', () => void this.tutRetry());
     const ends = ENDINGS.map((e) => {
       const found = this.tutSeen.has(e);
@@ -1741,9 +1741,9 @@ export class Game {
     this.resultEl = h(
       'div',
       { class: 'result tut-done away' },
-      h('div', { class: 'head' }, h('span', {}, 'Training'), h('span', {}, `Endings ${this.tutSeen.size} of ${ENDINGS.length}`)),
+      h('div', { class: 'head' }, h('span', {}, 'Training')),
       h('div', { class: 'msg' }, this.p.plaintext),
-      h('div', { class: 'from-row' }, h('div', {}, h('div', { class: 'from' }, `from ${this.p.operator.callSign}`)), h('div', { class: 'stamp' }, 'BROKEN')),
+      h('div', { class: 'from-row' }, h('div'), h('div', { class: 'stamp' }, 'BROKEN')),
       h('div', { class: 'tut-ends' }, ...ends),
       h('div', { class: 'actions' }, go, this.tutSeen.size < ENDINGS.length ? again : null),
     );
@@ -1775,7 +1775,7 @@ export class Game {
     if (counts && !this.replay && !this.reviewing) counts[r.ending]++;
     const split = counts ? endingSplit(counts) : null;
     // part 2 again, for another ending: a lost day never got a part 2 to retry
-    const again = r.route === 'lost' ? null : h('button', { class: 'again' }, 'Try part 2 again');
+    const again = r.route === 'lost' ? null : h('button', { class: 'again', html: icons.restart }, 'Another ending');
     again?.addEventListener('click', () => void this.retryPart2());
     const shown = this.retry ?? { ending: r.ending, route: r.route };
     return h(
@@ -1783,7 +1783,7 @@ export class Game {
       { class: 'ending-row' },
       h('b', {}, `${ENDING_NAME[shown.ending]} ending`),
       lineFor(shown.route, p2),
-      this.retry ? h('span', { class: 'split' }, `Retry, not scored · counted: ${ENDING_NAME[r.ending]}`) : null,
+      this.retry ? h('span', { class: 'split' }, `Retry · scored: ${ENDING_NAME[r.ending]}`) : null,
       split ? h('span', { class: 'split' }, `Today: ${split}`) : null,
       again,
     );
@@ -1820,35 +1820,31 @@ export class Game {
     const rank = rankFor(breaks);
     const streak = currentStreak(this.day);
     const compose = h('div', { class: 'compose', style: 'display:none' });
-    // Post result asks first: the exact text, who it posts as and where
+    // on Reddit, Share asks first: the exact text, who it posts as and where
     const confirm = h('div', { class: 'compose confirm', style: 'display:none' });
-    const commentBtn = h('button', { class: this.week ? 'btn ghost' : 'btn' }, 'Coded comment');
-    const inspectBtn = h('button', { class: 'btn ghost' }, 'Inspect machine');
-    const shareLabel = this.social ? 'Post result' : 'Copy result';
+    const commentBtn = h('button', { class: this.week ? 'btn ghost' : 'btn' }, 'Comment');
+    const inspectBtn = h('button', { class: 'btn ghost' }, 'Inspect');
+    const shareLabel = 'Share';
     const shareBtn = h('button', { class: 'btn' }, shareLabel);
     // on Reddit only codebreakers may send on the day's key; the server enforces it too
     const canSend = !(this.social && now.lost);
-    const relaxed = now.expert === false;
-    const stats: [string, string][] = relaxed
-      ? [
-          ['Time', fmtClock(now.seconds)],
-          ['Helps', String(now.helps ?? 0)],
-          ['Slips', String(this.slips)],
-          ['Streak', String(streak)],
-        ]
-      : this.week
-      ? [
-          ['Time', fmtClock(now.seconds)],
-          ['Puzzles', `${Math.min(this.solved, this.stages.length)}/${this.stages.length}`],
-          ['Mistakes', `${now.wrong ?? 0}/${MISTAKES}`],
-          ['Streak', String(streak)],
-        ]
-      : [
-          ['Time', fmtClock(now.seconds)],
-          ['Crib misses', String(now.misdrops)],
-          ['Wasted cables', String(now.wasted)],
-          ['Streak', String(streak)],
-        ];
+    // pictures over labels: the trail shows every slip, the stars the helps, a flame the streak
+    const tally = h(
+      'div',
+      { class: 'tally' },
+      this.week ? trailMarks(now.trail ?? '') : h('span'),
+      h('span', { class: 'time', role: 'img', 'aria-label': `Time ${fmtClock(now.seconds)}` }, fmtClock(now.seconds)),
+      h('span', { class: 'streak', role: 'img', title: 'Streak', 'aria-label': `Streak ${streak}`, html: icons.flame }, String(streak)),
+    );
+    // the rank, a pip for each break between it and the next, and the next one
+    const next = rank.next;
+    const pips = next
+      ? h(
+          'span',
+          { class: 'pips', role: 'img', 'aria-label': `${next.need} more break${next.need > 1 ? 's' : ''} to ${next.name}` },
+          ...Array.from({ length: next.span }, (_, i) => h('i', { class: i < next.span - next.need ? 'on' : '' })),
+        )
+      : null;
     this.resultEl = h(
       'div',
       { class: 'result away' },
@@ -1863,18 +1859,17 @@ export class Game {
           now.stars
             ? h('div', { class: 'stars', 'aria-label': `${now.stars} of 3 stars` }, '★'.repeat(now.stars), h('span', {}, '★'.repeat(3 - now.stars)))
             : '',
-          h('div', { class: 'from' }, `from ${this.p.operator.callSign}`, this.replay && !this.reviewing ? ' · replay, not scored' : ''),
+          this.replay && !this.reviewing ? h('div', { class: 'from' }, 'Replay, not scored') : '',
         ),
         h('div', { class: 'stamp' }, now.lost ? 'LOST' : 'BROKEN'),
       ),
       this.endingRow(now),
-      h('div', { class: 'stats' }, ...stats.map(([k, v]) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v)))),
-      this.week ? trailMarks(now.trail ?? '') : '',
+      tally,
       h(
         'div',
         { class: 'rank' },
         h('b', {}, rank.name),
-        rank.next ? ` · ${rank.next.need} more break${rank.next.need > 1 ? 's' : ''} to ${rank.next.name}` : ' · top of the hut',
+        next ? h('span', { class: 'to' }, pips, h('span', { class: 'next' }, next.name)) : null,
         best.clean ? h('span', { class: 'clean' }, 'Clean break') : '',
       ),
       this.social ? (this.chatterEl = h('div', { class: 'chatter' })) : '',
@@ -1978,7 +1973,7 @@ export class Game {
   }
 
   /**
-   * Post result's confirm step: the result exactly as it will be posted, as the
+   * Share's confirm step on Reddit: the result exactly as it will be posted, as the
    * player, under the post's pinned results comment. Nothing posts until they tap
    * Post; Cancel closes it. If Reddit won't post it as them, they see why and can
    * try again.

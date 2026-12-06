@@ -225,7 +225,7 @@ export function interceptSlipTexture(lines: { no: string; date: string; op: stri
   g.lineTo(600, 82);
   g.stroke();
   g.font = `56px ${FONT_TYPE}`;
-  g.fillText(`INTERCEPT ${lines.no}`, 40, 162);
+  g.fillText(`INTERCEPT ${lines.no}`.trim(), 40, 162); // a day's slip has no number, only training's says TRAINING
   g.font = `30px ${FONT_TYPE}`;
   g.fillText(lines.date, 40, 214);
   g.fillText(`FROM: ${lines.op}`, 40, 258);

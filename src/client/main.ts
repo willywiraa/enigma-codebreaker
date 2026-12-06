@@ -85,7 +85,7 @@ async function boot() {
 
   const stage = new Stage(document.getElementById('stage')!);
   const machine = new EnigmaMachine(
-    tutorial ? { no: 'TRAINING', date: '', op: puzzle.operator.callSign } : { no: `No. ${day + 1}`, date: dateLabel.toUpperCase(), op: puzzle.operator.callSign },
+    tutorial ? { no: 'TRAINING', date: '', op: puzzle.operator.callSign } : { no: '', date: dateLabel.toUpperCase(), op: puzzle.operator.callSign },
   );
   stage.scene.add(machine.group);
   const game = new Game(stage, machine, puzzle, day, tutorial ? 'Training' : dateLabel, mode, tutorial ? null : social, tutorial);

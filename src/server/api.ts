@@ -133,7 +133,7 @@ export function chatterFrom(comments: RawComment[], day: number): ChatterItem[] 
 
 /** The app's pinned comment on each intercept post, which players' results go under as replies. */
 export const resultsThreadText = (day: number) =>
-  `**Results for Intercept No. ${day + 1}.** Finished the intercept? Tap **Post result** in the game to share how you did, as a reply to this comment. Results never give away the message.`;
+  `**Results for Intercept No. ${day + 1}.** Finished the intercept? Tap **Share** in the game to share how you did, as a reply to this comment. Results never give away the message.`;
 
 /**
  * The id of a post's pinned results comment, posting and pinning it the first

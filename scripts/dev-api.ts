@@ -2,7 +2,7 @@
 // on in-memory storage, with a fake player and a fake comment thread that two
 // other "players" have already posted coded comments to. With it running,
 // `npm run dev` plays the way it does on Reddit: saved progress, the community
-// count, the locked thread, Post result and Post to thread.
+// count, the locked thread, Share and Post to thread.
 // DEV_REFUSE_USER=1 npm run dev:api  Reddit refuses to post as the player: the game shows the error.
 //
 // Run: npm run dev:api   then, in another terminal: npm run dev

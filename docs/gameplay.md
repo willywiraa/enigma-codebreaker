@@ -95,7 +95,7 @@ A first-time player (no result on record, on Reddit or this device) starts with 
   - **Rotor**: noise from here, the middle rotor kicked · small letters, the right rotor's window · each rotor kicks at its own letter (on the rule). *Which rotor?* A wrong one shows the letter it kicks at instead.
   - **Cables**: 2 cables missing, some letters are wrong. *Find a wrong letter* (the crib first); *which letter reads right?* (the word with a "?"). Then: one cable mends every E and L.
   - **Part 2**: part 2 hides its key in these (the start and the key group), then roll to the start it gives · type, the lamps light the key · roll to the key the lamps lit · print · type it, the lamps print part 2. A slip sends the guide back a step.
-- It ends on a card with the three endings (the one reached, the others blurred under a "?"), **Today's intercept**, and **Try part 2 again** to find the others on your own.
+- It ends on a card with the three endings (the one reached, the others blurred under a "?"), **Today's intercept**, and **Another ending** to find the others on your own.
 - **Skip tutorial** is on screen the whole time (on the home screen and in the steps bar). Skipping or finishing marks it done on the device: it never starts by itself again. The **?** button on the home screen plays it again.
 - Nothing is scored, saved or posted. Finishing it also counts as the first-run coaching, so today's intercept starts without the ghost finger.
 
@@ -103,11 +103,17 @@ The tutorial intercept is `content/tutorial/tutorial.json`, built by `npm run tu
 
 ## Result screen
 
-- The decrypted message, stamped **BROKEN** or **LOST**, with the operator's call sign.
-- Stars, time, and either helps/slips (Relaxed) or puzzles/mistakes (Expert).
-- Week mode: a trail of every move in order, marked in pencil on the card: an ink tick for a right move, a red cross for a slip, each a little askew. (The posted or copied result spells the same trail in plain ✓ and ✗, no emoji.)
-- Rank, streak, and "Clean break" for a run with no helps, slips, misses or mistakes.
-- **Post result** (Reddit) or **Copy result** (local): a spoiler-free summary, once per player per intercept. On Reddit it asks first: it shows the result exactly as it will be posted, and says it posts as the player, as a reply under the post's pinned results comment. Nothing posts until they tap **Post**; **Cancel** closes it. For example:
+The card shows rather than tells: pictures in place of labelled numbers, and short button names.
+
+- The date, the decrypted message, stars, and a **BROKEN** or **LOST** stamp. A replay adds "Replay, not scored".
+- One ruled line for the day:
+  - Week mode: a trail of every move in order, marked in pencil: an ink tick for a right move, a red cross for a slip, each a little askew. (The shared result spells the same trail in plain ✓ and ✗, no emoji.)
+  - The time.
+  - The streak, beside a flame.
+  - No labelled helps, slips or mistakes: the stars count the helps, and the trail shows every slip.
+- The rank, then a pip for each break between it and the next rank (filled as they're earned), then the next rank's name. Example: WREN ◇◇ INDEXER. At the top rank, just its name.
+- "Clean break" for a run with no helps, slips, misses or mistakes.
+- **Share**: a spoiler-free summary, once per player per intercept. Locally it's copied. On Reddit it asks first: it shows the result exactly as it will be posted, and says it posts as the player, as a reply under the post's pinned results comment. Nothing posts until they tap **Post**; **Cancel** closes it. For example:
 
   ```
   Codebreaker No. 5: broken in 3:12 ★★☆ · Expert
@@ -118,11 +124,11 @@ The tutorial intercept is `content/tutorial/tutorial.json`, built by `npm run tu
 
   On Reddit each line is its own paragraph, since Reddit's markdown runs single line breaks together.
 
-  Results all go under one comment per post: the app's own, pinned to the top, posted with the day's post (or with the first result, if pinning failed then). It reads "Results for Intercept No. N. Finished the intercept? Tap Post result in the game to share how you did, as a reply to this comment."
+  Results all go under one comment per post: the app's own, pinned to the top, posted with the day's post (or with the first result, if pinning failed then). It reads "Results for Intercept No. N. Finished the intercept? Tap Share in the game to share how you did, as a reply to this comment."
 
-- **Coded comment** (players who broke the day only): up to 120 letters, enciphered on today's key with word breaks kept, posted to the thread as the player. Only players who broke the same intercept can read it in the game. 5 per player per day. Moderators can decode any comment from the comment menu.
+- **Comment**, a coded comment (players who broke the day only): up to 120 letters, enciphered on today's key with word breaks kept, posted to the thread as the player. Only players who broke the same intercept can read it in the game. 5 per player per day. Moderators can decode any comment from the comment menu.
 - Results and coded comments post **only as the player**, never by the app for them. If Reddit won't post one as the player, nothing is posted, the game says so, and they can try again: the failed try doesn't use up their one result or count towards the 5 coded comments.
-- **Inspect machine** goes back to the machine.
+- **Inspect** puts the card away to look at the machine.
 
 ## On Reddit
 
@@ -182,7 +188,7 @@ The machine can only hide a different **word** in the same cipher, not a whole s
 
    Print works at any step. A step skipped on the way to Print stays dimmed, not struck through. The first-time coach (and training) reads the steps the same way, so a slip sends it back a step too. Code: `part2Step` in `src/client/ui/part2.ts`.
 4. The ending plays: the printed word, a short video, then one line about what happened.
-5. **Try part 2 again** on the result card goes back to the slip, with the day's cables in, to print again and reach another ending. Only the first print is scored and counted in the day's split; the card marks a retry's ending "Retry, not scored" beside the print that counts. A lost day has no part 2 to retry.
+5. **Another ending** on the result card goes back to the slip, with the day's cables in, to print again and reach another ending. Only the first print is scored and counted in the day's split; the card marks a retry's ending "Retry · scored: England" (naming the print that counts). A lost day has no part 2 to retry.
 
 Code: `src/client/ui/part2.ts` (the slip), `Game.part2()` in `game.ts`, `src/client/ui/ending.ts` (clip and card), and the rules in `src/shared/endings.ts`.
 

@@ -78,11 +78,12 @@ const RANKS: [number, string][] = [
   [30, 'Head of Hut'],
 ];
 
+/** The rank, and the next one: `need` more breaks to reach it, out of `span` from this rank to that. */
 export function rankFor(breaks: number) {
   let i = 0;
   while (i + 1 < RANKS.length && breaks >= RANKS[i + 1]![0]) i++;
   const next = RANKS[i + 1];
-  return { name: RANKS[i]![1], next: next ? { name: next[1], need: next[0] - breaks } : null };
+  return { name: RANKS[i]![1], next: next ? { name: next[1], need: next[0] - breaks, span: next[0] - RANKS[i]![0] } : null };
 }
 
 /** HUD and share labels for each beat of a day. */

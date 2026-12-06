@@ -748,32 +748,71 @@ body {
     opacity: 0.88;
   }
 }
-.stats {
-  margin: 14px 0 12px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+.rank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 14px;
+}
+/* the day on one ruled line: the trail of moves, the time, the streak's flame */
+.tally {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0;
+  padding: 7px 0 6px;
   border-top: 1px solid rgba(31, 26, 21, 0.2);
   border-bottom: 1px solid rgba(31, 26, 21, 0.2);
 }
-.stats > div {
-  padding: 8px 4px 7px;
-  text-align: center;
+.tally > :first-child {
+  flex: 1;
+  min-width: 0;
 }
-.stats > div + div {
-  border-left: 1px dashed rgba(31, 26, 21, 0.22);
+.tally .trail {
+  margin: 0;
 }
-.stats .k {
-  font: 600 9px var(--caps);
-  letter-spacing: 0.22em;
-  color: rgba(31, 26, 21, 0.55);
-  text-transform: uppercase;
-}
-.stats .v {
+.tally .time,
+.tally .streak {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font: 20px var(--type);
 }
-.rank {
-  font: 14px var(--type);
-  margin-bottom: 14px;
+.tally .streak svg {
+  width: 24px;
+  height: 24px;
+  margin: -3px -3px -3px -4px;
+  color: var(--red);
+  opacity: 0.85;
+}
+/* the breaks to the next rank, a pip each, then its name: they wrap together */
+.rank .to {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.rank .pips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.rank .pips i {
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(31, 26, 21, 0.45);
+  transform: rotate(45deg);
+}
+.rank .pips i.on {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.rank .next {
+  font: 600 10px var(--caps);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(31, 26, 21, 0.5);
 }
 /* every move of the day, marked in pencil on the card (game.ts, trailMarks):
    an ink tick for a right move, a red cross for a slip */
@@ -822,8 +861,7 @@ body {
   background: #2d4a3a;
   padding: 3px 8px 2px;
   border-radius: 2px;
-  margin-left: 6px;
-  vertical-align: 2px;
+  margin-left: auto;
 }
 .actions {
   display: flex;
@@ -1959,7 +1997,9 @@ body {
 
 /* the result card's way back to part 2, for another ending (unscored) */
 .result .ending-row .again {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   min-height: 32px;
   margin: 6px 0 -4px;
   padding: 6px 0;
@@ -1972,6 +2012,10 @@ body {
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
+}
+.result .ending-row .again svg {
+  width: 13px;
+  height: 13px;
 }
 .result .ending-row .again:hover,
 .result .ending-row .again:focus-visible {
@@ -2008,17 +2052,15 @@ body {
     margin: 2px 0 -4px;
     padding: 4px 0;
   }
-  .result .stats {
+  .result .tally {
     margin: 10px 0 8px;
+    padding: 5px 0 4px;
   }
-  .result .stats > div {
-    padding: 6px 2px 5px;
-  }
-  .result .stats .v {
+  .result .tally .time,
+  .result .tally .streak {
     font-size: 17px;
   }
   .result .trail {
-    margin-bottom: 8px;
     min-height: 18px;
   }
   .result .trail .mark {
@@ -2026,7 +2068,6 @@ body {
     height: 18px;
   }
   .result .rank {
-    font-size: 13px;
     margin-bottom: 10px;
   }
   .result .actions .btn {
