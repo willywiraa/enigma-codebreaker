@@ -53,6 +53,7 @@ export interface Day {
   lines?: Part2['lines'];
   clips?: Part2['clips'];
   captions?: Part2['captions'];
+  creature?: Part2['creature'];
 }
 
 /** Each ending's captions, as the game reads them, from the day's scenes. */
@@ -78,6 +79,7 @@ function allDays(): Day[] {
         : {}),
       ...(d.clips ? { clips: d.clips } : {}),
       ...(d.part2?.scenes ? { captions: captionsOf(d.part2.scenes) } : {}),
+      ...(d.part2?.creature ? { creature: d.part2.creature } : {}),
     })),
   );
 }
@@ -332,6 +334,7 @@ export function generate(day: Day, seed: number, blocklist: Set<string>): { puzz
               part2 = { clear: built.clear, indicator: built.indicator, cipher: built.cipher, words: day.words, lines: day.lines! };
               if (day.clips) part2.clips = day.clips;
               if (day.captions && Object.keys(day.captions).length) part2.captions = day.captions;
+              if (day.creature) part2.creature = day.creature;
             } catch {
               continue; // a near miss printed a word: try other cables
             }
@@ -363,7 +366,7 @@ const sourceOf = (d: Day, i: number) =>
     .digest('hex')
     .slice(0, 10);
 
-/** Copies what doesn't touch the cipher (operator text, ending lines, clips, captions) from the week file onto a built day. */
+/** Copies what doesn't touch the cipher (operator text, ending lines, clips, captions, a creature) from the week file onto a built day. */
 function refresh(p: Puzzle, d: Day, source: string): Puzzle {
   p.operator = d.op;
   p.source = source;
@@ -373,6 +376,8 @@ function refresh(p: Puzzle, d: Day, source: string): Puzzle {
     else delete p.part2.clips;
     if (d.captions && Object.keys(d.captions).length) p.part2.captions = d.captions;
     else delete p.part2.captions;
+    if (d.creature) p.part2.creature = d.creature;
+    else delete p.part2.creature;
   }
   return p;
 }

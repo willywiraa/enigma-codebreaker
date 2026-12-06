@@ -394,8 +394,45 @@ export class Stage {
     return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, behind: p.z > 1 };
   }
 
+  /**
+   * Readies an object for its first frame: its shaders compiled and its textures
+   * on the GPU now, so it can appear later without a stutter.
+   */
+  async warm(obj: THREE.Object3D) {
+    const was = obj.parent;
+    const pos = obj.position.clone();
+    obj.position.set(0, 1.3, 0);
+    this.scene.add(obj);
+    // its shaders compiled in the background, where the GPU driver allows, so no frame
+    // waits on them; compiled for the composer's own buffer, which is what the scene is
+    // drawn into (straight to the screen they'd be another variant, and a target of
+    // its own would cost the driver a stall of ~30ms to set up)
+    const target = this.composer.readBuffer;
+    this.renderer.setRenderTarget(target);
+    const compiled = this.renderer.compileAsync(obj, this.camera, this.scene);
+    this.renderer.setRenderTarget(null);
+    await compiled;
+    // then one render of it alone under the scene's lights, to upload its textures and
+    // ready the shadow pass for it; the next frame draws over it, so nothing shows, and
+    // the rest of the scene, hidden for it, costs nothing
+    const hidden = this.scene.children.filter((o) => o !== obj && o.visible && !(o as THREE.Light).isLight);
+    for (const o of hidden) o.visible = false;
+    this.renderer.setRenderTarget(target);
+    this.renderer.render(this.scene, this.camera);
+    this.renderer.setRenderTarget(null);
+    for (const o of hidden) o.visible = true;
+    this.scene.remove(obj);
+    obj.position.copy(pos);
+    if (was) was.add(obj);
+  }
+
+  /** Calls `fn` every frame; returns a function that stops it. */
   onFrame(fn: (dt: number) => void) {
     this.listeners.push(fn);
+    return () => {
+      const i = this.listeners.indexOf(fn);
+      if (i >= 0) this.listeners.splice(i, 1);
+    };
   }
 
   setBloom(strength: number) {

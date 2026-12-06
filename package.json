@@ -11,6 +11,7 @@
     "build:devvit": "vite build --config vite.devvit.config.ts --mode devvit",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json",
+    "creatures": "tsx scripts/creatures.ts",
     "puzzles": "tsx scripts/generate-puzzles.ts",
     "puzzles:new": "tsx scripts/generate-puzzles.ts --new",
     "week": "tsx scripts/generate-week.ts",

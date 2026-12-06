@@ -111,6 +111,20 @@ export const sfx = {
     tone(70, 0.3, 0.7, 'sine', 0, 0.6);
     burst(500, 1, 0.2, 0.5);
   },
+  /** Wings: a few soft beats of air. */
+  flap() {
+    for (let i = 0; i < 4; i++) burst(480 + i * 50, 1.2, 0.07, 0.24, i * 0.09);
+  },
+  /** A gull's cry: a rasping, falling call, twice. */
+  squawk() {
+    tone(1150, 0.22, 0.1, 'sawtooth', 0, 0.62);
+    tone(1050, 0.3, 0.09, 'sawtooth', 0.26, 0.55);
+  },
+  /** A cat's mew: up, then down. */
+  mew() {
+    tone(520, 0.16, 0.1, 'triangle', 0, 1.6);
+    tone(830, 0.32, 0.09, 'triangle', 0.15, 0.6);
+  },
 };
 
 /** Continuous Bombe whir; returns a stop function that winds it down. */

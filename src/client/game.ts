@@ -11,7 +11,7 @@ import { decipher, encipher, MAX_CODED } from '../shared/coded';
 import { Enigma, QWERTZ_ROWS, ROTORS, chr, idx, lettersOnly, type EnigmaKey, type KeyStroke, type RotorName } from '../shared/enigma';
 import { ENDINGS, ENDING_NAME, ENDING_OF, endingSplit, lineFor, messageKey, routeFor, spaced, windowLetters, type Ending, type Route } from '../shared/endings';
 import { resultSummary, STAGE_LABEL } from '../shared/progress';
-import { dayIndex, epochFor, type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
+import { CREATURES, dayIndex, epochFor, type Creature, type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
 import { isMuted, setMuted, sfx, unlockAudio, whir } from './audio';
 import { EnigmaMachine } from './scene/machine';
 import { SHOTS, Stage } from './scene/stage';
@@ -25,6 +25,8 @@ import { CribRule, DecryptTape } from './ui/tape';
 import { coach, dismissCoach } from './ui/coach';
 import { ARROW, Guide, LINK, NO, SWAP, YES, stack, tiles, type GuideStep } from './ui/guide';
 import { Operator, type Wheels } from './ui/operator';
+import { CreatureActor, loadCreature } from './scene/creature';
+import { CreatureVisit } from './ui/creature';
 import { Part2Slip, part2Step } from './ui/part2';
 import { playEnding } from './ui/ending';
 import { askRestart, askTutorial, isCoached, isExpert, isPart2Coached, setCoached, setExpert, setPart2Coached, setTutored } from './settings';
@@ -58,6 +60,13 @@ function leaveTraining() {
   u.searchParams.delete('tutorial');
   location.replace(u.toString());
 }
+
+/** Local testing: ?creature=seagull (or cat) brings that creature to any part 2. Compiled out of the Reddit build. */
+const DEV_CREATURE: Creature | null = (() => {
+  if (!import.meta.env.DEV) return null;
+  const c = new URLSearchParams(location.search).get('creature');
+  return CREATURES.find((k) => k === c) ?? null;
+})();
 
 /** Part 2's helper (the first-time coach, or training's guide): told the step after every key and notch, stopped at Print. */
 interface Part2Help {
@@ -1378,13 +1387,23 @@ export class Game {
     // one reading of where the player is, for the slip's steps and whoever is helping
     const key = messageKey(this.p.key, p2);
     const help = this.tutorial ? this.tutPart2(slip, p2, key) : this.coachPart2(slip, p2, key);
+    // a creature day: it comes once the lamps have lit the key (never in training)
+    const creature = this.tutorial ? undefined : (DEV_CREATURE ?? p2.creature);
+    // fetched and readied while the player works, once the camera has settled, so
+    // the readying can't catch the flight in
+    const models = creature ? wait(1.3).then(() => loadCreature(creature, this.stage)) : null;
+    let visit = null as CreatureVisit | null; // set from the work callback
+    let printing = false;
     let at = 0;
     this.operator.onWork = (w, typed) => {
       at = part2Step(at, windowLetters(w), typed, p2, key);
       slip.stepAt(at);
       help.at(at);
+      if (creature && models && at === 2 && !visit) visit = this.creatureLands(creature, models, () => printing);
     };
     await new Promise<void>((resolve) => (slip.onPrint = resolve));
+    printing = true;
+    visit?.settle(); // printing with it still there: it stays put
     this.operator.onWork = null;
     help.stop();
     const printed = await this.typePart2(slip, p2);
@@ -1398,7 +1417,24 @@ export class Game {
     await wait(1.0);
     await playEnding({ route, printed, line: lineFor(route, p2), clip: p2.clips?.[ENDING_OF[route]], captions: p2.captions?.[ENDING_OF[route]], muted: isMuted() });
     slip.el.remove();
+    visit?.remove();
     return route;
+  }
+
+  /**
+   * A creature lands on the rotors and the thumbwheels jam at once. Shooed off in
+   * time, they turn again (unless Print has already locked them for the message).
+   */
+  private creatureLands(kind: Creature, models: ReturnType<typeof loadCreature>, printing: () => boolean): CreatureVisit {
+    this.operator.lockRotors = true;
+    const grip = this.machine.thumbGrips[1];
+    const actor = models.then((m) => new CreatureActor(this.stage, grip.parent!, grip, m, kind));
+    const visit = new CreatureVisit(kind, actor, this.ui);
+    void visit.outcome.then((shooed) => {
+      if (shooed && !printing()) this.operator.lockRotors = false;
+      track('creature', { day: this.day, creature: kind, shooed });
+    });
+    return visit;
   }
 
   /**

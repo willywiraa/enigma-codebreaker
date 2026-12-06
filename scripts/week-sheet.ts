@@ -55,6 +55,7 @@ export function shotSheet(n: number): string {
 <section>
   <h2>Day ${i + 1} · ${esc(dateOfDay(day))} · ${esc(d.operator.callSign)}</h2>
   <p class="k">Words (for checking, don't show players)</p><p>${p.england} · ${p.german} · ${p.unhinged}</p>
+  ${p.creature ? `<p class="k">Creature day</p><p>A ${p.creature} lands on the rotors in part 2. Left there, it jams them and the tape prints ${p.unhinged}: the unhinged clip stars the ${p.creature}.</p>` : ''}
   ${clips.join('\n')}
 </section>`;
   });

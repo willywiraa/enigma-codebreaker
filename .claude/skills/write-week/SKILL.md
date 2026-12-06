@@ -16,6 +16,8 @@ The weekly update is done by a dev in Claude: you write the week, the code ciphe
    - `swaps` (2–3 with `cryptogram`, else 0),
    - `part2` `{ england, german, unhinged, lines: { england, decoy, unhinged, gibberish, lost }, scenes: { england: { shot, camera, beats, sound, captions }, german: { … }, unhinged: { … } } }`: three new clips a day, never reused. Each clip's Flow prompt is detailed: a camera move with energy, three timed beats (start, build, payoff) and what's heard. `captions` are the two lines the game types over the clip, the setup then the punchline (64 characters at most each): they make the joke land. The story guide says what each clip shows and how to write all of it.
 
+   Make one day a week a **creature day** (optional, never more than one): add `"creature": "seagull"` or `"cat"` to its `part2`. In part 2 that creature lands on the rotors and, left there, jams them so the tape prints the unhinged word. So that day's unhinged word and scene are about the creature: name it in the unhinged `shot` or `beats` (a gull that ate the message, a cat asleep on the rotors and what came of it). Pick a day whose story fits it; a different day from last week's keeps it a surprise.
+
    Leave out `clips` and `right`. Count the letters of every message and crib before saving. Keep messages to 37–38 letters where you can: 39 builds much slower.
 
    Pick part 2 words that hide easily in one cipher: **no repeated letters within a word, and no letter in the same place in two of the day's words** (LEWIS and SEALS both end in S: that set never built). Places and things with five different letters fit best.

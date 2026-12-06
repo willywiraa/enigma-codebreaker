@@ -2383,3 +2383,66 @@ body {
 .train-btn {
   font: 600 18px/1 var(--caps);
 }
+
+/* a creature day's visitor (ui/creature.ts): the creature is 3D, in the scene;
+   this is an invisible tap area over it, and a "Shoo!" tag over its head whose
+   fuse burns down while it can still be shooed. After that it settles for good. */
+#ui > .creature {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#ui > .creature:focus-visible {
+  outline: none;
+}
+#ui > .creature.settled {
+  cursor: default;
+}
+.creature .cr-tag {
+  position: absolute;
+  transform: translate(-50%, calc(-100% + 2px));
+  overflow: hidden;
+  padding: 6px 14px 7px;
+  border-radius: 999px;
+  font: 600 13px var(--caps);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  background: linear-gradient(180deg, #e9c98a, var(--brass));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  animation: cr-call 0.6s ease-in-out infinite alternate;
+}
+/* the fuse: how long is left to shoo it */
+.creature .cr-tag i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--red);
+  transform-origin: 0 50%;
+  animation: cr-fuse linear forwards;
+}
+@keyframes cr-fuse {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes cr-call {
+  to {
+    transform: translate(-50%, calc(-100% - 2px)) scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .creature .cr-tag {
+    animation: none;
+  }
+}

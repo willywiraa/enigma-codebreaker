@@ -130,6 +130,8 @@ In the week file, `part2` holds:
 - `lines`: `england`, `decoy`, `unhinged`, `gibberish` and `lost`.
 - `scenes`: one per ending (`england`, `german`, `unhinged`), each a `shot` (the clip's subject, for its still), a `camera` (its one camera move) three `beats` (the start, the build and the payoff, timed across the clip) and a `sound` (what's heard, in order), which make its Flow prompt, and two `captions` the game types over the clip (the setup and the punchline, 64 characters at most each; not part of the prompt). Every day gets three new clips and none is ever reused; see [weekly-pipeline.md](weekly-pipeline.md#three-new-clips-a-day).
 
+- `creature` (optional, at most one day a week): `"seagull"` or `"cat"` makes it a [creature day](gameplay.md#creature-days). The creature lands on the rotors in part 2, and if it's left there, the tape prints the unhinged word. That day's unhinged scene stars the creature, named in its `shot` or `beats`.
+
 No word repeats within 8 weeks (`npm run week:check`).
 
 ### How the generator works

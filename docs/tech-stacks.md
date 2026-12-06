@@ -54,6 +54,7 @@ Reddit post ──► splash.html  (inline feed card)
 | `game.ts` | The game flow and state machine: home → intro → stages → finale → result. Also hints, help, stars, mistakes and the result screen. |
 | `scene/machine.ts` | The procedural Enigma I model: case, keys, lamps, rotors, plugboard, cables. |
 | `scene/stage.ts` | Renderer, camera shots and flights, orbit, pointer picking. |
+| `scene/creature.ts` | A creature day's seagull or cat: its two 3D models (`public/creatures/*.glb`), loaded and readied off-screen, and how it lands on the rotors, fidgets and is shooed off. |
 | `scene/textures.ts` | All textures drawn at runtime. Devvit blocks remote fetches, so nothing is loaded from outside. |
 | `scene/tween.ts` | A small promise-based tween runner, so cinematics read top-down. |
 | `ui/tape.ts` | The paper tape: the crib slide rule and the live decrypt. |
@@ -64,6 +65,7 @@ Reddit post ──► splash.html  (inline feed card)
 | `ui/guide.ts` | The tutorial's guide: a spotlight, a ghost finger and a few words with a letter-tile picture, up until the move is done. |
 | `ui/part2.ts` | Part 2's slip: the indicator groups, the five letters, the printed word and the Print button. |
 | `ui/ending.ts` | The ending: the clip (from `clips/`, if made) and then the card. |
+| `ui/creature.ts` | The tap area over a creature day's creature and its "Shoo!" tag with the fuse. `?creature=seagull` or `cat` brings one locally. |
 | `storage.ts` / `settings.ts` | Saved progress (local or a server copy) and device settings (Expert, coaching seen, part 2 coaching seen, training done, training asked for). |
 | `net.ts` | Calls to `/api`. |
 | `audio.ts` | Synthesised sound effects. |
@@ -113,7 +115,7 @@ Reddit post ──► splash.html  (inline feed card)
 | Local browser | `vite.config.ts` (relative base, `/api` proxied to port 5174) | dev server on 5173 / `dist/client` |
 | Reddit app | `vite.devvit.config.ts` (`@devvit/start/vite` plugin) | `dist/client` (webview) + `dist/server/index.cjs` |
 
-Everything in `public/` (the ending clips in `public/clips/`) is copied into `dist/client` by both builds and ships inside the webview.
+Everything in `public/` is copied into `dist/client` by both builds and ships inside the webview. That covers the ending clips in `public/clips/` and the creature models in `public/creatures/`. The models' pictures are decoded straight from the GLB's bytes, with no `blob:` URL, so a strict content policy can't strip them.
 
 `devvit.json` declares the two webview entry points (`splash.html` inline in the feed, `index.html` for the game), the server bundle, permissions (Redis; Reddit API with scope `user` to comment as the player), the moderator menu items, the install trigger and the daily cron. The dev subreddit is `enigma_codebreake_dev`.
 

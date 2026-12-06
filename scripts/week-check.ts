@@ -7,7 +7,7 @@
 //      npm run week:check -- --week 2  one week
 import { lettersOnly, type RotorName } from '../src/shared/enigma';
 import { ENDINGS } from '../src/shared/endings';
-import type { StageKind } from '../src/shared/puzzle';
+import { CREATURES, type StageKind } from '../src/shared/puzzle';
 import { mulberry32 } from '../src/shared/rng';
 import { Scrambler, solvePart2 } from './endings';
 import { firstDayOf, isMain, loadWeeks, type WeekDay, type WeekFile } from './week-content';
@@ -58,6 +58,16 @@ export function checkDay(d: WeekDay, label: string): string[] {
   if (new Set([p.england, p.german, p.unhinged]).size !== 3) bad('the three words must differ');
   for (const k of ['england', 'decoy', 'unhinged', 'gibberish', 'lost'] as const)
     if (!isText(p.lines?.[k], LINE_MAX)) bad(`the ${k} line must be one or two short sentences (${LINE_MAX} characters at most)`);
+  // a creature day: a creature the game has, and the unhinged clip (what its jam prints) stars it
+  if (p.creature !== undefined) {
+    if (!CREATURES.includes(p.creature)) bad(`"creature" must be one of: ${CREATURES.join(', ')}`);
+    else {
+      const sc = p.scenes?.unhinged;
+      const told = `${sc?.shot ?? ''} ${(sc?.beats ?? []).join(' ')}`;
+      const name = p.creature === 'seagull' ? /\b(sea)?gulls?\b/i : new RegExp(String.raw`\b${p.creature}s?\b`, 'i');
+      if (sc && !name.test(told)) bad(`a ${p.creature} day's unhinged clip stars the ${p.creature}: name it in the unhinged shot or beats`);
+    }
+  }
   // three new clips a day, one per ending
   for (const e of ENDINGS) {
     const sc = p.scenes?.[e];
@@ -99,6 +109,9 @@ export function checkWeek(w: WeekFile, all: WeekFile[]): string[] {
     return out;
   }
   w.days.forEach((d, i) => out.push(...checkDay(d, `week ${w.week} day ${i + 1}`)));
+  // a creature day stays a surprise: at most one a week
+  const creatureDays = w.days.flatMap((d, i) => (d.part2?.creature ? [i + 1] : []));
+  if (creatureDays.length > 1) out.push(`week ${w.week}: creature days ${creatureDays.join(' and ')}; at most one a week`);
   // no word comes back within 8 weeks (across all three words of every day)
   const seen: { word: string; day: number }[] = all.flatMap((o) =>
     o.week === w.week ? [] : o.days.flatMap((d, i) => (d.part2 ? [d.part2.england, d.part2.german, d.part2.unhinged].map((word) => ({ word, day: firstDayOf(o.week) + i })) : [])),
