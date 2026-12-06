@@ -188,6 +188,8 @@ export class Operator {
     return {
       move: (dx, dy) => {
         if (!this.active) return;
+        // locked mid-roll (something landed on the rotors): the wheel drops back onto its notch
+        if (this.lockRotors) return this.machine.dragRotor(i, 0);
         const f = (dx * ux + dy * uy) / notchPx;
         const want = Math.round(f);
         for (; notches < want; notches++) this.turn(i, 1);

@@ -1422,14 +1422,17 @@ export class Game {
   }
 
   /**
-   * A creature lands on the rotors and the thumbwheels jam at once. Shooed off in
-   * time, they turn again (unless Print has already locked them for the message).
+   * A creature lands on the rotors, and the thumbwheels jam once it sits on them
+   * (they still turn while it's on its way). Shooed off in time, they turn again
+   * (unless Print has already locked them for the message).
    */
   private creatureLands(kind: Creature, models: ReturnType<typeof loadCreature>, printing: () => boolean): CreatureVisit {
-    this.operator.lockRotors = true;
     const grip = this.machine.thumbGrips[1];
     const actor = models.then((m) => new CreatureActor(this.stage, grip.parent!, grip, m, kind));
     const visit = new CreatureVisit(kind, actor, this.ui);
+    void visit.landed.then(() => {
+      if (this.operator.active) this.operator.lockRotors = true; // (not once the machine is put away)
+    });
     void visit.outcome.then((shooed) => {
       if (shooed && !printing()) this.operator.lockRotors = false;
       track('creature', { day: this.day, creature: kind, shooed });

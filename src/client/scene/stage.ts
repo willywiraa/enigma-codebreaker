@@ -83,6 +83,9 @@ export class Stage {
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.05;
+    // a shader's first use otherwise asks the driver for its error logs, which waits on
+    // the GPU (~30ms for a big one: a dropped frame mid-play); only worth it while developing
+    this.renderer.debug.checkShaderErrors = import.meta.env.DEV;
     host.appendChild(this.renderer.domElement);
 
     const bg = new THREE.Color(0x0c1110);
@@ -396,27 +399,54 @@ export class Stage {
 
   /**
    * Readies an object for its first frame: its shaders compiled and its textures
-   * on the GPU now, so it can appear later without a stutter.
+   * on the GPU now, so it can appear later without a stutter. `shadow`: stand-ins
+   * wearing its meshes' own shadow-pass materials, to compile those ahead too.
    */
-  async warm(obj: THREE.Object3D) {
+  async warm(obj: THREE.Object3D, shadow?: THREE.Object3D) {
     const was = obj.parent;
     const pos = obj.position.clone();
+    was?.remove(obj);
     obj.position.set(0, 1.3, 0);
-    this.scene.add(obj);
     // its shaders compiled in the background, where the GPU driver allows, so no frame
-    // waits on them; compiled for the composer's own buffer, which is what the scene is
-    // drawn into (straight to the screen they'd be another variant, and a target of
-    // its own would cost the driver a stall of ~30ms to set up)
+    // waits on them, under the scene's lights but kept out of the scene meanwhile (else
+    // the frames drawn while they compile would draw it, and compile them on the spot);
+    // compiled for the composer's own buffer, which is what the scene is drawn into
+    // (straight to the screen they'd be another variant, and a target of its own would
+    // cost the driver a stall of ~30ms to set up). The shadow pass draws off-screen too,
+    // under the same lights but with no fog, so its stand-ins are compiled without it
+    // (the shaders are chosen on the spot; only their compiling is left running)
     const target = this.composer.readBuffer;
     this.renderer.setRenderTarget(target);
-    const compiled = this.renderer.compileAsync(obj, this.camera, this.scene);
+    const compiling = [this.renderer.compileAsync(obj, this.camera, this.scene)];
+    if (shadow) {
+      const fog = this.scene.fog;
+      this.scene.fog = null;
+      compiling.push(this.renderer.compileAsync(shadow, this.camera, this.scene));
+      this.scene.fog = fog;
+    }
     this.renderer.setRenderTarget(null);
-    await compiled;
-    // then one render of it alone under the scene's lights, to upload its textures and
-    // ready the shadow pass for it; the next frame draws over it, so nothing shows, and
-    // the rest of the scene, hidden for it, costs nothing
-    const hidden = this.scene.children.filter((o) => o !== obj && o.visible && !(o as THREE.Light).isLight);
+    await Promise.all(compiling);
+    // its textures onto the GPU, in a frame of their own
+    const textures = new Set<THREE.Texture>();
+    obj.traverse((o) => {
+      const m = (o as THREE.Mesh).material;
+      for (const mat of Array.isArray(m) ? m : m ? [m] : []) {
+        for (const v of Object.values(mat)) if ((v as THREE.Texture | null)?.isTexture) textures.add(v as THREE.Texture);
+      }
+    });
+    for (const t of textures) this.renderer.initTexture(t);
+    await new Promise(requestAnimationFrame);
+    // then one render of it alone under the scene's lights, to ready the rest of what
+    // drawing it takes, the shadow pass too; the next frame draws over it, so nothing shows, and
+    // the rest of the scene's meshes, hidden for it, cost nothing. Only meshes: every
+    // light stays (the machine's lamp light too), as the lights are part of each
+    // shader's key, and a shader readied for other lights would be no use
+    const hidden: THREE.Object3D[] = [];
+    this.scene.traverseVisible((o) => {
+      if ((o as THREE.Mesh).isMesh || (o as THREE.Line).isLine || (o as THREE.Points).isPoints || (o as THREE.Sprite).isSprite) hidden.push(o);
+    });
     for (const o of hidden) o.visible = false;
+    this.scene.add(obj);
     this.renderer.setRenderTarget(target);
     this.renderer.render(this.scene, this.camera);
     this.renderer.setRenderTarget(null);

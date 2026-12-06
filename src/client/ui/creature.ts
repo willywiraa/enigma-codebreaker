@@ -16,6 +16,8 @@ const CRY: Record<Creature, () => void> = { seagull: () => sfx.squawk(), cat: ()
 
 export class CreatureVisit {
   readonly el: HTMLButtonElement;
+  /** Resolves when its feet touch the rotors (never, if it doesn't come). */
+  readonly landed: Promise<void>;
   /** Resolves true when it's shooed off in time (or never came), false when it settles on the rotors. */
   readonly outcome: Promise<boolean>;
   private tag = h('span', { class: 'cr-tag' }, 'Shoo!', h('i', { style: `animation-duration: ${SHOO_MS}ms` }));
@@ -24,6 +26,7 @@ export class CreatureVisit {
   private raf = 0;
   private timer = 0;
   private done!: (shooed: boolean) => void;
+  private touched!: () => void;
 
   constructor(
     private kind: Creature,
@@ -31,6 +34,7 @@ export class CreatureVisit {
     ui: HTMLElement,
   ) {
     this.el = h('button', { class: `creature ${kind}`, type: 'button', 'aria-label': `Shoo the ${kind}` });
+    this.landed = new Promise((resolve) => (this.touched = resolve));
     this.outcome = new Promise((resolve) => (this.done = resolve));
     this.el.addEventListener('pointerdown', (e) => {
       e.stopPropagation(); // never a drag on the thumbwheel underneath
@@ -64,7 +68,7 @@ export class CreatureVisit {
     const settledFirst = this.state === 'settled'; // Print came while it was still on its way
     this.state = settledFirst ? 'settled' : 'landing';
     sfx.flap();
-    await this.actor!.land();
+    await this.actor!.land(() => this.touched());
     CRY[this.kind]();
     if (this.state !== 'landing') {
       if (this.state === 'settled') this.actor!.settle();

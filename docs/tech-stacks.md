@@ -45,6 +45,7 @@ Reddit post ──► splash.html  (inline feed card)
 | `coded.ts` | Coded comments: enciphered on the day's key, word breaks kept, max 120 letters. |
 | `api.ts` | Request and response types between the webview and the server. |
 | `rng.ts` | Seeded RNG (`mulberry32`) for the generators. |
+| `creatures.ts` | Each hand-made creature model's rig: its root bone, and which of its motions play the leap, the landing, idling, restlessness, sleep and the shrug. Read by the game and by `npm run creatures`. |
 
 ### `src/client`: the webview
 
@@ -54,7 +55,7 @@ Reddit post ──► splash.html  (inline feed card)
 | `game.ts` | The game flow and state machine: home → intro → stages → finale → result. Also hints, help, stars, mistakes and the result screen. |
 | `scene/machine.ts` | The procedural Enigma I model: case, keys, lamps, rotors, plugboard, cables. |
 | `scene/stage.ts` | Renderer, camera shots and flights, orbit, pointer picking. |
-| `scene/creature.ts` | A creature day's seagull or cat: its two 3D models (`public/creatures/*.glb`), loaded and readied off-screen, and how it lands on the rotors, fidgets and is shooed off. |
+| `scene/creature.ts` | A creature day's seagull or cat in 3D: a rigged model (`public/creatures/<name>.glb`) played through its motions, or the seagull's older pair of models. Loaded and readied off-screen (shadow included), and how it lands on the rotors, fidgets, sleeps and is shooed off. |
 | `scene/textures.ts` | All textures drawn at runtime. Devvit blocks remote fetches, so nothing is loaded from outside. |
 | `scene/tween.ts` | A small promise-based tween runner, so cinematics read top-down. |
 | `ui/tape.ts` | The paper tape: the crib slide rule and the live decrypt. |
@@ -123,6 +124,8 @@ Everything in `public/` is copied into `dist/client` by both builds and ships in
 
 - `scripts/devvit.mjs` runs the Devvit CLI with its login token on `D:\Claude\Devvit\.devvit` instead of the C: profile. Set `DEVVIT_ROOT_DIR` to keep it elsewhere.
 - `scripts/dev-api.ts` is the local stand-in server: real API routes on in-memory storage, a fake player `u/local_tester`, and a fake thread with two coded comments. `DEV_DAY=3` plays day 3; `DEV_REFUSE_USER=1` makes Reddit refuse every post as the player, to see the error. It reads the puzzles once at start, so restart it after regenerating.
+- `scripts/creatures.ts` (`npm run creatures`, or `npm run creatures -- cat` for one) readies a hand-made rigged export from `content/creatures/<name>/<name>.glb` into `public/creatures/<name>.glb`, through `scripts/glb.ts`. It keeps only the motions named in `src/shared/creatures.ts`, pins the root bone's travel (the game moves the creature itself), drops tracks that never move, stores the mesh compactly and re-encodes the pictures as 512 px JPEGs. That last step uses Windows PowerShell, so the script runs on Windows.
+- Three's shader error checks are on only in dev (`stage.ts`). In a build they'd stall a frame the first time each new shader is used.
 - On Windows, Vite's watcher can miss a file that was replaced whole (the generators do this). Restart the dev server if the page runs stale code.
 
 ## Tests and checks

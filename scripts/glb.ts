@@ -1,23 +1,24 @@
-// Re-encodes the textures inside a .glb (binary glTF) so the game ships them
-// small: the image-to-3D models come with a large PNG, and a JPEG a quarter
-// the area looks the same on a creature a few centimetres tall.
-// Windows only: it uses the system's own imaging (System.Drawing) through
-// PowerShell, so the stills step needs no image library.
+// Readies a hand-made, rigged creature model for the game (docs/gameplay.md,
+// "Creature days"). A raw export is big: every motion it was given, pictures
+// up to 4096 px, and keyframes for bones that never move. The game's copy keeps
+// only the motions it plays, pins the root bone's travel over the ground (the
+// game moves the creature itself), drops tracks that only hold a bone where it
+// rests, stores the mesh compactly, and shrinks the pictures to small JPEGs.
+// Windows only: the pictures are re-encoded with the system's own imaging
+// (System.Drawing) through PowerShell, so no image library is needed.
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-interface Gltf {
-  images?: { bufferView?: number; mimeType?: string }[];
-  bufferViews: { buffer: number; byteOffset?: number; byteLength: number }[];
-  buffers: { byteLength: number }[];
-}
+import { NodeIO } from '@gltf-transform/core';
+import { KHRMeshQuantization } from '@gltf-transform/extensions';
+import { dedup, prune, quantize, resample } from '@gltf-transform/functions';
+import type { Rig } from '../src/shared/creatures';
 
 /** A PNG or JPEG as a JPEG at most `side` pixels square, at the given quality. */
-function toJpeg(image: Buffer, side: number, quality: number): Buffer {
+function toJpeg(image: Uint8Array, side: number, quality: number): Uint8Array {
   const dir = mkdtempSync(join(tmpdir(), 'glb-'));
-  const src = join(dir, 'in.png');
+  const src = join(dir, 'in.img');
   const out = join(dir, 'out.jpg');
   writeFileSync(src, image);
   const ps = `
@@ -35,51 +36,61 @@ $p.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawin
 $bmp.Save('${out}', $enc, $p)
 $g.Dispose(); $bmp.Dispose(); $img.Dispose()`;
   const r = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', ps], { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`could not re-encode a texture (Windows PowerShell needed): ${r.stderr || r.error}`);
+  if (r.status !== 0) throw new Error(`could not re-encode a picture (Windows PowerShell needed): ${r.stderr || r.error}`);
   const jpg = readFileSync(out);
   rmSync(dir, { recursive: true, force: true });
   return jpg;
 }
 
-/** The .glb with every texture a JPEG of at most `side` pixels. Everything else is kept byte for byte. */
-export function shrinkGlbTextures(glb: Buffer, side = 512, quality = 85): Buffer {
-  if (glb.readUInt32LE(0) !== 0x46546c67) throw new Error('not a .glb');
-  const jsonLen = glb.readUInt32LE(12);
-  const json = JSON.parse(glb.toString('utf8', 20, 20 + jsonLen)) as Gltf;
-  const binStart = 20 + jsonLen + 8;
-  const bin = glb.subarray(binStart, binStart + glb.readUInt32LE(20 + jsonLen));
-  const views = json.bufferViews.map((v) => bin.subarray(v.byteOffset ?? 0, (v.byteOffset ?? 0) + v.byteLength));
-  for (const im of json.images ?? []) {
-    if (im.bufferView === undefined) continue;
-    views[im.bufferView] = toJpeg(views[im.bufferView], side, quality);
-    im.mimeType = 'image/jpeg';
+/** The game's copy of a rigged export: its motions for `rig`, the pictures at most `side` pixels. */
+export async function finishRig(glb: Uint8Array, rig: Rig, side = 512): Promise<{ glb: Uint8Array; motions: string[] }> {
+  const io = new NodeIO().registerExtensions([KHRMeshQuantization]);
+  const doc = await io.readBinary(glb);
+  const root = doc.getRoot();
+  // the exporting tool's own notes: nothing the game reads
+  root.setExtras({});
+  delete root.getAsset().extras;
+
+  // the motions the game plays, and no others
+  const wanted = new Set(Object.values(rig.motions));
+  const has = new Set(root.listAnimations().map((a) => a.getName()));
+  const missing = [...wanted].filter((m) => !has.has(m));
+  if (missing.length) throw new Error(`the export has no ${missing.join(', ')} (it has: ${[...has].join(', ')})`);
+  for (const a of root.listAnimations()) if (!wanted.has(a.getName())) a.dispose();
+
+  for (const a of root.listAnimations()) {
+    for (const ch of a.listChannels()) {
+      const node = ch.getTargetNode();
+      const path = ch.getTargetPath();
+      const out = ch.getSampler()?.getOutput();
+      if (!node || !out || (path !== 'translation' && path !== 'rotation' && path !== 'scale')) continue;
+      const values = out.getArray()!.slice();
+      // the root keeps its rise and fall, but its travel over the ground is pinned where it rests
+      if (node.getName() === rig.root && path === 'translation') {
+        const [x, , z] = node.getTranslation();
+        for (let i = 0; i < values.length; i += 3) {
+          values[i] = x;
+          values[i + 2] = z;
+        }
+        out.setArray(values);
+      }
+      // a track that only holds the bone where it rests does nothing: the bone rests there anyway
+      const rest = path === 'translation' ? node.getTranslation() : path === 'rotation' ? node.getRotation() : node.getScale();
+      if (values.every((v, i) => Math.abs(v - rest[i % rest.length]) < 1e-4)) {
+        ch.getSampler()!.dispose();
+        ch.dispose();
+      }
+    }
   }
-  // the views laid out again, each on a 4-byte boundary, in one buffer
-  const parts: Buffer[] = [];
-  let at = 0;
-  views.forEach((v, i) => {
-    json.bufferViews[i].byteOffset = at;
-    json.bufferViews[i].byteLength = v.length;
-    json.bufferViews[i].buffer = 0;
-    parts.push(v);
-    at += v.length;
-    const pad = (4 - (at % 4)) % 4;
-    if (pad) parts.push(Buffer.alloc(pad));
-    at += pad;
-  });
-  json.buffers = [{ byteLength: at }];
-  let text = Buffer.from(JSON.stringify(json), 'utf8');
-  if (text.length % 4) text = Buffer.concat([text, Buffer.alloc(4 - (text.length % 4), 0x20)]);
-  const body = Buffer.concat(parts);
-  const head = Buffer.alloc(12);
-  head.writeUInt32LE(0x46546c67, 0);
-  head.writeUInt32LE(2, 4);
-  head.writeUInt32LE(12 + 8 + text.length + 8 + body.length, 8);
-  const chunk = (type: number, data: Buffer) => {
-    const h = Buffer.alloc(8);
-    h.writeUInt32LE(data.length, 0);
-    h.writeUInt32LE(type, 4);
-    return Buffer.concat([h, data]);
-  };
-  return Buffer.concat([head, chunk(0x4e4f534a, text), chunk(0x004e4942, body)]);
+  // three.js works out the normal map's tangents itself
+  for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) prim.setAttribute('TANGENT', null);
+  // keyframes that a straight line between their neighbours would give anyway, what's left unused,
+  // and the mesh stored as small integers (KHR_mesh_quantization, which three.js reads as it is)
+  await doc.transform(resample(), prune(), dedup(), quantize());
+
+  for (const t of root.listTextures()) {
+    const image = t.getImage();
+    if (image) t.setImage(toJpeg(image, side, 85)).setMimeType('image/jpeg');
+  }
+  return { glb: await io.writeBinary(doc), motions: root.listAnimations().map((a) => a.getName()) };
 }

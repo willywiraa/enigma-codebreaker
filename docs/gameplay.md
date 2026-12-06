@@ -224,7 +224,7 @@ Typing the cipher letters on the keys yourself works the way it did in 1940, so 
 
 About once a week, a creature gets into the machine and pushes the day toward the unhinged ending.
 
-1. Once the lamps have lit the key (step 2), a 3D **seagull** or **cat** drops onto the rotor cover by the middle thumbwheel. At that moment the thumbwheels jam.
+1. Once the lamps have lit the key (step 2), a 3D **seagull** or **cat** drops onto the rotor cover by the middle thumbwheel. The thumbwheels still turn while it's on its way, and jam the moment it touches down.
 2. A **"Shoo!"** tag with a burning fuse hangs over its head. A tap on the creature within **4 seconds** sends it off. It flies or leaps away, the thumbwheels turn again, and England is still in reach.
 3. Too late, and it settles on the rotors for good. A tap then only gets a squawk or a mew and a shrug. The rotors are stuck 3 steps past the start, which is exactly the unhinged slip, so Print gives the **unhinged word**. More key presses step the rotors on, to gibberish.
 4. Pressing Print while it's still there settles it at once.
@@ -234,7 +234,7 @@ The day's unhinged clip stars the creature, so the jam and the video tell one st
 
 - **Setting a creature day:** `part2.creature` in the week file (`"seagull"` or `"cat"`), at most one day a week (`npm run week:check`).
 - **Seeing one locally:** `?creature=seagull` (or `cat`) brings it on any day.
-- **The models:** each creature has two (perched, and flying or leaping), made from a photo by `npm run creatures`. That script runs fal.ai's image model for the photo and its image-to-3D model for the mesh, and shrinks the textures to 512 px. The GLBs sit in `public/creatures/`, about 0.9 MB for all four. The game fetches a day's two models once part 2's camera has settled, and readies them off-screen, so the landing never stutters.
+- **The models:** the cat is one rigged model, made by hand in a 3D tool, with its own motions: the leap, idling, a restless tail, sleep and a cute shrug. Its raw export goes in `content/creatures/cat/cat.glb` (not committed: it's big). `npm run creatures` readies the game's copy, `public/creatures/cat.glb` (about 0.9 MB). That copy keeps only the motions the game plays (named in `src/shared/creatures.ts`), stores the mesh compactly and shrinks the pictures to 512 px. The seagull is still its earlier pair of models (perched, and flying) until its rigged model is in. The game fetches a day's model once part 2's camera has settled, and readies it off-screen, its shadow included, so the landing never stutters.
 - **The code:** `src/client/scene/creature.ts` (the creature in the scene), `src/client/ui/creature.ts` (the tap and the fuse), and `Game.creatureLands()`.
 
 ### How the ending plays
