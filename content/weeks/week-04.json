@@ -1,0 +1,468 @@
+{
+  "week": 4,
+  "plot": "Ten boats sail from Lorient after Christmas, and a German weather ship takes up her station off Jan Mayen with the January keys, her operator PETREL opening every report the same way. The pack gathers west of the Hebrides, a convoy from Halifax is sighted, and HQ orders a strike at midnight on New Year's Eve. On New Year's Day HQ wishes every station a happy new year and the boats turn for home. On Saturday a British destroyer surprises the weather ship off Norway, and her crew throw the January keys overboard. Loose ends for next week: HQ is told the keys went to the bottom, and the destroyer is racing home to Scapa Flow.",
+  "days": [
+    {
+      "operator": {
+        "callSign": "KESTREL",
+        "habit": "Never misses the Biscay weather report.",
+        "crib": "BISCAY WEATHER REPORT"
+      },
+      "message": "BISCAY WEATHER REPORT TEN BOATS SAIL TONIGHT",
+      "stages": ["crib", "cryptogram"],
+      "swaps": 3,
+      "part2": {
+        "england": "GROIX",
+        "german": "HOUAT",
+        "unhinged": "ONION",
+        "lines": {
+          "england": "A submarine was waiting off Groix when the boats came out. Two of the ten turned back.",
+          "decoy": "The submarine watched Houat all night. All ten boats sailed out past Groix.",
+          "unhinged": "Every boat left Lorient with a hold full of onions. Every crew wept all the way out to sea.",
+          "gibberish": "HQ couldn't read it. Ten boats sailed for the Atlantic.",
+          "lost": "The intercept went unread. Ten boats sailed out past Groix."
+        },
+        "scenes": {
+          "england": {
+            "shot": "A line of U-boats leaving harbour at night past a rocky island, a submarine's periscope watching from the dark water",
+            "camera": "Fast low tracking shot racing along the water beside the line of U-boats",
+            "beats": [
+              "The U-boats slide out past the dark island one after another, their wakes silver in the moonlight.",
+              "A torpedo trail streaks across the water just ahead of the lead boat, and the line breaks apart in alarm.",
+              "Two U-boats swing round and race back towards the harbour, while the rest crash-dive in bursts of foam."
+            ],
+            "sound": "harbour water lapping, rumbling diesels in a line, the high whine of a passing torpedo, then engines racing and diving hisses",
+            "captions": [
+              "Groix, at midnight. Ten boats came out.",
+              "A submarine was waiting. Only eight kept going."
+            ]
+          },
+          "german": {
+            "shot": "A long line of U-boats sailing out of a harbour at night past a concrete pier, small figures waving from the end",
+            "camera": "Sweeping crane shot rising from the pier as the line of U-boats passes",
+            "beats": [
+              "On the end of the pier a few small figures wave as the first U-boat slides past, its crew lined up on deck.",
+              "Boat after boat follows her out of the harbour mouth, their engines churning the black water white.",
+              "The camera rises high as the whole line heads out past the island into the open sea under the moon."
+            ],
+            "sound": "harbour water slapping the pier, diesel engines rumbling one after another, a ship's bell, then the engines fading out to sea",
+            "captions": [
+              "Lorient, after Christmas. Ten boats went to sea.",
+              "Every one of them got out clean."
+            ]
+          },
+          "unhinged": {
+            "shot": "U-boat sailors on deck at night wiping their eyes as they haul long strings of onions up from an open hatch",
+            "camera": "Fast handheld rush along the deck past the sailors to the open hatch",
+            "beats": [
+              "A sailor heaves a long string of onions up out of the hatch and passes it along, rubbing his eyes with his sleeve.",
+              "More and more onions come up and pile across the deck, and every sailor in the line is wiping his eyes.",
+              "The whole crew stand sniffling on the deck as the boat sails out to sea, onions heaped to the top of the tower."
+            ],
+            "sound": "harbour water and diesel engines, the papery rustle of onion strings, loud sniffing all along the deck, then a trumpeting nose blow",
+            "captions": [
+              "The tape said ONION. The cook had ordered a few.",
+              "Ten crews sailed weeping. Nobody ever told the convoys why."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "operator": {
+        "callSign": "PETREL",
+        "habit": "Opens every signal with weather ship reporting.",
+        "crib": "WEATHER SHIP REPORTING"
+      },
+      "message": "WEATHER SHIP REPORTING NOW ON STATION NORTH",
+      "stages": ["crib", "menu", "turnover"],
+      "swaps": 0,
+      "part2": {
+        "england": "MAYEN",
+        "german": "HOPEN",
+        "unhinged": "PALMS",
+        "lines": {
+          "england": "A cruiser was waiting off Jan Mayen when the weather ship arrived. She fled into the ice with her forecasts unsent.",
+          "decoy": "The cruiser searched off Hopen. The weather ship took up her station off Jan Mayen.",
+          "unhinged": "The weather ship arrived on station to find palm trees. HQ stopped believing her forecasts.",
+          "gibberish": "HQ couldn't read it. The weather ship reached her station.",
+          "lost": "The intercept went unread. The weather ship took up her station off Jan Mayen."
+        },
+        "scenes": {
+          "england": {
+            "shot": "A cruiser racing through an icy sea below a huge snow-covered volcano, a small weather ship fleeing into the pack ice ahead",
+            "camera": "Fast aerial chase low over the ice behind the cruiser's bow",
+            "beats": [
+              "Ice floes scrape along the cruiser's sides as she charges through the freezing sea, the white volcano towering behind.",
+              "Ahead the little weather ship turns sharply and pushes into the pack ice, floes crunching against her bow.",
+              "The cruiser slows at the ice edge as the weather ship disappears into the white, her smoke drifting away."
+            ],
+            "sound": "grinding ice against steel, the cruiser's engines roaring, floes cracking and booming, then the wind over the ice",
+            "captions": [
+              "Jan Mayen. A cruiser was there to meet her.",
+              "The weather ship hid in the ice. Her forecast was late."
+            ]
+          },
+          "german": {
+            "shot": "A small iced-up weather ship alone on a dark Arctic sea, a sailor on deck letting go of a white weather balloon",
+            "camera": "Fast crane rising with the balloon from the deck high above the ship",
+            "beats": [
+              "On the iced-up deck a sailor lets go of a white weather balloon, and it lurches up into the wind.",
+              "The camera rises with it, the little ship shrinking below on the vast dark sea, ice floes all around.",
+              "High above, the balloon sails off into the pale Arctic sky, and the ship's radio mast glints far below."
+            ],
+            "sound": "Arctic wind, the creak of ice on rigging, the balloon snapping free, then the faint crackle and tap of a radio sending",
+            "captions": [
+              "On station, at the top of the world.",
+              "The forecasts went out every day, and every boat got them."
+            ]
+          },
+          "unhinged": {
+            "shot": "A small weather ship steaming past an ice floe in the Arctic with a single tall palm tree growing on it",
+            "camera": "Fast orbit around the ice floe and its palm tree as the ship passes",
+            "beats": [
+              "The weather ship steams through the freezing grey sea between ice floes, snow blowing across her deck.",
+              "A floe drifts past with a tall palm tree on it, its fronds frosted white and waving in the icy wind.",
+              "The crew line the rail staring at it, and one raises his binoculars, lowers them, and raises them again."
+            ],
+            "sound": "howling Arctic wind, ice knocking against the hull, frozen palm fronds rustling and creaking, then the ship's engine thudding on",
+            "captions": [
+              "The tape said PALMS. Her first report from the Arctic.",
+              "HQ asked her to look again. She did. Still palms."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "operator": {
+        "callSign": "SHRIKE",
+        "habit": "Always wishes every boat good hunting.",
+        "crib": "GOOD HUNTING ALL BOATS"
+      },
+      "message": "STRIKE ON NEW YEARS EVE GOOD HUNTING ALL BOATS",
+      "stages": ["crib", "menu", "cryptogram"],
+      "swaps": 3,
+      "part2": {
+        "england": "LEWIS",
+        "german": "KILDA",
+        "unhinged": "CABER",
+        "lines": {
+          "england": "Flying boats found the pack gathering off the Butt of Lewis. It scattered west before it could form a line.",
+          "decoy": "The flying boats searched round St Kilda. The pack gathered off Lewis unseen.",
+          "unhinged": "The pack gathered off Lewis and spent the day tossing a caber for Hogmanay. Nobody won.",
+          "gibberish": "HQ couldn't read it. The pack gathered for New Year's Eve unseen.",
+          "lost": "The intercept went unread. The pack gathered off Lewis unseen."
+        },
+        "scenes": {
+          "england": {
+            "shot": "A flying boat diving out of grey cloud towards U-boats on the surface below a lighthouse on a sheer northern headland",
+            "camera": "Steep dive behind the flying boat down through the cloud towards the sea",
+            "beats": [
+              "The flying boat bursts out of the grey cloud and dives, the lighthouse on the headland flashing past below.",
+              "On the sea ahead the gathering U-boats spot it and scatter, crews scrambling down their hatches.",
+              "Bombs burst in white columns behind the last diving boat as the flying boat roars low overhead and climbs away."
+            ],
+            "sound": "engines howling in a steep dive, wind rushing past, hatches slamming and diving hisses, then bombs bursting and engines climbing",
+            "captions": [
+              "The Butt of Lewis. A flying boat came out of the cloud.",
+              "The pack scattered west. No line, no plan."
+            ]
+          },
+          "german": {
+            "shot": "U-boats meeting in a heavy swell under low winter cloud off a rugged island, one by one forming a long line",
+            "camera": "Fast low tracking shot racing down the forming line of U-boats",
+            "beats": [
+              "The first U-boat rides the heavy swell, waves bursting over her bow under the low grey cloud.",
+              "One after another more U-boats appear out of the murk and take their places beside her in a long line.",
+              "The finished line turns together and heads west into the swell, ready for New Year's Eve."
+            ],
+            "sound": "heavy swell crashing over steel bows, diesel engines in the murk, then many engines rumbling together in a line",
+            "captions": [
+              "West of the Hebrides. One boat, then a dozen.",
+              "The line was formed by dark. New Year's Eve was set."
+            ]
+          },
+          "unhinged": {
+            "shot": "U-boat sailors on a wide deck taking turns to toss a huge wooden caber end over end into the sea, a rugged island behind",
+            "camera": "Fast handheld rush along the deck behind the sailor running with the caber",
+            "beats": [
+              "A sailor staggers along the deck clutching a tall wooden log upright, the rest of the crew watching from the tower.",
+              "He heaves it up and it flips end over end through the air and lands in the sea with a tremendous splash.",
+              "On the next boat over the crew haul out a caber of their own and line up along the deck, waiting their turn."
+            ],
+            "sound": "heavy boots thudding on the deck, the log whooshing end over end through the air, then a huge splash and slapping waves",
+            "captions": [
+              "The tape said CABER. The pack was in Scottish waters.",
+              "Every crew had a go. Nobody went near the convoy."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "operator": {
+        "callSign": "CURLEW",
+        "habit": "Files the same noon position report every day.",
+        "crib": "NOON POSITION REPORT"
+      },
+      "message": "NOON POSITION REPORT HALIFAX CONVOY SIGHTED",
+      "stages": ["crib", "turnover", "cryptogram"],
+      "swaps": 3,
+      "part2": {
+        "england": "SLIGO",
+        "german": "CLARE",
+        "unhinged": "MAPLE",
+        "lines": {
+          "england": "The convoy was warned it had been seen off Sligo. It turned north in the night and the pack lost it.",
+          "decoy": "The escorts were sent to Clare Island. The pack shadowed the convoy off Sligo.",
+          "unhinged": "The convoy turned out to be carrying nothing but maple syrup. The pack stuck to it for days.",
+          "gibberish": "HQ couldn't read it. The pack shadowed the convoy unseen.",
+          "lost": "The intercept went unread. The pack shadowed the convoy off Sligo."
+        },
+        "scenes": {
+          "england": {
+            "shot": "A convoy of merchant ships turning together at dusk in a long curve, escorts flashing signal lamps along the line",
+            "camera": "Sweeping high aerial arc following the convoy's long turn",
+            "beats": [
+              "Signal lamps flash from ship to ship along the convoy as the grey sea darkens towards night.",
+              "The whole column leans into a long turn together, dozens of white wakes curving across the water.",
+              "Far behind, a lone conning tower rises to look and finds only empty sea where the convoy had been."
+            ],
+            "sound": "wind over the open sea, the clack of signal lamps, many engines and wakes swinging round, then a quiet empty swell",
+            "captions": [
+              "Off Sligo, the convoy learned it had been seen.",
+              "By morning it was somewhere else entirely."
+            ]
+          },
+          "german": {
+            "shot": "A U-boat's conning tower at noon, lookouts with binoculars watching a long line of ships on the horizon",
+            "camera": "Fast push past the lookouts' shoulders out towards the horizon",
+            "beats": [
+              "Spray blows over the tower as the lookouts brace against the wind, binoculars fixed on the horizon.",
+              "The camera pushes out over the sea towards smudges of smoke, and a long line of ships comes into view.",
+              "The U-boat turns to follow, keeping its distance, as the convoy steams on without a sign it has been seen."
+            ],
+            "sound": "wind and spray on the tower, the clatter of binoculars, a radio key tapping out a signal, then engines turning to follow",
+            "captions": [
+              "Noon. A long line of smoke on the horizon.",
+              "The convoy never knew it had company."
+            ]
+          },
+          "unhinged": {
+            "shot": "A U-boat stuck fast in a spreading slick of golden syrup beside a merchant ship with burst barrels on her deck",
+            "camera": "Low fast tracking shot along the U-boat's syrup-coated hull",
+            "beats": [
+              "Golden syrup oozes from burst barrels on the merchant ship's deck and spreads thick across the sea.",
+              "The U-boat beside it churns its propellers hard, but the syrup wraps around its hull and holds it fast.",
+              "The crew climb out onto the gleaming sticky deck, peel their boots up one step at a time, and stare at the ship."
+            ],
+            "sound": "slow gloopy oozing, the strained churn of propellers in thick liquid, a long sticky squelch, then the wet pop of boots pulling free",
+            "captions": [
+              "The tape said MAPLE. The convoy had come from Canada.",
+              "The pack stuck to it for days. It had no choice."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "operator": {
+        "callSign": "MERLIN",
+        "habit": "Only ever writes to the fleet commander.",
+        "crib": "TO THE FLEET COMMANDER"
+      },
+      "message": "TO THE FLEET COMMANDER WE ATTACK AT MIDNIGHT",
+      "stages": ["crib", "menu", "turnover", "cryptogram"],
+      "swaps": 3,
+      "part2": {
+        "england": "FOYLE",
+        "german": "ORSAY",
+        "unhinged": "CONGA",
+        "lines": {
+          "england": "Escorts from Lough Foyle met the pack at midnight. The convoy saw the new year in safely.",
+          "decoy": "The escorts guarded the approaches off Orsay. The pack struck off Lough Foyle at midnight.",
+          "unhinged": "At midnight the whole pack formed a conga line off Lough Foyle. Nobody attacked anything.",
+          "gibberish": "HQ couldn't read it. The pack struck at midnight.",
+          "lost": "The intercept went unread. The pack struck off Lough Foyle at midnight."
+        },
+        "scenes": {
+          "england": {
+            "shot": "Escort ships firing star shells over a dark sea at midnight, catching U-boats on the surface in their glare as they turn and dive",
+            "camera": "Fast aerial swoop through the falling star shells down to the water",
+            "beats": [
+              "Star shells burst high over the black sea and drift down slowly, flooding the water with white light.",
+              "In their glare three U-boats are caught on the surface, and the escorts' bows swing round towards them.",
+              "The U-boats crash-dive one after another as the escorts race over their wakes, the convoy's dark shapes sailing on behind."
+            ],
+            "sound": "the pop and hiss of star shells, escorts' engines roaring, U-boats diving in rushing foam, then distant church bells ringing midnight",
+            "captions": [
+              "Lough Foyle, midnight. The escorts lit up the sky.",
+              "The convoy saw the new year in. The pack saw it underwater."
+            ]
+          },
+          "german": {
+            "shot": "A U-boat surfacing at midnight among scattered merchant ships, her crew watching a tall plume of water rise on the horizon",
+            "camera": "Fast rising crane from the waterline up past the U-boat's tower",
+            "beats": [
+              "The U-boat bursts up through the black water, sea cascading off her deck, ships scattered across the dark around her.",
+              "Far off on the horizon a tall white plume of water rises against the night sky, then another.",
+              "The crew on the tower watch the merchant ships scatter in every direction under the turning stars."
+            ],
+            "sound": "water roaring off a surfacing deck, two distant heavy booms rolling across the sea, then ships' horns sounding in confusion",
+            "captions": [
+              "Midnight, New Year's Eve. The pack went in.",
+              "The escorts were somewhere else. A bad start to the year."
+            ]
+          },
+          "unhinged": {
+            "shot": "U-boat crews in a long conga line weaving across the decks of three boats lashed together at midnight, kicking out their legs",
+            "camera": "Fast handheld chase along the deck behind the end of the conga line",
+            "beats": [
+              "A line of sailors, hands on each other's shoulders, kicks its way along the deck of a U-boat under the stars.",
+              "It weaves across a plank onto the next boat, then the next, more sailors climbing up from the hatches to join on.",
+              "The whole line snakes around the towers of three boats as flares burst overhead and nobody looks at the convoy."
+            ],
+            "sound": "a squeezebox playing a conga beat, boots stamping and kicking in time on steel decks, then flares popping and fizzing overhead",
+            "captions": [
+              "The tape said CONGA. It was New Year's Eve, after all.",
+              "The convoy sailed past at midnight. Nobody broke the line."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "operator": {
+        "callSign": "OSPREY",
+        "habit": "Always opens with attention all stations.",
+        "crib": "ATTENTION ALL STATIONS"
+      },
+      "message": "ATTENTION ALL STATIONS HAPPY NEW YEAR TO ALL",
+      "stages": ["crib", "cryptogram"],
+      "swaps": 2,
+      "part2": {
+        "england": "MIZEN",
+        "german": "CLEAR",
+        "unhinged": "WALTZ",
+        "lines": {
+          "england": "Destroyers were waiting off Mizen Head on New Year's Day. The boats went home the long way round.",
+          "decoy": "The destroyers watched Cape Clear. The boats slipped home past Mizen Head.",
+          "unhinged": "The boats spent New Year's Day off Mizen Head turning slow circles in pairs. It was a waltz. Nobody won.",
+          "gibberish": "HQ couldn't read it. The boats slipped home unseen.",
+          "lost": "The intercept went unread. The boats slipped home past Mizen Head."
+        },
+        "scenes": {
+          "england": {
+            "shot": "Destroyers lined up off a towering headland with a lighthouse on a pale winter morning, U-boats turning away on the horizon",
+            "camera": "Fast aerial run along the cliffs towards the line of destroyers",
+            "beats": [
+              "The camera races along the towering cliffs in the pale winter morning towards the white lighthouse on the point.",
+              "Below, a line of destroyers waits across the sea, and far out the U-boats coming home spot them and slow.",
+              "The U-boats swing away south and west in a long detour, their wakes curving, as the destroyers hold their line."
+            ],
+            "sound": "wind along the cliffs, waves booming at their foot, destroyers' engines idling, then distant engines turning away",
+            "captions": [
+              "Mizen Head, New Year's morning. The destroyers were out.",
+              "The pack went home the long way round."
+            ]
+          },
+          "german": {
+            "shot": "U-boats sailing home in a line on a calm sea at sunrise, a crewman on each tower raising a tin mug",
+            "camera": "Fast low skim across the calm water alongside the line of U-boats",
+            "beats": [
+              "The sun comes up over the calm sea as the U-boats sail in a line, their wakes golden behind them.",
+              "On each tower a crewman raises a tin mug towards the next boat, and they lift theirs in reply.",
+              "The line sails on towards the rising sun, past a far-off headland, with not another ship in sight."
+            ],
+            "sound": "calm lapping water, steady diesel engines, the clink of tin mugs, then the engines fading towards the horizon",
+            "captions": [
+              "New Year's Day. The boats turned for home.",
+              "Not a destroyer in sight. Happy new year to all."
+            ]
+          },
+          "unhinged": {
+            "shot": "Pairs of U-boats turning slow graceful circles around each other on a calm sea at sunrise, like dancers",
+            "camera": "Fast high orbit swinging around the circling pairs of boats",
+            "beats": [
+              "Two U-boats glide towards each other on the calm golden sea, then swing round together in a graceful circle.",
+              "Another pair joins in beside them, then another, their wakes drawing great white loops across the water.",
+              "All the boats turn in perfect time, a whole sea of circling wakes, as a destroyer stops nearby to watch."
+            ],
+            "sound": "a wheezing accordion playing a waltz from one of the towers, engines rising and falling in time, then the swish of wakes",
+            "captions": [
+              "The tape said WALTZ. Every boat found a partner.",
+              "The destroyer waited for the music to stop. It never did."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "operator": {
+        "callSign": "PETREL",
+        "habit": "Opens every signal with weather ship reporting.",
+        "crib": "WEATHER SHIP REPORTING"
+      },
+      "message": "WEATHER SHIP REPORTING KEYS GONE OVERBOARD",
+      "stages": ["crib", "menu", "cryptogram"],
+      "swaps": 3,
+      "part2": {
+        "england": "ANDOY",
+        "german": "TROMS",
+        "unhinged": "BEARS",
+        "lines": {
+          "england": "The destroyer's boat fished the bag out off Andoy, keys and all. HQ was told it sank.",
+          "decoy": "The destroyer searched off Troms. The weather ship's keys sank off Andoy, as HQ was told.",
+          "unhinged": "A polar bear on the ice off Andoy caught the bag of keys and swam off with it. Both navies are still following.",
+          "gibberish": "HQ couldn't read it. The keys went down unseen.",
+          "lost": "The intercept went unread. The keys sank off Andoy, as HQ was told."
+        },
+        "scenes": {
+          "england": {
+            "shot": "Sailors in a small boat hauling a dripping canvas bag up from an icy sea in a net, a destroyer and a weather ship behind",
+            "camera": "Fast low push across the icy water to the small boat",
+            "beats": [
+              "The small boat bobs in the icy swell as two sailors heave on a net, the destroyer looming grey behind them.",
+              "The net comes up streaming water, and inside it is a heavy canvas bag, still sealed and dripping.",
+              "They drag it aboard and one sailor hugs it to his chest as the boat turns back towards the destroyer."
+            ],
+            "sound": "icy waves slapping a small boat, oars knocking, a net hauled up streaming water, then a heavy wet thump on the boards",
+            "captions": [
+              "Andoy. The weather ship threw the bag over the side.",
+              "A boat was underneath with a net. Lucky, that."
+            ]
+          },
+          "german": {
+            "shot": "A weighted canvas bag sinking down through dark icy water, trailing bubbles, a ship's hull dim above",
+            "camera": "Fast dive down through the water following the sinking bag",
+            "beats": [
+              "The heavy bag plunges into the freezing sea from above in a burst of bubbles.",
+              "The camera dives after it as it sinks deeper and deeper, the ship's hull fading to a shadow far above.",
+              "The bag settles softly on the dark sea bed in a puff of silt, and the last bubbles drift up and away."
+            ],
+            "sound": "a heavy splash, then the muffled rush of water and rising bubbles, a deep creaking hull above, then silence on the sea bed",
+            "captions": [
+              "The keys went over the side, weighted and sealed.",
+              "Down they went. HQ was very relieved."
+            ]
+          },
+          "unhinged": {
+            "shot": "A polar bear on an ice floe catching a canvas bag in its jaws, a destroyer and a weather ship stopped close by",
+            "camera": "Fast orbit around the ice floe as the bear catches the bag",
+            "beats": [
+              "A canvas bag flies over the weather ship's rail and lands on an ice floe beside a large polar bear.",
+              "The bear sniffs it, picks it up in its jaws and looks at both ships, the crews frozen at their rails.",
+              "It slides into the sea and swims away with the bag, and both ships slowly turn to follow it."
+            ],
+            "sound": "icy wind, a soft thump on the ice, a polar bear's low huff, a splash, then two ships' engines turning slowly",
+            "captions": [
+              "The tape said BEARS. Only one turned up. It was enough.",
+              "It took the keys and swam off. Both navies followed."
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
