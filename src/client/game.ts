@@ -12,7 +12,7 @@ import { Enigma, QWERTZ_ROWS, chr, idx, kickLetter, lettersOnly, type EnigmaKey,
 import { ENDINGS, ENDING_NAME, ENDING_OF, endingSplit, lineFor, messageKey, printPart2, routeFor, spaced, windowLetters, type Ending, type Route } from '../shared/endings';
 import { resultSummary, STAGE_LABEL } from '../shared/progress';
 import { CREATURES, MISCHIEFS, visitFor, type Visit } from '../shared/creatures';
-import { dayIndex, epochFor, type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
+import { dayIndex, dayStages, epochFor, type Mode, type Part2, type Puzzle, type StageKind } from '../shared/puzzle';
 import { mulberry32, seedOf } from '../shared/rng';
 import { isMuted, music, setMuted, sfx, unlockAudio, whir } from './audio';
 import { EnigmaMachine } from './scene/machine';
@@ -206,7 +206,7 @@ export class Game {
       this.ui.classList.add('tut');
       this.guide = new Guide(this.ui);
     }
-    this.stages = this.week ? (p.stages ?? ['cryptogram']) : ['crib', 'cryptogram'];
+    this.stages = this.week ? (dayStages(p) ?? ['cryptogram']) : ['crib', 'cryptogram'];
     this.seq = this.week
       ? [...this.stages.filter((s) => s === 'crib' || s === 'menu'), 'run', ...this.stages.filter((s) => s === 'turnover' || s === 'cryptogram')]
       : ['crib', 'run', 'cryptogram'];

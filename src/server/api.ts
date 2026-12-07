@@ -17,7 +17,7 @@ import type {
 import { encipher, formatCodedComment, parseCodedComment, toWords } from '../shared/coded';
 import { ENDINGS, ENDING_OF, type Ending, type Route } from '../shared/endings';
 import { applyResult, emptyProgress, resultSummary, type DayResult, type Progress } from '../shared/progress';
-import { DAY, epochFor, puzzleForDay, type Mode, type Puzzle } from '../shared/puzzle';
+import { DAY, dayStages, epochFor, puzzleForDay, type Mode, type Puzzle } from '../shared/puzzle';
 import puzzlesJson from '../shared/puzzles.json';
 import weekJson from '../shared/week.json';
 
@@ -165,7 +165,7 @@ export async function ensureResultsThread(env: Pick<ApiEnv, 'kv' | 'comments' | 
 }
 
 /** A player's spoiler-free result, one line each (Reddit's markdown needs a blank line between them, see /share). */
-const shareText = (mode: Mode, day: number, done: DayResult) => resultSummary(day, done, puzzleFor(mode, day).stages);
+const shareText = (mode: Mode, day: number, done: DayResult) => resultSummary(day, done, dayStages(puzzleFor(mode, day)));
 
 /** Accepts only a well-formed result for the day being played. */
 function readResult(body: unknown, day: number, puzzle: Puzzle): DayResult | null {

@@ -72,6 +72,19 @@ export interface Part2 {
  */
 export type StageKind = 'crib' | 'menu' | 'turnover' | 'cryptogram';
 
+/**
+ * The Rotor stage (turnover: test the five rotors, use the right one) is switched
+ * off for now. Days that list it skip it: the Bombe run then names all three
+ * rotors and reads the message without the broken stretch. Its code and every
+ * day's turnover data stay, so setting this back to true brings it back.
+ */
+export const ROTOR_STAGE = false;
+
+/** The stages a day actually plays: its own list, minus any that are switched off. */
+export function dayStages(p: Pick<Puzzle, 'stages'>): StageKind[] | undefined {
+  return ROTOR_STAGE ? p.stages : p.stages?.filter((s) => s !== 'turnover');
+}
+
 /** classic: crib → run → 2–3 swaps. week: 2–4 chained puzzles a day. */
 export type Mode = 'classic' | 'week';
 

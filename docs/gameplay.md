@@ -52,6 +52,8 @@ Every day starts with the crib hunt. The other stages vary, always in Bletchley'
 
 **crib hunt → menu loop → Bombe run → rotor turnover → cables**
 
+**The rotor turnover stage is switched off for now** (`ROTOR_STAGE` in `src/shared/puzzle.ts`). Days that list it skip it: the Bombe run names all three rotors and the machine reads the message without the broken stretch, so those days go straight on to the cables, or to the ending when they have none. Training skips it too. Its code and every day's turnover data stay; set `ROTOR_STAGE` back to `true` to bring it back. Step 4 below describes it as it plays when it's on.
+
 1. **Crib hunt.** Each operator has a habit that gives away part of the message: KESTREL never misses the Biscay weather report, OSPREY always opens with "attention all stations". The player slides that phrase (the crib) along the intercept. Enigma never encrypts a letter as itself, so a spot where a crib letter sits on its twin is impossible. Tap a twin to rule the spot out for free. Press **Lock** on the spot you think is clean. A wrong Lock is a miss. A row of pips tracks all ~20 spots. Nothing turns red by itself.
 2. **Menu loop** (some days). The crib is laid over its stretch of cipher. Each column links two letters. The player taps columns until the links close a loop. Loops are what gave the Bombe something to test.
 3. **Bombe run** (watched). The machine tests rotor settings. A wrong setting lights every wire (a contradiction); the stop lights one. The run recovers the rotor settings and most cables.
