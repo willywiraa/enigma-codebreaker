@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import type { ChatterItem, DayStats, PostedResponse, SharePreviewResponse } from '../shared/api';
 import { decipher, encipher, MAX_CODED } from '../shared/coded';
-import { Enigma, QWERTZ_ROWS, ROTORS, chr, idx, lettersOnly, type EnigmaKey, type KeyStroke, type RotorName } from '../shared/enigma';
+import { Enigma, QWERTZ_ROWS, chr, idx, kickLetter, lettersOnly, type EnigmaKey, type KeyStroke, type RotorName } from '../shared/enigma';
 import { ENDINGS, ENDING_NAME, ENDING_OF, endingSplit, lineFor, messageKey, printPart2, routeFor, spaced, windowLetters, type Ending, type Route } from '../shared/endings';
 import { resultSummary, STAGE_LABEL } from '../shared/progress';
 import { CREATURES, MISCHIEFS, visitFor, type Visit } from '../shared/creatures';
@@ -25,7 +25,7 @@ import { MenuBoard } from './ui/menu';
 import { RotorPicker } from './ui/rotorpick';
 import { CribRule, DecryptTape } from './ui/tape';
 import { coach, dismissCoach } from './ui/coach';
-import { ARROW, Guide, LINK, NO, SWAP, YES, stack, tiles, type GuideStep } from './ui/guide';
+import { Guide, LINK, NO, SWAP, YES, stack, tiles, type GuideStep } from './ui/guide';
 import { Operator, type Wheels } from './ui/operator';
 import { CreatureActor, loadCreature, type CreatureModels } from './scene/creature';
 import { CreatureVisit, type Harm } from './ui/creature';
@@ -49,8 +49,8 @@ export interface Social {
   /** Posts the result as the player, after they've confirmed it. */
   share(): Promise<PostedResponse>;
 }
-/** The right window letter just after each rotor kicks the middle one over ("Royal Flags Wave Kings Above"). */
-const KICK = (r: RotorName) => chr(idx(ROTORS[r].notch) + 1);
+const KICK = kickLetter;
+const ROTOR_NAMES: RotorName[] = ['I', 'II', 'III', 'IV', 'V'];
 /** The wheels in the machine on the home screen: not the day's, so trying the keys gives nothing away. */
 const PRACTICE: Wheels = { rotors: ['I', 'II', 'III'], rings: [0, 0, 0] };
 /** "an R", "a B": the article for a letter's spoken name. */
@@ -132,6 +132,14 @@ export class Game {
   private over = false;
   private stageDone: (() => void) | null = null;
   private noisy: KeyStroke[] = [];
+  /** Turnover: the intercept read with the right rotor, for spotting noise. */
+  private truth: KeyStroke[] = [];
+  /** Turnover: the machine's last read (the first, then each test run). */
+  private lastRun: KeyStroke[] = [];
+  /** Turnover: the rotor in the right-hand slot, and the one the tape was last read with. */
+  private installed: RotorName | null = null;
+  private testedWith: RotorName | null = null;
+  private turnoverDone: (() => void) | null = null;
   private menu: MenuBoard | null = null;
   private picker: RotorPicker | null = null;
   private chatterEl: HTMLElement | null = null;
@@ -702,6 +710,7 @@ export class Game {
     // ----- plugboard beat
     this.state = 'patch';
     this.step(2);
+    this.tape.setNote(`Crib · ${this.p.operator.crib}`);
     this.lastCorrect = this.correctCount(this.decrypt());
     await this.stage.fly(SHOTS.plugboard, 1.1, this.safeFor(this.tape.el));
     this.tape.setCables(given.length, this.player.size, CABLES);
@@ -710,13 +719,15 @@ export class Game {
     this.hint(
       this.expert
         ? `${missing} cable${missing === 1 ? ' is' : 's are'} still in the box, so some letters come out swapped. The crib must read <em>${this.p.operator.crib}</em> — tap two sockets to cable them.`
-        : this.relaxedPatchHint(missing),
+        : this.relaxedPatchHint(),
     );
     this.coachPatch();
   }
 
-  private relaxedPatchHint(k: number) {
-    return `${k} pair${k === 1 ? '' : 's'} of letters ${k === 1 ? 'is' : 'are'} still swapped. The crib must read <em>${this.p.operator.crib}</em>, so start there: <em>tap a wrong letter</em> and pick what it should read.`;
+  private relaxedPatchHint() {
+    return this.coaching
+      ? 'Each cable swaps two letters throughout the message. Compare the underlined words with the crib.'
+      : 'Tap a wrong letter on the tape and choose what it should read. Each cable fixes that pair throughout the message.';
   }
 
   private coachPatch() {
@@ -726,7 +737,7 @@ export class Game {
     const { cribPos, crib } = this.p;
     let i = [...text].findIndex((c, k) => k >= cribPos && k < cribPos + crib.length && c !== this.plain[k]);
     if (i < 0) i = [...text].findIndex((c, k) => c !== this.plain[k]);
-    if (i >= 0) coach(this.tape.cellAt(i), 'This letter is wrong. Tap it, then pick what it should read.');
+    if (i >= 0) coach(this.tape.cellAt(i), this.expert ? 'Find its partner, then tap the two sockets.' : 'Tap this letter, then pick what it should read.');
   }
 
   /** Runs the ciphertext through the machine, letter by letter, onto the tape. */
@@ -807,6 +818,9 @@ export class Game {
       const find = this.p.missing.length - this.player.size;
       this.tape.setCables(this.p.given.length, this.player.size, CABLES);
       this.tape.setStatus([`${find} swap${find === 1 ? '' : 's'} to find`, mistakes].filter(Boolean).join(' · '));
+    } else if (this.state === 'turnover') {
+      const at = this.p.turnoverAt ?? 0;
+      this.tape.setStatus([`Target · Letter ${at + 1} / Window ${this.windowAt(at)}`, mistakes].filter(Boolean).join(' · '));
     } else this.tape.setStatus(mistakes);
   }
 
@@ -865,60 +879,268 @@ export class Game {
     this.menu.show(false);
   }
 
-  /** Rotor turnover: the decrypt turns to noise at the kick; name the right-hand rotor. */
+  /**
+   * Rotor turnover: the machine read the intercept without knowing the
+   * right-hand rotor, so the middle rotor never moved on and the message
+   * breaks. The player installs rotors in the right-hand slot and test-runs
+   * them: the machine reads the intercept again, the middle rotor moves on
+   * wherever that rotor's notch says, and the broken stretch moves with it.
+   * Which letter each rotor moves it at stays hidden until its first test (or Help).
+   * Tests are free; only using a wrong rotor costs (stars, or a mistake in Expert).
+   */
   private async turnoverStage() {
     const at = this.p.turnoverAt ?? 0;
-    const right = this.p.key.rotors[2];
     this.state = 'turnover';
     this.stepTo('turnover');
+    this.truth = new Enigma(this.turnoverKey()).pressAll(this.p.cipher);
+    this.installed = null;
+    this.testedWith = null;
     this.tape.setSubs(this.noisy.map((s) => chr(s.positions[2])));
-    this.tape.setNoise(at);
-    this.tape.setNote('small letters: right rotor window');
+    this.showRun(this.noisy, []);
+    this.tape.setTitle('Initial intercept');
+    this.tape.setNote('Small letters show the rotor window');
     if (!this.picker) {
       this.picker = new RotorPicker();
       this.tape.attach(this.picker.el);
     }
-    this.picker.show(true);
+    const picker = this.picker;
+    picker.show(true);
     this.weekStatus();
-    this.hint(
-      `From letter ${at + 1} it's noise: the middle rotor kicked over there, and the machine missed it. The small letters show the right rotor's window. Which rotor kicks over at that letter?`,
-    );
-    await this.stage.fly(SHOTS.typing, 0.8, this.safeFor(this.tape.el));
-    if (this.tutorial) void this.tutTurnover(at, right);
-    else if (this.coaching) coach(this.tape.cellAt(at), 'The noise starts here. Match its small letter to a rotor in the rule.');
+    this.hint(`Find the right-hand rotor that moves the middle wheel at letter ${at + 1}, inside the red box. Pick a rotor for a free test.`);
+    this.machine.setRotorTag('ROTOR ?');
+    await Promise.all([this.machine.openCover(true, 0.9), this.stage.fly(SHOTS.rotors, 1.1, this.safeFor(this.tape.el))]);
+    if (this.tutorial) void this.tutTurnover(at);
+    else if (this.coaching) coach(this.tape.cellAt(at), `Watch for the middle wheel to step when this window reads ${this.windowAt(at)}.`);
     await new Promise<void>((resolve) => {
-      this.picker!.onPick = (r) => {
-        if (this.over || this.state !== 'turnover') return;
-        track('turnover_pick', { rotor: r, right: r === right });
-        if (r === right) {
-          this.picker!.mark(r, true);
-          this.tape.mark([], 'hint-cell');
-          this.tutSay('Right rotor', YES);
-          sfx.lock();
-          this.trail += '🟩';
-          return resolve();
-        }
-        this.picker!.mark(r, false);
-        sfx.clash();
-        if (this.miss()) return resolve();
-        if (this.tutorial) this.tutWrongRotor(r, right);
-        this.hint(`<span class="bad">Not rotor ${r}:</span> it kicks over as the window turns to <em>${KICK(r)}</em>. ${this.stakes()}`);
-      };
+      this.turnoverDone = resolve;
+      picker.onPick = (r) => void this.installRotor(r);
+      picker.onTest = () => void this.testRotor();
+      picker.onUse = () => void this.useRotor();
     });
+    this.turnoverDone = null;
+    picker.onPick = picker.onTest = picker.onUse = null;
     if (this.over) return;
+    this.state = 'run'; // the right rotor is in: nothing more to pick
     this.solved++;
-    this.hint(`Rotor ${right}: it kicks the middle rotor over as its window turns to <em>${KICK(right)}</em>. Reading it again with the right turnover…`);
-    await wait(1.2);
-    this.picker.show(false);
-    this.tape.setSubs(null);
-    this.tape.setNoise(null);
-    this.tape.setNote(null);
-    this.state = 'run';
-    this.cinematic(true);
-    setTimeScale(this.tutorial ? 1 : 1.3);
-    await this.typeThrough({ ...this.p.key, plugs: [...this.p.given, ...this.player] }, 0.14);
+    await this.rotorsAligned();
+  }
+
+  /**
+   * The hand-off to the cables: the wheels turn once round in step and the
+   * rotor marks come off the tape as they land, so what's left wrong on it is
+   * the plugboard's doing. Everything that belonged to the rotor box goes.
+   */
+  private async rotorsAligned() {
+    await wait(this.tutorial ? 0.6 : 0.9); // the green tile and the clean tape first
+    dismissCoach();
     this.guide?.clear();
-    this.cinematic(false);
+    this.picker!.show(false);
+    this.weekStatus();
+    this.tape.mark([], 'hint-cell');
+    await this.machine.alignRotors(1, (i) => {
+      sfx.detent(2 - i);
+      if (i !== 0) return;
+      // the last wheel lands: the rotor marks go with it
+      this.tape.setSubs(null);
+      this.tape.setNoise(null);
+      this.tape.mark([], 'kick');
+      this.tape.mark([], 'need');
+      this.tape.setTitle('Decrypt');
+      this.tape.setNote(this.stages.includes('cryptogram') ? `Crib · ${this.p.operator.crib}` : '');
+    });
+    sfx.lock();
+    const scrambled = this.decrypt() !== this.plain;
+    this.tutSay(scrambled ? 'Rotors in step. Cables next' : 'Rotors in step', YES);
+    this.hint(
+      scrambled
+        ? '<em>Rotors aligned.</em> The missing cables swap letters in the message.'
+        : '<em>Rotors aligned.</em> The message reads clean.',
+    );
+    await wait(this.tutorial ? 1.6 : 0.8);
+    await this.machine.openCover(false, 0.7);
+    this.machine.setRotorTag(null);
+  }
+
+  /** The day's key with the cables found so far: what the tape is read with. */
+  private turnoverKey(): EnigmaKey {
+    return { ...this.p.key, plugs: [...this.p.given, ...this.player] };
+  }
+
+  /** The right rotor's window letter at message letter i. */
+  private windowAt(i: number) {
+    return this.noisy[i] ? chr(this.noisy[i].positions[2]) : '';
+  }
+
+  /** Message letters read with the left or middle rotor in the wrong place: the broken stretch. */
+  private noiseOf(strokes: KeyStroke[]) {
+    const out = new Set<number>();
+    strokes.forEach((s, i) => {
+      const t = this.truth[i];
+      if (t && (s.positions[0] !== t.positions[0] || s.positions[1] !== t.positions[1])) out.add(i);
+    });
+    return out;
+  }
+
+  /**
+   * Puts a finished read on the tape: broken letters hatched, where the middle
+   * rotor has to move (red box, always the same letter), and where it moved
+   * this time (ink bar); the broken stretch always runs between the two.
+   */
+  private showRun(strokes: KeyStroke[], kicks: number[]) {
+    const noise = this.noiseOf(strokes);
+    this.lastRun = strokes;
+    this.tape.setNoise(noise);
+    this.tape.mark([this.p.turnoverAt ?? 0], 'need');
+    this.tape.mark(kicks, 'kick');
+    return noise;
+  }
+
+  /** Lifts the rotor in the right-hand slot out and seats rotor r in its place. */
+  private async installRotor(r: RotorName) {
+    if (this.over || this.state !== 'turnover' || this.busy || this.installed === r) return;
+    this.busy = true;
+    this.guide?.clear();
+    dismissCoach();
+    track('turnover_install', { rotor: r });
+    // the box is shut while the rotor is out of the machine; the buttons come with the seated rotor
+    this.picker!.reading(true);
+    this.machine.setRotorTag(null);
+    sfx.slide();
+    await this.machine.swapRotor(2);
+    sfx.seat();
+    this.machine.setRotorTag(`ROTOR ${r}`);
+    this.picker!.install(r, this.testedWith === r && r === this.p.key.rotors[2]);
+    this.picker!.reading(false);
+    this.installed = r;
+    this.busy = false;
+    this.hint(
+      this.picker!.known(r)
+        ? `Rotor ${r} is in. Its turnover window is <em>${KICK(r)}</em>.`
+        : `Rotor ${r} is in. Test it to find its turnover window.`,
+    );
+    this.tutRotorNext();
+  }
+
+  /** A free test run with whatever rotor is installed. */
+  private async testRotor() {
+    const r = this.installed;
+    if (!r || this.over || this.state !== 'turnover' || this.busy) return;
+    this.busy = true;
+    this.guide?.clear();
+    dismissCoach();
+    this.tape.setTitle(`Testing · Rotor ${r}`);
+    this.hint(`Rotor ${r} is reading the intercept…`);
+    const { noise, kicks } = await this.testRun(r);
+    this.picker!.reading(false);
+    this.busy = false;
+    if (this.over) return;
+    this.picker!.recordTest(r, kicks, this.p.turnoverAt ?? 0);
+    this.testedWith = r;
+    this.tape.setTitle(`Last test · Rotor ${r}`);
+    track('turnover_test', { rotor: r, broken: noise.size });
+    this.hint(this.testReport(r, kicks));
+    this.tutRotorNext();
+  }
+
+  /** The final answer: the installed rotor, judged on what it does to the message. */
+  private async useRotor() {
+    const r = this.installed;
+    if (!r || this.over || this.state !== 'turnover' || this.busy) return;
+    // the tape always shows the rotor being judged
+    if (this.testedWith !== r) await this.testRotor();
+    if (this.over || this.state !== 'turnover' || this.busy) return;
+    const right = r === this.p.key.rotors[2];
+    track('turnover_pick', { rotor: r, right });
+    this.guide?.clear();
+    const at = this.p.turnoverAt ?? 0;
+    if (right) {
+      this.picker!.mark(r, true);
+      this.picker!.settle();
+      this.tape.mark([], 'hint-cell');
+      this.tutSay('Right rotor', YES);
+      sfx.lock();
+      this.trail += '🟩';
+      this.hint(`<em>Rotor ${r} locked.</em> The middle wheel steps at letter ${at + 1}.`);
+      return this.turnoverDone?.();
+    }
+    const kicks = this.lastRun.flatMap((s, i) => (s.stepped[1] ? [i] : []));
+    this.picker!.mark(r, false);
+    this.picker!.install(null); // out of the running: the actions wait for another rotor
+    this.installed = null;
+    this.machine.setRotorTag('ROTOR ?');
+    sfx.clash();
+    if (this.miss()) return this.turnoverDone?.();
+    const why = kicks.length
+      ? `it moves the middle rotor at letter ${kicks[0] + 1}, not at letter ${at + 1}.`
+      : `it never moves the middle rotor, and it has to move at letter ${at + 1}.`;
+    this.hint([`<span class="bad">Not rotor ${r}:</span> ${why}`, this.stakes()].filter(Boolean).join(' '));
+    this.tutRotorNext();
+  }
+
+  /**
+   * A test run: the machine reads the intercept again with rotor r's notch on
+   * the right. Both rotors turn in view; the tape updates letter by letter and
+   * the broken stretch moves with it. When the middle rotor moves on it thunks,
+   * glows and marks its letter, and rotor r's tile shows its letter from then on.
+   */
+  private async testRun(r: RotorName) {
+    this.tape.mark([], 'kick');
+    this.tape.mark([], 'hint-cell');
+    const key = this.turnoverKey();
+    const strokes = new Enigma(key, { rightNotchOf: r }).pressAll(this.p.cipher);
+    const kicks = strokes.flatMap((s, i) => (s.stepped[1] ? [i] : []));
+    const beat = this.tutorial ? 0.08 : 0.06;
+    // letters the machine hasn't reached yet keep the last run's breaks
+    const visibleNoise = this.noiseOf(this.lastRun);
+    const noise = this.noiseOf(strokes);
+    let skipped = false;
+    const shortcut = new Promise<void>((resolve) => {
+      this.picker!.reading(true, this.testedWith === null ? null : () => {
+        skipped = true;
+        resolve();
+      });
+    });
+    this.machine.setRotorPositions(key.positions);
+    for (const [i, s] of strokes.entries()) {
+      if (skipped || this.over) break;
+      this.machine.stepTo(s.positions);
+      this.machine.lamp(s.output, true);
+      this.tape.typeAt(i, s.output);
+      if (noise.has(i)) visibleNoise.add(i);
+      else visibleNoise.delete(i);
+      this.tape.setNoise(visibleNoise);
+      if (s.stepped[1]) {
+        this.tape.mark(kicks.filter((k) => k <= i), 'kick');
+        this.machine.nudgeRotor(1);
+        this.picker!.reveal(r);
+        sfx.thunk();
+      } else sfx.step();
+      await Promise.race([wait(beat + (s.stepped[1] ? 0.4 : 0)), shortcut]);
+      this.machine.lamp(s.output, false);
+    }
+    if (skipped) {
+      this.machine.setRotorPositions(strokes[strokes.length - 1].positions);
+      this.tape.set(strokes.map((s) => s.output).join(''), false);
+    }
+    return { noise: this.showRun(strokes, kicks), kicks };
+  }
+
+  /**
+   * What a test run showed, in plain words: where rotor r moved the middle
+   * rotor against where it has to (too early, too late, never, or right there),
+   * and which way to look next.
+   */
+  private testReport(r: RotorName, kicks: number[]) {
+    const at = this.p.turnoverAt ?? 0;
+    if (kicks.includes(at)) {
+      const left = this.p.missing.length - this.player.size;
+      const next = left ? `${left} cable swap${left === 1 ? ' remains' : 's remain'}.` : 'The message reads clean.';
+      return `<em>Timing solved.</em> Rotor ${r} moves the middle wheel at letter ${at + 1}. ${next} Use rotor ${r} to lock it in.`;
+    }
+    if (!kicks.length) return `Rotor ${r} never reached its turnover window <em>${KICK(r)}</em>. Test another rotor.`;
+    const first = kicks[0];
+    const again = kicks.length > 1 ? ` and again at ${kicks[1] + 1}` : '';
+    return `<em>Too ${first < at ? 'early' : 'late'}.</em> Rotor ${r} moved the middle wheel at letter ${first + 1}${again}. Aim for letter ${at + 1}, window ${this.windowAt(at)}.`;
   }
 
   /** Cryptogram: cable the missing swaps; finale fires from the last right cable. */
@@ -926,17 +1148,23 @@ export class Game {
     this.state = 'patch';
     this.stepTo('cryptogram');
     this.weekStatus();
+    this.tape.setNote(`Crib · ${this.p.operator.crib}`);
     if (this.decrypt() === this.plain) {
       this.solved++;
       return void this.finale();
     }
     const k = this.p.missing.length - this.player.size;
-    this.hint(
-      this.expert
-        ? `${k} cable${k === 1 ? ' is' : 's are'} missing, so ${k} pair${k === 1 ? '' : 's'} of letters ${k === 1 ? 'is' : 'are'} swapped, both ways round. Start with <em>${this.p.operator.crib}</em>, then read the rest. Tap two sockets to cable a pair.`
-        : this.relaxedPatchHint(k),
-    );
+    const say = () =>
+      this.hint(
+        this.expert
+          ? `Find ${k} missing cable${k === 1 ? '' : 's'}. Compare the tape with the crib, then tap two sockets to swap that pair of letters.`
+          : this.relaxedPatchHint(),
+      );
+    // after the rotors, their all-clear stays up while the camera moves to the plugboard
+    const fromRotors = this.stages.includes('turnover');
+    if (!fromRotors) say();
     await this.stage.fly(SHOTS.plugboard, 1.1, this.safeFor(this.tape.el));
+    if (fromRotors) say();
     this.coachPatch();
   }
 
@@ -1203,20 +1431,26 @@ export class Game {
   }
 
   private helpTurnover(lvl: number) {
-    if (!this.picker?.onPick) return false; // still flying in: the buttons aren't wired yet
+    if (!this.picker?.onPick || this.busy) return false; // still flying in, or the machine is reading
     const at = this.p.turnoverAt ?? 0;
     const right = this.p.key.rotors[2];
+    const want = this.windowAt(at);
     if (lvl === 0) {
-      const sub = this.noisy[at] ? chr(this.noisy[at].positions[2]) : '';
+      // the rotor reference: every tile shows its letter, and the letter that's needed is marked
+      this.picker.revealAll();
       this.tape.mark([at], 'hint-cell');
-      this.hint(`The noise starts at the marked letter. Its small letter is <em>${sub}</em>. Which rotor has <em>${sub}</em> in the rule above the buttons?`);
+      const ref = ROTOR_NAMES.map((r, i) => `${i ? `${r} at` : `${r} moves the middle rotor at`} <em>${KICK(r)}</em>`).join(', ');
+      this.hint(`Rotor reference: ${ref} (Royal Flags Wave Kings Above). Here it has to move at letter ${at + 1}, where the window shows <em>${want}</em>.`);
     } else if (lvl === 1) {
-      const wrong = (['I', 'II', 'III', 'IV', 'V'] as RotorName[]).filter((r) => r !== right);
-      this.picker?.ruleOut(wrong.slice(0, 3));
-      this.hint('Two rotors left. Check their letters in the rule against the marked letter.');
+      const open = ROTOR_NAMES.filter((r) => r !== right && !this.picker!.button(r).disabled);
+      this.picker.ruleOut(open.slice(0, Math.max(0, open.length - 1)));
+      this.hint(`Two rotors left. The one that moves at <em>${want}</em> fixes the message.`);
     } else {
       this.tape.mark([], 'hint-cell');
-      this.picker?.onPick?.(right);
+      void (async () => {
+        await this.installRotor(right);
+        await this.useRotor();
+      })();
     }
     return true;
   }
@@ -1291,6 +1525,7 @@ export class Game {
     this.crib.show(false);
     this.menu?.show(false);
     this.picker?.show(false);
+    this.tape.setTitle('Decrypt');
     this.tape.setSubs(null);
     this.tape.setNoise(null);
     this.tape.setNote(null);
@@ -1714,37 +1949,29 @@ export class Game {
     );
   }
 
-  /** Turnover: why it turned to noise, the rule, then the player picks; the finger comes if they stall. */
-  private async tutTurnover(at: number, right: RotorName) {
-    const sub = this.noisy[at] ? chr(this.noisy[at].positions[2]) : KICK(right);
-    this.tape.mark([at], 'hint-cell');
-    await this.tutTeach({ target: this.tape.cellAt(at), say: 'Noise from here: the middle rotor kicked' });
-    await this.tutTeach({ target: this.tape.cellAt(at), say: 'Small letters: the right rotor\'s window', pic: tiles(sub, 'lit') });
-    const rule = this.picker?.el.querySelector<HTMLElement>('.rotor-rule');
-    await this.tutTeach({ target: rule, say: 'Each rotor kicks at its own letter' });
-    // already picked while looking: nothing left to point at
-    if (this.state !== 'turnover' || !this.picker || this.picker.button(right).classList.contains('right')) return;
+  /** Turnover: where the middle rotor has to move, what the small letters are, and what testing shows; then the player installs and tests. */
+  private async tutTurnover(at: number) {
+    const want = this.windowAt(at);
+    await this.tutTeach({ target: this.tape.cellAt(at), say: 'The middle rotor has to move here' });
+    await this.tutTeach({ target: this.tape.cellAt(at), say: "Small letters: the right rotor's window", pic: tiles(want, 'lit') });
+    await this.tutTeach({ target: this.picker?.el, say: 'Each rotor moves it at its own letter. Test one to find out' });
+    this.tutRotorNext();
+  }
+
+  /** Training, rotor turnover: the next thing to do, after each install, test and use. The finger comes only if they stall. */
+  private tutRotorNext() {
     const picker = this.picker;
-    this.guide!.show(
-      { target: picker.el, say: 'Which rotor?', pic: tiles(sub, 'lit') + ARROW + '<b class="gt wide">?</b>', gesture: 'none' },
-      { after: 7000, step: () => this.rotorAnswer(sub, right) },
-    );
-  }
-
-  private rotorAnswer(sub: string, right: RotorName): GuideStep | null {
-    if (this.state !== 'turnover' || !this.picker || this.picker.button(right).classList.contains('right')) return null;
-    return { target: this.picker.button(right), say: 'Its rotor', pic: tiles(sub, 'lit') + ARROW + `<b class="gt wide">${right}</b>` };
-  }
-
-  /** Turnover: a wrong rotor, and the letter it kicks at instead; then the right one. */
-  private tutWrongRotor(r: RotorName, right: RotorName) {
-    if (!this.picker) return;
+    if (!this.tutorial || this.state !== 'turnover' || !picker || this.busy) return;
     const at = this.p.turnoverAt ?? 0;
-    const sub = this.noisy[at] ? chr(this.noisy[at].positions[2]) : KICK(right);
-    this.guide!.show(
-      { target: this.picker.button(r), say: `${r} kicks at ${KICK(r)}`, pic: `<b class="gt wide">${r}</b>` + ARROW + tiles(KICK(r)) + NO, gesture: 'none' },
-      { after: 2600, step: () => this.rotorAnswer(sub, right) },
-    );
+    const right = this.p.key.rotors[2];
+    const toRight = (): GuideStep | null =>
+      this.state === 'turnover' && !this.busy && this.installed !== right ? { target: picker.button(right), say: `Try rotor ${right}` } : null;
+    if (!this.installed) return this.guide!.show({ target: picker.el, say: 'Install a rotor', gesture: 'none' }, { after: 6000, step: toRight });
+    if (this.testedWith !== this.installed) return this.guide!.show({ target: picker.testBtn, say: 'Test it' });
+    const kicks = this.lastRun.flatMap((s, i) => (s.stepped[1] ? [i] : []));
+    if (kicks.includes(at)) return this.guide!.show({ target: picker.useBtn, say: 'Right on the red box: use it', pic: YES });
+    const say = !kicks.length ? 'It never moved. Try another rotor' : kicks[0] < at ? 'Too early. Try another rotor' : 'Too late. Try another rotor';
+    this.guide!.show({ target: this.tape.cellAt(kicks[0] ?? at), say, gesture: 'none' }, { after: 4000, step: toRight });
   }
 
   /** The word around message letter i: where it starts, and its letters. */

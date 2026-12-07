@@ -273,6 +273,15 @@ export const sfx = {
     tone(90, 0.35, 0.6, 'sine', 0, 0.5);
     burst(700, 1.5, 0.18, 0.4);
   },
+  /** A rotor dropping onto the spindle: a short brass click, lighter than the middle rotor's thunk. */
+  seat() {
+    burst(2800, 5, 0.03, 0.3);
+    tone(160, 0.12, 0.28, 'triangle', 0.015, 0.7);
+  },
+  /** A wheel coming round onto its letter: a bright tick, pitched by wheel so a run of them climbs. */
+  detent(i = 0) {
+    burst(3000 + i * 450, 6, 0.03, 0.3);
+  },
   wake() {
     tone(55, 1.2, 0.25, 'sawtooth', 0, 2);
     tone(110, 1.2, 0.1, 'sine', 0.1, 2);

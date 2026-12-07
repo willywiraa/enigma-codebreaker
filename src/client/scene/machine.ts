@@ -90,6 +90,8 @@ export class EnigmaMachine {
   private lampLight = new THREE.PointLight(0xffb560, 0, 2.2, 2);
   private slipMat!: THREE.MeshStandardMaterial;
   private spinning = false;
+  /** Brass tag over the right-hand slot naming the rotor in it (turnover puzzle only). */
+  private rotorTag: THREE.Sprite | null = null;
   private selected: string | null = null;
   private hovered: Part | null = null;
   private time = 0;
@@ -585,6 +587,77 @@ export class EnigmaMachine {
   rotorPositions(): [number, number, number] {
     const [l, m, r] = this.rotors.map((r) => ((Math.round((-Math.PI / 2 - r.target) / STEP) % 26) + 26) % 26);
     return [l, m, r];
+  }
+
+  /**
+   * Swaps the rotor in slot i: lifts it clear of the well, `atTop` runs while
+   * it's out (relabel the slot), then it drops back in and seats with a nudge.
+   */
+  async swapRotor(i: number, atTop?: () => void, dur = 0.9) {
+    const r = this.rotors[i];
+    const spin = r.spin;
+    const turn = r.angle;
+    await tween(dur * 0.42, (k) => {
+      spin.position.y = lerp(0, 0.62, k);
+      r.angle = r.target = turn - k * STEP * 3; // it turns a little in the hand
+    }, ease.out);
+    atTop?.();
+    await tween(dur * 0.58, (k) => {
+      spin.position.y = lerp(0.62, 0, k);
+      r.angle = r.target = turn - STEP * 3 + k * STEP * 3;
+    }, ease.outBack);
+    spin.position.y = 0;
+    r.angle = r.target = turn;
+    r.nudge = 1;
+  }
+
+  /** A brief glow on rotor i's thumbwheel: it just moved on. */
+  nudgeRotor(i: number) {
+    this.rotors[i].nudge = 1;
+  }
+
+  /**
+   * The rotors fall into step: all three wheels turn once round together, the
+   * right one leading, and land back on the same letters. `landed(i)` fires as
+   * wheel i settles, right to left.
+   */
+  async alignRotors(dur = 1, landed?: (i: number) => void) {
+    const from = this.rotors.map((r) => r.target);
+    const lag = [0.24, 0.12, 0]; // left, middle, right
+    const done = [false, false, false];
+    await tween(
+      dur,
+      (k) =>
+        this.rotors.forEach((r, i) => {
+          const t = Math.min(1, Math.max(0, (k - lag[i]) / (1 - lag[0])));
+          r.angle = r.target = from[i] - Math.PI * 2 * ease.inOut(t);
+          if (t >= 1 && !done[i]) {
+            done[i] = true;
+            r.nudge = 1.4;
+            landed?.(i);
+          }
+        }),
+      ease.linear,
+    );
+    // a full turn is no turn: back on the same angles, so nothing eases round again
+    this.rotors.forEach((r, i) => (r.angle = r.target = from[i]));
+  }
+
+  /** Names the rotor in the right-hand slot on a brass tag over it; null takes the tag away. */
+  setRotorTag(text: string | null) {
+    if (!this.rotorTag) {
+      this.rotorTag = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true }));
+      this.rotorTag.scale.set(0.46, 0.115, 1);
+      this.rotorTag.position.set(ROTOR_X[2], ROTOR_AXIS.y + 0.62, ROTOR_AXIS.z);
+      this.rotorTag.userData.noShadow = true;
+      this.group.add(this.rotorTag);
+    }
+    this.rotorTag.visible = !!text;
+    if (!text) return;
+    const m = this.rotorTag.material;
+    m.map?.dispose();
+    m.map = nameplateTexture(text);
+    m.needsUpdate = true;
   }
 
   startSpin() {

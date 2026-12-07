@@ -1,4 +1,6 @@
-import { Enigma, idx } from '../src/shared/enigma';
+import { Enigma, idx, kickLetter, type RotorName } from '../src/shared/enigma';
+import week from '../src/shared/week.json';
+import tutorial from '../src/shared/tutorial.json';
 
 let failed = 0;
 function check(name: string, got: string, want: string) {
@@ -50,6 +52,33 @@ check(
   const e = new Enigma(key as any);
   const viaTable = [...plain].map((c) => String.fromCharCode(65 + e.pressTable()[idx(c)])).join('');
   check('pressTable matches press', viaTable, viaPress);
+}
+
+// Rotor turnover test runs: in every turnover puzzle the right rotor's notch
+// reads with no noise, and every wrong rotor leaves some, ending (or starting)
+// exactly where it kicked. The tiles' kick letters are Royal Flags Wave Kings Above.
+check('kick letters', (['I', 'II', 'III', 'IV', 'V'] as RotorName[]).map(kickLetter).join(''), 'RFWKA');
+{
+  const days = (Array.isArray(week) ? week : Object.values(week)).flat() as any[];
+  const puzzles = [...days, tutorial as any].filter((p) => p && p.turnoverAt !== undefined && p.key);
+  let n = 0;
+  for (const p of puzzles) {
+    const key = { ...p.key, plugs: p.given };
+    const truth = new Enigma(key).pressAll(p.cipher);
+    const noise = (r: RotorName) =>
+      new Enigma(key, { rightNotchOf: r })
+        .pressAll(p.cipher)
+        .map((s, i) => (s.positions[0] !== truth[i].positions[0] || s.positions[1] !== truth[i].positions[1] ? 'x' : '.'))
+        .join('');
+    for (const r of ['I', 'II', 'III', 'IV', 'V'] as RotorName[]) {
+      const got = noise(r);
+      const right = r === p.key.rotors[2];
+      if (right) check(`turnover ${n}: rotor ${r} (right) has no noise`, got, '.'.repeat(got.length));
+      else check(`turnover ${n}: rotor ${r} (wrong) has noise from letter ${p.turnoverAt + 1} or before`, String(got.includes('x') && got.indexOf('x') <= p.turnoverAt && got.lastIndexOf('x') >= p.turnoverAt - 1), 'true');
+    }
+    n++;
+  }
+  check('turnover puzzles found', String(n > 0), 'true');
 }
 
 if (failed) {

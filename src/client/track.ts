@@ -10,6 +10,8 @@ export type JourneyEvent =
   | 'crib_ruled_out'
   | 'crib_locked'
   | 'menu_closed'
+  | 'turnover_install'
+  | 'turnover_test'
   | 'turnover_pick'
   | 'machine_run_done'
   | 'cable_placed'

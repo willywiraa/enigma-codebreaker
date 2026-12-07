@@ -27,6 +27,9 @@ export interface EnigmaKey {
 export const idx = (c: string) => c.charCodeAt(0) - 65;
 export const chr = (i: number) => String.fromCharCode(65 + (((i % 26) + 26) % 26));
 
+/** The right window letter just after a rotor kicks the middle one over ("Royal Flags Wave Kings Above"). */
+export const kickLetter = (r: RotorName) => chr(idx(ROTORS[r].notch) + 1);
+
 interface Wheel {
   fwd: Int8Array;
   bwd: Int8Array;
@@ -80,11 +83,14 @@ export class Enigma {
    * `noRightTurnover` models a machine that doesn't know where the right
    * rotor's notch is: the middle rotor never kicks over from it. Used to show
    * the decrypt going wrong in the rotor-turnover puzzle.
+   * `rightNotchOf` keeps the right rotor's wiring but gives it another
+   * rotor's notch: the turnover puzzle's test runs, where only the kick moves.
    */
-  constructor(key: EnigmaKey, opts: { noRightTurnover?: boolean } = {}) {
+  constructor(key: EnigmaKey, opts: { noRightTurnover?: boolean; rightNotchOf?: RotorName } = {}) {
     this.l = makeWheel(key.rotors[0], key.rings[0], key.positions[0]);
     this.m = makeWheel(key.rotors[1], key.rings[1], key.positions[1]);
     this.r = makeWheel(key.rotors[2], key.rings[2], key.positions[2]);
+    if (opts.rightNotchOf) this.r.notch = idx(ROTORS[opts.rightNotchOf].notch);
     if (opts.noRightTurnover) this.r.notch = -1;
     this.plug = plugTable(key.plugs);
   }
@@ -145,6 +151,11 @@ export class Enigma {
     const stepped = this.step();
     const out = this.flow(idx(letter));
     return { input: letter, output: chr(out), positions: this.positions, stepped };
+  }
+
+  /** Every keypress of a letters-only message, in order. */
+  pressAll(text: string): KeyStroke[] {
+    return [...text].map((c) => this.press(c));
   }
 
   /** Encrypts/decrypts letters only; anything else is dropped. */

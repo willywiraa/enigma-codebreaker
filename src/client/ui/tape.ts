@@ -282,6 +282,7 @@ export class CribRule {
 
 export class DecryptTape {
   readonly el: HTMLDivElement;
+  private title: HTMLSpanElement;
   private body: HTMLDivElement;
   private meter: HTMLDivElement;
   private cells: HTMLDivElement[] = [];
@@ -301,11 +302,12 @@ export class DecryptTape {
     this.body = h('div', { class: 'decrypt' });
     this.meter = h('div', { class: 'cable-meter' });
     this.status = h('span', {}, '');
+    this.title = h('span', {}, label);
     this.note = h('span', {}, this.defaultNote);
     this.el = h(
       'div',
       { class: 'tape-panel fade hidden' },
-      h('div', { class: 'tape-head' }, h('span', {}, label), this.note),
+      h('div', { class: 'tape-head' }, this.title, this.note),
       this.body,
       h('div', { class: 'cables' }, this.status, this.meter),
     );
@@ -422,6 +424,10 @@ export class DecryptTape {
     this.status.textContent = text;
   }
 
+  setTitle(text: string) {
+    this.title.textContent = text;
+  }
+
   private defaultNote = 'tap a letter to pick its socket';
 
   /** The note the header falls back to. */
@@ -444,9 +450,9 @@ export class DecryptTape {
     });
   }
 
-  /** Greys out the cells from `from` on as noise, or clears it. */
-  setNoise(from: number | null) {
-    this.cells.forEach((c, i) => c.classList.toggle('noise', from !== null && i >= from));
+  /** Greys out these cells as noise; null clears it. */
+  setNoise(cells: Set<number> | null) {
+    this.cells.forEach((c, i) => c.classList.toggle('noise', !!cells?.has(i)));
   }
 
   /** Puts extra UI (like the rotor picker) at the bottom of the panel. */

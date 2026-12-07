@@ -36,7 +36,7 @@ The home screen keeps to the machine and the play button: no docket of stats (st
 
 ### The machine's pace
 
-After the crib the machine works in full view, slow enough to enjoy: the rotors whirl while the Bombe counts (3.4 s) and settle on the stop (2 s); the stop holds with its lamp lit (2.4 s); the found cables snake into the plugboard one by one (each about 0.9 s, 0.45 s apart); and the machine types the intercept at 0.14 s a letter. On a week day that is about 25 s from Lock to the cables. The read-out after the rotor pick and the finale play a little quicker (1.3×). A tap anywhere hurries any of it (3.5×), except in training.
+After the crib the Bombe counts through the settings (3.4 s), settles on the stop (2 s), and holds its lamp lit (2.4 s). The found cables snake into the plugboard, then the machine types the intercept at 0.14 s a letter. A tap hurries the cinematics outside Training. During Rotor, a swap takes about 0.9 s. The first test reads the whole intercept, pausing when the middle wheel steps. Later tests offer **Show result** during the sweep.
 
 ## Two game modes
 
@@ -55,7 +55,11 @@ Every day starts with the crib hunt. The other stages vary, always in Bletchley'
 1. **Crib hunt.** Each operator has a habit that gives away part of the message: KESTREL never misses the Biscay weather report, OSPREY always opens with "attention all stations". The player slides that phrase (the crib) along the intercept. Enigma never encrypts a letter as itself, so a spot where a crib letter sits on its twin is impossible. Tap a twin to rule the spot out for free. Press **Lock** on the spot you think is clean. A wrong Lock is a miss. A row of pips tracks all ~20 spots. Nothing turns red by itself.
 2. **Menu loop** (some days). The crib is laid over its stretch of cipher. Each column links two letters. The player taps columns until the links close a loop. Loops are what gave the Bombe something to test.
 3. **Bombe run** (watched). The machine tests rotor settings. A wrong setting lights every wire (a contradiction); the stop lights one. The run recovers the rotor settings and most cables.
-4. **Rotor turnover** (some days). The decrypt turns to noise where the middle rotor should have kicked over. The player reads the small window letter at that spot and names the right-hand rotor using Bletchley's rule, *Royal Flags Wave Kings Above* (rotors I–V kick at R, F, W, K, A).
+4. **Rotor turnover** (some days). The machine read the intercept without knowing the right-hand rotor, so the middle rotor never moved on and the message breaks partway. The rotor cover opens on the three rotors, small letters under the tape show the right rotor's window, and the letter where the middle rotor has to move gets a red box (its window letter in red) that stays put for the whole stage. The rotor box holds five rotors. Each one moves the middle rotor at its own window letter (I–V: R, F, W, K, A, Bletchley's *Royal Flags Wave Kings Above*), but a tile only says *untested* until that rotor has had a test run.
+   - **Install**: tap a rotor. The machine lifts the old one out of the right-hand slot and seats the new one with a click, a brass tag over the slot names it, and its tile rises out of the row, ringed in ink.
+   - **Test run · Free** reads the intercept with the installed rotor. The middle wheel thunks when it steps, and the tape marks the step with its window letter. Compare the target above the controls with each tile's saved result. On day 2, rotor II shows *2 / F, Too early*. The tape names the rotor that produced the print, even after another rotor goes into the slot.
+   - **Use rotor** commits the installed rotor. If the tape shows a different run, the machine tests the installed rotor first. Committing a wrong rotor costs stars in Relaxed or a mistake in Expert and removes it from the choices.
+   - When a test lands on the target, the red box turns green and the verdict reports any cable swaps still to solve. **Use rotor** locks it in. The three wheels turn together, the timing marks clear and the cover closes. On cable days the expected crib stays beside the decrypt while the player restores swaps.
 5. **Cables.** Up to 3 cables are still missing, so some letters come out swapped (WEAXHER). The player reads the swaps out of the message and plugs them until the decrypt reads clean.
 
 Three mistakes are allowed across the whole day (Expert). After the third, the intercept is lost.
@@ -75,7 +79,7 @@ The player picks the mode with the button in the HUD. It's saved on the device.
 | Wrong moves | cost stars | 3 mistakes lose the day (week mode) |
 | Timer | hidden | shown |
 
-**Help** is there when stuck. Each press is more direct: it crosses off crib spots, glows a loop column, marks where the noise starts, or marks a wrong word. Each help costs a star.
+**Help** is there when stuck. Each press is more direct: it crosses off crib spots, glows a loop column, shows the rotor reference (every rotor's letter, and the one needed), or marks a wrong word. Each help costs a star.
 
 **Stars** (1–3) = 3 − helps − ½ × slips, never below 1 unless the day is lost.
 
@@ -92,7 +96,7 @@ A first-time player (no result on record, on Reddit or this device) starts with 
   - **Crib**: ROBIN always starts with this (the crib's first word) · Enigma never turns a letter into itself (an A over an A, crossed). All spots but two are crossed off, the crib on the wrong one: *spot a letter on its twin* → its twin. Then: a twin, so the crib can't sit there · *no twins here: lock it*.
   - **Menu**: each column links two letters · a loop lets the Bombe test settings (the loop's letters round, W–E–R–W). The loop's columns glow: *link the glowing columns*. Then: loop closed, the Bombe can test it.
   - **Bombe**: the run, then only this setting fits the loop (its letters, lit) · cables swap letters: 8 of 10 found · the machine reads it.
-  - **Rotor**: noise from here, the middle rotor kicked · small letters, the right rotor's window · each rotor kicks at its own letter (on the rule). *Which rotor?* A wrong one shows the letter it kicks at instead.
+  - **Rotor**: the middle rotor has to move here · small letters, the right rotor's window · each rotor moves it at its own letter, and a test shows which. Then one step at a time: *Install a rotor* (the finger comes to the right one only if they stall) · *Test it* · after a run that misses, *Too early*, *Too late* or *It never moved*, pointing at where it moved · after a run on the red box, *Use it*.
   - **Cables**: 2 cables missing, some letters are wrong. *Find a wrong letter* (the crib first); *which letter reads right?* (the word with a "?"). Then: one cable mends every E and L.
   - **Part 2**: part 2 hides its key in these (the start and the key group), then roll to the start it gives · type, the lamps light the key · roll to the key the lamps lit · print · type it, the lamps print part 2. A slip sends the guide back a step.
 - It ends on a card with the three endings (the one reached, the others blurred under a "?"), **Today's intercept**, and **Another ending** to find the others on your own.
