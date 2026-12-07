@@ -81,7 +81,6 @@
       "message": "BISCAY WEATHER REPORT THICK FOG IN IRISH SEA",
       "stages": [
         "crib",
-        "turnover",
         "cryptogram"
       ],
       "swaps": 3,
@@ -151,8 +150,7 @@
       "message": "TO THE FLEET COMMANDER MINES BY CHRISTMAS EVE",
       "stages": [
         "crib",
-        "menu",
-        "turnover"
+        "menu"
       ],
       "swaps": 0,
       "part2": {
@@ -292,7 +290,6 @@
       "stages": [
         "crib",
         "menu",
-        "turnover",
         "cryptogram"
       ],
       "swaps": 3,
@@ -431,7 +428,6 @@
       "message": "ATTENTION ALL STATIONS JANUARY KEYS GO NORTH",
       "stages": [
         "crib",
-        "turnover",
         "cryptogram"
       ],
       "swaps": 3,

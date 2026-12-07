@@ -75,7 +75,7 @@
         "crib": "WEATHER SHIP REPORTING"
       },
       "message": "WEATHER SHIP REPORTING NOW ON STATION NORTH",
-      "stages": ["crib", "menu", "turnover"],
+      "stages": ["crib", "menu"],
       "swaps": 0,
       "part2": {
         "england": "MAYEN",
@@ -207,7 +207,7 @@
         "crib": "NOON POSITION REPORT"
       },
       "message": "NOON POSITION REPORT HALIFAX CONVOY SIGHTED",
-      "stages": ["crib", "turnover", "cryptogram"],
+      "stages": ["crib", "cryptogram"],
       "swaps": 3,
       "part2": {
         "england": "SLIGO",
@@ -273,7 +273,7 @@
         "crib": "TO THE FLEET COMMANDER"
       },
       "message": "TO THE FLEET COMMANDER WE ATTACK AT MIDNIGHT",
-      "stages": ["crib", "menu", "turnover", "cryptogram"],
+      "stages": ["crib", "menu", "cryptogram"],
       "swaps": 3,
       "part2": {
         "england": "FOYLE",

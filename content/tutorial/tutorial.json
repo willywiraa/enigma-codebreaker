@@ -5,9 +5,8 @@
     "crib": "WEATHER REPORT CHANNEL"
   },
   "message": "WEATHER REPORT CHANNEL CLEAR BOMBERS AT DAWN",
-  "stages": ["crib", "menu", "turnover", "cryptogram"],
+  "stages": ["crib", "menu", "cryptogram"],
   "swaps": 2,
-  "right": "III",
   "part2": {
     "england": "DOVER",
     "german": "ELHAM",

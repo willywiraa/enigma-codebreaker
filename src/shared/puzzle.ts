@@ -74,9 +74,10 @@ export type StageKind = 'crib' | 'menu' | 'turnover' | 'cryptogram';
 
 /**
  * The Rotor stage (turnover: test the five rotors, use the right one) is switched
- * off for now. Days that list it skip it: the Bombe run then names all three
- * rotors and reads the message without the broken stretch. Its code and every
- * day's turnover data stay, so setting this back to true brings it back.
+ * off for now. No day lists it (week:check refuses it), and a day that did would
+ * skip it: the Bombe run then names all three rotors and reads the message
+ * without the broken stretch. Its code stays: to bring it back, set this to true
+ * and write turnover into the days that should have it.
  */
 export const ROTOR_STAGE = false;
 

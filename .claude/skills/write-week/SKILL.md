@@ -12,7 +12,7 @@ The weekly update is done by a dev in Claude: you write the week, the code ciphe
 3. Write `content/weeks/week-NN.json` in the same shape as `content/weeks/week-01.json`: `week`, `plot` (a few sentences, with loose ends for next week), and 7 `days`, each with
    - `operator` `{ callSign, habit, crib }`,
    - `message` (capitals and single spaces; **37–39 letters** not counting spaces; contains the crib once),
-   - `stages` (`crib` first, then any of `menu`, `turnover`, `cryptogram` in that order; the game skips `turnover` while `ROTOR_STAGE` is off in `src/shared/puzzle.ts`, but keep writing it in so the week is ready when it's back on),
+   - `stages` (`crib` first, then any of `menu`, `turnover`, `cryptogram` in that order; leave `turnover` out while the Rotor stage is switched off, `ROTOR_STAGE` in `src/shared/puzzle.ts`: `week:check` refuses it),
    - `swaps` (2–3 with `cryptogram`, else 0),
    - `part2` `{ england, german, unhinged, lines: { england, decoy, unhinged, gibberish, lost }, scenes: { england: { shot, camera, beats, sound, captions }, german: { … }, unhinged: { … } } }`: three new clips a day, never reused. Each clip's Flow prompt is detailed: a camera move with energy, three timed beats (start, build, payoff) and what's heard. `captions` are the two lines the game types over the clip, the setup then the punchline (64 characters at most each): they make the joke land. The story guide says what each clip shows and how to write all of it.
 

@@ -149,10 +149,8 @@
   ],
   "stages": [
    "crib",
-   "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 13,
   "part2": {
    "clear": "WYA",
    "indicator": "DXC",
@@ -189,7 +187,7 @@
     ]
    }
   },
-  "source": "e71a0c0922"
+  "source": "77cf00c5a7"
  },
  {
   "operator": {
@@ -340,10 +338,8 @@
   "missing": [],
   "stages": [
    "crib",
-   "menu",
-   "turnover"
+   "menu"
   ],
-  "turnoverAt": 15,
   "menuLoop": [
    0,
    2,
@@ -388,7 +384,7 @@
     ]
    }
   },
-  "source": "55a059055e"
+  "source": "8d198a8d0e"
  },
  {
   "operator": {
@@ -548,10 +544,8 @@
   "stages": [
    "crib",
    "menu",
-   "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 23,
   "menuLoop": [
    0,
    5,
@@ -594,7 +588,7 @@
     ]
    }
   },
-  "source": "b96cadafcc"
+  "source": "d1475c4164"
  },
  {
   "operator": {
@@ -841,10 +835,8 @@
   ],
   "stages": [
    "crib",
-   "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 14,
   "part2": {
    "clear": "KGT",
    "indicator": "TFP",
@@ -881,7 +873,7 @@
     ]
    }
   },
-  "source": "5bbb3491d9"
+  "source": "e084e5f3b6"
  },
  {
   "operator": {
@@ -1038,10 +1030,8 @@
   "missing": [],
   "stages": [
    "crib",
-   "menu",
-   "turnover"
+   "menu"
   ],
-  "turnoverAt": 17,
   "menuLoop": [
    0,
    18,
@@ -1084,7 +1074,7 @@
     ]
    }
   },
-  "source": "4e9b55c2fe"
+  "source": "f17b930d14"
  },
  {
   "operator": {
@@ -1243,10 +1233,8 @@
   "stages": [
    "crib",
    "menu",
-   "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 16,
   "menuLoop": [
    1,
    11,
@@ -1290,7 +1278,7 @@
     ]
    }
   },
-  "source": "43faa128f7"
+  "source": "cb5cb04d94"
  },
  {
   "operator": {
@@ -1541,10 +1529,8 @@
   ],
   "stages": [
    "crib",
-   "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 15,
   "part2": {
    "clear": "SZS",
    "indicator": "THK",
@@ -1576,7 +1562,7 @@
     ]
    }
   },
-  "source": "682948596c"
+  "source": "7a4bf8e410"
  },
  {
   "operator": {
@@ -1632,10 +1618,8 @@
   "missing": [],
   "stages": [
    "crib",
-   "menu",
-   "turnover"
+   "menu"
   ],
-  "turnoverAt": 19,
   "menuLoop": [
    2,
    16,
@@ -1673,7 +1657,7 @@
     ]
    }
   },
-  "source": "75fe725b0c"
+  "source": "5d602a3d5e"
  },
  {
   "operator": {
@@ -1827,10 +1811,8 @@
   "stages": [
    "crib",
    "menu",
-   "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 21,
   "menuLoop": [
    0,
    10,
@@ -1868,7 +1850,7 @@
     ]
    }
   },
-  "source": "146376225c"
+  "source": "4d3e0e9324"
  },
  {
   "operator": {
@@ -2015,10 +1997,8 @@
   ],
   "stages": [
    "crib",
-   "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 19,
   "part2": {
    "clear": "UVP",
    "indicator": "WHT",
@@ -2050,7 +2030,7 @@
     ]
    }
   },
-  "source": "fa03f483cc"
+  "source": "442c8136f8"
  },
  {
   "operator": {
@@ -2196,10 +2176,8 @@
   "missing": [],
   "stages": [
    "crib",
-   "menu",
-   "turnover"
+   "menu"
   ],
-  "turnoverAt": 25,
   "menuLoop": [
    0,
    11,
@@ -2237,7 +2215,7 @@
     ]
    }
   },
-  "source": "819edb1913"
+  "source": "6cb4f345e8"
  },
  {
   "operator": {
@@ -2391,10 +2369,8 @@
   ],
   "stages": [
    "crib",
-   "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 15,
   "part2": {
    "clear": "BHJ",
    "indicator": "QSW",
@@ -2426,7 +2402,7 @@
     ]
    }
   },
-  "source": "4479c0fa54"
+  "source": "dbbedd46c2"
  },
  {
   "operator": {
@@ -2484,10 +2460,8 @@
   "stages": [
    "crib",
    "menu",
-   "turnover",
    "cryptogram"
   ],
-  "turnoverAt": 20,
   "menuLoop": [
    1,
    12,
@@ -2527,7 +2501,7 @@
     ]
    }
   },
-  "source": "03e633bef8"
+  "source": "c5335c9da8"
  },
  {
   "operator": {

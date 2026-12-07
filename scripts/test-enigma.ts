@@ -1,6 +1,7 @@
 import { Enigma, idx, kickLetter, type RotorName } from '../src/shared/enigma';
 import week from '../src/shared/week.json';
 import tutorial from '../src/shared/tutorial.json';
+import { ROTOR_STAGE } from '../src/shared/puzzle';
 
 let failed = 0;
 function check(name: string, got: string, want: string) {
@@ -78,7 +79,9 @@ check('kick letters', (['I', 'II', 'III', 'IV', 'V'] as RotorName[]).map(kickLet
     }
     n++;
   }
-  check('turnover puzzles found', String(n > 0), 'true');
+  // no day has the Rotor stage while it's switched off, so there may be none to test
+  if (ROTOR_STAGE) check('turnover puzzles found', String(n > 0), 'true');
+  else console.log(`SKIP  turnover puzzles: the Rotor stage is switched off (${n} found)`);
 }
 
 if (failed) {

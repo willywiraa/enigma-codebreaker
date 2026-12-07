@@ -52,7 +52,7 @@ Every day starts with the crib hunt. The other stages vary, always in Bletchley'
 
 **crib hunt → menu loop → Bombe run → rotor turnover → cables**
 
-**The rotor turnover stage is switched off for now** (`ROTOR_STAGE` in `src/shared/puzzle.ts`). Days that list it skip it: the Bombe run names all three rotors and the machine reads the message without the broken stretch, so those days go straight on to the cables, or to the ending when they have none. Training skips it too. Its code and every day's turnover data stay; set `ROTOR_STAGE` back to `true` to bring it back. Step 4 below describes it as it plays when it's on.
+**The rotor turnover stage is switched off for now** (`ROTOR_STAGE` in `src/shared/puzzle.ts`). No day lists it: weeks 1–4 and Training had it taken out of their stages on 2026-12-07 (the puzzles themselves didn't change), and `week:check` refuses it in new weeks. If a day did list it, the game would skip it: the Bombe run names all three rotors and the machine reads the message without the broken stretch. Its code stays. To bring it back, set `ROTOR_STAGE` to `true` and write `turnover` into the days that should have it (they rebuild). Step 4 below describes it as it plays when it's on.
 
 1. **Crib hunt.** Each operator has a habit that gives away part of the message: KESTREL never misses the Biscay weather report, OSPREY always opens with "attention all stations". The player slides that phrase (the crib) along the intercept. Enigma never encrypts a letter as itself, so a spot where a crib letter sits on its twin is impossible. Tap a twin to rule the spot out for free. Press **Lock** on the spot you think is clean. A wrong Lock is a miss. A row of pips tracks all ~20 spots. Nothing turns red by itself.
 2. **Menu loop** (some days). The crib is laid over its stretch of cipher. Each column links two letters. The player taps columns until the links close a loop. Loops are what gave the Bombe something to test.
@@ -170,11 +170,11 @@ Week 1 (`content/weeks/week-01.json`); from week 2 on, each week is written fres
 | Day | Operator | Message | Stages | Part 2: England · German · Unhinged |
 |---|---|---|---|---|
 | 1 | OSPREY | Attention all stations: convoy sails Friday | crib, cables | MALIN · CLYDE · GEESE |
-| 2 | KESTREL | Biscay weather report: fog will hide the convoy | crib, turnover, cables | LUNDY · WIGHT · WHALE |
+| 2 | KESTREL | Biscay weather report: fog will hide the convoy | crib, cables | LUNDY · WIGHT · WHALE |
 | 3 | MERLIN | To the fleet commander: a spy is aboard the ship | crib, cables | ARGUS · EAGLE · LLAMA |
-| 4 | HERON | The cook has vanished, nothing else to report | crib, menu, turnover | FOWEY · POOLE · PIANO |
+| 4 | HERON | The cook has vanished, nothing else to report | crib, menu | FOWEY · POOLE · PIANO |
 | 5 | CURLEW | Noon position report: empty lifeboat sighted | crib, menu, cables | START · BERRY · SOCKS |
-| 6 | MERLIN | To the fleet commander: the cook was their spy | crib, menu, turnover, cables | FAROE · ARRAN · TUBAS |
+| 6 | MERLIN | To the fleet commander: the cook was their spy | crib, menu, cables | FAROE · ARRAN · TUBAS |
 | 7 | OSPREY | Attention all stations: the convoy turns back | crib, cables | LEITH · BLYTH · GOATS |
 
 ---

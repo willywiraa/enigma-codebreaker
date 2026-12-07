@@ -56,7 +56,7 @@ They're in `content/story-guide.md` (what Claude reads before writing) and check
 
 - **The AI writes; the code ciphers.** The model never encrypts anything. The generator does the encryption and checks fairness.
 - **Messages and cribs follow the week rules** in [content.md](content.md#what-makes-a-puzzle-fair): 37–39 letters, an 18–20-letter crib, 2–3 missing cables with the cryptogram.
-- **Every day starts with the crib hunt.** Any mix of menu loop, turnover and cables can follow, in Bletchley's order.
+- **Every day starts with the crib hunt.** Any mix of menu loop, turnover and cables can follow, in Bletchley's order. Turnover (the Rotor stage) is switched off for now, so leave it out: `week:check` refuses it.
 - **The three words are five letters each.** The true word is the real target, the decoy a believable wrong one, and the unhinged word absurd. No word repeats within 8 weeks.
 - **The three words must hide easily in one cipher:** no repeated letters within a word, and no letter in the same place in two of the day's words. In week 2, BARRA / LEWIS / SEALS (both ending in S) never built; MINCH / SLEAT / SQUID built easily.
 - **Each day has three scenes** (`part2.scenes`), one per ending. England shows the England line happening. German shows the Germans getting away with it; that one clip plays after the decoy, gibberish and lost cards alike, so it must fit all three. Unhinged shows the absurd word.

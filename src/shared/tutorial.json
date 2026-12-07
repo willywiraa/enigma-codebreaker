@@ -54,10 +54,8 @@
  "stages": [
   "crib",
   "menu",
-  "turnover",
   "cryptogram"
  ],
- "turnoverAt": 13,
  "menuLoop": [
   0,
   7,
@@ -99,5 +97,5 @@
    "unhinged": "tutorial/unhinged.mp4"
   }
  },
- "source": "2265219883"
+ "source": "58864ea0f5"
 }

@@ -85,11 +85,9 @@
       "message": "BISCAY WEATHER REPORT FOG WILL HIDE THE CONVOY",
       "stages": [
         "crib",
-        "turnover",
         "cryptogram"
       ],
       "swaps": 3,
-      "right": "I",
       "part2": {
         "england": "LUNDY",
         "german": "WIGHT",
@@ -235,11 +233,9 @@
       "message": "THE COOK HAS VANISHED NOTHING ELSE TO REPORT",
       "stages": [
         "crib",
-        "menu",
-        "turnover"
+        "menu"
       ],
       "swaps": 0,
-      "right": "III",
       "part2": {
         "england": "FOWEY",
         "german": "POOLE",
@@ -387,11 +383,9 @@
       "stages": [
         "crib",
         "menu",
-        "turnover",
         "cryptogram"
       ],
       "swaps": 3,
-      "right": "V",
       "part2": {
         "england": "FAROE",
         "german": "ARRAN",

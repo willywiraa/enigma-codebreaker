@@ -7,7 +7,7 @@
 //      npm run week:check -- --week 2  one week
 import { lettersOnly, type RotorName } from '../src/shared/enigma';
 import { ENDINGS } from '../src/shared/endings';
-import type { StageKind } from '../src/shared/puzzle';
+import { ROTOR_STAGE, type StageKind } from '../src/shared/puzzle';
 import { mulberry32 } from '../src/shared/rng';
 import { Scrambler, solvePart2 } from './endings';
 import { firstDayOf, isMain, loadWeeks, type WeekDay, type WeekFile } from './week-content';
@@ -41,6 +41,7 @@ export function checkDay(d: WeekDay, label: string): string[] {
   if (stages[0] !== 'crib') bad('every day starts with the crib stage');
   if (stages.some((s) => !ORDER.includes(s))) bad(`unknown stage in ${JSON.stringify(stages)}`);
   if (new Set(stages).size !== stages.length) bad('a stage appears twice');
+  if (!ROTOR_STAGE && stages.includes('turnover')) bad('the Rotor stage (turnover) is switched off: leave it out (ROTOR_STAGE in src/shared/puzzle.ts)');
   if (stages.some((s, i) => i > 0 && ORDER.indexOf(s) <= ORDER.indexOf(stages[i - 1]))) bad(`stages must follow Bletchley's order: ${ORDER.join(', ')}`);
   if (stages.length < 2) bad('a day needs at least one stage after the crib');
   const cables = stages.includes('cryptogram');

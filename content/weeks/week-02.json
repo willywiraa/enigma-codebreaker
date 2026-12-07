@@ -85,7 +85,6 @@
       "message": "BISCAY WEATHER REPORT GALES BY TUESDAY NIGHT",
       "stages": [
         "crib",
-        "turnover",
         "cryptogram"
       ],
       "swaps": 3,
@@ -235,8 +234,7 @@
       "message": "CODEBOOKS SENT BY SEA NOTHING ELSE TO REPORT",
       "stages": [
         "crib",
-        "menu",
-        "turnover"
+        "menu"
       ],
       "swaps": 0,
       "part2": {
@@ -386,7 +384,6 @@
       "stages": [
         "crib",
         "menu",
-        "turnover",
         "cryptogram"
       ],
       "swaps": 3,

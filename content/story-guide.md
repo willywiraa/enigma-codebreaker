@@ -45,9 +45,9 @@ bird call sign and a habit written as one short line that names the crib.
   spaces), containing the operator's crib once.
 - The crib: **18–20 letters**, the operator's habitual phrase.
 - `stages`: start with `crib`, then any of `menu`, `turnover`, `cryptogram` in that
-  order. Vary them across the week; most days have `cryptogram`. The game skips
-  `turnover` while the Rotor stage is switched off (`ROTOR_STAGE` in
-  `src/shared/puzzle.ts`); keep writing it in so the week is ready when it's back on.
+  order. Vary them across the week; most days have `cryptogram`. Leave `turnover`
+  out while the Rotor stage is switched off (`ROTOR_STAGE` in `src/shared/puzzle.ts`):
+  `week:check` refuses it.
 - `swaps`: 2 or 3 with `cryptogram`, 0 without.
 - Part 2 words: five capital letters each, all three different, and no word used in the
   last 8 weeks (you are given the list). England is a real place that fits the story;

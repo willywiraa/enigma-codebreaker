@@ -20,7 +20,7 @@ Both JSON files are generated. Edit the scripts or the week files, not the JSON.
 
 ## The tutorial
 
-Training is one fixed intercept (ROBIN, "WEATHER REPORT CHANNEL CLEAR BOMBERS AT DAWN": crib, menu, turnover with rotor III, two missing cables, and a part 2 with DOVER, ELHAM and SCONE). It's written in `content/tutorial/tutorial.json` exactly like a day of a week file and checked by the same rules.
+Training is one fixed intercept (ROBIN, "WEATHER REPORT CHANNEL CLEAR BOMBERS AT DAWN": crib, menu and two missing cables (it had the Rotor stage, with rotor III, until that was switched off), and a part 2 with DOVER, ELHAM and SCONE). It's written in `content/tutorial/tutorial.json` exactly like a day of a week file and checked by the same rules.
 
 ```
 npm run tutorial              # builds it if the message, crib, stages or words changed (minutes), else copies lines, captions and clips in
@@ -82,7 +82,7 @@ Every key is found by search, so each day is solvable and about as hard as the l
 **Week** (`generate-week.ts`), per stage:
 - **Crib:** exactly one clean spot out of about 20. Messages run 37–39 letters with 19–20-letter cribs.
 - **Menu:** the crib's letter pairs contain a loop of 3–6 letters.
-- **Turnover:** the middle rotor kicks exactly once, well inside the message, and the decrypt is clearly noise after it. Turnover days use rotors I, III and V, so the answer changes.
+- **Turnover** (the Rotor stage, switched off for now): the middle rotor kicks exactly once, well inside the message, and the decrypt is clearly noise after it. Turnover days use rotors I, III and V, so the answer changes.
 - **Cables:** each missing cable is a clean two-way swap that garbles 2+ letters. 25–45% of the message is garbled. The crib gives away some swaps, never all.
 
 Week keys are built in order: missing cables first, then rotor settings that keep those letters out of the cipher, then the given cables.
