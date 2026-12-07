@@ -24,3 +24,6 @@ content/creatures/*/
 
 # days the week builder finished, kept between runs
 .cache/
+
+# trailer working files: raw recordings, music, renders (kept on D:, never in git)
+content/trailer/

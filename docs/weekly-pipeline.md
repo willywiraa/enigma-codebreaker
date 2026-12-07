@@ -12,8 +12,11 @@ npm run week:prep                   # steps 2–5
                                     # step 6: make the 21 clips in Flow from the shot sheet
 npm run week:publish -- --week N    # step 7: finish the clips, update week.json, keep the clips in budget
 npm run week:storage                # any time: what each week's clips take
-npm run upload                      # the new version takes the week live (then publish as usual)
+npm run upload                      # a new private version of the app
+node scripts/devvit.mjs install <subreddit>   # on each subreddit that runs the game: takes the week live there
 ```
+
+**Don't publish the app (`devvit publish`) for now.** It's entered in Reddit's hackathon, and Reddit asks entrants to keep apps unpublished until the hackathon is over. Uploaded apps stay private and can be installed on subreddits under 200 members, which is what the hackathon needs. An upload doesn't update a subreddit by itself (only the playtest subreddit follows saves), so install the new version on each subreddit after every upload.
 
 The week is written in Claude (the desktop app or Claude Code, on your existing plan), so there is no API key for the writing. The only key is `FAL_KEY` for the stills, in `.env` at the repo root (gitignored) or as a user environment variable (`FAL_KEY` or `FAL_API_KEY`). Without it, `week:prep` skips the stills.
 
@@ -35,7 +38,7 @@ Week N holds days 7(N−1) to 7N−1, counted from the week epoch (Sunday 6 Dec 
 | 4. Still images | `npm run week:stills -- --week N` | fal.ai, with the [style kit](#the-style-kit) | 21 stills: `content/weeks/week-NN/stills/dayD-england.png`, `-german.png` and `-unhinged.png` |
 | 5. Shot sheet | `npm run week:sheet -- --week N` | Script | `content/weeks/week-NN/shot-sheet.html`: each clip's still, the card it leads into, its Flow prompt and file name |
 | 6. Videos | by hand | Willy or Felix, in Google Flow | 21 clips saved in `content/weeks/week-NN/clips/` as `dayD-<ending>.mp4` |
-| 7. Check and publish | `npm run week:publish -- --week N`, then `npm run upload` | Willy or Felix | Every clip gets the [same finish](#the-same-finish-on-every-clip), `week.json` gets the clips, the oldest weeks' clips retire if the [budget](#keeping-the-app-small) is full, the script prints the week's lines to read, and the upload takes it live |
+| 7. Check and publish | `npm run week:publish -- --week N`, then `npm run upload` and `devvit install` | Willy or Felix | Every clip gets the [same finish](#the-same-finish-on-every-clip), `week.json` gets the clips, the oldest weeks' clips retire if the [budget](#keeping-the-app-small) is full, the script prints the week's lines to read, and the install takes it live |
 
 `/write-week` (a project skill in `.claude/skills/write-week/`) walks Claude through step 1 and then runs `npm run week:prep`, which does steps 2–5. You can also write the week file by hand and run `npm run week:prep` yourself.
 
@@ -43,7 +46,7 @@ Week N holds days 7(N−1) to 7N−1, counted from the week epoch (Sunday 6 Dec 
 
 - **Sunday:** write week N+1 and run `week:prep` (stills and shot sheet), while week N goes live.
 - **Sunday to Friday:** make about three or four clips a day in Flow, across both accounts.
-- **Saturday:** `week:publish`, then `npm run upload`, so week N+1 is live on Sunday.
+- **Saturday:** `week:publish`, then `npm run upload` and install it, so week N+1 is live on Sunday.
 
 Without every clip the week still plays: the publish step with `--allow-missing` ships it, and an ending without a clip shows **its still** instead (a small JPEG made from `stills/`, with the clip's frame and grade), the camera slowly closing in for 5 seconds before the card. Publish again as clips come in: each finished clip replaces its still. Clips already finished are left as they are, since a new encode changes every byte and bloats the repo; to replace one, save the remade clip over the old one in `clips/` (it's newer, so it's finished again), or add `--refinish` after a change to the finish. The .jpg beside each clip is also that ending's picture on the Reddit feed card, which shows the day's three endings side by side: the still, or once the clip is made, a small frame from it 3 seconds in, the middle of the build beat (about 30 KB, `posterFrom` in `scripts/clips.ts`). The stills take about 1.3 MB a week.
 

@@ -101,5 +101,6 @@ if (isMain(import.meta.url)) {
   if (bare.length) console.log(`\nNo clip and no still (those endings show the card alone): ${bare.join(', ')}`);
   if (retired.length) console.log(`\nRetired the clips of week ${retired.join(', ')} to stay in budget: those posts now show the ending cards alone.`);
   console.log(`\n${storageReport()}`);
-  console.log('To go live: npm run upload (private test), then node scripts/devvit.mjs publish --bump patch.');
+  // the app stays unpublished through Reddit's hackathon: a private upload, installed on each subreddit by hand
+  console.log('To go live: npm run upload, then node scripts/devvit.mjs install <subreddit> on each subreddit that runs the game. Don\'t run devvit publish.');
 }
