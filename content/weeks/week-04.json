@@ -25,11 +25,11 @@
         "scenes": {
           "england": {
             "shot": "A line of U-boats leaving harbour at night past a rocky island, a submarine's periscope watching from the dark water",
-            "camera": "Fast low tracking shot racing along the water beside the line of U-boats",
+            "camera": "Fast low tracking shot racing along the water beside the three U-boats",
             "beats": [
-              "The U-boats slide out past the dark island one after another, their wakes silver in the moonlight.",
-              "A torpedo trail streaks across the water just ahead of the lead boat, and the line breaks apart in alarm.",
-              "Two U-boats swing round and race back towards the harbour, while the rest crash-dive in bursts of foam."
+              "Under the red moon three U-boats slide out past the rocky island in a line, their wakes glinting orange.",
+              "Far out on the open water a lone submarine lies low and still, and a torpedo trail streaks from it towards the line.",
+              "The lead U-boat swings hard back towards the island while the others crash-dive in bursts of foam."
             ],
             "sound": "harbour water lapping, rumbling diesels in a line, the high whine of a passing torpedo, then engines racing and diving hisses",
             "captions": [
@@ -39,11 +39,11 @@
           },
           "german": {
             "shot": "A long line of U-boats sailing out of a harbour at night past a concrete pier, small figures waving from the end",
-            "camera": "Sweeping crane shot rising from the pier as the line of U-boats passes",
+            "camera": "Sweeping crane shot rising from the end of the pier as the line of boats passes",
             "beats": [
-              "On the end of the pier a few small figures wave as the first U-boat slides past, its crew lined up on deck.",
-              "Boat after boat follows her out of the harbour mouth, their engines churning the black water white.",
-              "The camera rises high as the whole line heads out past the island into the open sea under the moon."
+              "At the end of the long pale pier two figures wave as the first grey boat slides past, more walking out to watch.",
+              "Boat after boat follows her out in a long line under the moon, their engines churning the black water white.",
+              "The camera rises high as the whole line heads out past the dark headland into the open sea."
             ],
             "sound": "harbour water slapping the pier, diesel engines rumbling one after another, a ship's bell, then the engines fading out to sea",
             "captions": [
@@ -53,11 +53,11 @@
           },
           "unhinged": {
             "shot": "U-boat sailors on deck at night wiping their eyes as they haul long strings of onions up from an open hatch",
-            "camera": "Fast handheld rush along the deck past the sailors to the open hatch",
+            "camera": "Fast handheld rush across the red deck past the sailors to the open hatch",
             "beats": [
-              "A sailor heaves a long string of onions up out of the hatch and passes it along, rubbing his eyes with his sleeve.",
-              "More and more onions come up and pile across the deck, and every sailor in the line is wiping his eyes.",
-              "The whole crew stand sniffling on the deck as the boat sails out to sea, onions heaped to the top of the tower."
+              "Long strings of onions hang from the mast down into the open hatch, and a sailor hauls on one, rubbing his eyes.",
+              "More onions tumble up out of the hatch and roll across the deck, and the two sailors behind him wipe their eyes too.",
+              "The whole deck is heaped with onions as the boat sails on under the moon, every man sniffling into his sleeve."
             ],
             "sound": "harbour water and diesel engines, the papery rustle of onion strings, loud sniffing all along the deck, then a trumpeting nose blow",
             "captions": [
@@ -91,11 +91,11 @@
         "scenes": {
           "england": {
             "shot": "A cruiser racing through an icy sea below a huge snow-covered volcano, a small weather ship fleeing into the pack ice ahead",
-            "camera": "Fast aerial chase low over the ice behind the cruiser's bow",
+            "camera": "Fast low push across the ice floes towards the big ship's charging bow",
             "beats": [
-              "Ice floes scrape along the cruiser's sides as she charges through the freezing sea, the white volcano towering behind.",
-              "Ahead the little weather ship turns sharply and pushes into the pack ice, floes crunching against her bow.",
-              "The cruiser slows at the ice edge as the weather ship disappears into the white, her smoke drifting away."
+              "The big ship ploughs towards us through the floes below the towering white mountain, ice bursting from her bow.",
+              "Far behind her the little weather ship turns sharply and pushes off into the pack ice, floes crunching against her hull.",
+              "The big ship swings round to chase, but the weather ship is already lost among the ice, her smoke drifting away."
             ],
             "sound": "grinding ice against steel, the cruiser's engines roaring, floes cracking and booming, then the wind over the ice",
             "captions": [
@@ -105,13 +105,13 @@
           },
           "german": {
             "shot": "A small iced-up weather ship alone on a dark Arctic sea, a sailor on deck letting go of a white weather balloon",
-            "camera": "Fast crane rising with the balloon from the deck high above the ship",
+            "camera": "Fast crane rising from the deck up the line to the balloon and beyond",
             "beats": [
-              "On the iced-up deck a sailor lets go of a white weather balloon, and it lurches up into the wind.",
-              "The camera rises with it, the little ship shrinking below on the vast dark sea, ice floes all around.",
-              "High above, the balloon sails off into the pale Arctic sky, and the ship's radio mast glints far below."
+              "High above the little weather ship a white balloon tugs at its line in the Arctic wind, snowy peaks all around.",
+              "On deck a sailor lets the line go, and the balloon lurches free and climbs, the ship shrinking below among the floes.",
+              "The balloon sails off over the mountains into the pale sky as the ship's radio starts tapping out the forecast."
             ],
-            "sound": "Arctic wind, the creak of ice on rigging, the balloon snapping free, then the faint crackle and tap of a radio sending",
+            "sound": "Arctic wind, the creak of rigging, a line whipping free, then the faint crackle and tap of a radio sending",
             "captions": [
               "On station, at the top of the world.",
               "The forecasts went out every day, and every boat got them."
@@ -119,16 +119,16 @@
           },
           "unhinged": {
             "shot": "A small weather ship steaming past an ice floe in the Arctic with a single tall palm tree growing on it",
-            "camera": "Fast orbit around the ice floe and its palm tree as the ship passes",
+            "camera": "Fast orbit around the ice floe and its palm tree as the ship steams past",
             "beats": [
-              "The weather ship steams through the freezing grey sea between ice floes, snow blowing across her deck.",
-              "A floe drifts past with a tall palm tree on it, its fronds frosted white and waving in the icy wind.",
-              "The crew line the rail staring at it, and one raises his binoculars, lowers them, and raises them again."
+              "The little weather ship steams past a tall ice floe with a single palm tree growing on top.",
+              "Two of her crew stand on the floe beneath it, staring up, and one reaches up and shakes a frosted frond.",
+              "Snow showers down on them both, and they turn to the ship and shrug as the palm waves on in the icy wind."
             ],
             "sound": "howling Arctic wind, ice knocking against the hull, frozen palm fronds rustling and creaking, then the ship's engine thudding on",
             "captions": [
               "The tape said PALMS. Her first report from the Arctic.",
-              "HQ asked her to look again. She did. Still palms."
+              "HQ asked her to look again. Two men went to check. Still palms."
             ]
           }
         }
@@ -148,8 +148,8 @@
         "german": "KILDA",
         "unhinged": "CABER",
         "lines": {
-          "england": "Flying boats found the pack gathering off the Butt of Lewis. It scattered west before it could form a line.",
-          "decoy": "The flying boats searched round St Kilda. The pack gathered off Lewis unseen.",
+          "england": "A patrol plane found the pack gathering off the Butt of Lewis. It scattered west before it could form a line.",
+          "decoy": "The patrol planes searched round St Kilda. The pack gathered off Lewis unseen.",
           "unhinged": "The pack gathered off Lewis and spent the day tossing a caber for Hogmanay. Nobody won.",
           "gibberish": "HQ couldn't read it. The pack gathered for New Year's Eve unseen.",
           "lost": "The intercept went unread. The pack gathered off Lewis unseen."
@@ -157,25 +157,25 @@
         "scenes": {
           "england": {
             "shot": "A flying boat diving out of grey cloud towards U-boats on the surface below a lighthouse on a sheer northern headland",
-            "camera": "Steep dive behind the flying boat down through the cloud towards the sea",
+            "camera": "Steep dive behind the plane down past the lighthouse towards the sea",
             "beats": [
-              "The flying boat bursts out of the grey cloud and dives, the lighthouse on the headland flashing past below.",
-              "On the sea ahead the gathering U-boats spot it and scatter, crews scrambling down their hatches.",
-              "Bombs burst in white columns behind the last diving boat as the flying boat roars low overhead and climbs away."
+              "The patrol plane bursts out of the cloud past the lighthouse on the black cliff, where two keepers point up at it.",
+              "It banks into a steep dive at the boat smoking along at the foot of the cliff.",
+              "The boat turns hard and flees west trailing smoke as the plane roars low over her and climbs away."
             ],
-            "sound": "engines howling in a steep dive, wind rushing past, hatches slamming and diving hisses, then bombs bursting and engines climbing",
+            "sound": "engines howling in a steep dive, wind rushing past the cliff, a boat's engine racing, then the plane climbing away",
             "captions": [
-              "The Butt of Lewis. A flying boat came out of the cloud.",
+              "The Butt of Lewis. A patrol plane came out of the cloud.",
               "The pack scattered west. No line, no plan."
             ]
           },
           "german": {
             "shot": "U-boats meeting in a heavy swell under low winter cloud off a rugged island, one by one forming a long line",
-            "camera": "Fast low tracking shot racing down the forming line of U-boats",
+            "camera": "Fast low tracking shot racing ahead of the lead U-boat through the swell",
             "beats": [
-              "The first U-boat rides the heavy swell, waves bursting over her bow under the low grey cloud.",
-              "One after another more U-boats appear out of the murk and take their places beside her in a long line.",
-              "The finished line turns together and heads west into the swell, ready for New Year's Eve."
+              "The lead U-boat drives through the heavy swell beneath the tall cliffs, waves bursting over her bow, crew braced on the tower.",
+              "Behind her more boats fall into line one after another, and another comes up alongside out of the haze.",
+              "The whole line turns west together past the island under the red sun, ready for New Year's Eve."
             ],
             "sound": "heavy swell crashing over steel bows, diesel engines in the murk, then many engines rumbling together in a line",
             "captions": [
@@ -185,11 +185,11 @@
           },
           "unhinged": {
             "shot": "U-boat sailors on a wide deck taking turns to toss a huge wooden caber end over end into the sea, a rugged island behind",
-            "camera": "Fast handheld rush along the deck behind the sailor running with the caber",
+            "camera": "Fast handheld rush along the deck to the huge caber",
             "beats": [
-              "A sailor staggers along the deck clutching a tall wooden log upright, the rest of the crew watching from the tower.",
-              "He heaves it up and it flips end over end through the air and lands in the sea with a tremendous splash.",
-              "On the next boat over the crew haul out a caber of their own and line up along the deck, waiting their turn."
+              "A huge caber lies along the deck, and four sailors leaning on their sticks stand round it, sizing it up.",
+              "One drops his stick, hugs the caber upright and staggers forward along the deck with it, swaying.",
+              "He heaves it end over end into the sea with a tremendous splash, and the others raise their sticks and cheer."
             ],
             "sound": "heavy boots thudding on the deck, the log whooshing end over end through the air, then a huge splash and slapping waves",
             "captions": [
@@ -225,11 +225,11 @@
             "shot": "A convoy of merchant ships turning together at dusk in a long curve, escorts flashing signal lamps along the line",
             "camera": "Sweeping high aerial arc following the convoy's long turn",
             "beats": [
-              "Signal lamps flash from ship to ship along the convoy as the grey sea darkens towards night.",
-              "The whole column leans into a long turn together, dozens of white wakes curving across the water.",
-              "Far behind, a lone conning tower rises to look and finds only empty sea where the convoy had been."
+              "Lights glow along the decks as the convoy steams on at dusk, the red sun sinking over the calm sea.",
+              "Ship after ship leans into the long curve, their wakes bending away across the water in a great S.",
+              "The camera rises high as the last ships follow the bend over the horizon, leaving the sea empty behind them."
             ],
-            "sound": "wind over the open sea, the clack of signal lamps, many engines and wakes swinging round, then a quiet empty swell",
+            "sound": "calm sea and evening wind, many engines and wakes swinging round, a ship's horn far off, then a quiet empty swell",
             "captions": [
               "Off Sligo, the convoy learned it had been seen.",
               "By morning it was somewhere else entirely."
@@ -239,13 +239,13 @@
             "shot": "A U-boat's conning tower at noon, lookouts with binoculars watching a long line of ships on the horizon",
             "camera": "Fast push past the lookouts' shoulders out towards the horizon",
             "beats": [
-              "Spray blows over the tower as the lookouts brace against the wind, binoculars fixed on the horizon.",
-              "The camera pushes out over the sea towards smudges of smoke, and a long line of ships comes into view.",
-              "The U-boat turns to follow, keeping its distance, as the convoy steams on without a sign it has been seen."
+              "On the tower the lookouts stand braced at the rail, binoculars fixed on the horizon, one high up by the mast.",
+              "The camera pushes out over the calm sea, and a line of ships comes into view along the far coast.",
+              "The U-boat turns to follow, keeping her distance, as the ships steam on without a sign they have been seen."
             ],
-            "sound": "wind and spray on the tower, the clatter of binoculars, a radio key tapping out a signal, then engines turning to follow",
+            "sound": "light wind on the tower, the clatter of binoculars, a radio key tapping out a signal, then engines turning to follow",
             "captions": [
-              "Noon. A long line of smoke on the horizon.",
+              "Noon. A line of ships along the horizon.",
               "The convoy never knew it had company."
             ]
           },
@@ -253,9 +253,9 @@
             "shot": "A U-boat stuck fast in a spreading slick of golden syrup beside a merchant ship with burst barrels on her deck",
             "camera": "Low fast tracking shot along the U-boat's syrup-coated hull",
             "beats": [
-              "Golden syrup oozes from burst barrels on the merchant ship's deck and spreads thick across the sea.",
-              "The U-boat beside it churns its propellers hard, but the syrup wraps around its hull and holds it fast.",
-              "The crew climb out onto the gleaming sticky deck, peel their boots up one step at a time, and stare at the ship."
+              "Golden syrup spreads across the calm sea from the cargo ship beside the U-boat, wrapping round her hull.",
+              "The U-boat churns her propellers hard, but the thick syrup holds her fast, ribbons of it shining in the sun.",
+              "The crew on deck peel their boots up one sticky step at a time and stare across at the ship."
             ],
             "sound": "slow gloopy oozing, the strained churn of propellers in thick liquid, a long sticky squelch, then the wet pop of boots pulling free",
             "captions": [
@@ -288,12 +288,12 @@
         },
         "scenes": {
           "england": {
-            "shot": "Escort ships firing star shells over a dark sea at midnight, catching U-boats on the surface in their glare as they turn and dive",
-            "camera": "Fast aerial swoop through the falling star shells down to the water",
+            "shot": "Three U-boats on the surface of a black sea at midnight, lit white by star shells bursting high above them, escort ships charging in from the side",
+            "camera": "Fast aerial swoop down from the bursting star shells to the charging escorts",
             "beats": [
-              "Star shells burst high over the black sea and drift down slowly, flooding the water with white light.",
-              "In their glare three U-boats are caught on the surface, and the escorts' bows swing round towards them.",
-              "The U-boats crash-dive one after another as the escorts race over their wakes, the convoy's dark shapes sailing on behind."
+              "Star shells burst high over the black sea and drift down slowly, flooding the water with light.",
+              "Two escorts charge through the glare in clouds of smoke, guns flashing, as two watchers on the shore look on.",
+              "They sweep over a patch of churning foam where a boat has just dived, and the sea goes quiet under the falling light."
             ],
             "sound": "the pop and hiss of star shells, escorts' engines roaring, U-boats diving in rushing foam, then distant church bells ringing midnight",
             "captions": [
@@ -303,13 +303,13 @@
           },
           "german": {
             "shot": "A U-boat surfacing at midnight among scattered merchant ships, her crew watching a tall plume of water rise on the horizon",
-            "camera": "Fast rising crane from the waterline up past the U-boat's tower",
+            "camera": "Fast rising crane from the rocks up over the advancing U-boat",
             "beats": [
-              "The U-boat bursts up through the black water, sea cascading off her deck, ships scattered across the dark around her.",
-              "Far off on the horizon a tall white plume of water rises against the night sky, then another.",
-              "The crew on the tower watch the merchant ships scatter in every direction under the turning stars."
+              "A U-boat surges towards us through the dark water under the red moon, more boats spread along the horizon behind her.",
+              "Far off past them a tall white plume of water rises against the night sky, then another.",
+              "On the rocks two watchers stand silent as the boats sail on and the plumes fall back into the sea."
             ],
-            "sound": "water roaring off a surfacing deck, two distant heavy booms rolling across the sea, then ships' horns sounding in confusion",
+            "sound": "engines rumbling across the dark water, two distant heavy booms rolling across the sea, then ships' horns sounding in confusion",
             "captions": [
               "Midnight, New Year's Eve. The pack went in.",
               "The escorts were somewhere else. A bad start to the year."
@@ -319,9 +319,9 @@
             "shot": "U-boat crews in a long conga line weaving across the decks of three boats lashed together at midnight, kicking out their legs",
             "camera": "Fast handheld chase along the deck behind the end of the conga line",
             "beats": [
-              "A line of sailors, hands on each other's shoulders, kicks its way along the deck of a U-boat under the stars.",
-              "It weaves across a plank onto the next boat, then the next, more sailors climbing up from the hatches to join on.",
-              "The whole line snakes around the towers of three boats as flares burst overhead and nobody looks at the convoy."
+              "A line of sailors, hands on each other's shoulders, kicks its way along the deck of the nearest U-boat under the moon.",
+              "The line snakes on along boat after boat, lashed bow to stern in a great curve across the sea.",
+              "Every sailor kicks out in time, from the nearest tower to the far horizon, and nobody looks at the convoy."
             ],
             "sound": "a squeezebox playing a conga beat, boots stamping and kicking in time on steel decks, then flares popping and fizzing overhead",
             "captions": [
@@ -355,11 +355,11 @@
         "scenes": {
           "england": {
             "shot": "Destroyers lined up off a towering headland with a lighthouse on a pale winter morning, U-boats turning away on the horizon",
-            "camera": "Fast aerial run along the cliffs towards the line of destroyers",
+            "camera": "Fast aerial run past the watchers on the rocks out towards the destroyers",
             "beats": [
-              "The camera races along the towering cliffs in the pale winter morning towards the white lighthouse on the point.",
-              "Below, a line of destroyers waits across the sea, and far out the U-boats coming home spot them and slow.",
-              "The U-boats swing away south and west in a long detour, their wakes curving, as the destroyers hold their line."
+              "Two men on the rocks watch a line of destroyers waiting below the lighthouse on its towering headland in the pale morning.",
+              "The camera races out over the destroyers, and far out on the horizon the U-boats coming home appear and slow.",
+              "The U-boats swing away in a long detour, their wakes curving, as the destroyers hold their line."
             ],
             "sound": "wind along the cliffs, waves booming at their foot, destroyers' engines idling, then distant engines turning away",
             "captions": [
@@ -369,11 +369,11 @@
           },
           "german": {
             "shot": "U-boats sailing home in a line on a calm sea at sunrise, a crewman on each tower raising a tin mug",
-            "camera": "Fast low skim across the calm water alongside the line of U-boats",
+            "camera": "Fast low skim across the calm water up to the raised mug on the tower",
             "beats": [
-              "The sun comes up over the calm sea as the U-boats sail in a line, their wakes golden behind them.",
-              "On each tower a crewman raises a tin mug towards the next boat, and they lift theirs in reply.",
-              "The line sails on towards the rising sun, past a far-off headland, with not another ship in sight."
+              "The sun rises over the calm sea as two U-boats sail home, their wakes golden behind them.",
+              "On top of the tower a crewman raises his tin mug to the boat ahead, and a sailor below lifts his too.",
+              "On the boat ahead a mug goes up in reply, and both sail on into the rising sun with not another ship in sight."
             ],
             "sound": "calm lapping water, steady diesel engines, the clink of tin mugs, then the engines fading towards the horizon",
             "captions": [
@@ -383,11 +383,11 @@
           },
           "unhinged": {
             "shot": "Pairs of U-boats turning slow graceful circles around each other on a calm sea at sunrise, like dancers",
-            "camera": "Fast high orbit swinging around the circling pairs of boats",
+            "camera": "Fast high orbit swinging around the three circling boats",
             "beats": [
-              "Two U-boats glide towards each other on the calm golden sea, then swing round together in a graceful circle.",
-              "Another pair joins in beside them, then another, their wakes drawing great white loops across the water.",
-              "All the boats turn in perfect time, a whole sea of circling wakes, as a destroyer stops nearby to watch."
+              "Three U-boats glide across the calm golden sea, two of them swinging round each other in a graceful circle.",
+              "The third sweeps in to join them, and their wakes draw great white loops across the water.",
+              "All three turn in perfect time beneath the huge red sun, a whole sea of circling wakes."
             ],
             "sound": "a wheezing accordion playing a waltz from one of the towers, engines rising and falling in time, then the swish of wakes",
             "captions": [
@@ -423,22 +423,22 @@
             "shot": "Sailors in a small boat hauling a dripping canvas bag up from an icy sea in a net, a destroyer and a weather ship behind",
             "camera": "Fast low push across the icy water to the small boat",
             "beats": [
-              "The small boat bobs in the icy swell as two sailors heave on a net, the destroyer looming grey behind them.",
-              "The net comes up streaming water, and inside it is a heavy canvas bag, still sealed and dripping.",
-              "They drag it aboard and one sailor hugs it to his chest as the boat turns back towards the destroyer."
+              "Among the floes two sailors haul a dripping canvas bag up out of the icy sea on a rope, the destroyer waiting behind.",
+              "They swing it into the boat, still sealed and streaming water, and the third sailor whoops.",
+              "One sailor hugs the bag to his chest as the boat turns back towards the destroyer through the ice."
             ],
-            "sound": "icy waves slapping a small boat, oars knocking, a net hauled up streaming water, then a heavy wet thump on the boards",
+            "sound": "icy waves slapping a small boat, oars knocking, a rope hauled in streaming water, then a heavy wet thump on the boards",
             "captions": [
               "Andoy. The weather ship threw the bag over the side.",
-              "A boat was underneath with a net. Lucky, that."
+              "A boat was right there with a rope. Lucky, that."
             ]
           },
           "german": {
             "shot": "A weighted canvas bag sinking down through dark icy water, trailing bubbles, a ship's hull dim above",
             "camera": "Fast dive down through the water following the sinking bag",
             "beats": [
-              "The heavy bag plunges into the freezing sea from above in a burst of bubbles.",
-              "The camera dives after it as it sinks deeper and deeper, the ship's hull fading to a shadow far above.",
+              "Below the weather ship the sealed canvas bag sinks through the dark water, trailing lines of bubbles.",
+              "The camera dives after it, deeper and deeper, as the ship and the little boat fade to shadows far above.",
               "The bag settles softly on the dark sea bed in a puff of silt, and the last bubbles drift up and away."
             ],
             "sound": "a heavy splash, then the muffled rush of water and rising bubbles, a deep creaking hull above, then silence on the sea bed",
@@ -449,16 +449,16 @@
           },
           "unhinged": {
             "shot": "A polar bear on an ice floe catching a canvas bag in its jaws, a destroyer and a weather ship stopped close by",
-            "camera": "Fast orbit around the ice floe as the bear catches the bag",
+            "camera": "Fast orbit around the ice floe and the bear",
             "beats": [
-              "A canvas bag flies over the weather ship's rail and lands on an ice floe beside a large polar bear.",
-              "The bear sniffs it, picks it up in its jaws and looks at both ships, the crews frozen at their rails.",
-              "It slides into the sea and swims away with the bag, and both ships slowly turn to follow it."
+              "On the ice floe a polar bear hooks a paw through the strap of the canvas bag, three sailors frozen around it.",
+              "The bear looks at each sailor in turn, then picks the bag up in its jaws.",
+              "It slides into the sea and swims away with the bag, and the weather ship behind slowly turns to follow."
             ],
-            "sound": "icy wind, a soft thump on the ice, a polar bear's low huff, a splash, then two ships' engines turning slowly",
+            "sound": "icy wind across the floe, a polar bear's low huff, a splash, then a ship's engine turning slowly",
             "captions": [
               "The tape said BEARS. Only one turned up. It was enough.",
-              "It took the keys and swam off. Both navies followed."
+              "It took the keys and swam off. The weather ship followed."
             ]
           }
         }

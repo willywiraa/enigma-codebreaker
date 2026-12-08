@@ -2211,7 +2211,7 @@
     ],
     "unhinged": [
      "The tape said PALMS. Her first report from the Arctic.",
-     "HQ asked her to look again. She did. Still palms."
+     "HQ asked her to look again. Two men went to check. Still palms."
     ]
    }
   },
@@ -2291,15 +2291,15 @@
     "unhinged": "CABER"
    },
    "lines": {
-    "england": "Flying boats found the pack gathering off the Butt of Lewis. It scattered west before it could form a line.",
-    "decoy": "The flying boats searched round St Kilda. The pack gathered off Lewis unseen.",
+    "england": "A patrol plane found the pack gathering off the Butt of Lewis. It scattered west before it could form a line.",
+    "decoy": "The patrol planes searched round St Kilda. The pack gathered off Lewis unseen.",
     "unhinged": "The pack gathered off Lewis and spent the day tossing a caber for Hogmanay. Nobody won.",
     "gibberish": "HQ couldn't read it. The pack gathered for New Year's Eve unseen.",
     "lost": "The intercept went unread. The pack gathered off Lewis unseen."
    },
    "captions": {
     "england": [
-     "The Butt of Lewis. A flying boat came out of the cloud.",
+     "The Butt of Lewis. A patrol plane came out of the cloud.",
      "The pack scattered west. No line, no plan."
     ],
     "german": [
@@ -2393,7 +2393,7 @@
      "By morning it was somewhere else entirely."
     ],
     "german": [
-     "Noon. A long line of smoke on the horizon.",
+     "Noon. A line of ships along the horizon.",
      "The convoy never knew it had company."
     ],
     "unhinged": [
@@ -2677,7 +2677,7 @@
    "captions": {
     "england": [
      "Andoy. The weather ship threw the bag over the side.",
-     "A boat was underneath with a net. Lucky, that."
+     "A boat was right there with a rope. Lucky, that."
     ],
     "german": [
      "The keys went over the side, weighted and sealed.",
@@ -2685,7 +2685,7 @@
     ],
     "unhinged": [
      "The tape said BEARS. Only one turned up. It was enough.",
-     "It took the keys and swam off. Both navies followed."
+     "It took the keys and swam off. The weather ship followed."
     ]
    }
   },
