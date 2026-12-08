@@ -1,4 +1,4 @@
-# Codebreaker
+# ![Codebreaker: daily Enigma](content/promo/tile.png)
 
 Made by Willy and Felix.
 
